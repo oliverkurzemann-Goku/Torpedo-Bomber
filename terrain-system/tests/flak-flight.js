@@ -10,7 +10,7 @@ function trial(evade,gunZ=-1900,altitude=400){
  const gun={alive:true,heavy:true,cool:0,group:new THREE.Group()};gun.group.position.set(0,0,gunZ);
  const smoke=[];
  const context={GameRuntime,THREE,Math:randomMath,P:player,ST:{FLIGHT:1},state:1,flakUnits:[gun],groundFire:[],tracers:[],scene:new THREE.Scene(),explosions:[],damagePlayer:(amount)=>player.hull-=amount,
-  groundY:()=>0,D:()=>({aim:1,flak:1}),noseDir:()=>new THREE.Vector3(0,0,1),spawnSmoke:(...p)=>smoke.push(p),shake:()=>{},sfxFlak:()=>{}};
+  groundY:()=>0,D:()=>({aim:1,flak:1}),noseDir:()=>new THREE.Vector3(0,0,1),spawnSmoke:(...p)=>smoke.push(p),shake:()=>{},sfxFlak:()=>{},intelReveal:()=>{}};   // Build 296: firing flak reveals itself
  vm.createContext(context);vm.runInContext(routine,context);
  context.updateFlak(.05);
  if(altitude<140||Math.hypot(gunZ,altitude)>3900){

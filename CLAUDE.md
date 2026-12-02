@@ -18,7 +18,11 @@ Nutzer: sechs iPad-Bilder der Messanzeige (Build 296, Armed Patrol, Ultra/High, 
   - `combat-fx.js` `updateRounds`: liest die Höhe aus dem Canvas-Puffer statt `clientHeight` (das erzwang nach den HUD-Änderungen zweimal je Bild ein synchrones Layout) und kehrt bei leerer Liste sofort zurück.
 - **Gemessen vorher → nachher** (gleicher Flug, 600 Bilder): automatisch aktualisierte Knoten 7 732 → 2 432; `updateMatrixWorld` 1 520 → 680 ms; Zeichenvorbereitung Median 8,9 → 7,0 ms (−21 %), Bild Median 15,3 → 13,2 ms (−14 %). P90 unverändert (~27 ms, das sind die Kachelwechsel).
 - **Tests:** neu `okinawa/tests/static-matrices-browser.cjs` (echtes Spiel: 60 s Tiefflug, danach stimmt jede Weltmatrix mit der frisch berechneten überein; dasselbe Bild eingefroren und mit erzwungener Neuberechnung ist bitgleich → `app/release/static-matrices-browser.json`). `projectile-visuals.cjs` war schon in Build 296 rot (der VM-Ausschnitt kannte `intelReveal` nicht) → Stub.
-- Kennungen 297 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, `menu-layout.css`, `OSMManager.js?v=297`, `combat-fx.js?v=297`).
+- **Drei Geländetests waren schon in Build 296 rot** (der damalige Schlusslauf hatte sie nicht erfasst):
+  - `flak-flight` (Stub `intelReveal` fehlte).
+  - `remagen-startup` (die DOM-Attrappe kannte `append`/`closest` von `menu-help.js` nicht).
+  - `sortie-fuel`: Die Panzerjagd (1 200 s) und die Patrouille (1 300 s) hielten die Regel aus Build 160 nicht ein: Treibstoff für Zeitfenster plus zwei Minuten Heimflug bei Vollgas auf Ace (P-47 mit Zusatztank reicht dafür ~1 120 s). Beide Fenster jetzt 960 s (`operation-plans.js`, Spielentscheidung). Alle drei danach grün.
+- Kennungen 297 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, `menu-layout.css`, `OSMManager.js?v=297`, `combat-fx.js?v=297`, `operation-plans.js?v=297`).
 **Offen:** kein iPad-Test des Builds. Der nächste große Hebel sind weniger Zeichenaufrufe: ferne Baumzellen zu 2-km-Zellen zusammenlegen (~190 → ~70 Tree-Draws), danach Bodenflächen je Kachel bündeln. Das Morphen der Geländekacheln könnte im Shader laufen statt per Upload. Beides ist Umbau, nicht gebaut. Bis dahin: In den GPU-begrenzten Bildern (über dem Fluss) hilft „Frame rate: 60 FPS halten“ (senkt nur die Auflösung); in den CPU-begrenzten (Tiefflug über Wald) hilft es nicht.
 
 **24.11.2026, Build 296: Schwierigkeit spürbar gestaffelt, Ziele selbst suchen (Veteran/Ace), zwei neue Suchmissionen (Panzerjagd, Bewaffnete Patrouille), „How to Play“ und ein Grafik-Fenster mit Erklärungen.**
