@@ -1,5 +1,26 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**02.12.2026, Build 297: Rhein – weniger CPU je Bild (Matrizen der festen Kulisse eingefroren, kein erzwungenes Layout mehr); Auswertung der ersten iPad-Messbilder.**
+Nutzer: sechs iPad-Bilder der Messanzeige (Build 296, Armed Patrol, Ultra/High, Bildrate „free“, Pixelverhältnis 2,0), ohne Text.
+- **Was die Bilder zeigen:**
+  - Über dem Fluss in ~300 ft: 28–31 FPS, „limit: GPU (pixels)“, CPU 6,6–13,6 ms.
+  - Tief über Wald und Feldern: 13–22 FPS, „limit: CPU“, CPU 23,7–37 ms, davon 9,5–20,7 ms im Zeichenteil, P95 bis 162 ms. Die Draw-Calls (503–651) sind in beiden Fällen ähnlich: Nicht die Zahl der Objekte, sondern Arbeit, die nur zeitweise anfällt, macht den Unterschied.
+- **Nachgestellt** (Messskript im Arbeitsordner, nicht im Repo): Armed Patrol, Veteran, Ultra/High, P-47 tief (90 m über Grund, 115 m/s) über Wald, Chromium/SwiftShader, Zeichenaufrufe als No-op (nur CPU), je Phase und Unterfunktion gemessen, dazu CPU-Profil:
+  - Die neue Zielsuche (Build 296) kostet 0,1 ms je Bild, ist also nicht die Ursache.
+  - Zeichenvorbereitung (three.js `render`) ~10 ms je Bild. Darin `updateMatrixWorld` 20 %: Die Szene hat 7 800 Knoten, davon ~6 000 feste OSM-Kachelinhalte (Baumzellen, Gebäude, Straßen). Ursache: Der Szenen-Wurzelknoten hat `matrixAutoUpdate`, three r128 markiert ihn deshalb in jedem Bild als geändert und rechnet die Weltmatrix aller Knoten neu (`force`), auch der unbeweglichen.
+  - Welt-Phase ~5 ms: Relief-Backen Ultra (Budget 2,4 ms, nur bis jede Kachel einmal gebacken ist), Bodenflächen-Sync (Budget 3,5 ms) und -Vorbereitung beim Kachelwechsel. Das sind feste Zeitbudgets, die auf dem iPad voll ausgeschöpft werden.
+  - Geländekacheln im Morph laden Position und Normalen jedes Bild komplett hoch (~1,6 MB je Bild im Mittel im Tiefflug).
+  - Zeichenaufrufe je Bild im Wald: 676 (Schattenpass 65). Bäume (fünf Arten je 1-km-Zelle) ~190, Gebäude ~100, Gelände und Bodenflächen 139, Wolken-Sprites 29.
+  - Einzelne Bilder von 300–860 ms ohne Shader- oder Textur-Arbeit gibt es weiter (SwiftShader-Stalls, siehe Build 291). Nicht zuzuordnen.
+- **Geändert:**
+  - `remagen-mission.html`: `scene.matrixAutoUpdate=false` (die Wurzel bewegt sich nie).
+  - `terrain-system/OSMManager.js` `loadTile`: alle Knoten einer Kachel nach dem Bau eingefroren (`matrixAutoUpdate=false`, einmal `updateMatrix`). Sie stehen in Weltkoordinaten mit Einheitsmatrix; Instanzen tragen ihre eigenen Matrizen. Später hinzugefügte Objekte (junge Bäume) bleiben automatisch. Beim Durchsuchen gefunden: Nichts verschiebt diese Knoten nachträglich, `TerrainTile` friert seine Meshes schon seit jeher ein.
+  - `combat-fx.js` `updateRounds`: liest die Höhe aus dem Canvas-Puffer statt `clientHeight` (das erzwang nach den HUD-Änderungen zweimal je Bild ein synchrones Layout) und kehrt bei leerer Liste sofort zurück.
+- **Gemessen vorher → nachher** (gleicher Flug, 600 Bilder): automatisch aktualisierte Knoten 7 732 → 2 432; `updateMatrixWorld` 1 520 → 680 ms; Zeichenvorbereitung Median 8,9 → 7,0 ms (−21 %), Bild Median 15,3 → 13,2 ms (−14 %). P90 unverändert (~27 ms, das sind die Kachelwechsel).
+- **Tests:** neu `okinawa/tests/static-matrices-browser.cjs` (echtes Spiel: 60 s Tiefflug, danach stimmt jede Weltmatrix mit der frisch berechneten überein; dasselbe Bild eingefroren und mit erzwungener Neuberechnung ist bitgleich → `app/release/static-matrices-browser.json`). `projectile-visuals.cjs` war schon in Build 296 rot (der VM-Ausschnitt kannte `intelReveal` nicht) → Stub.
+- Kennungen 297 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, `menu-layout.css`, `OSMManager.js?v=297`, `combat-fx.js?v=297`).
+**Offen:** kein iPad-Test des Builds. Der nächste große Hebel sind weniger Zeichenaufrufe: ferne Baumzellen zu 2-km-Zellen zusammenlegen (~190 → ~70 Tree-Draws), danach Bodenflächen je Kachel bündeln. Das Morphen der Geländekacheln könnte im Shader laufen statt per Upload. Beides ist Umbau, nicht gebaut. Bis dahin: In den GPU-begrenzten Bildern (über dem Fluss) hilft „Frame rate: 60 FPS halten“ (senkt nur die Auflösung); in den CPU-begrenzten (Tiefflug über Wald) hilft es nicht.
+
 **24.11.2026, Build 296: Schwierigkeit spürbar gestaffelt, Ziele selbst suchen (Veteran/Ace), zwei neue Suchmissionen (Panzerjagd, Bewaffnete Patrouille), „How to Play“ und ein Grafik-Fenster mit Erklärungen.**
 Nutzer: „Die Missionen unterscheiden sich in Rookie, Veteran und Ace nicht wirklich. Es ist auch langweilig, immer auf den gelben Punkt zu fliegen und das Ziel zu zerstören. Selber suchen, zumindest in Veteran und Ace, wäre gut. Auch Missionen, bei denen man patrouilliert und Ziele auftauchen, oder man Panzer etc. finden muss, wären gut. Dann fehlt eine übersichtliche Erklärung zum Ablauf für Leute, die zum ersten Mal spielen. Ebenso eine Erklärung, besseres Layout, um die Grafik einzustellen.“
 - **Zielsuche (neu `target-intel.js`, `TargetIntel`; beide Spiele):**
@@ -1510,7 +1531,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 296 · Thunderbolt Squadron BUILD 296 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 297 · Thunderbolt Squadron BUILD 297 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

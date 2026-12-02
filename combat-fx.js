@@ -28,8 +28,10 @@
   return mesh;
  }
  function updateRounds(items,camera,renderer){
-  if(!camera||!renderer)return;
-  const height=renderer.domElement.clientHeight||renderer.domElement.height||768;
+  if(!camera||!renderer||!items.length)return;
+  // Build 297: the canvas buffer size (a plain property), not clientHeight - reading layout here
+  // forced a synchronous style/layout pass after the HUD writes, twice per frame.
+  const ratio=renderer.getPixelRatio?.()||1,height=(renderer.domElement.height/ratio)||renderer.domElement.clientHeight||768;
   const metresPerPixel=2*Math.tan((camera.fov||50)*Math.PI/360)/height;
   for(const item of items){const mesh=item.mesh;if(!mesh?.userData.roundKind)continue;
    // Dark rounds remain fully simulated. Beyond 80m they contribute no useful

@@ -219,6 +219,13 @@ class OSMManager {
     const floor=farGroup.children.find(m=>m.name==='osmForestFloor');
     if(floor){farGroup.remove(floor);group.add(floor);}
 
+    // Build 297: everything above is placed in world coordinates (identity
+    // transforms; instances carry their own matrices). three r128 otherwise
+    // recomposes every node of all 56 tiles in every frame (~6 000 of the
+    // ~7 800 scene nodes: 20 % of the render CPU on the iPad screenshots).
+    // Objects added later (young trees, LOD swaps keep the mesh) stay automatic.
+    group.traverse(o=>{o.matrixAutoUpdate=false;o.updateMatrix?.();});
+
     this.scene.add(group);
     this.tiles.set(key, { group, farGroup, treeCount, buildingCount });
   }
