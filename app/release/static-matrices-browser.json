@@ -2,12 +2,13 @@
  "scene": false,
  "osmNodes": 5306,
  "osmFrozen": 5306,
- "checked": 6461,
+ "checked": 6537,
  "worst": 0,
  "where": "",
  "same": true,
  "stable": true,
- "nodes": 6461,
+ "nodes": 6537,
+ "contacts": 8,
  "pos": [
   14931,
   16800
