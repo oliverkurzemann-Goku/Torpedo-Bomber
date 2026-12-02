@@ -29,6 +29,8 @@ const server=http.createServer((req,res)=>{
    let T=0;clock.getDelta=()=>{T+=1/30;clock.elapsedTime=T;return 1/30;};
    updateFlight=function(dt){const d=noseDir();d.y=0;d.normalize();P.pos.addScaledVector(d,P.spd*dt);};
    const x0=AF_X+2500,z0=AF_Z-1500;P.pos.set(x0,groundY(x0,z0)+90,z0);P.heading=1.2;
+   // Build 297: every patrol contact kind on the map (their targets have no userData.x/z; this made the frame loop throw with NaN)
+   for(const k of ['column','tanks','guns'])huntEvent(k);const contacts=hunt.vehicles.length;
    const tiles=[...osmMgr.tiles.values()].filter(Boolean);let osmNodes=0,osmFrozen=0;
    for(const t of tiles)t.group.traverse(o=>{osmNodes++;if(!o.matrixAutoUpdate)osmFrozen++;});
    // The flight only advances the world and the matrices (the same updateMatrixWorld three does in render);
@@ -43,9 +45,10 @@ const server=http.createServer((req,res)=>{
    // same frame, frozen vs everything forced
    const snap=()=>{renderGraphics();return renderer.domElement.toDataURL('image/png');};
    const frozen=snap();scene.matrixAutoUpdate=true;scene.updateMatrixWorld(true);const forced=snap();scene.matrixAutoUpdate=false;const again=snap();
-   return {scene:scene.matrixAutoUpdate,osmNodes,osmFrozen,checked,worst,where,same:frozen===forced,stable:frozen===again,nodes:checked,pos:[P.pos.x|0,P.pos.z|0]};
+   return {scene:scene.matrixAutoUpdate,osmNodes,osmFrozen,checked,worst,where,same:frozen===forced,stable:frozen===again,nodes:checked,contacts,pos:[P.pos.x|0,P.pos.z|0]};
   });
   console.log(JSON.stringify(R));
+  assert.ok(R.contacts>=4,'patrol contacts spawned for the flight ('+R.contacts+')');
   assert.equal(R.scene,false,'scene root is not recomputed every frame');
   assert.ok(R.osmNodes>4000&&R.osmFrozen===R.osmNodes,'OSM tile contents frozen at load '+R.osmFrozen+'/'+R.osmNodes);
   assert.ok(R.worst<1e-6,'every world matrix matches its object after a 60 s flight (worst '+R.worst+' at '+R.where+')');

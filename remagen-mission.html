@@ -1185,7 +1185,9 @@ function updateContentVisibility(focusX,focusZ){
   for(const t of targets){
     if(t.surprise){t.group.position.y=terrain.getRenderedHeight(t.group.position.x,t.group.position.z);continue;}   // Build 231: surprise units sit on the rendered ground
     if(t.entity||!t.sub||t.kind==='bridge')continue;
-    t.group.position.y=terrain.getRenderedHeight(t.sub.userData.x,t.sub.userData.z);
+    // Build 297: hunt/patrol vehicles and reported guns carry no userData.x/z (their model IS the position): reading it gave NaN and stopped the frame loop
+    const hx=t.sub.userData.x??t.group.position.x,hz=t.sub.userData.z??t.group.position.z;
+    t.group.position.y=terrain.getRenderedHeight(hx,hz);
     // An active objective remains visible by its own distance, even at a tile seam.
     if(t.alive&&t.primary&&P.pos.distanceTo(t.group.position)<CONTENT_VIS_RADIUS)t.sub.parent.visible=true;
   }

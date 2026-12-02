@@ -22,6 +22,23 @@ Nutzer: sechs iPad-Bilder der Messanzeige (Build 296, Armed Patrol, Ultra/High, 
   - `flak-flight` (Stub `intelReveal` fehlte).
   - `remagen-startup` (die DOM-Attrappe kannte `append`/`closest` von `menu-help.js` nicht).
   - `sortie-fuel`: Die Panzerjagd (1 200 s) und die Patrouille (1 300 s) hielten die Regel aus Build 160 nicht ein: Treibstoff für Zeitfenster plus zwei Minuten Heimflug bei Vollgas auf Ace (P-47 mit Zusatztank reicht dafür ~1 120 s). Beide Fenster jetzt 960 s (`operation-plans.js`, Spielentscheidung). Alle drei danach grün.
+- **Spielfehler aus Build 296 gefunden (durch den neuen Test):**
+  - In der Bewaffneten Patrouille hielt das Spiel an, sobald eine Kontaktmeldung Ziele setzte.
+  - Betroffen waren Kolonne, Panzer und Flakbatterie, und vermutlich auch die Panzerjagd.
+  - Ursache: `updateContentVisibility` las für jedes Ziel `t.sub.userData.x/z`. Die Ziele der Such-Einsätze haben diese Felder nicht, das Modell selbst ist die Position. Die Höhenabfrage bekam NaN, `DEMHeightProvider` warf, und die Bildschleife brach ab.
+  - Jetzt dient `t.group.position` als Ersatz.
+  - Der Test löst seither alle drei Kontaktarten selbst aus.
+  - `hunt-browser` hatte den Fehler nicht gesehen, weil er `animate()` nicht lange genug laufen lässt.
+- **Schlusslauf Build 297:** Drei parallele Teilläufe ergaben 14 rote Browsertests. Neun davon, die dieser Build berühren könnte, habe ich gegen den unveränderten Build 296 in einem Worktree gegengeprüft:
+  - Gleich rot auf 296:
+    - `browser-smoke` (SBD-Leuchtspur, gleiche Zahlen `{"lit":2,"changed":3}`)
+    - `mission-regressions` („Village detail budget“)
+    - `feedback` („Tree grows through a new road“)
+    - `fleet-audio` (ar234/me262-Spektrum)
+    - `pacific-audio` (Zeitüberschreitung)
+  - Auf beiden abgestürzt (Browser beendet, SwiftShader in der Sandbox): `climb-out`, `pacific-core`, `render-budget`.
+  - Schon früher als rot vermerkt: `deck-night`, `corsair-loadouts`, `sortie-preview`, `torpedo-attack`, `combat-sorties`, `aircraft-systems`.
+  - Nicht untersucht, nicht von diesem Build.
 - Kennungen 297 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, `menu-layout.css`, `OSMManager.js?v=297`, `combat-fx.js?v=297`, `operation-plans.js?v=297`).
 **Offen:** kein iPad-Test des Builds. Der nächste große Hebel sind weniger Zeichenaufrufe: ferne Baumzellen zu 2-km-Zellen zusammenlegen (~190 → ~70 Tree-Draws), danach Bodenflächen je Kachel bündeln. Das Morphen der Geländekacheln könnte im Shader laufen statt per Upload. Beides ist Umbau, nicht gebaut. Bis dahin: In den GPU-begrenzten Bildern (über dem Fluss) hilft „Frame rate: 60 FPS halten“ (senkt nur die Auflösung); in den CPU-begrenzten (Tiefflug über Wald) hilft es nicht.
 
