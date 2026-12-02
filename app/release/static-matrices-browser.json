@@ -1,0 +1,15 @@
+{
+ "scene": false,
+ "osmNodes": 5306,
+ "osmFrozen": 5306,
+ "checked": 6461,
+ "worst": 0,
+ "where": "",
+ "same": true,
+ "stable": true,
+ "nodes": 6461,
+ "pos": [
+  14931,
+  16800
+ ]
+}
