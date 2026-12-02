@@ -31,7 +31,11 @@ const server=http.createServer((req,res)=>{
    const x0=AF_X+2500,z0=AF_Z-1500;P.pos.set(x0,groundY(x0,z0)+90,z0);P.heading=1.2;
    const tiles=[...osmMgr.tiles.values()].filter(Boolean);let osmNodes=0,osmFrozen=0;
    for(const t of tiles)t.group.traverse(o=>{osmNodes++;if(!o.matrixAutoUpdate)osmFrozen++;});
+   // The flight only advances the world and the matrices (the same updateMatrixWorld three does in render);
+   // drawing 1 800 frames in SwiftShader takes longer than the test limit. The comparison frames below are real.
+   const realRender=renderer.render;renderer.render=function(sc){if(sc&&sc.isScene&&sc.autoUpdate!==false)sc.updateMatrixWorld();};
    for(let f=0;f<1800;f++){P.pos.y=groundY(P.pos.x,P.pos.z)+90;P.onGround=false;P.alive=true;P.hull=1e6;P.spd=115;P.pitch=0;P.roll=0;P.throttle=1;animate();}
+   renderer.render=realRender;scene.updateMatrixWorld();
    // every world matrix from scratch
    const m=new THREE.Matrix4(),local=new THREE.Matrix4();let checked=0,worst=0,where='';
    scene.traverse(o=>{if(o===scene)return;local.compose(o.position,o.quaternion,o.scale);m.multiplyMatrices(o.parent.matrixWorld,local);
