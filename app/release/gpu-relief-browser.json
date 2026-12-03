@@ -1,0 +1,54 @@
+{
+ "before": {
+  "triangles": 1460539,
+  "calls": 648,
+  "ao": 1,
+  "aoSetting": true,
+  "soft": true,
+  "radius": -0.216,
+  "treeRange": 1.25,
+  "farCells": 3561,
+  "programs": 54,
+  "ratio": 1,
+  "relief": []
+ },
+ "after": {
+  "triangles": 1403315,
+  "calls": 647,
+  "ao": 0,
+  "aoSetting": false,
+  "soft": false,
+  "radius": 1,
+  "treeRange": 0.875,
+  "farCells": 3601,
+  "programs": 55,
+  "ratio": 1,
+  "relief": [
+   "AO off",
+   "soft shadows off",
+   "trees"
+  ]
+ },
+ "back": {
+  "triangles": 1472990,
+  "calls": 650,
+  "ao": 1,
+  "aoSetting": true,
+  "soft": true,
+  "radius": -0.216,
+  "treeRange": 1.25,
+  "farCells": 3561,
+  "programs": 55,
+  "ratio": 1,
+  "relief": []
+ },
+ "steps": [
+  "AO off",
+  "AO off+soft shadows off",
+  "AO off+soft shadows off+trees",
+  "AO off+soft shadows off",
+  "AO off",
+  "none"
+ ],
+ "toggleNew": 0
+}
