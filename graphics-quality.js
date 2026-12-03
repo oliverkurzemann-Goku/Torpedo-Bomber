@@ -29,6 +29,18 @@
   // the extra time scales with the pixel count - resolution is the lever.
   const FRAME_KEY='graphicsFrameRate',FRAME_MODES=['hold60','cap30','free'];
   const LADDER=[2,1.75,1.5,1.3,1.15,1];
+  // Build 298: relief steps past the resolution floor. The iPad (Build 297,
+  // Rhine High, 1.0x, steep view into a wooded slope: 1.83 M triangles, 50 FPS,
+  // limit GPU) could miss 60 FPS with the resolution already at its floor.
+  // Each step is cheap to switch (no shader recompile, no texture upload):
+  // simpler mid-distance tree crowns, then ambient occlusion off, then plain
+  // (PCF) shadows instead of PCSS. A step that does not change anything for the
+  // current tier is skipped; raising undoes them in reverse order first.
+  const RELIEF=[
+    {name:'trees',apply:t=>({treeRange:t.treeRange*.7}),active:t=>t.treeRange>0},
+    {name:'AO off',apply:()=>({ao:false}),active:t=>!!t.ao},
+    {name:'soft shadows off',apply:()=>({softShadows:false}),active:t=>!!t.softShadows}
+  ];
   const readFrame=()=>{try{const v=global.localStorage.getItem(FRAME_KEY);return FRAME_MODES.includes(v)?v:null;}catch(e){return null;}};
   const writeFrame=v=>{try{global.localStorage.setItem(FRAME_KEY,v);}catch(e){}};
 
@@ -63,7 +75,18 @@
       ORDER,TIERS,
       get choice(){return choice;},
       get tier(){return cap(tier());},
-      get settings(){return pinned(TIERS[cap(tier())]);},
+      get settings(){
+        const base=pinned(TIERS[cap(tier())]),relief=reliefFor(base),n=Math.max(0,level-(steps-1));
+        if(!n||frameMode==='free'||fixedDetail)return base;
+        let out=Object.assign({},base);
+        for(let i=0;i<Math.min(n,relief.length);i++)Object.assign(out,relief[i].apply(out));
+        return out;
+      },
+      // Build 298: names of the relief steps in use (measuring panel, tests).
+      get relief(){
+        const base=pinned(TIERS[cap(tier())]),n=Math.max(0,level-(steps-1));
+        return frameMode==='free'||fixedDetail?[]:reliefFor(base).slice(0,n).map(r=>r.name);
+      },
       get fixedDetail(){return fixedDetail;},
       // True while listeners run for an automatic (not user) step.
       get automatic(){return stepping;},
@@ -91,14 +114,14 @@
         let atFloor=true,atTop=true;
         if(frameMode!=='free'){
           resolution(interval,cpuSeconds);
-          atFloor=level>=steps-1||cpuBound;atTop=level===0;
+          atFloor=level>=maxLevel()||cpuBound;atTop=level===0;
         }
         if(choice!=='auto')return false;
         if(cooldown>0){cooldown-=interval;return false;}
         // Thresholds follow the target: 22/17.5 ms at 60 FPS, double at 30.
         const ms=interval*1000*(1/60)/target();
         if(!atFloor&&ms>22){slow=0;return false;}
-        if(!atTop&&ms<=22){good=0;return false;}
+        if(!atTop&&ms<=22){good=0;slow=Math.max(0,slow-interval*.5);return false;}
         // Slower than 45 FPS for three seconds lowers; 20 s at 60 FPS raises.
         // Build 278: a tier that was too slow once is not tried again in this
         // session. Before, a device at ~40 FPS on Medium fell to Low, ran
@@ -113,7 +136,7 @@
       get frameMode(){return frameMode;},
       get resolutionLevel(){return level;},
       // Build 282: for the measuring panel - steps on the ladder and whether the script alone missed the target.
-      get resolutionState(){return {level,steps,cpuBound};},
+      get resolutionState(){return {level:Math.min(level,steps-1),steps,cpuBound,relief:api.relief};},
       setFrameMode(next,remember=true){
         if(!FRAME_MODES.includes(next))return api;
         frameMode=next;if(remember)writeFrame(next);
@@ -167,7 +190,7 @@
       const mean=winT/winN,goal=target();cpuBound=winC/winN>goal;winT=winC=winN=0;
       if(mean>goal*1.12){
         goodWins=0;
-        if(level<steps-1&&!cpuBound){
+        if(level<maxLevel()&&!cpuBound){
           if(clockT-raisedAt<4){backoff=Math.min(300,backoff*2);raiseAt=clockT+backoff;misses.set(level,(misses.get(level)||0)+1);}
           level++;resCool=1;changed();
         }
@@ -176,10 +199,13 @@
         if(goodWins>=6&&level>0&&clockT>=raiseAt&&(misses.get(level-1)||0)<3){level--;goodWins=0;raisedAt=clockT;resCool=1;changed();}
       }else goodWins=0;
     }
+    // Resolution steps plus the relief steps that apply to the current tier.
+    function reliefFor(t){return RELIEF.filter(r=>r.active(t));}
+    function maxLevel(){return steps-1+reliefFor(pinned(TIERS[cap(tier())])).length;}
     function changed(){for(const fn of resListeners)try{fn();}catch(err){console.warn('Resolution change:',err);}}
     function step(){stepping=true;try{notify();}finally{stepping=false;}}
     function notify(){
-      const now=api.tier;if(now!==last){misses.clear();backoff=30;}
+      const now=api.tier;if(now!==last){misses.clear();backoff=30;level=Math.min(level,maxLevel());}
       for(const fn of listeners)try{fn(api.settings,now,last);}catch(err){console.warn('Graphics change:',err);}
       last=now;
     }
@@ -238,7 +264,7 @@
         const {triangles,calls}=renderer.__sceneInfo||renderer.info.render;
         const q=options.quality,res=q?.resolutionState;
         const mode=!q||q.frameMode==='free'?'':q.frameMode==='cap30'?' · 30 FPS mode':q.fixedDetail?' · Full resolution':
-          ' · 60 FPS mode: step '+(res.level+1)+'/'+res.steps+(res.cpuBound?' (CPU-bound, resolution held)':'');
+          ' · 60 FPS mode: step '+(res.level+1)+'/'+res.steps+(res.relief?.length?' + '+res.relief.join(', '):'')+(res.cpuBound?' (CPU-bound, resolution held)':'');
         const spikes=options.showSpikes?' · P99 '+sorted[Math.ceil(n*.99)-1].toFixed(1)+' ms · Max '+sorted[n-1].toFixed(1)+' ms':'';
         panel.textContent=label+' · '+Math.round(report.fps)+' FPS · P95 '+report.p95.toFixed(1)+' ms'+spikes+'\n'+
           (triangles/1e6).toFixed(2)+' M tris · '+calls+' draws · '+Math.round(texMB)+' MB tex · '+renderer.getPixelRatio().toFixed(2)+'×\n'+
