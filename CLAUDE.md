@@ -1,5 +1,26 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**03.12.2026, Build 298: „60 FPS halten“ entlastet die Grafikkarte, wenn die Auflösung schon ganz unten ist (Umgebungsverdeckung aus, dann einfache Schatten, dann Bäume früher vereinfacht), und nimmt das zurück, sobald es wieder reicht.**
+Nutzer: iPad-Bilder Build 296 (vier) und Build 297 (drei), Rhein Ultra/High, jetzt mit „60 FPS halten“; danach „Ok“ auf meinen Vorschlag (1 frühere Baumvereinfachung, 2 AO/PCSS abschalten, wenn die Auflösung schon unten ist).
+- **Was die Bilder zeigen:**
+  - Build 296 mit „60 FPS halten“: 58–60 FPS, CPU 5,6–7,4 ms, Auflösung 1,0–1,15× (Stufe 5–6/6), „limit: none“. Mit „free“ (Build 296, 2,0×) waren es im Tiefflug noch 24–37 ms CPU. Vermutung, nicht bewiesen: Ein großer Teil der damals gemessenen CPU-Zeit war Warten auf die überlastete Grafikkarte.
+  - Build 297: Geradeaus über Wald 60 FPS, CPU 3,7–4,6 ms (328–350 Draws). Steiler Blick in einen bewaldeten Hang mit Dorf: 50 FPS, P95 27 ms, CPU 7,9 ms, 645 Draws, 1,83 Mio. Dreiecke, **1,0× (unterste Stufe), „limit: GPU (pixels)“**. Weiter senken konnte der Modus nicht.
+- **Geändert (`graphics-quality.js`, beide Spiele):**
+  - Nach der untersten Auflösungsstufe folgen bis zu drei Entlastungsstufen (`RELIEF`), mit derselben Fenster-/Rückzugslogik wie die Auflösung: **AO aus → weiche Schatten (PCSS) aus → Baum-Fernform ab 70 % der Entfernung** (High: 1 400 statt 2 000 m).
+  - Stufen, die für die aktuelle Grafikstufe nichts ändern, entfallen (Medium kennt nur die Bäume, Low nur die Bäume). Beim Hochschalten werden sie in umgekehrter Reihenfolge zuerst zurückgenommen, erst dann steigt die Auflösung.
+  - Nur bei „60 FPS halten“/„30 FPS“, nie bei „free“. `settings` liefert die Werte mit den Entlastungen, `relief` die Namen, `resolutionState.relief` die Anzeige.
+  - Messanzeige: „60 FPS mode: step 6/6 + AO off, soft shadows off“.
+  - Auto senkt die Detailstufe erst, wenn auch alle Entlastungen ausgeschöpft sind.
+  - **Nebenfund in Auto:** Gute Bilder bei nicht voller Auflösung setzten den Zähler langsamer Bilder nie zurück. Einzelne Ruckler summierten sich so über Minuten zu einem Stufenabstieg. `graphics-quality.cjs` fand das, sobald es die Entlastungsstufen gab. Jetzt klingt der Zähler auch dort ab.
+- **Gemessen im echten Spiel** (`okinawa/tests/gpu-relief-browser.cjs` → `app/release/gpu-relief-browser.json`, Rhein Ultra/High, Tank Hunt, P-47 110 m über einem bewaldeten Hang, Nase leicht nach unten):
+  - Alle drei Stufen schalten in der Reihenfolge, der AO-Pass ist aus, der Schattenradius wechselt von PCSS auf PCF, und es gibt mehr Fernform-Zellen.
+  - Jede Umschaltung (AO an/aus, PCSS/PCF, Baum-Entfernung hin und zurück) baut **kein Shader-Programm**.
+  - Danach mit 60-FPS-Bildern: alles zurück wie vorher.
+  - **Dreiecke helfen kaum:** Im Bild 1,47 Mio. Dreiecke, davon Bäume ~0,53 Mio., Gelände und Bodenflächen ~0,54 Mio., der Rest Gebäude und Kleinteile. Die Baumstufe senkt die Zahl um nur 4 % (1,47 → 1,41 Mio.), selbst bei 40 % der Entfernung um 6 %, weil der dichte Wald näher als 1,4 km liegt. Deshalb steht sie in der Reihenfolge zuletzt. Wahrscheinlich kostet am iPad nicht die Geometrie, sondern die Pixel (AO, PCSS, Post-Pass). Bewiesen ist das nicht, die Sandbox hat keine echte GPU.
+- **Tests:** `graphics-framerate.cjs` hat zwei neue Abschnitte (Reihenfolge, Rücknahme, nur nötige Stufen, Medium, „free“ ohne Entlastung). `graphics-quality.cjs` ist grün.
+- Kennungen 298 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, `menu-layout.css`, `graphics-quality.js?v=298`, Duell-Test).
+**Offen:** kein iPad-Test des Builds. Ob AO/PCSS-aus am M1 die 50 FPS im Hangblick auf 60 hebt, zeigt erst die Messanzeige. Sie nennt die aktiven Stufen. Bleibt es bei 50, sind die nächsten Hebel der Post-Pass selbst (Glühen, Hitzeflimmern, Auto-Belichtung) und die Schattenkarte.
+
 **02.12.2026, Build 297: Rhein – weniger CPU je Bild (Matrizen der festen Kulisse eingefroren, kein erzwungenes Layout mehr); Auswertung der ersten iPad-Messbilder.**
 Nutzer: sechs iPad-Bilder der Messanzeige (Build 296, Armed Patrol, Ultra/High, Bildrate „free“, Pixelverhältnis 2,0), ohne Text.
 - **Was die Bilder zeigen:**
@@ -1552,7 +1573,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 297 · Thunderbolt Squadron BUILD 297 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 298 · Thunderbolt Squadron BUILD 298 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

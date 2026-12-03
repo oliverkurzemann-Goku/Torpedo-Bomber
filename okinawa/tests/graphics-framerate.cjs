@@ -94,26 +94,26 @@ console.log('graphics-framerate: ok');
 }
 console.log('graphics-framerate: cpu guard ok');
 { // Build 298: at the 1x floor and still slow, relief steps follow in order
-  // (simpler mid-distance trees, AO off, plain shadows) and are undone first.
+  // (AO off, plain shadows, simpler mid-distance trees) and are undone first.
   const {GQ}=load({stored:{graphicsQuality:'high'}});const q=GQ.create();
   const full=q.settings;assert.equal(full.ao,true);assert.equal(full.softShadows,true);
   let max=2,ratio=q.pixelRatio(max),t=0;const seen=[];let heavy=true;
   q.onResolution(()=>{ratio=q.pixelRatio(max);seen.push(q.relief.join('+')||ratio);});
-  // GPU cost: pixels plus 2 ms for each effect still on (trees, AO, PCSS).
+  // GPU cost: pixels plus 2 ms for each effect still on (AO, PCSS, trees).
   const cost=()=>heavy?7+6*ratio*ratio+2*(3-q.relief.length):7+2*ratio*ratio;
   while(t<60){const ms=vsync(cost());t+=ms/1000;q.sample(ms/1000,true);}
   assert.equal(ratio,1,'resolution first, down to its floor');
-  assert.deepEqual([...q.relief],['trees','AO off'],'then relief until it fits: '+q.relief+' '+seen);
+  assert.deepEqual([...q.relief],['AO off','soft shadows off'],'then relief until it fits: '+q.relief+' '+seen);
   const s=q.settings;
-  assert.equal(s.ao,false,'AO off');assert.equal(s.softShadows,true,'PCSS kept, not needed');
-  assert(Math.abs(s.treeRange-full.treeRange*.7)<1e-9,'tree crowns simplify earlier');
+  assert.equal(s.ao,false,'AO off');assert.equal(s.softShadows,false,'plain shadows');
+  assert.equal(s.treeRange,full.treeRange,'trees kept, not needed');
   assert.equal(s.shadows,full.shadows);assert.equal(s.bloom,full.bloom);
-  assert.deepEqual([...q.resolutionState.relief],['trees','AO off']);assert.equal(q.resolutionState.level,5);
+  assert.deepEqual([...q.resolutionState.relief],['AO off','soft shadows off']);assert.equal(q.resolutionState.level,5);
   // The scene gets lighter: relief is undone (reverse order) before resolution rises.
   heavy=false;t=0;const order=[];q.onResolution(()=>order.push(q.relief.length?q.relief.join('+'):'r'+ratio));
   while(t<400){const ms=vsync(cost());t+=ms/1000;q.sample(ms/1000,true);}
   assert.deepEqual([...q.relief],[],'relief undone: '+order);
-  assert.deepEqual(order.slice(0,2),['trees','r1'],'AO comes back first, then trees, then resolution: '+order);
+  assert.deepEqual(order.slice(0,2),['AO off','r1'],'soft shadows come back first, then AO, then resolution: '+order);
   assert(ratio>1,'and the resolution rises again: '+ratio);
   assert.equal(q.settings.ao,true);
 }

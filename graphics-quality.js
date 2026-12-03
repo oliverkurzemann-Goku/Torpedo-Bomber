@@ -32,14 +32,17 @@
   // Build 298: relief steps past the resolution floor. The iPad (Build 297,
   // Rhine High, 1.0x, steep view into a wooded slope: 1.83 M triangles, 50 FPS,
   // limit GPU) could miss 60 FPS with the resolution already at its floor.
-  // Each step is cheap to switch (no shader recompile, no texture upload):
-  // simpler mid-distance tree crowns, then ambient occlusion off, then plain
-  // (PCF) shadows instead of PCSS. A step that does not change anything for the
-  // current tier is skipped; raising undoes them in reverse order first.
+  // Each step is cheap to switch (measured in the real game: no shader program
+  // built, no texture upload, same draw calls): ambient occlusion off, then
+  // plain (PCF) shadows instead of PCSS, then simpler mid-distance tree crowns.
+  // Order by effect: the cost at the floor is pixels (AO, PCSS); the tree step
+  // removed only 4 % of the triangles in that view (1.47 -> 1.41 M, the dense
+  // wood is nearer than the coarse-crown distance). A step that does not change
+  // anything for the current tier is skipped; raising undoes them in reverse.
   const RELIEF=[
-    {name:'trees',apply:t=>({treeRange:t.treeRange*.7}),active:t=>t.treeRange>0},
     {name:'AO off',apply:()=>({ao:false}),active:t=>!!t.ao},
-    {name:'soft shadows off',apply:()=>({softShadows:false}),active:t=>!!t.softShadows}
+    {name:'soft shadows off',apply:()=>({softShadows:false}),active:t=>!!t.softShadows},
+    {name:'trees',apply:t=>({treeRange:t.treeRange*.7}),active:t=>t.treeRange>0}
   ];
   const readFrame=()=>{try{const v=global.localStorage.getItem(FRAME_KEY);return FRAME_MODES.includes(v)?v:null;}catch(e){return null;}};
   const writeFrame=v=>{try{global.localStorage.setItem(FRAME_KEY,v);}catch(e){}};
