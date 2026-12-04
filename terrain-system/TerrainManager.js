@@ -73,6 +73,8 @@ class TerrainManager {
     });
     this.tiles = new Map();   // "tx,tz" -> TerrainTile
     this._stitchedRevisions=new Map();
+    // Build 301: seasons. Snow cover (0-1) and a tint of the bare land, shared by every tile's shader.
+    this.season={seasonSnow:{value:0},seasonTint:{value:new THREE.Vector3(1,1,1)}};
   }
 
   _key(tx, tz){ return tx + ',' + tz; }
@@ -271,6 +273,11 @@ class TerrainManager {
 
   get tileCount(){ return this.tiles.size; }
 
+  setSeason(snow,tint){
+    this.season.seasonSnow.value=Math.max(0,Math.min(1,snow||0));
+    const t=tint||[1,1,1];this.season.seasonTint.value.set(t[0],t[1],t[2]);
+  }
+
   setRhineLandscape(enabled){
     this.rhineLandscape ??= {value:false};
     this.rhineLandscape.value=enabled;
@@ -289,6 +296,7 @@ class TerrainManager {
       shader.uniforms.rhineLandscape=landscape;
       shader.uniforms.landCoverMap={value:texture};
       shader.uniforms.surfaceDetails={value:this.surfaceDetailTexture};
+      shader.uniforms.seasonSnow=this.season.seasonSnow;shader.uniforms.seasonTint=this.season.seasonTint;
       shader.vertexShader='varying vec2 landCoverUv;\nvarying vec2 rhineGround;\n'+shader.vertexShader;
       shader.vertexShader=shader.vertexShader.replace('#include <uv_vertex>',
         '#include <uv_vertex>\nlandCoverUv = uv;\nrhineGround = (modelMatrix * vec4(position, 1.0)).xz;');
@@ -296,8 +304,13 @@ class TerrainManager {
         uniform sampler2D landCoverMap;
         uniform sampler2D surfaceDetails;
         uniform bool rhineLandscape;
+        uniform float seasonSnow;
+        uniform vec3 seasonTint;
         varying vec2 landCoverUv;
         varying vec2 rhineGround;
+        float seasonHash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+        float seasonNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
+          return mix(mix(seasonHash(i),seasonHash(i+vec2(1.0,0.0)),f.x),mix(seasonHash(i+vec2(0.0,1.0)),seasonHash(i+vec2(1.0,1.0)),f.x),f.y);}
         vec3 rhineLandTint(vec4 cover){
           // Land-cover alpha is mip-filtered with the colour. A shoreline
           // sample can land between any two surface IDs. Work from the
@@ -330,9 +343,21 @@ class TerrainManager {
         '  float typeBlend = smoothstep(.10,.46,abs(cover.a * 9.0 - 1.0 - surface));\n'+
         '  grainTone = mix(.88 + grain * .24, 1.0, typeBlend);\n'+
         '}\n'+
-        'diffuseColor.rgb *= surfaceTint * grainTone;');
+        'diffuseColor.rgb *= surfaceTint * grainTone * seasonTint;');
+      // Build 301: snow, laid over everything the ground shaders before it painted (fields, relief tints).
+      // Flat ground holds it, steep slopes show through, and broad drifts keep it from looking like paint.
+      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',
+        '#include <emissivemap_fragment>\n'+
+        'if (seasonSnow > 0.001) {\n'+
+        '  vec3 snowUp = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);\n'+
+        '  float flatness = dot(normalize(normal), snowUp);\n'+
+        '  float drift = seasonNoise(rhineGround * .0042) * .65 + seasonNoise(rhineGround * .021) * .35;\n'+
+        '  float cover = seasonSnow * smoothstep(.58, .84, flatness + (drift - .5) * .16) * (.80 + .20 * drift);\n'+
+        '  vec3 snowColour = vec3(.70, .73, .78) * (.93 + .08 * grain) * (.92 + .09 * drift);\n'+
+        '  diffuseColor.rgb = mix(diffuseColor.rgb, snowColour, cover * .93);\n'+
+        '}');
     };
-    material.customProgramCacheKey=()=> 'terrain-landcover-271';
+    material.customProgramCacheKey=()=> 'terrain-landcover-301';
     if(tile.landcoverTexture)tile.landcoverTexture.dispose();
     if(tile.materialOverride)tile.materialOverride.dispose();
     tile.landcoverTexture=texture;tile.materialOverride=material;tile.mesh.material=material;

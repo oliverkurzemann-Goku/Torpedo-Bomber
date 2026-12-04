@@ -144,7 +144,8 @@ class RhineUltra {
       ultraNoise:{value:this.noise}, ultraHorizon:{value:new THREE.Color()}, ultraZenith:{value:new THREE.Color()},
       ultraSun:{value:(sun.userData.direction||sun.position).clone().normalize()}, ultraWind:{value:new THREE.Vector2()},
       ultraFocus:{value:new THREE.Vector2()},
-      ultraDeck:{value:1800}, ultraCover:{value:.4}, ultraDaylight:{value:1}
+      ultraDeck:{value:1800}, ultraCover:{value:.4}, ultraDaylight:{value:1},
+      ultraSnow:{value:0}   // Build 301: winter - packed snow on the roads
     };
     this.sky=this.makeSky();
     scene.add(this.sky);
@@ -627,7 +628,7 @@ class RhineUltra {
     shader.vertexShader='attribute vec2 roadProfile; varying vec2 ultraRoad;\n'+shader.vertexShader;
     shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\nultraRoad=roadProfile;');
-    shader.fragmentShader='varying vec2 ultraRoad;\n'+shader.fragmentShader;
+    shader.fragmentShader='varying vec2 ultraRoad;\nuniform float ultraSnow;\n'+shader.fragmentShader;
     shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',/* glsl */`
       #include <color_fragment>
       if(ultraRoad.y>.1){
@@ -659,6 +660,7 @@ class RhineUltra {
         }
         float shoulder=smoothstep(.67+patches*.14,.98,across);
         diffuseColor.rgb=mix(finish,verge,shoulder);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.60,.63,.68)*(.88+.14*grain.x),ultraSnow*(.82-.22*(1.0-shoulder)*step(.38,ultraRoad.y)));
       }
     `);
   }

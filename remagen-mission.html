@@ -290,7 +290,7 @@
 .nhMark svg{display:block;width:20px;height:20px;margin:0 auto;fill:rgba(255,122,82,.5);stroke:#ff7a52;stroke-width:1.5;stroke-linejoin:round;opacity:.85;filter:drop-shadow(0 0 2px #000);}
 .nhMark[hidden]{display:none;}
 </style>
-<link rel="stylesheet" href="menu-layout.css?v=300">
+<link rel="stylesheet" href="menu-layout.css?v=301">
 <link rel="stylesheet" href="duel.css?v=267">
 </head>
 <body>
@@ -313,7 +313,7 @@
   <div style="width:100%;height:4px;background:repeating-linear-gradient(45deg,#ffd400,#ffd400 8px,#111 8px,#111 16px);"></div>
   <span id="testVersionBannerText" style="background:#111;color:#ffd400;font-family:monospace;font-weight:800;font-size:11px;letter-spacing:.5px;padding:3px 10px;border:1px solid #ffd400;border-top:none;border-radius:0 0 6px 6px;"></span>
 </div>
-<script>document.getElementById('testVersionBannerText').textContent='TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 300';</script>
+<script>document.getElementById('testVersionBannerText').textContent='TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 301';</script>
 <!-- ===== END TEMP TEST-ONLY VERSION BANNER ===== -->
 <div id="app"></div>
 <style>
@@ -355,7 +355,7 @@
   <div id="gunsight"></div>
   <div id="radio"></div>
   <div id="rhinePerfHud" hidden></div>
-  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">THUNDERBOLT BUILD 300 · REAL RHINE</div>
+  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">THUNDERBOLT BUILD 301 · REAL RHINE</div>
 
   <div id="apr">
     <div id="aprCall"></div>
@@ -410,7 +410,7 @@
 </div>
 
 <div class="overlay hidden" id="menu" data-campaign="europe">
-  <div class="menuTop"><a id="selBtn" href="index.html?v=300">&#9664; Change Game</a><span class="menuMeta">RHINE OPERATIONS<br>BUILD 300</span></div>
+  <div class="menuTop"><a id="selBtn" href="index.html?v=301">&#9664; Change Game</a><span class="menuMeta">RHINE OPERATIONS<br>BUILD 301</span></div>
   <div class="card menuCard">
     <aside class="menuOverview" aria-label="Campaign and pilot options">
     <div class="campaignArt" aria-hidden="true"></div>
@@ -434,7 +434,8 @@
       <label class="weatherPick" for="rhineSceneryMenu">Rhine scenery<select id="rhineSceneryMenu"><option value="detailed">Detailed (A)</option><option value="ultra">Ultra High (test)</option><option value="classic">Classic (original scenery)</option></select></label>
       <label class="toggle"><input id="rhinePerfMenu" type="checkbox"> Performance overlay</label>
       <label class="toggle" id="dbgToggle"><span class="box" id="dbgBox"></span> Debug overlay</label>
-      <label class="weatherPick" for="practiceWx">Free flight weather<select id="practiceWx"><option value="clear">Clear</option><option value="broken">Broken cloud</option><option value="lowcloud">Low overcast</option><option value="fog">Fog</option><option value="rain">Rain</option><option value="squall">Heavy showers</option><option value="storm">Thunderstorm</option></select></label>
+      <label class="weatherPick" for="seasonMenu">Season<select id="seasonMenu"><option value="auto">Vary each sortie</option><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="winter">Winter (snow)</option><option value="spring">Spring</option></select></label>
+      <label class="weatherPick" for="practiceWx">Free flight weather<select id="practiceWx"><option value="clear">Clear</option><option value="broken">Broken cloud</option><option value="lowcloud">Low overcast</option><option value="fog">Fog</option><option value="rain">Rain</option><option value="squall">Heavy showers</option><option value="storm">Thunderstorm</option><option value="snow">Snow showers</option></select></label>
     <div class="credit">
       The real Rhine gorge around Remagen — Copernicus elevation data and Overture Maps roads,
       rivers, forests and buildings, not an invented valley.<br>
@@ -446,7 +447,7 @@
     </aside>
     <section class="missionPanel" aria-label="Mission selection">
       <div class="secLbl">Choose your sortie · missions, bonus sorties &amp; training</div>
-      <a class="hangarLink" href="hangar.html?theatre=europe&amp;v=300">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
+      <a class="hangarLink" href="hangar.html?theatre=europe&amp;v=301">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
 <div id="missionSel" role="group" aria-label="European missions"></div>
       <div id="missionBlurb" class="missionBlurb" aria-live="polite"></div>
       <div class="menuConfig">
@@ -585,7 +586,7 @@
      not rewrite them. -->
 <script src="terrain-system/HeightProvider.js?v=remagen-21"></script>
 <script src="terrain-system/TerrainTile.js?v=198"></script>
-<script src="terrain-system/TerrainManager.js?v=271"></script>
+<script src="terrain-system/TerrainManager.js?v=301"></script>
 <script src="terrain-system/OSMManager.js?v=297"></script>
 <script src="terrain-system/PeriodBuildings.js?v=268"></script>
 <script src="terrain-system/HistoricalObjectManager.js?v=173"></script>
@@ -597,7 +598,7 @@
 <script src="terrain-system/RhineVillage.js?v=275"></script>
 <script src="terrain-system/RhineScenery.js?v=275"></script>
 <script src="terrain-system/RhineRiverLife.js?v=278"></script>
-<script src="terrain-system/RhineUltra.js?v=290"></script>
+<script src="terrain-system/RhineUltra.js?v=301"></script>
 <script src="terrain-system/LivingWorld.js?v=268"></script>
 <script src="campaign.js?v=1"></script>
 <script src="game-runtime.js?v=293"></script>
@@ -631,12 +632,14 @@
 <script src="radio-intercept.js?v=157"></script>
 <script src="surprises.js?v=238"></script>
 <script src="target-intel.js?v=296"></script>
+<script src="season.js?v=301"></script>
+<script src="ground-tracks.js?v=301"></script>
 <script src="menu-help.js?v=296"></script>
 <script>MenuHelp.install({game:'europe',seenKey:'re_howto_seen',graphics:{quality:'graphicsMenu',frame:'frameRateMenu',scenery:'rhineSceneryMenu',perf:'rhinePerfMenu'}});   // Build 296: How to Play + Graphics dialogs</script>
 <script src="audio/weapon-sound.js?v=144"></script>
 <script src="audio/throttle-response.js?v=218"></script><script src="audio/jet-engine.js?v=218"></script>
 <script src="audio/flight-atmosphere.js?v=175"></script>
-<script src="sortie-systems.js?v=281"></script>
+<script src="sortie-systems.js?v=301"></script>
 <script src="me262-performance.js?v=238"></script>
 <script src="flight-envelope.js?v=294"></script>
 <script src="flight-dynamics.js?v=294"></script>
@@ -1049,7 +1052,7 @@ async function loadRealWorld(){
 
   if(OSMManager.BUILD!==23||HistoricalObjectManager.BUILD!==21||LivingWorld.BUILD!==22||WorldVehicles.BUILD!==24) throw new Error('Terrain version mismatch. Reload Remagen.');
   document.getElementById('testVersionBannerText').textContent=
-    'TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 300 · MODULE 23';
+    'TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 301 · MODULE 23';
   heightProvider=new DEMHeightProvider(RTILE,'terrain-system/real/data/dem/');
   terrain=new TerrainManager(scene,RTILE,heightProvider);
   osmMgr=new OSMManager(scene,RTILE,terrain,'terrain-system/real/data/osm/');
@@ -7749,6 +7752,7 @@ function startMission(i){
   sortieKills={flak:0,bridge:0,factory:0,truck:0,train:0,ferry:0,air:0,bomber:0};
   const plan=briefPlan||chooseEuropePlan(i);
   europeOps=new FlightOps.Operation(plan.config);weather=plan.weather;
+  applySeason(plan.season||'summer');ensureGroundTracks()?.clear();groundTracks?.style(Season.TRACKS[season]);   // Build 301
   convoyAlertCalled=false;
   SortieFuel.reset(P,plan.config.fuel??100,m.custom?CustomSortie.stores(m.custom).tank>0:!m.free&&!m.circuits);
   clearDropTank();wxTime=0;baseWind=plan.wind;windZ=baseWind;
@@ -7794,7 +7798,7 @@ function updateInterceptRadio(dt){
 }
 function chooseEuropePlan(i){
  if(MISSIONS[i].duel)return {config:FlightOps.withPhases(MISSIONS[i],{weather:['clear'],practice:true,fuel:100,events:[],notes:''}),weather:'clear',wind:0};
- if(MISSIONS[i].custom){const c=MISSIONS[i].custom;return {config:FlightOps.withPhases(MISSIONS[i],CustomSortie.operation(c)),weather:c.weather,wind:2};}
+ if(MISSIONS[i].custom){const c=MISSIONS[i].custom,sn=seasonPick(MISSIONS[i]);return {config:FlightOps.withPhases(MISSIONS[i],CustomSortie.operation(c)),season:sn,weather:Season.weatherFor(sn,c.weather,()=>1),wind:2};}
  const cfg={...(FlightPlans.europe[i]||{}),practice:!!(MISSIONS[i].free||MISSIONS[i].circuits)},names=MISSIONS[i].free?[document.getElementById('practiceWx').value||'clear']:cfg.weather||[MISSIONS[i].weather||'clear'];
  if(!cfg.practice&&['me262','me163','ar234'].includes(MISSIONS[i].ac)){
   const choice=document.getElementById('approachRoute')?.value||'auto',ridge=choice==='ridge'||choice==='auto'&&Math.random()<.5;
@@ -7802,7 +7806,8 @@ function chooseEuropePlan(i){
     {x:ridge?18100:18400,z:ridge?26000:19400,radius:1300,label:ridge?'RIDGE GAP':'SOUTH VALLEY'};
   cfg.notes=(cfg.notes||'')+' Approach gate: '+cfg.approach.label+'. Optional route bonus +150; a direct intercept is allowed.';
  }
- return {config:FlightOps.withPhases(MISSIONS[i],cfg),weather:names[Math.floor(Math.random()*names.length)],wind:(Math.random()<.5?-1:1)*Math.min(2+i*.3,7),
+ const seasonNow=seasonPick(MISSIONS[i]);   // Build 301
+ return {config:FlightOps.withPhases(MISSIONS[i],cfg),season:seasonNow,weather:Season.weatherFor(seasonNow,names[Math.floor(Math.random()*names.length)]),wind:(Math.random()<.5?-1:1)*Math.min(2+i*.3,7),
   hunt:(MISSIONS[i].hunt||MISSIONS[i].patrol)&&typeof huntPlan==='function'?huntPlan(MISSIONS[i],(Math.random()*4294967296)>>>0):null,   // Build 296
   squad:Squad.plan(MISSIONS[i],{difficulty:D().id,seed:(Math.random()*2147483647)|0,side:isGermanMission(MISSIONS[i])?'axis':'allied'})};
 }
@@ -7828,7 +7833,7 @@ function updateEuropeOperation(dt){
  for(const e of europeOps.tick(dt,{pos:P.pos,kills,clear,
    ...phaseState,
    glide:P.ac==='me163'&&(P.fuel<=0||P.throttle<.02),complete:clear&&europeOps.ready()})){
-  if(e.weather){weather=e.weather;applyWeather();}
+  if(e.weather){weather=Season.weatherFor(season,e.weather,()=>1);applyWeather();}
   if(e.fighters){
     const first=enemyAir.length;
     spawnEnemyAir(e.fighters);
@@ -7846,7 +7851,7 @@ function updateEuropeOperation(dt){
  }
  checkObjective();
  const el=document.getElementById('opsStatus');
- if(el){const text=FlightOps.wx(weather).label.toUpperCase()+' · '+(P.rtb&&!europeOps.failed?'RECOVERY'+(wingmen.some(w=>w.alive&&!w.landed)?' · ESCORT TWO (OPTIONAL)':''):europeOps.status())+(squad.length?'\n'+squadStatusText():'');if(el.textContent!==text)el.textContent=text;}
+ if(el){const text=(season!=='summer'?Season.LABEL[season].toUpperCase()+' · ':'')+FlightOps.wx(weather).label.toUpperCase()+' · '+(P.rtb&&!europeOps.failed?'RECOVERY'+(wingmen.some(w=>w.alive&&!w.landed)?' · ESCORT TWO (OPTIONAL)':''):europeOps.status())+(squad.length?'\n'+squadStatusText():'');if(el.textContent!==text)el.textContent=text;}
 }
 function buildRhineChart(){
  if(rhineChart||!terrain)return;
@@ -7930,6 +7935,7 @@ function applyWeather(){
   FlightOps.clouds(clouds,weather);
   const night=!!M()?.night;flareSupport?.setNight(night);
   if(night){scene.background.setHex(0x0b1220);scene.fog.color.setHex(0x0b1220);if(sun){sun.intensity=.10;sun.color.setHex(0x9aafcb);}if(hemi)hemi.intensity=.16;}else if(sun)sun.color.setHex(0xffffff);
+  if(typeof seasonSky==='function')seasonSky(night);   // Build 301: a paler, colder winter sky
   if(hemi)hemi.userData.baseIntensity=hemi.intensity;
   if(rhineUltra)applyRhineSkyWeather();
   // The old .42 fill stayed at daylight strength throughout the night.
@@ -8150,6 +8156,135 @@ function setThrottleUI(v){
 }
 let navigation=null,europeTrees=null;
 // ============================================================
+//  Build 301: SEASONS AND GROUND TRACKS (season.js, ground-tracks.js). Summer, autumn, winter with snow, spring:
+//  the ground, trees, roofs and roads change colour, rain becomes snow in winter. Tanks and lorries leave tracks;
+//  the hidden tanks of the Tank Hunt and the patrol reports drove to their cover, and the tracks lead there (dark
+//  on snow, seen from far; faint crushed grass in summer). Automated browsers keep summer unless the menu,
+//  ?season= or window.__seasonRoll says otherwise.
+// ============================================================
+let season='summer',groundTracks=null,snowMesh=null,snowLast=null;
+const TRACK_TANKS=new Set(['panzer4','jagdpanther','tiger','tigerGrey','sherman','m16','halftrack']);
+function seasonChoice(){
+  try{const q=new URLSearchParams(location.search).get('season');if(q&&(q==='auto'||Season.SEASONS.includes(q)))return q;}catch(e){}
+  return document.getElementById('seasonMenu')?.value||'auto';
+}
+function seasonPick(m){
+  if(m?.duel)return 'summer';
+  const choice=seasonChoice();
+  if(m?.free&&document.getElementById('practiceWx')?.value==='snow'&&choice==='auto')return 'winter';
+  return Season.pick(choice,Math.random,typeof navigator!=='undefined'&&navigator.webdriver&&!window.__seasonRoll);
+}
+function seasonBase(mat){return mat.userData.seasonBase??={color:mat.color.getHex(),map:mat.map||null,opacity:mat.opacity};}
+const SEASON_KEYS=[...new Set(Object.values(Season.MATERIAL).flatMap(Object.keys))];
+function applySeason(next){
+  season=Season.SEASONS.includes(next)?next:'summer';
+  const ground=Season.GROUND[season];
+  terrain?.setSeason?.(ground.snow,ground.tint);
+  if(rhineUltra)rhineUltra.uniforms.ultraSnow.value=ground.snow;
+  if(osmMgr)for(const key of SEASON_KEYS){
+    const mat=osmMgr[key];if(!mat?.color)continue;const base=seasonBase(mat);
+    mat.color.setHex(Season.MATERIAL[season][key]??base.color);
+    const map=(Season.PLAIN[season]||[]).includes(key)?null:base.map;
+    if(mat.map!==map){mat.map=map;mat.needsUpdate=true;}
+    mat.opacity=Season.OPACITY[season]?.[key]??base.opacity;
+  }
+  // hedges and orchard leaves of the rural details
+  for(const key of ['hedge','leaf']){const mat=livingWorld?.mat?.[key];if(!mat)continue;const base=seasonBase(mat);mat.color.setHex(Season.foliage(season,base.color));}
+  groundTracks?.style(Season.TRACKS[season]);
+  if(graphicsFx)applyGraphics();   // no green grass tufts on snow
+}
+function seasonBriefText(s=season){
+  return '<br><b>SEASON</b> '+({
+    summer:'Summer: full leaf. Tank tracks show only as crushed grass, low down.',
+    autumn:'Autumn: the woods turn, the fields are ploughed. Tracks show in the mud.',
+    winter:'Winter: snow on the ground and the roofs, bare woods, snow showers. Tank tracks show dark on the snow from far away: follow them to the armour.',
+    spring:'Spring: fresh green and wet ground. Tracks show in the mud.'})[s]||'';
+}
+// a winter sky reads paler and colder
+function seasonSky(night){
+  const fog=Season.GROUND[season].fog;if(!fog||night||!scene.fog)return;
+  const c=new THREE.Color(fog);scene.fog.color.lerp(c,.42);scene.background.lerp(c,.42);
+}
+// falling snow: world-anchored flakes around the camera (they stream past at flying speed)
+function updateSnow(dt){
+  const w=FlightOps.wx(weather),on=!!w.snow&&!!camera;
+  if(!on){if(snowMesh)snowMesh.visible=false;snowLast=null;return;}
+  if(!snowMesh){
+    const N=1600,v=new Float32Array(N*3);
+    for(let i=0;i<N;i++){v[i*3]=(Math.random()-.5)*360;v[i*3+1]=(Math.random()-.5)*200;v[i*3+2]=(Math.random()-.5)*360;}
+    const g=new THREE.BufferGeometry(),a=new THREE.BufferAttribute(v,3);if(a.setUsage&&THREE.DynamicDrawUsage)a.setUsage(THREE.DynamicDrawUsage);g.setAttribute('position',a);
+    snowMesh=new THREE.Points(g,new THREE.PointsMaterial({color:0xf3f6f9,size:.42,sizeAttenuation:true,map:makeSoftSprite(),transparent:true,opacity:.9,depthWrite:false}));
+    snowMesh.name='snowfall';snowMesh.frustumCulled=false;scene.add(snowMesh);
+  }
+  snowMesh.visible=true;
+  const cp=camera.position,a=snowMesh.geometry.attributes.position,v=a.array;
+  let mx=0,my=0,mz=0;if(snowLast){mx=cp.x-snowLast.x;my=cp.y-snowLast.y;mz=cp.z-snowLast.z;if(Math.hypot(mx,my,mz)>250)mx=my=mz=0;}
+  snowLast={x:cp.x,y:cp.y,z:cp.z};
+  const fall=(3.2+w.snow*1.8)*dt,t=wxTime;
+  for(let i=0;i<v.length;i+=3){
+    v[i]+=-mx+Math.sin(t*.7+i)*.35*dt;v[i+1]+=-my-fall;v[i+2]+=-mz-windZ*dt*.6;
+    v[i]=((v[i]+180)%360+360)%360-180;v[i+1]=((v[i+1]+100)%200+200)%200-100;v[i+2]=((v[i+2]+180)%360+360)%360-180;
+  }
+  snowMesh.position.copy(cp);a.needsUpdate=true;
+}
+function ensureGroundTracks(){
+  if(!groundTracks&&terrain)groundTracks=GroundTracks.create(THREE,scene,{heightAt:(x,z)=>terrain.getRenderedHeight(x,z)});
+  return groundTracks;
+}
+// the nearest point on a mapped road (OSM source data of this and the neighbouring tiles)
+function nearestRoadPoint(x,z,max=1800){
+  const T=osmMgr?.tileSize||RTILE;let best=null;
+  for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){
+    const tx=Math.floor(x/T)+dx,tz=Math.floor(z/T)+dz,data=osmMgr?.sourceTiles?.get(tx+','+tz);if(!data)continue;
+    const ox=tx*T,oz=tz*T;
+    for(const line of data.roads||[])for(let i=1;i<line.length;i++){
+      const ax=ox+line[i-1][0],az=oz+line[i-1][1],bx=ox+line[i][0],bz=oz+line[i][1],ux=bx-ax,uz=bz-az,L2=ux*ux+uz*uz||1;
+      const f=Math.max(0,Math.min(1,((x-ax)*ux+(z-az)*uz)/L2)),px=ax+ux*f,pz=az+uz*f,d=Math.hypot(x-px,z-pz);
+      if(d<max&&(!best||d<best.d))best={x:px,z:pz,d};
+    }
+  }
+  return best;
+}
+// the old tracks of a hidden group: from a road (or open ground) to the group, then a short branch to each vehicle
+function layHideTracks(vehicles,rand,width=4.2){   // a group drove the same way: a wider churned band than one tank
+  const tracks=ensureGroundTracks();if(!tracks||!vehicles.length)return null;
+  const cx=vehicles.reduce((a,v)=>a+v.x,0)/vehicles.length,cz=vehicles.reduce((a,v)=>a+v.z,0)/vehicles.length;
+  const dry=(x,z)=>!(livingWorld&&livingWorld._pointOnWater(x,z));
+  let from=nearestRoadPoint(cx,cz,1800);
+  if(!from||from.d<120){const a=rand()*Math.PI*2;from={x:cx+Math.cos(a)*650,z:cz+Math.sin(a)*650};}
+  const main=GroundTracks.plan(from,{x:cx,z:cz},rand,dry);tracks.lay(main,width,.16,dry);
+  const points=[...main];
+  for(const v of vehicles){const b=GroundTracks.plan({x:cx,z:cz},{x:v.x,z:v.z},rand,dry);if(b.length>1){tracks.lay(b,width,.16,dry);points.push(...b);}}
+  return {points,start:from,called:false};
+}
+function updateGroundTracks(dt){
+  if(!groundTracks)return;
+  groundTracks.update();
+  if(state!==ST.FLIGHT)return;
+  const fx=P.pos.x,fz=P.pos.z;
+  for(const e of livingWorld?.entities||[]){
+    if(e.kind!=='truck'||!e.alive||!e.model.visible)continue;
+    if(Math.hypot(e.last.x-fx,e.last.z-fz)>2600)continue;
+    groundTracks.trail(e,e.last.x,e.last.z,TRACK_TANKS.has(e.meta.vehicleModel)?3.3:2.3,e.model.position.y);
+  }
+}
+// "fresh tracks" call: a planned hide track within sight of a low pilot whose group is not found yet
+function updateTrackCalls(){
+  if(!hunt?.trails||state!==ST.FLIGHT||!P.alive)return;
+  const agl=P.pos.y-groundY(P.pos.x,P.pos.z),sight=Season.TRACKS[season].sight*intelVis();if(agl>900)return;
+  for(const tr of hunt.trails){
+    if(tr.called)continue;
+    const members=hunt.vehicles.filter(v=>v.groupKey===tr.key&&v.alive);
+    if(!members.length||members.some(v=>intel&&intel.known(v))){tr.called=true;continue;}
+    let best=null;for(const p of tr.points){const d=Math.hypot(p[0]-P.pos.x,p[1]-P.pos.z);if(!best||d<best.d)best={d,x:p[0],z:p[1]};}
+    if(!best||best.d>sight)continue;
+    tr.called=true;
+    const what=season==='winter'?'FRESH TRACKS IN THE SNOW':season==='summer'?'TRACK MARKS IN THE GRASS':'TRACKS IN THE MUD';
+    radioSay(what+' — '+clockOf(best.x,best.z)+" O'CLOCK, "+(best.d/MI).toFixed(1)+' MI. THEY LEAD TO COVER, FOLLOW THEM');
+    flash(what,1500);addScore(15);
+  }
+}
+// ============================================================
 //  Build 296: TANK HUNT and ARMED PATROL - targets you have to find. Positions are planned once per briefing
 //  (seeded, so the briefing rings and the sortie agree), the tanks are camouflaged (seen late), scatter to new cover
 //  when they are found or hit and shoot back with machine guns. The patrol flies three checkpoints; contact reports
@@ -8218,8 +8353,9 @@ function huntIntelEntry(t){const gun=t.kind==='ambush';
 function huntPopulate(m){
   clearHunt();if(!m.hunt&&!m.patrol)return;
   const plan=(briefPlan&&briefPlan.hunt)||huntPlan(m,(Math.random()*4294967296)>>>0);
-  hunt={plan,vehicles:[],models:[],guards:[],leg:0,eventIdx:0,time:0,bounce:false,groups:{}};
+  hunt={plan,vehicles:[],models:[],guards:[],leg:0,eventIdx:0,time:0,bounce:false,groups:{},trails:[]};
   if(plan.kind==='hunt')plan.groups.forEach((g,i)=>{for(const v of g.vehicles)spawnHuntVehicle(v,{group:'tank#'+i});
+    const tr=layHideTracks(g.vehicles,huntRandom(((g.x*13+g.z*7)|0)+i*131));if(tr)hunt.trails.push({...tr,key:'tank#'+i});   // Build 301: the tracks they drove in on
     if(g.guard){const a=addAmbush('ambush',g.guard.x,g.guard.z,Math.random,huntTier()==='ace'?1.25:1);a.guard=true;hunt.guards.push(a);}});
 }
 // a contact report during the patrol: new targets with their own search area
@@ -8238,6 +8374,7 @@ function huntEvent(kind){
       a.revealed=true;a.group.visible=true;Object.assign(a.t,{hunt:true,patrol:true,primary:true,surprise:false,groupKey:key});
       targets.push(a.t);hunt.vehicles.push(a.t);list.push(a.t);}}
   if(!list.length)return false;
+  if(kind!=='guns'){const tr=layHideTracks(list.map(t=>({x:t.group.position.x,z:t.group.position.z})),rand,kind==="tanks"?4.2:2.6);if(tr)hunt.trails.push({...tr,key});}   // Build 301
   const area=intel?.addGroup(key,list.map(huntIntelEntry));
   const at=area||c,d=Math.hypot(at.x-P.pos.x,at.z-P.pos.z);
   radioSay('CONTACT REPORT — '+words+', ABOUT '+(d/MI).toFixed(1)+' MI AT '+clockOf(at.x,at.z)+" O'CLOCK. "+(area?'SEARCH THE RING ON YOUR MAP':'MARKED ON YOUR MAP'));
@@ -8266,7 +8403,7 @@ function updateHunt(dt){
     if(t.move){const m=t.move,dx=m.x-t.group.position.x,dz=m.z-t.group.position.z,d=Math.hypot(dx,dz);
       if(d<1.5){t.move=null;intel?.entries().forEach(e=>{if(e.ref===t)e.moving=false;});continue;}
       const step=Math.min(d,HUNT.speed*dt);t.group.position.x+=dx/d*step;t.group.position.z+=dz/d*step;t.group.position.y=groundY(t.group.position.x,t.group.position.z);
-      t.group.rotation.y=Math.atan2(dx,dz);t.dust=(t.dust||0)-dt;if(t.dust<=0){t.dust=.35;spawnSmoke(t.group.position.x,t.group.position.y+1,t.group.position.z,0x9c8a6a,1.2);}}
+      t.group.rotation.y=Math.atan2(dx,dz);groundTracks?.trail(t,t.group.position.x,t.group.position.z,3.3);t.dust=(t.dust||0)-dt;if(t.dust<=0){t.dust=.35;spawnSmoke(t.group.position.x,t.group.position.y+1,t.group.position.z,0x9c8a6a,1.2);}}
   }
 }
 // a hit scatters the group: every tank of it drives to a new spot (dust makes them easier to see while they move)
@@ -8951,7 +9088,7 @@ function showBrief(i){
     +(m.bombers?'<br><b>ESCORT</b> Fighters fly with the bombers. They break away when you come near the box, when a bomber is hit, or when you come close to them.':'')
     +((m.ac==='me262'||m.ac==='me163')?'<br><b>INTERCEPTION</b> Climb above the clouds; the flight limit is 8,000 m. Contacts patrol inland, not along the map edge.':'')
     +(SortieFuel.supports(m.ac)&&!m.free&&!m.circuits&&(!m.custom||CustomSortie.stores(m.custom).tank>0)?'<br><b>FUEL</b> Internal '+(briefPlan.config.fuel??100)+'% + '+SortieFuel.external(m.ac)+' external. External fuel is used first. Drop Tank / T sheds remaining fuel and drag before combat.':'')
-    +FlightOps.briefText(briefPlan.weather,briefPlan.config,briefPlan.wind);
+    +FlightOps.briefText(briefPlan.weather,briefPlan.config,briefPlan.wind)+seasonBriefText(briefPlan.season);
   document.getElementById('briefLandingSpeed').textContent=landingSpeedNote(m);
   drawEuropeBrief(m);
   show('menu',false); show('result',false); show('brief',true);
@@ -9306,6 +9443,9 @@ function updateFlareUI(){
   GameRuntime.setHTML(button,'FLARE<br>'+flareSupport.remaining);
 }
 let rhineScenery=null,rhineSceneryLoad=null,rhineUltra=null,rhineFixedQuality=false;
+// Build 301: the season choice is remembered (Auto by default)
+{const sel=document.getElementById('seasonMenu');if(sel){const saved=GameRuntime.storage.getItem('re_season');if(saved&&[...sel.options].some(o=>o.value===saved))sel.value=saved;
+  sel.addEventListener('change',()=>GameRuntime.storage.setItem('re_season',sel.value));}}
 const sceneryKey='re_rhine_scenery';
 const sceneryParams=new URLSearchParams(location.search);
 const sceneryOverride=sceneryParams.get('scenery');
@@ -9381,7 +9521,7 @@ function applyGraphics(){
   graphicsPost.enabled=ultra&&g.grade;graphicsPost.glow=g.bloom?.6:0;
   if(!graphicsFx)graphicsFx=GraphicsExtras.create(THREE,scene,renderer,{sun,direction:SUN_DIRECTION,osm:()=>osmMgr,terrain:()=>terrain,grassSpots:rhineGrassSpots});
   graphicsFx.configure({shadows:ultra&&g.shadows,shadowSize:g.shadowSize,shadowRange:g.shadowRange,softShadows:!!g.softShadows,
-    contrails:ultra&&g.contrails,cloudLight:ultra,grass:ultra&&g.groundDetail});
+    contrails:ultra&&g.contrails,cloudLight:ultra,grass:ultra&&g.groundDetail&&season!=='winter'});
   if(rhineUltra){rhineUltra.uniforms.ultraGroundDetail.value=g.groundDetail?1:0;if(!!scene.environment!==!!g.envLight)applyRhineEnvironment();}
   GraphicsQuality.applyAnisotropy(scene,renderer,ultra?g.anisotropy:4);
   graphicsTier=graphicsQuality.tier;
@@ -9403,6 +9543,7 @@ function applyRhineProfile(){
   }
   if(ultra&&livingWorld&&!rhineUltra){
     rhineUltra=new RhineUltra(scene,terrain,osmMgr,sun,livingWorld);
+    rhineUltra.uniforms.ultraSnow.value=Season.GROUND[season].snow;   // Build 301
     applyRhineSkyWeather();
   }else if(!ultra&&rhineUltra){
     rhineUltra.dispose();rhineUltra=null;
@@ -9561,7 +9702,7 @@ function init(){
   // menu wiring
   document.getElementById('startBtn').onclick=()=>showBrief(selectedMission);
   duelInit();
-  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenuFromPause(true);window.location.href='index.html?v=300';};
+  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenuFromPause(true);window.location.href='index.html?v=301';};
   document.getElementById('logBtn').onclick=()=>{ show('menu',false); showLogbook(); };
   document.getElementById('skipLaunchPreview').onclick=()=>finishLaunchIntro();
   document.getElementById('brBack').onclick=()=>{ show('brief',false); show('menu',true);if(navigation){navigation.reset();navigation.button.style.display='none';} state=ST.MENU; };
@@ -9691,7 +9832,7 @@ function animate(){
     // No fuel use, mission timer, enemy fire or player motion during the shot.
     refreshModels();
     posePlayerAircraft(raw);squadIdleFrame(raw);
-    updateLaunchIntro(raw);updateWeatherFx(raw);updateClouds();updateAudio(raw);
+    updateLaunchIntro(raw);updateWeatherFx(raw);updateSnow(raw);groundTracks?.update();updateClouds();updateAudio(raw);
     runwayLights?.update(camera);
     if(graphicsFx)graphicsFx.update(raw,camera,graphicsFocus(),{aircraft:graphicsCasters(),altitude:P.pos.y,jet:false});
     renderGraphics();GameRuntime.frames.end();return;
@@ -9720,7 +9861,7 @@ function animate(){
     updateBullets(dt); updateTracers(dt); updateOrdnance(dt);
     GameRuntime.frames.mark('combat');
     updateExplosions(dt); updateSmoke(dt); updateDebris(dt);
-    updateWeatherFx(dt);
+    updateWeatherFx(dt);updateSnow(dt);updateGroundTracks(dt);updateTrackCalls();   // Build 301
     updateClouds();
     posePlayerAircraft(raw);
     for(const e of enemyAir)if(e.alive)updateJetExhaust(e.group,Math.min(1,e.spd/aiSpec(e.kind,e.pos.y).max),raw);
@@ -9753,7 +9894,7 @@ function animate(){
     camera.position.set(AF_X+Math.cos(t)*900,AF_Y+340,AF_Z+Math.sin(t)*900);
     camera.up.set(0,1,0);
     camera.lookAt(AF_X,AF_Y+40,AF_Z);
-    updateWeatherFx(raw);
+    updateWeatherFx(raw);updateSnow(raw);
   }
   if(sortieService?.active)sortieService.update(raw);
   const sight=document.getElementById('gunsight');
@@ -9838,6 +9979,6 @@ function reportStartupError(err){
 const hangarRequest=CustomSortie.install('europe',MISSIONS,FlightPlans.europe,window.location.search);
 window.addEventListener('load',()=>{try{init();}catch(err){reportStartupError(err);}});
 </script>
-<script src="checkpoint-rhine.js?v=296"></script>
+<script src="checkpoint-rhine.js?v=301"></script>
 </body>
 </html>

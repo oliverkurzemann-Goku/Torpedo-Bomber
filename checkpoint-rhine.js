@@ -5,7 +5,7 @@
  function airborne(){return (state===ST.FLIGHT||state===ST.PAUSED&&prevState===ST.FLIGHT)&&P.alive&&!P.onGround&&!P.landingRoll&&!launchIntro&&!bailout&&!missionOver&&!sortieService?.active&&!(typeof duelSession!=='undefined'&&duelSession&&duelSession.match)&&!(M().hunt||M().patrol);}   // Build 296: the hunt layout is built at take-off, not saved
  function snapshot(){return {mission,custom:MISSIONS[mission].custom||null,identity:identity(mission),label:MISSIONS[mission].sub,
   player:C.capture(P,['_keys','_stickActive','_keyboardFlightActive']),operation:C.capture(europeOps),
-  globals:C.capture({score,scoreStart,sortieKills,hitsTaken,circuitsDone,weather,baseWind,windZ,wxTime,diffIdx,weapon,aeroMode,invertPitch,steerSign,convoyAlertCalled}),
+  globals:C.capture({score,scoreStart,sortieKills,hitsTaken,circuitsDone,weather,baseWind,windZ,wxTime,diffIdx,weapon,aeroMode,invertPitch,steerSign,convoyAlertCalled,season}),
   targets:targets.filter(t=>!t.surprise&&!t.optionalSite).map(t=>C.entity(t,t.sub)),air:enemyAir.map(e=>C.entity(e)),wingmen:wingmen.map(w=>C.entity(w)),squad:squad.map(w=>C.entity(w)),squadStats:{...squadStats},squadOrder,bomberAlarm,
   traffic:(livingWorld?.entities||[]).map(e=>({alive:e.alive,phase:e.phase,last:C.capture(e.last),alertT:e.alertT,transform:C.transform(e.model)})),
   weapons:{bullets:C.projectiles(bullets),tracers:C.projectiles(tracers),bombs:C.projectiles(bombs),rockets:C.projectiles(rockets),groundFire:C.projectiles(groundFire)},
@@ -16,7 +16,7 @@
   const kinds=new Set([MISSIONS[saved.mission].ac,...saved.air.map(e=>e.state.kind),...saved.wingmen.map(e=>e.state.kind)]);
   for(const kind of kinds)await ensureModel(kind);
   if(livingWorld&&(livingWorld.entities.length!==saved.traffic.length))throw Error('Traffic layout changed');
-  briefPlan={config:saved.operation.config,weather:saved.globals.weather,wind:saved.globals.baseWind};
+  briefPlan={config:saved.operation.config,weather:saved.globals.weather,wind:saved.globals.baseWind,season:saved.globals.season||'summer'};   // Build 301: the same season
   // Build 243: the real models of the mission's ground sites (V-1 ramp, radar, searchlights) are there before the sites are placed, so a destroyed one shows its wreck
   if(typeof loadMissionSites==='function')await loadMissionSites(MISSIONS[saved.mission]);
   startMission(saved.mission);finishLaunchIntro(false);briefPlan=null;
@@ -24,6 +24,7 @@
   europeOps=new FlightOps.Operation(saved.operation.config);C.restore(europeOps,saved.operation);
   const g=C.restore({},saved.globals);
   ({score,scoreStart,sortieKills,hitsTaken,circuitsDone,weather,baseWind,windZ,wxTime,diffIdx,weapon,aeroMode,invertPitch,steerSign,convoyAlertCalled}=g);
+  if(typeof applySeason==='function')applySeason(g.season||'summer');
   applyWeather();
   // Build 243: optional sites (radar, searchlights) are placed again by populate() and are not part of a checkpoint
   const core=targets.filter(t=>!t.optionalSite);

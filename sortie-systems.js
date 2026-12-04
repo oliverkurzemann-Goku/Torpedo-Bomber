@@ -9,7 +9,10 @@ const weather={
  fog:{label:'Valley / sea fog',near:100,far:1500,base:260,depth:280,clouds:32,cover:.85,rain:0,gust:.08,color:0xb0bab9,sun:.48},
  rain:{label:'Rain front',near:350,far:3000,base:620,depth:550,clouds:40,cover:.9,rain:1,gust:.36,color:0x89969f,sun:.4},
  squall:{label:'Heavy showers',near:220,far:2100,base:430,depth:650,clouds:40,cover:1,rain:1.5,gust:.5,color:0x75848e,sun:.32},
- storm:{label:'Thunderstorm',near:160,far:1600,base:480,depth:1100,clouds:40,cover:1,rain:1.8,gust:.65,color:0x677580,sun:.27}
+ storm:{label:'Thunderstorm',near:160,far:1600,base:480,depth:1100,clouds:40,cover:1,rain:1.8,gust:.65,color:0x677580,sun:.27},
+ // Build 301: shower towers with sun between them (Pacific), and falling snow (Rhine winter, no rain streaks)
+ scattered:{label:'Scattered showers',near:1100,far:7600,base:700,depth:900,clouds:36,cover:.66,rain:.1,gust:.3,color:0xa0afb8,sun:.66},
+ snow:{label:'Snow showers',near:280,far:2600,base:520,depth:520,clouds:40,cover:.97,rain:0,snow:1,gust:.26,color:0xb9c2c9,sun:.42}
 };
 const wx=n=>weather[n]||weather.clear;
 function clouds(pool,name){

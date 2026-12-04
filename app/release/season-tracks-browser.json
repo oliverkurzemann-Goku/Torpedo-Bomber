@@ -1,0 +1,119 @@
+{
+ "summer": {
+  "season": "summer",
+  "snow": 0,
+  "roofMap": true,
+  "decid": 5727812,
+  "decidBase": 5727812,
+  "brief": true,
+  "trails": 3,
+  "laid": 384,
+  "opacity": 0.42
+ },
+ "winter": {
+  "season": "winter",
+  "snow": 1,
+  "roofMap": false,
+  "roof": 12830925,
+  "decid": 9209729,
+  "road": 11186357,
+  "brief": true,
+  "status": "WINTER · BROKEN CLOUD · PHASE 1/2 LOCATE · WINDOW 16:00",
+  "trails": 3,
+  "groups": 3,
+  "laid": 257,
+  "ends": [
+   0,
+   0,
+   0
+  ],
+  "starts": [
+   0,
+   0,
+   0
+  ],
+  "wet": 0,
+  "fit": {
+   "worst": 0,
+   "n": 257
+  },
+  "opacity": 0.86,
+  "weather": "broken",
+  "rainBecomes": [
+   "snow",
+   "snow",
+   "snow",
+   "snow",
+   "snow",
+   "snow"
+  ]
+ },
+ "lod": {
+  "worst": 0,
+  "n": 257
+ },
+ "pictures": {
+  "tracks": {
+   "changed": 2030,
+   "dark": 2003
+  },
+  "lum": {
+   "summer": 84.28511919856122,
+   "winter": 182.04368348454037
+  }
+ },
+ "calls": {
+  "call": "FRESH TRACKS IN THE SNOW — 8 O'CLOCK, 0.2 MI. THEY LEAD TO COVER, FOLLOW THEM",
+  "before": 0,
+  "afterScatter": 13,
+  "column": 76,
+  "fit": {
+   "worst": 0,
+   "n": 377
+  },
+  "snowMesh": true,
+  "fog": 12568784,
+  "label": "Snow showers"
+ },
+ "seasons": {
+  "autumn": {
+   "base": 5727812,
+   "hedgeBase": 3560749,
+   "decid": 10117928,
+   "roofMap": true,
+   "snow": 0,
+   "tint": [
+    1.07,
+    0.95,
+    0.76
+   ],
+   "hedge": 6642989
+  },
+  "spring": {
+   "base": 5727812,
+   "hedgeBase": 3560749,
+   "decid": 7312454,
+   "roofMap": true,
+   "snow": 0,
+   "tint": [
+    0.95,
+    1.06,
+    0.9
+   ],
+   "hedge": 3300903
+  },
+  "summer": {
+   "base": 5727812,
+   "hedgeBase": 3560749,
+   "decid": 5727812,
+   "roofMap": true,
+   "snow": 0,
+   "tint": [
+    1,
+    1,
+    1
+   ],
+   "hedge": 3560749
+  }
+ }
+}

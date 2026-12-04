@@ -1,5 +1,33 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**04.12.2026, Build 301: Jahreszeiten am Rhein (Schnee im Winter), Panzerspuren, die zu versteckten Panzern führen, und abwechslungsreicheres Pazifikwetter (Schauertürme, Morgen- und Abenddämmerung, Wetterfronten im Einsatz).**
+Nutzer: „Im Pazifik ist das Wetter viel zu schön und eintönig. Es fehlt generell noch Abwechslung. Auch bei Rhein könnte es Jahreszeiten oder Schnee geben. (Panzerspuren im Schnee um sie zu finden… Generell wären Spuren von Panzern gut.“
+- **Jahreszeiten (neu `season.js`, `Season`; Einbau `remagen-mission.html` Block „SEASONS AND GROUND TRACKS“, `applySeason`):**
+  - Sommer, Herbst, Winter, Frühling. Menü „More options → Season“ (`re_season`, `?season=`), Vorgabe „Vary each sortie“ (Sommer 32 %, Herbst 24 %, Winter 28 %, Frühling 16 %, Spielentscheidung). Testbrowser (`navigator.webdriver`) bleiben im Sommer, außer Menü, `?season=` oder `window.__seasonRoll`.
+  - Gelände: Schnee im Gelände-Shader (`TerrainManager.setSeason`, Uniform `seasonSnow`/`seasonTint`, nach allen Feldtönungen bei `emissivemap_fragment`): flache Flächen weiß, Hänge zeigen durch, Verwehungen per Rauschen. Herbst/Frühling nur eine Tönung. Cache-Schlüssel `terrain-landcover-301`.
+  - Materialien (OSMManager-Eigenschaften, Ausgangsfarbe in `userData.seasonBase`, Sommer stellt alles zurück): Winter kahle Laubkronen, Schnee auf Dächern (ohne Ziegeltextur), Packschnee auf Straßen (Ultra: Uniform `ultraSnow` in `RhineUltra` styleRoad), gefrorene Teiche, heller Waldboden. Herbst Laub orange/gelb. Hecken/Obstbäume (`livingWorld.mat`) per `Season.foliage`. Kein Ultra-Gras im Winter.
+  - Wetter: im Winter wird Regen/Schauer/Gewitter zu „Snow showers“ (neu in `sortie-systems.js`, `snow:1`, kein Regen), graue Lagen schneien zu 35 %. Plan-Ereignisse ebenso. Fallender Schnee (`updateSnow`, 1 600 Punkte um die Kamera). Winterhimmel blasser (`seasonSky`).
+  - Briefing-Zeile SEASON, Statuszeile beginnt mit der Jahreszeit (außer Sommer). Checkpoint speichert die Jahreszeit (`checkpoint-rhine.js?v=301`).
+- **Spuren (neu `ground-tracks.js`, `GroundTracks`):** ein InstancedMesh (1 Draw) aus 6-m-Streifen mit zwei Kettenbahnen, auf der gerenderten Geländehöhe und mit der Hangneigung; `update()` setzt jedes Bild 180 Streifen neu, wenn sich die Geländedetailstufe ändert.
+  - Alte Spuren (`laid`, bis 1 800): Jede Panzergruppe der Panzerjagd und jede Patrouillen-Kontaktmeldung (Panzer, Kolonne) bekommt eine Spur von der nächsten kartierten Straße (oder 650 m offenes Gelände) zur Gruppe und zu jedem Fahrzeug, nie über Wasser.
+  - Neue Spuren (`live`, Ring 1 600): zerstreuende Panzer und fahrende Kolonnen (`LivingWorld`, bis 2,6 km um das Flugzeug; Panzer 3,3 m, Lkw 2,3 m breit, auf der Straßenhöhe).
+  - Sichtbarkeit je Jahreszeit (`Season.TRACKS`): Winter dunkel auf Schnee (Deckkraft .86, Funk ab 1 700 m), Herbst/Frühling Schlamm (900 m), Sommer niedergedrücktes Gras (650 m). Funk „FRESH TRACKS IN THE SNOW — n O'CLOCK … FOLLOW THEM“ einmal je unentdeckter Gruppe, unter 900 m AGL, +15.
+  - Beim Bauen gefunden: überlappende transparente Streifen (0,4 m) ergaben alle 6 m einen dunklen Querbalken, die Spur sah aus der Luft wie ein Gleis aus. Jetzt 5 cm Überlappung, Textur ohne Querrillen.
+- **Pazifik (`torpedo-carrier.html`):**
+  - Neue Wetterlage „Scattered showers“ (`scattered`): vier Schauertürme mit grauem Regenvorhang bis zum Meer, Sonne dazwischen, keine CB (`maritime-weather.js?v=301`), Seegang +.16.
+  - Wurf gröber: Rookie behält nur noch 30 % der Plan-Lage (vorher 55 %), darf Schauer erreichen (nie Gewitter). Gemessen (Sortie 3, je 3 000 Würfe) Schönwetter-Anteil Rookie 37 %, Veteran 25 %, Ace 21 % (vorher 64/41/31 %).
+  - Tageszeit: jeder Kampfeinsatz kann im Morgengrauen (12–15 %) oder in der Dämmerung (14–20 %) fliegen, nie nachts; Übung/Hangar nicht. Funk und Briefing-Zeile LIGHT.
+  - Wetterfronten: alle 2,5–4,5 min (höchstens zweimal) eine Stufe schlechter oder besser, mit Funk „WEATHER — …“ (`updatePacificFront`). Nicht in Übung, Hangar, Catalina.
+- **Gemessen im echten Spiel:**
+  - Neu `okinawa/tests/season-tracks-browser.cjs` (→ `app/release/season-tracks-browser.json`, Bilder `test-visuals/build301-tracks-{winter,summer}.png`): Sommer unverändert; Winter mit Schnee, Dachfarbe, kahlen Kronen, Briefing, Status; eine Spur je Gruppe, endet am Panzer (0 m), nie auf Wasser, liegt auf dem gerenderten Boden (0 m Abweichung, auch nach vier Detailwechseln); Spuren sichtbar dunkler als der Schnee; Winterboden heller als Sommer (Helligkeit ~180 gegen ~80); Funk; Spuren hinter zerstreuenden Panzern (13) und einer Kolonne (76); fallender Schnee; Herbst/Frühling/Sommer-Rückkehr.
+  - Neu `okinawa/tests/season-tracks.cjs` (Unit, echtes three r128).
+  - `pacific-weather-browser.cjs` auf die neuen Anteile umgestellt, plus Dämmerung, Schauertürme, Fronten.
+  - Ultra-Winter von Hand angesehen (Skript im Arbeitsordner): keine Shaderfehler, Straßen verschneit.
+  - Grün außerdem: Syntax 13 Dateien, Terrain 41/41, alle Okinawa-Unit-Tests (`custom-sortie.cjs` auf `checkpoint-rhine.js?v=301`), `hunt-browser`, `checkpoint-browser`, `carrier-start-browser`, `browser-smoke` (komplett).
+  - `hunt-browser` war in 1 von 2 Läufen rot (Veteran 4 statt 6 Panzer: eine Gruppenmitte fand keinen ebenen, trockenen Platz). Wiederholung grün, unveränderter Build 300 im selben Durchgang ebenfalls grün; die Planung (`huntPlan`/`surpriseSpot`) ist von diesem Build nicht berührt. Wechselnder Fehler, nicht behoben.
+- Kennungen 301 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, Duell-Test, `sortie-systems.js`/`TerrainManager.js`/`RhineUltra.js`/`season.js`/`ground-tracks.js`?v=301).
+**Offen:** kein iPad-Test. Laubbäume im Winter sind graubraune Kronen, keine echten kahlen Äste. Gebäude aus eigenen Modellen (PeriodBuildings, RhineVillage-Gärten, Detailed-Scenery mit Vertexfarben) bekommen keinen Schnee. Panzer sind nicht wintergetarnt. Flüsse frieren nicht. Pazifik: keine Nachteinsätze per Zufall.
+
 **04.12.2026, Build 300: Okinawa – keine Bäume mehr auf Straßen; Me-262-Rottenflieger zeigen ihre Startraketen; vier lange rote Tests geklärt (drei waren veraltete Tests, einer ist auf dem aktuellen Stand grün).**
 Nutzer: „Ok. Dann verbessere jetzt weiter das Spiel“ (nach Build 299). Ich habe die bekannten roten Tests aus den Builds 290–297 abgearbeitet, weil sie auf echte Spielfehler zeigen könnten.
 - **Bäume auf Okinawa-Straßen (echter Fehler, `okinawa/vegetation.js`):** In der echten Welt (Spieloptionen, 32 533 Bäume) standen 2 Bäume auf einer Straße.
@@ -1607,7 +1635,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 300 · Thunderbolt Squadron BUILD 300 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 301 · Thunderbolt Squadron BUILD 301 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

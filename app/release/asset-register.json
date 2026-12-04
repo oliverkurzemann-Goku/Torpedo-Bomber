@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 296,
+  "build": 301,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 167637819,
-    "fileCount": 408,
+    "bytes": 167671782,
+    "fileCount": 410,
     "modelCount": 65,
-    "manifestSha256": "070b799faf677e977020cdb08040f6826085cc91a1d2c9647e50754020615251"
+    "manifestSha256": "d7d6d66bbcd91453fc39de3d5ad6da505044a327ccb355157ed94e996b5c5f0c"
   },
   "files": [
     {
@@ -732,14 +732,14 @@
     },
     {
       "path": "checkpoint-rhine.js",
-      "bytes": 6889,
-      "sha256": "e157eb6133bc5a90cfd274217cbb0b3b0a1919813887923262744a5ac4abeaeb",
+      "bytes": 7036,
+      "sha256": "a229febc2739495fe3b9b309876cdc6df74b7f1d4d1c7e1d6904110600e37b93",
       "kind": "code-or-notice"
     },
     {
       "path": "combat-fx.js",
-      "bytes": 9153,
-      "sha256": "c941892d5ceaf4d2d2d1fd9c26912e1754eb4b65fa4cab5a877920b91444af32",
+      "bytes": 9393,
+      "sha256": "702fa6296d80402891786bb735b4462ea7196e058303cacfef634e6c75c393c2",
       "kind": "code-or-notice"
     },
     {
@@ -876,8 +876,8 @@
     },
     {
       "path": "graphics-quality.js",
-      "bytes": 16401,
-      "sha256": "e9a43328b155a5be4833c7c774901b618ca831010492fc239d712a85a681a4cc",
+      "bytes": 18405,
+      "sha256": "4a7b3c29a45f19bcd46bd44b3d2e775880b51720731ae3f9f0bf439e0633316a",
       "kind": "code-or-notice"
     },
     {
@@ -890,6 +890,12 @@
       "path": "ground-run.js",
       "bytes": 1883,
       "sha256": "e4d1cd7b68fe50398007ee7342c97c9c8cbff737bd4ec50d4d43156cf98ef869",
+      "kind": "code-or-notice"
+    },
+    {
+      "path": "ground-tracks.js",
+      "bytes": 7078,
+      "sha256": "4e9310d42939ec3904711915b22e9294fee0a756cfce754b0240edf0072c8191",
       "kind": "code-or-notice"
     },
     {
@@ -907,7 +913,7 @@
     {
       "path": "hangar.html",
       "bytes": 4919,
-      "sha256": "a9326b56fdb0ff84297b7da78782491d18e211d7b796baf3de5a542874e11bdc",
+      "sha256": "9c7b2a52d84aaa9f1a08ea58fa8cf58f79cc60fcfaa2d8d1ac4e34e04613c947",
       "kind": "code-or-notice"
     },
     {
@@ -919,7 +925,7 @@
     {
       "path": "index.html",
       "bytes": 7912,
-      "sha256": "156d391fdbbf2b26a33477d03754563867b2a597f7a2a7bdf692a02df2e9311c",
+      "sha256": "10114d333bb9ef4c7647d99631459bfde4db748ce7239c0f55728f6b67f9dee2",
       "kind": "code-or-notice"
     },
     {
@@ -930,8 +936,8 @@
     },
     {
       "path": "maritime-weather.js",
-      "bytes": 9117,
-      "sha256": "24b5ebbd5b9efc2e6c7a601d00de7bcc9d7cc685134986a5e889bda0ee0ce43d",
+      "bytes": 9714,
+      "sha256": "fcd5b6de58d7832675beb26e1a82b84833d6e2e22a682f3b310ece41a436b308",
       "kind": "code-or-notice"
     },
     {
@@ -1002,8 +1008,8 @@
     },
     {
       "path": "okinawa/vegetation.js",
-      "bytes": 16618,
-      "sha256": "d802fffa12fd272e955a64f46f3518963099521494d2f33abb7e03ada793b532",
+      "bytes": 16979,
+      "sha256": "b1f20310c71f7b2732008ba86f46198a0f0132bd79ce18f76a864665a22b9fc4",
       "kind": "code-or-notice"
     },
     {
@@ -1020,8 +1026,8 @@
     },
     {
       "path": "operation-plans.js",
-      "bytes": 13170,
-      "sha256": "b171b9d91cbd85d587d4481ba8883365c4cc12befe527216ee7c87638577adc6",
+      "bytes": 13168,
+      "sha256": "921728167ec26f005b5f26442f5ad208869f1474ae4fb929bb026e4978b09e7d",
       "kind": "code-or-notice"
     },
     {
@@ -1098,8 +1104,8 @@
     },
     {
       "path": "remagen-mission.html",
-      "bytes": 651844,
-      "sha256": "9d9309690a145a735a9853ea5703724d70bc800ae235e81e4003d3b4cbee4f7f",
+      "bytes": 664742,
+      "sha256": "6c197902876f8320737d72c1ab14b7ef8a4708fbedc4b5a786e8a633124a610f",
       "kind": "code-or-notice"
     },
     {
@@ -1112,6 +1118,12 @@
       "path": "sbd-native.js",
       "bytes": 6675,
       "sha256": "c1ae94eb21ea97572c6a3dcca59bd3a36da0e50307aea944c7bc9feb1fabb341",
+      "kind": "code-or-notice"
+    },
+    {
+      "path": "season.js",
+      "bytes": 3976,
+      "sha256": "56c01632497033ae26c9ae480c7761af91e7a72d5f00c07dbc316ec7b56d5111",
       "kind": "code-or-notice"
     },
     {
@@ -1176,8 +1188,8 @@
     },
     {
       "path": "sortie-systems.js",
-      "bytes": 12394,
-      "sha256": "ff03c1000bf26e9a40760d5520e825a1c0a42a7dc7d799a0da1fe17e4f884c55",
+      "bytes": 12775,
+      "sha256": "de630334523cba7592bffd9fef8b70963f14577a52034bc993a7ab1dfe1b8e8e",
       "kind": "code-or-notice"
     },
     {
@@ -1266,8 +1278,8 @@
     },
     {
       "path": "terrain-system/OSMManager.js",
-      "bytes": 97833,
-      "sha256": "46b192be70bd4b7fc8ab17b196f4a19925a685904cc9bed2dfbb446d6e7ae8dd",
+      "bytes": 98291,
+      "sha256": "e43e7cd002db71d485e69634764d5c8aafd2204c142b93f8ffd22d04f625d5f6",
       "kind": "code-or-notice"
     },
     {
@@ -1290,8 +1302,8 @@
     },
     {
       "path": "terrain-system/RhineUltra.js",
-      "bytes": 42449,
-      "sha256": "8e49614990670276d39d1e486245b1ea1e5aa50ffd61192bcb998bbf8b7a2838",
+      "bytes": 42693,
+      "sha256": "4c8a5985f289795de83ee0dea4176163598f1fdd41fca604b4f03ba7c578c1c2",
       "kind": "code-or-notice"
     },
     {
@@ -1302,8 +1314,8 @@
     },
     {
       "path": "terrain-system/TerrainManager.js",
-      "bytes": 27823,
-      "sha256": "57d9fd81f70c7ea5be4bb64c4616ad4aca44b67c8701e7062e1edf02828cb49a",
+      "bytes": 29645,
+      "sha256": "8ec0ebb7b47d81c7df3df050dfb792db0c862ba6e9c6f082a2adaa5a40508af5",
       "kind": "code-or-notice"
     },
     {
@@ -2376,8 +2388,8 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 589006,
-      "sha256": "1d7cad73420d1789f674894e28a5537cec585edba0556961aff13746499eb163",
+      "bytes": 592765,
+      "sha256": "e0180c4c725cdcca14e7d4c290e28e9374fed726c9c22cc08720b0ae9972d8dd",
       "kind": "code-or-notice"
     },
     {

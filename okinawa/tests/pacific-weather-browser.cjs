@@ -39,17 +39,31 @@ const report={};
     storm:Array.from({length:60},()=>rollPacificWeather(['storm'],m)).every(w=>w==='storm')};
    DIFF='rookie';out.rookieStorm=Array.from({length:60},()=>rollPacificWeather(['storm'],m)).every(w=>w==='storm');
    // the sea and its colours follow the weather
-   DIFF='veteran';out.sea={};for(const w of ['clear','broken','haze','lowcloud','fog','rain','squall','storm']){weather=w;applyWeather();out.sea[w]={sea:+seaState.toFixed(2),shallowG:+seaUniforms.uShallow.value.g.toFixed(3),deepG:+seaUniforms.uDeep.value.g.toFixed(3),fogFar:Math.round(scene.fog.far),sun:+sun.intensity.toFixed(2),rain:rainMesh?rainMesh.visible:false};}
+   DIFF='veteran';out.sea={};for(const w of ['clear','broken','haze','scattered','lowcloud','fog','rain','squall','storm']){weather=w;applyWeather();out.sea[w]={sea:+seaState.toFixed(2),shallowG:+seaUniforms.uShallow.value.g.toFixed(3),deepG:+seaUniforms.uDeep.value.g.toFixed(3),fogFar:Math.round(scene.fog.far),sun:+sun.intensity.toFixed(2),rain:rainMesh?rainMesh.visible:false};}
    // a met report at the start of a sortie, whatever the roll gave (the draw is forced to the worst: Math.random = .95)
    const real=Math.random;Math.random=()=>.95;DIFF='veteran';const pre=choosePacificPlan(idx);Math.random=real;const orig=choosePacificPlan;choosePacificPlan=()=>pre;
    allSaid.length=0;const i2=await begin('Sortie 3','veteran');choosePacificPlan=orig;out.met={weather,planned:pre.weather,said:allSaid.filter(t=>/MET REPORT/.test(t))};
    // a practice sortie says nothing
    weather='clear';allSaid.length=0;await begin('Free Flight','veteran');out.freeMet=allSaid.filter(t=>/MET REPORT/.test(t)).length;
+   // Build 301: dawn and dusk strikes (never night, never in practice), shower towers, fronts during the sortie
+   out.time={};for(const diff of ['rookie','veteran','ace']){DIFF=diff;const c={day:0,dawn:0,dusk:0,night:0};for(let k=0;k<3000;k++)c[rollPacificTime(m)||'day']++;out.time[diff]=c;}
+   out.timePractice=[MISSIONS.find(x=>x.free),MISSIONS.find(x=>x.qual)].every(x=>Array.from({length:200},()=>rollPacificTime(x)).every(t=>t===null));
+   const cells=MaritimeWeather.cellsFor('scattered',-8000,m.targets);out.scattered={cells:cells.length,cb:cells.filter(c=>c.cb).length,shower:cells.filter(c=>c.shower).length,
+    nearCarrier:Math.min(...cells.map(c=>Math.hypot(c.x+8000,c.z)))};
+   DIFF='veteran';await begin('Sortie 3','veteran');state=ST.FLIGHT;P.alive=true;const w0=weather,steps=[];
+   for(let k=0;k<4;k++){wxFront.t=0;allSaid.length=0;const before=weather;updatePacificFront(.1);steps.push({from:before,to:weather,said:allSaid.find(t=>/^WEATHER — /.test(t))||null});}
+   out.front={w0,steps,changes:wxFront.changes,rankOk:steps.every(s=>s.from===s.to||WX_STEP[s.from].includes(s.to)||WX_STEP[s.to].includes(s.from)),brief:!!wxFront};
    return out;});
   report.weather=R;
   console.log(JSON.stringify(R.dist),JSON.stringify(R.sea),JSON.stringify(R.met));
-  assert.ok(!R.dist.rookie.counts.squall&&!R.dist.rookie.counts.storm,'the Rookie never rolls heavy showers or a storm: '+JSON.stringify(R.dist.rookie));
-  assert.ok(R.dist.rookie.fair>=.55&&R.dist.rookie.fair<=.78&&R.dist.veteran.fair>=.33&&R.dist.veteran.fair<=.52&&R.dist.ace.fair>=.2&&R.dist.ace.fair<=.4&&R.dist.rookie.fair>R.dist.veteran.fair&&R.dist.veteran.fair>R.dist.ace.fair,'fair weather by difficulty (Rookie > Veteran > Ace, about 64 / 41 / 31 %): '+JSON.stringify(R.dist));
+  // Build 301: rougher by default (the user found the Pacific "far too nice") - a Rookie may meet heavy showers, never a storm
+  assert.ok(!R.dist.rookie.counts.storm,'the Rookie never rolls a storm: '+JSON.stringify(R.dist.rookie));
+  assert.ok(R.dist.rookie.fair>=.28&&R.dist.rookie.fair<=.48&&R.dist.veteran.fair>=.16&&R.dist.veteran.fair<=.34&&R.dist.ace.fair>=.1&&R.dist.ace.fair<=.27&&R.dist.rookie.fair>R.dist.veteran.fair&&R.dist.veteran.fair>R.dist.ace.fair,'fair weather by difficulty (Rookie > Veteran > Ace, about 38 / 26 / 19 %): '+JSON.stringify(R.dist));
+  assert.ok(['rookie','veteran','ace'].every(d=>R.dist[d].counts.scattered>150),'shower towers in the roll: '+JSON.stringify(R.dist));
+  const T=R.time;assert.ok(['rookie','veteran','ace'].every(d=>T[d].night===0&&T[d].dawn>200&&T[d].dusk>250&&T[d].day>1800),'dawn and dusk strikes, never night: '+JSON.stringify(T));
+  assert.ok(R.timePractice,'practice keeps the chosen time');
+  assert.ok(R.scattered.cells===4&&R.scattered.cb===0&&R.scattered.shower===4&&R.scattered.nearCarrier>3000,'scattered showers: four towers, no CB, clear of the carrier '+JSON.stringify(R.scattered));
+  assert.ok(R.front.brief&&R.front.changes===2&&R.front.steps.filter(s=>s.from!==s.to).length===2&&R.front.steps.slice(0,2).every(s=>s.said)&&R.front.rankOk,'fronts: two one-step changes announced, then no more '+JSON.stringify(R.front));
   assert.ok(R.untouched.free&&R.untouched.qual&&R.untouched.pby&&R.untouched.storm&&R.rookieStorm,'practice and qualification keep their weather, the Catalina is rolled but never past a heavy shower, a storm stays a storm: '+JSON.stringify(R.untouched));
   const S=R.sea,order=['clear','broken','haze','lowcloud','rain','squall','storm'];
   assert.ok(Math.abs(S.clear.sea-1)<.01&&Math.abs(S.broken.sea-1.08)<.02&&Math.abs(S.lowcloud.sea-1.36)<.02&&Math.abs(S.rain.sea-1.55)<.02&&S.squall.sea>1.85&&S.storm.sea>2.0&&S.fog.sea<1.05,'the swell per weather: '+JSON.stringify(Object.fromEntries(Object.entries(S).map(([k,v])=>[k,v.sea]))));
@@ -59,7 +73,7 @@ const report={};
   assert.ok(R.met.weather===R.met.planned&&R.met.said.length===1&&/MET REPORT — /.test(R.met.said[0])&&R.freeMet===0,'one met report at the start of a sortie, none in practice: '+JSON.stringify(R.met)+' '+R.freeMet);
   // eyes on it: the same carrier in every weather (written when WX_SHOTS is set)
   await page.evaluate(async()=>{await begin('Sortie 3','veteran');});
-  for(const w of ['clear','broken','haze','lowcloud','rain','squall']){await page.evaluate(w=>{weather=w;applyWeather();},w);await shot('wx-'+w);}
+  for(const w of ['clear','broken','haze','scattered','lowcloud','rain','squall']){await page.evaluate(w=>{weather=w;applyWeather();},w);await shot('wx-'+w);}
   assert.deepEqual(missing,[],'no missing files: '+missing.join(', '));assert.deepEqual(errors,[],'page errors: '+errors.slice(0,4).join(' | '));
   fs.mkdirSync(path.join(root,'app/release'),{recursive:true});fs.writeFileSync(path.join(root,'app/release/pacific-weather-browser.json'),JSON.stringify(report,null,1));
   console.log('Pacific weather WebGL: the roll by difficulty, the swell, the water colour and the met report OK');

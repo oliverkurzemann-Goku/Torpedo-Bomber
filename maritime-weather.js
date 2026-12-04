@@ -6,14 +6,15 @@
  const smooth=v=>{v=clamp(v);return v*v*(3-2*v);};
  const hash=n=>{const v=Math.sin(n*127.1+91.7)*43758.5453;return v-Math.floor(v);};
  function cellsFor(name,home=0,targets=[]){
-  const count=name==='storm'?3:name==='squall'?2:name==='broken'?1:0;
+  const count=name==='storm'?3:name==='squall'?2:name==='scattered'?4:name==='broken'?1:0;   // Build 301: scattered showers - four shower towers with sun between them
   const goal=targets.find(t=>Math.hypot((t.x??t.pos?.[0]??0)-home,t.z??t.pos?.[2]??0)>3000)||{x:home+6500,z:1700};
   const gx=goal.x??goal.pos[0],gz=goal.z??goal.pos[2];
   return Array.from({length:count},(_,i)=>{
    let x=home+(gx-home)*(.48+i*.20),z=gz*(.48+i*.20)+(i%2?-1:1)*(450+i*750);
    if(Math.hypot(x-home,z)<3500){x=home+3900+i*1600;z+=650;}
-   return {x,z,radius:name==='broken'?650:850+i*140,base:420+i*80,top:name==='broken'?2400:3200+i*400,
-    cb:name!=='broken',seed:i+4};
+   if(name==='scattered'){x+=(hash(i*7+3)-.5)*2600;z+=(hash(i*5+1)-.5)*3200;if(Math.hypot(x-home,z)<3200)x+=2400;}
+   return {x,z,radius:name==='broken'?650:name==='scattered'?560+i*90:850+i*140,base:name==='scattered'?520:420+i*80,top:name==='broken'?2400:name==='scattered'?2300+i*260:3200+i*400,
+    cb:name!=='broken'&&name!=='scattered',shower:name==='scattered',seed:i+4};
   });
  }
  function sample(name,cells,banks,pos){
@@ -22,7 +23,7 @@
    const d=Math.hypot(pos.x-c.x,pos.z-c.z),vertical=smooth((c.top+300-pos.y)/500);
    const core=smooth(1-d/c.radius)*vertical;
    if(c.cb)intensity=Math.max(intensity,core);
-   if(pos.y<c.base+180)rain=Math.max(rain,smooth(1-d/(c.radius*1.6))*(c.cb?1.8:.25));
+   if(pos.y<c.base+180)rain=Math.max(rain,smooth(1-d/(c.radius*1.6))*(c.cb?1.8:c.shower?1.2:.25));
    if(c.cb&&pos.y<c.top+300&&d-c.radius<nearest){nearest=d-c.radius;warning=core>.15?'INSIDE CB — EXIT THE CELL':d<c.radius+1800?'CB AHEAD — FLY AROUND':'';}
   }
   for(const b of banks){const d=Math.hypot(pos.x-b.x,pos.z-b.z)/b.radius;
@@ -65,11 +66,12 @@
    for(const c of cells){
     for(let level=0;level<6;level++)for(let j=0;j<4;j++){
      const a=j*Math.PI/2+level*.47,r=c.radius*(level<2?.48:.30),h=c.base+(c.top-c.base)*level/6;
-     parts.push({x:c.x+Math.cos(a)*r,z:c.z+Math.sin(a)*r,y:h,w:c.radius*(1.02+hash(level*9+j+c.seed)*.3),h:c.radius*.78,shade:.56+level*.057});
+     parts.push({x:c.x+Math.cos(a)*r,z:c.z+Math.sin(a)*r,y:h,w:c.radius*(1.02+hash(level*9+j+c.seed)*.3),h:c.radius*(c.shower?1.3:.78),shade:(c.shower?.62:.56)+level*.057});
     }
     for(let j=0;j<6;j++)parts.push({x:c.x+(j-2.5)*c.radius*.52,z:c.z+(hash(j+44)-.5)*c.radius,y:c.top,
      w:c.radius*1.5,h:c.radius*.5,shade:.86});
     parts.push({x:c.x,z:c.z,y:c.base-70,w:c.radius*2.5,h:280,shade:.48});
+    if(c.shower)for(let j=0;j<3;j++)parts.push({x:c.x+(j-1)*c.radius*.35,z:c.z+(hash(j+c.seed*3)-.5)*c.radius*.4,y:c.base*.5,w:c.radius*(.75+.2*j),h:c.base*1.15,shade:.5});   // the grey rain shaft under the tower
    }
    for(const b of banks)for(let j=0;j<14;j++){
     const a=j*2.399,r=Math.sqrt((j+.5)/14)*b.radius;

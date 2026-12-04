@@ -3,33 +3,39 @@
   "dist": {
    "rookie": {
     "counts": {
-     "rain": 146,
-     "lowcloud": 584,
-     "broken": 819,
-     "haze": 1072,
-     "fog": 379
+     "lowcloud": 594,
+     "broken": 455,
+     "haze": 657,
+     "scattered": 505,
+     "fog": 360,
+     "rain": 349,
+     "squall": 80
     },
-    "fair": 0.63
+    "fair": 0.37
    },
    "veteran": {
     "counts": {
-     "haze": 805,
-     "lowcloud": 753,
-     "rain": 381,
-     "fog": 614,
-     "broken": 447
+     "rain": 474,
+     "haze": 509,
+     "broken": 283,
+     "lowcloud": 642,
+     "fog": 462,
+     "scattered": 507,
+     "squall": 123
     },
-    "fair": 0.42
+    "fair": 0.26
    },
    "ace": {
     "counts": {
-     "haze": 676,
-     "fog": 741,
-     "rain": 510,
-     "lowcloud": 780,
-     "broken": 293
+     "lowcloud": 613,
+     "fog": 537,
+     "rain": 631,
+     "haze": 383,
+     "broken": 178,
+     "scattered": 500,
+     "squall": 158
     },
-    "fair": 0.32
+    "fair": 0.19
    }
   },
   "untouched": {
@@ -63,6 +69,14 @@
     "fogFar": 4000,
     "sun": 0.66,
     "rain": false
+   },
+   "scattered": {
+    "sea": 1.21,
+    "shallowG": 0.34,
+    "deepG": 0.122,
+    "fogFar": 7600,
+    "sun": 0.87,
+    "rain": true
    },
    "lowcloud": {
     "sea": 1.37,
@@ -106,12 +120,67 @@
    }
   },
   "met": {
-   "weather": "fog",
-   "planned": "fog",
+   "weather": "squall",
+   "planned": "squall",
    "said": [
-    "MET REPORT — VALLEY / SEA FOG, VISIBILITY 1.5 KM."
+    "MET REPORT — HEAVY SHOWERS, VISIBILITY 2.1 KM, HEAVY SEA — EXPECT A LIVELY DECK."
    ]
   },
-  "freeMet": 0
+  "freeMet": 0,
+  "time": {
+   "rookie": {
+    "day": 2201,
+    "dawn": 389,
+    "dusk": 410,
+    "night": 0
+   },
+   "veteran": {
+    "day": 2038,
+    "dawn": 421,
+    "dusk": 541,
+    "night": 0
+   },
+   "ace": {
+    "day": 1948,
+    "dawn": 473,
+    "dusk": 579,
+    "night": 0
+   }
+  },
+  "timePractice": true,
+  "scattered": {
+   "cells": 4,
+   "cb": 0,
+   "shower": 4,
+   "nearCarrier": 4908.14867020871
+  },
+  "front": {
+   "w0": "lowcloud",
+   "steps": [
+    {
+     "from": "lowcloud",
+     "to": "broken",
+     "said": "WEATHER — FRONT PASSING — BROKEN CLOUD BEHIND IT"
+    },
+    {
+     "from": "broken",
+     "to": "scattered",
+     "said": "WEATHER — SHOWERS BUILDING AROUND YOU — FLY BETWEEN THE CELLS"
+    },
+    {
+     "from": "scattered",
+     "to": "scattered",
+     "said": null
+    },
+    {
+     "from": "scattered",
+     "to": "scattered",
+     "said": null
+    }
+   ],
+   "changes": 2,
+   "rankOk": true,
+   "brief": true
+  }
  }
 }
