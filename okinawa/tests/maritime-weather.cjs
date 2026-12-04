@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),THREE=require('three');
 require('../../sortie-systems.js');require('../../sortie-features.js');const Recovery=require('../../carrier-recovery.js');
 const Weather=require('../../maritime-weather.js');
-for(const name of ['clear','haze','fog','lowcloud','rain','squall','storm','broken']){
+for(const name of ['clear','haze','fog','lowcloud','rain','squall','storm','typhoon','scattered','broken']){
  const cells=Weather.cellsFor(name,500,[{x:8000,z:1000}]);
  assert(cells.every(c=>Math.hypot(c.x-500,c.z)>3400),'recovery zone clear');
  for(const c of cells){
@@ -14,7 +14,23 @@ for(const name of ['clear','haze','fog','lowcloud','rain','squall','storm','brok
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x8b989e,160,1600);
 const texture=new THREE.DataTexture(new Uint8Array(4*4*4).fill(255),4,4,THREE.RGBAFormat);
 const weather=Weather.create(THREE,scene,texture);weather.reset('storm');
-assert.equal(weather.cells.length,3);assert.equal(weather.banks.length,2);assert(weather.layers.count<=160);
+// Build 302: five thunderheads (three on the route, two around the fleet), no flat sea fog in a gale, at most 320 parts
+assert.equal(weather.cells.length,5);assert.equal(weather.banks.length,0);assert(weather.layers.count<=320);
+weather.reset('typhoon');assert.equal(weather.cells.filter(c=>c.cb).length,7);assert(weather.layers.count<=320);
+weather.reset('rain');assert.equal(weather.banks.length,2);
+// a heavy cell is dark underneath and bright on top
+{const parts=Weather.cellParts(Weather.cellsFor('storm',0)[0]);const shades=parts.map(p=>p.shade);assert(Math.min(...shades)<.3&&Math.max(...shades)>.9,'contrast '+Math.min(...shades)+' '+Math.max(...shades));}
+// a squall line moves in and is kept through a weather change when asked, dropped otherwise
+weather.reset('broken',0);const line=weather.addFront({x:6000,z:0,dx:-1,dz:0,speed:30,count:4});
+assert.equal(line.length,4);assert(line.every(c=>c.cb&&c.front&&c.vx===-30));
+{const cam=new THREE.PerspectiveCamera();cam.position.set(0,300,0);const x0=line[0].x;for(let i=0;i<20;i++)weather.render(.1,cam,{getPixelRatio:()=>1});assert(Math.abs(line[0].x-(x0-60))<1e-6,'front cells move');
+ const mid=Weather.sample('broken',weather.cells,[],{x:line[1].x,y:900,z:line[1].z});assert(mid.intensity>.7&&/SQUALL LINE|EXIT/.test(mid.warning));}
+weather.reset('storm',0,[],{keepFronts:true});assert.equal(weather.cells.filter(c=>c.front).length,4);
+weather.reset('storm',0);assert.equal(weather.cells.filter(c=>c.front).length,0);
+// heavy weather is rough below the cloud even outside a cell
+Object.assign(FlightOps.weather.typhoon,{turb:.7});   // the Pacific page sets this
+assert(Weather.sample('typhoon',[],[],{x:0,y:200,z:0}).turb>.5&&Weather.sample('clear',[],[],{x:0,y:200,z:0}).turb===0);
+weather.reset('storm');
 const camera=new THREE.PerspectiveCamera();camera.position.set(weather.cells[0].x,180,weather.cells[0].z);
 const renderer={getPixelRatio:()=>1.5};weather.render(.05,camera,renderer,{rain:.4});
 assert(weather.rainMesh.isPoints&&!weather.rainMesh.isInstancedMesh,'rain is tiny drops, never long cylinders');

@@ -1,0 +1,87 @@
+{
+ "brief": true,
+ "sky": {
+  "cells": 5,
+  "cb": 5,
+  "fronts": 0,
+  "banks": 0,
+  "puffs": 170,
+  "draws": 2,
+  "rain": 1.1667876172874183,
+  "exposure": 0,
+  "name": "storm",
+  "strikes": 0,
+  "bolts": 0,
+  "curtains": 25,
+  "spouts": 1,
+  "beams": 5,
+  "flash": 0,
+  "boltTris": 0,
+  "sea": 2.31,
+  "top": "2b3846"
+ },
+ "thunder": {
+  "count": 13,
+  "strikes": 13,
+  "maxFlash": 0.88,
+  "delays": [
+   6.72,
+   7.29,
+   8.69,
+   14,
+   9.3,
+   14,
+   7.44,
+   9.89,
+   6.95,
+   9.16,
+   14,
+   9.11,
+   14
+  ],
+  "ok": true
+ },
+ "flash": {
+  "dark": 82.1,
+  "lit": 86.8,
+  "flash": 0.72,
+  "tris": 224
+ },
+ "spoutCall": "WATERSPOUT — 12 O'CLOCK, 1.6 MILES. STAY CLEAR OF IT",
+ "spout": {
+  "hull": 85.6,
+  "roll": 4.387,
+  "said": "WATERSPOUT — YOU ARE IN IT! PULL OUT!",
+  "hazardText": "IN THE WATERSPOUT — TURN AWAY",
+  "far": 0
+ },
+ "struck": {
+  "hull": 96,
+  "said": "LIGHTNING STRIKE! CHECK YOUR INSTRUMENTS — GET OUT OF THE CELL",
+  "bolts": 3
+ },
+ "notStruck": 100,
+ "audio": {
+  "wx": true,
+  "wind": 0,
+  "rain": 0
+ },
+ "typhoon": {
+  "brief": true,
+  "sea": 3.18,
+  "cells": 7,
+  "spouts": 2,
+  "menu": true,
+  "pitch": "Typhoon"
+ },
+ "fair": {
+  "name": "scattered",
+  "strikes": 0,
+  "bolts": 0,
+  "curtains": 12,
+  "spouts": 0,
+  "beams": 16,
+  "flash": 0,
+  "boltTris": 0
+ }
+}

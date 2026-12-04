@@ -1,20 +1,41 @@
 /* Local maritime weather for the Pacific game. Distances/effects are gameplay
- * curves; CB cells are world-anchored and leave a clear carrier recovery zone. */
+ * curves; CB cells are world-anchored and leave a clear carrier recovery zone.
+ * Build 302 ("the Pacific weather is far too dull, it must be much more dramatic"): more and taller cells with
+ * dark bases and sunlit tops, a typhoon, squall lines that move in across the sea (front cells), and a background
+ * turbulence in heavy weather. Cloud parts are stored relative to their cell so a cell can move. */
 (function(root){
  'use strict';
  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
  const smooth=v=>{v=clamp(v);return v*v*(3-2*v);};
  const hash=n=>{const v=Math.sin(n*127.1+91.7)*43758.5453;return v-Math.floor(v);};
+ const COUNT={storm:5,typhoon:7,squall:3,scattered:4,broken:1};
  function cellsFor(name,home=0,targets=[]){
-  const count=name==='storm'?3:name==='squall'?2:name==='scattered'?4:name==='broken'?1:0;   // Build 301: scattered showers - four shower towers with sun between them
+  const count=COUNT[name]||0;   // Build 301: scattered showers - four shower towers with sun between them
   const goal=targets.find(t=>Math.hypot((t.x??t.pos?.[0]??0)-home,t.z??t.pos?.[2]??0)>3000)||{x:home+6500,z:1700};
   const gx=goal.x??goal.pos[0],gz=goal.z??goal.pos[2];
+  const heavy=name==='storm'||name==='typhoon';
+  const made=[];
   return Array.from({length:count},(_,i)=>{
-   let x=home+(gx-home)*(.48+i*.20),z=gz*(.48+i*.20)+(i%2?-1:1)*(450+i*750);
-   if(Math.hypot(x-home,z)<3500){x=home+3900+i*1600;z+=650;}
+   let x,z;
+   const radius=name==='broken'?650:name==='scattered'?560+i*90:name==='typhoon'?1050+i*90:name==='storm'?950+i*110:850+i*140;
+   if(i<3||!heavy){
+    x=home+(gx-home)*(.48+i*.20);z=gz*(.48+i*.20)+(i%2?-1:1)*(450+i*750);
+    if(Math.hypot(x-home,z)<3500){x=home+3900+i*1600;z+=650;}
+   }else{   // Build 302: the extra storm cells stand around the fleet, 4.6-8.5 km out, so a storm is in view wherever you look; never on top of another cell
+    const extra=count-3,seed=name==='typhoon'?5:1;
+    for(let k=0;k<24;k++){
+     const a=.9+(i-3)*Math.PI*2/extra+hash(i*13+seed+k*7)*.9+k*.37,r=4600+hash(i*3+7+k)*3900;
+     x=home+Math.cos(a)*r;z=Math.sin(a)*r;
+     if(made.every(c=>Math.hypot(c.x-x,c.z-z)>c.radius+radius+400))break;
+    }
+   }
    if(name==='scattered'){x+=(hash(i*7+3)-.5)*2600;z+=(hash(i*5+1)-.5)*3200;if(Math.hypot(x-home,z)<3200)x+=2400;}
-   return {x,z,radius:name==='broken'?650:name==='scattered'?560+i*90:850+i*140,base:name==='scattered'?520:420+i*80,top:name==='broken'?2400:name==='scattered'?2300+i*260:3200+i*400,
-    cb:name!=='broken'&&name!=='scattered',shower:name==='scattered',seed:i+4};
+   const cb=name!=='broken'&&name!=='scattered';
+   const cell={x,z,radius,
+    base:name==='scattered'?520:name==='typhoon'?260+i*25:420+i*80,
+    top:name==='broken'?2400:name==='scattered'?2300+i*260:name==='typhoon'?3800+i*300:name==='storm'?4200+i*420:3200+i*400,
+    cb,shower:name==='scattered',seed:i+4,vx:0,vz:0};
+   made.push(cell);return cell;
   });
  }
  function sample(name,cells,banks,pos){
@@ -24,7 +45,7 @@
    const core=smooth(1-d/c.radius)*vertical;
    if(c.cb)intensity=Math.max(intensity,core);
    if(pos.y<c.base+180)rain=Math.max(rain,smooth(1-d/(c.radius*1.6))*(c.cb?1.8:c.shower?1.2:.25));
-   if(c.cb&&pos.y<c.top+300&&d-c.radius<nearest){nearest=d-c.radius;warning=core>.15?'INSIDE CB — EXIT THE CELL':d<c.radius+1800?'CB AHEAD — FLY AROUND':'';}
+   if(c.cb&&pos.y<c.top+300&&d-c.radius<nearest){nearest=d-c.radius;warning=core>.15?'INSIDE CB — EXIT THE CELL':d<c.radius+1800?(c.front?'SQUALL LINE AHEAD — FLY AROUND OR BELOW':'CB AHEAD — FLY AROUND'):'';}
   }
   for(const b of banks){const d=Math.hypot(pos.x-b.x,pos.z-b.z)/b.radius;
    fog=Math.max(fog,smooth(1-d)*smooth((190-pos.y)/140));
@@ -33,11 +54,30 @@
   const below=smooth((w.base+180-pos.y)/200);
   const front=.35+.30*(Math.sin(pos.x*.0006+pos.z*.00023)+1)/2;
   rain=Math.max(rain,w.rain*below*front);
-  return {intensity,fog,rain,warning,far:intensity>.02?Math.max(140,1800*(1-intensity)):fog>.02?Math.max(250,3000*(1-fog)):Infinity};
+  const turb=(w.turb||0)*smooth((w.base+1500-pos.y)/900);   // Build 302: heavy weather is rough below and around the cloud, not only in a cell
+  return {intensity,fog,rain,warning,turb,far:intensity>.02?Math.max(140,1800*(1-intensity)):fog>.02?Math.max(250,3000*(1-fog)):Infinity};
+ }
+ // the cloud parts of one cell, relative to it (a front cell moves; its parts move with it)
+ function cellParts(c){
+  const out=[],heavy=c.cb&&c.top>3600;
+  for(let level=0;level<6;level++)for(let j=0;j<4;j++){
+   const a=j*Math.PI/2+level*.47,r=c.radius*(level<2?.48:.30),h=c.base+(c.top-c.base)*level/6;
+   // Build 302: a heavy cell is near-black underneath and sunlit on top (the contrast is what reads as a thunderhead)
+   const shade=c.cb?(heavy?.3+level*.12:.4+level*.085):(c.shower?.62:.56)+level*.057;
+   const wide=c.shower?1.55-level*.11:1.02;   // Build 302: a shower tower is broad at the base and narrows to a cauliflower top (it read as a pillar)
+   out.push({cell:c,ox:Math.cos(a)*r,oz:Math.sin(a)*r,y:h,w:c.radius*(wide+hash(level*9+j+c.seed)*.3),h:c.radius*(c.shower?1.05:.78),shade:c.shower?.5+level*.09:shade});
+  }
+  const spread=heavy?2.2:1.5;   // the anvil spreads wide at the top of a thunderhead
+  for(let j=0;j<6;j++)out.push({cell:c,ox:(j-2.5)*c.radius*.52*spread/1.5,oz:(hash(j+44)-.5)*c.radius*(heavy?1.6:1),y:c.top,
+   w:c.radius*spread,h:c.radius*.5,shade:heavy?.94:.86});
+  out.push({cell:c,ox:0,oz:0,y:c.base-70,w:c.radius*2.5,h:280,shade:c.cb?(heavy?.2:.36):.48});
+  if(c.cb)for(let j=0;j<3;j++){const a=j*2.09+c.seed;   // ragged dark scud under the base
+   out.push({cell:c,ox:Math.cos(a)*c.radius*.9,oz:Math.sin(a)*c.radius*.9,y:c.base-140-j*30,w:c.radius*1.1,h:200,shade:heavy?.24:.34});}
+  return out;
  }
  function create(THREE,scene,texture){
   const group=new THREE.Group();group.name='maritimeWeather';scene.add(group);
-  const capacity=160,cloudGeo=new THREE.PlaneGeometry(1,1);
+  const capacity=320,cloudGeo=new THREE.PlaneGeometry(1,1);
   const cloudMat=new THREE.MeshBasicMaterial({map:texture,transparent:true,opacity:.72,depthWrite:false,alphaTest:.005,side:THREE.DoubleSide,fog:true});
   // Elevated cloud towers remain visible above the shallow maritime fog layer;
   // sea-level scenery still follows the unchanged short weather visibility.
@@ -59,33 +99,42 @@
   const rainMesh=new THREE.Points(rainGeo,rainMat);rainMesh.name='fineMaritimeRain';rainMesh.frustumCulled=false;rainMesh.visible=false;scene.add(rainMesh);
   const dummy=new THREE.Object3D(),color=new THREE.Color(),lastCamera=new THREE.Vector3(),drift=new THREE.Vector3();
   let cells=[],banks=[],parts=[],name='clear',time=0,exposure=0,damageTimer=0,lastWet=0,cameraReady=false;
-  function reset(next,home=0,targets=[]){
-   name=next;time=exposure=damageTimer=0;cameraReady=false;cells=cellsFor(name,home,targets);
-   banks=['fog','lowcloud','rain','squall','storm'].includes(name)?[{x:home+3100,z:-1900,radius:1700},{x:home+5800,z:2400,radius:1900}]:[];
+  function rebuild(){
    parts=[];
-   for(const c of cells){
-    for(let level=0;level<6;level++)for(let j=0;j<4;j++){
-     const a=j*Math.PI/2+level*.47,r=c.radius*(level<2?.48:.30),h=c.base+(c.top-c.base)*level/6;
-     parts.push({x:c.x+Math.cos(a)*r,z:c.z+Math.sin(a)*r,y:h,w:c.radius*(1.02+hash(level*9+j+c.seed)*.3),h:c.radius*(c.shower?1.3:.78),shade:(c.shower?.62:.56)+level*.057});
-    }
-    for(let j=0;j<6;j++)parts.push({x:c.x+(j-2.5)*c.radius*.52,z:c.z+(hash(j+44)-.5)*c.radius,y:c.top,
-     w:c.radius*1.5,h:c.radius*.5,shade:.86});
-    parts.push({x:c.x,z:c.z,y:c.base-70,w:c.radius*2.5,h:280,shade:.48});
-    if(c.shower)for(let j=0;j<3;j++)parts.push({x:c.x+(j-1)*c.radius*.35,z:c.z+(hash(j+c.seed*3)-.5)*c.radius*.4,y:c.base*.5,w:c.radius*(.75+.2*j),h:c.base*1.15,shade:.5});   // the grey rain shaft under the tower
-   }
+   for(const c of cells)parts.push(...cellParts(c));
    for(const b of banks)for(let j=0;j<14;j++){
     const a=j*2.399,r=Math.sqrt((j+.5)/14)*b.radius;
-    parts.push({x:b.x+Math.cos(a)*r,z:b.z+Math.sin(a)*r,y:35+hash(j+7)*45,w:950,h:150,shade:.82});
+    parts.push({cell:null,ox:b.x+Math.cos(a)*r,oz:b.z+Math.sin(a)*r,y:35+hash(j+7)*45,w:950,h:150,shade:.82});
    }
-   layers.count=Math.min(capacity,parts.length);layers.visible=parts.length>0;rainMesh.visible=false;
+   layers.count=Math.min(capacity,parts.length);layers.visible=parts.length>0;
    for(let i=0;i<layers.count;i++){const p=parts[i];color.setRGB(p.shade,p.shade*1.015,p.shade*1.03);layers.setColorAt(i,color);}
    if(layers.instanceColor)layers.instanceColor.needsUpdate=true;
   }
+  function reset(next,home=0,targets=[],opts={}){
+   const fronts=opts.keepFronts?cells.filter(c=>c.front):[];
+   name=next;time=exposure=damageTimer=0;cameraReady=false;cells=cellsFor(name,home,targets).concat(fronts);
+   // Build 302: sea fog only in calm grey weather - in a squall, a storm or a typhoon the flat fog banks hid the high sea
+   banks=['fog','lowcloud','rain'].includes(name)?[{x:home+3100,z:-1900,radius:1700},{x:home+5800,z:2400,radius:1900}]:[];
+   rebuild();rainMesh.visible=false;
+  }
+  // Build 302: a squall line - a row of thunderheads that moves in across the sea at `speed` m/s along (dx,dz)
+  function addFront({x,z,dx,dz,speed=30,count=4,spacing=1700,radius=1000,top=4600,base=380}){
+   const L=Math.hypot(dx,dz)||1,ux=dx/L,uz=dz/L,made=[];
+   for(let i=0;i<count;i++){const o=(i-(count-1)/2)*spacing+(hash(i*31+x)-.5)*500;
+    made.push({x:x-uz*o+ux*(hash(i*17)-.5)*600,z:z+ux*o+uz*(hash(i*19)-.5)*600,radius:radius*(.85+hash(i*7+z)*.35),base,top:top*(.85+hash(i*11)*.3),
+     cb:true,shower:false,front:true,seed:40+i,vx:ux*speed,vz:uz*speed});}
+   cells=cells.concat(made);rebuild();return made;
+  }
+  function clearFronts(){if(cells.some(c=>c.front)){cells=cells.filter(c=>!c.front);rebuild();}}
   function conditions(pos){return sample(name,cells,banks,pos);}
   function render(dt,camera,renderer,budget={rain:1},windX=0,windZ=0){
-   time+=dt;const s=conditions(camera.position);lastWet=s.rain;
+   time+=dt;
+   let moved=false;
+   for(const c of cells)if(c.vx||c.vz){c.x+=c.vx*dt;c.z+=c.vz*dt;moved=true;}
+   if(moved){const before=cells.length;cells=cells.filter(c=>!c.front||Math.hypot(c.x-camera.position.x,c.z-camera.position.z)<16000);if(cells.length!==before)rebuild();}
+   const s=conditions(camera.position);lastWet=s.rain;
    for(let i=0;i<layers.count;i++){
-    const p=parts[i];dummy.position.set(p.x+Math.sin(time*.025+i)*12,p.y,p.z);
+    const p=parts[i],bx=p.cell?p.cell.x+p.ox:p.ox,bz=p.cell?p.cell.z+p.oz:p.oz;dummy.position.set(bx+Math.sin(time*.025+i)*12,p.y,bz);
     dummy.quaternion.copy(camera.quaternion);dummy.scale.set(p.w,p.h,1);dummy.updateMatrix();layers.setMatrixAt(i,dummy.matrix);
    }
    if(layers.count)layers.instanceMatrix.needsUpdate=true;
@@ -116,13 +165,19 @@
     p.pitchVel=(p.pitchVel||0)+Math.cos(time*3.7)*k*.18*dt;
     const vertical=(Math.sin(time*1.9)*7-2.5)*k;p.pos.y+=vertical*dt;p.vSpeed+=vertical;
    }
+   const t=s.turb*(1-k);   // Build 302: rough air in heavy weather - small, irregular kicks the pilot has to fly through
+   if(t>.01){
+    p.rollVel=(p.rollVel||0)+(Math.sin(time*2.3+1.7)*.6+Math.sin(time*5.9)*.4)*t*.3*dt;
+    p.pitchVel=(p.pitchVel||0)+(Math.sin(time*3.1)*.5+Math.sin(time*7.3+.4)*.5)*t*.12*dt;
+    p.pos.y+=(Math.sin(time*1.3)*2.4+Math.sin(time*4.7+2)*1.2)*t*dt;
+   }
    exposure=k>.55?exposure+dt:Math.max(0,exposure-dt*2);damageTimer-=dt;
    if(k>.55&&exposure>4&&damageTimer<=0){damageTimer=2;hit?.(3*k);}
    return s;
   }
-  return {reset,render,conditions,disturb,rainMesh,group,layers,get cells(){return cells;},get banks(){return banks;},
-   report:()=>({cells:cells.length,cb:cells.filter(c=>c.cb).length,banks:banks.length,puffs:layers.count,draws:2,rain:lastWet,exposure}),
+  return {reset,render,conditions,disturb,addFront,clearFronts,rainMesh,group,layers,get cells(){return cells;},get banks(){return banks;},get name(){return name;},
+   report:()=>({cells:cells.length,cb:cells.filter(c=>c.cb).length,fronts:cells.filter(c=>c.front).length,banks:banks.length,puffs:layers.count,draws:2,rain:lastWet,exposure}),
    dispose(){scene.remove(group,rainMesh);cloudGeo.dispose();cloudMat.dispose();rainGeo.dispose();rainMat.dispose();}};
  }
- root.MaritimeWeather={create,cellsFor,sample};if(typeof module==='object'&&module.exports)module.exports=root.MaritimeWeather;
+ root.MaritimeWeather={create,cellsFor,sample,cellParts};if(typeof module==='object'&&module.exports)module.exports=root.MaritimeWeather;
 })(typeof window==='undefined'?globalThis:window);

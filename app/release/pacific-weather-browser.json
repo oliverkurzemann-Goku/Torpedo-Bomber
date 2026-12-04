@@ -3,39 +3,39 @@
   "dist": {
    "rookie": {
     "counts": {
-     "lowcloud": 594,
-     "broken": 455,
-     "haze": 657,
-     "scattered": 505,
-     "fog": 360,
-     "rain": 349,
-     "squall": 80
+     "scattered": 511,
+     "lowcloud": 573,
+     "rain": 370,
+     "broken": 353,
+     "squall": 207,
+     "fog": 377,
+     "haze": 609
     },
-    "fair": 0.37
+    "fair": 0.32
    },
    "veteran": {
     "counts": {
-     "rain": 474,
-     "haze": 509,
-     "broken": 283,
-     "lowcloud": 642,
-     "fog": 462,
-     "scattered": 507,
-     "squall": 123
+     "haze": 380,
+     "broken": 214,
+     "lowcloud": 652,
+     "rain": 529,
+     "squall": 316,
+     "fog": 453,
+     "scattered": 456
     },
-    "fair": 0.26
+    "fair": 0.2
    },
    "ace": {
     "counts": {
-     "lowcloud": 613,
-     "fog": 537,
-     "rain": 631,
-     "haze": 383,
-     "broken": 178,
-     "scattered": 500,
-     "squall": 158
+     "rain": 616,
+     "fog": 426,
+     "haze": 345,
+     "broken": 155,
+     "lowcloud": 634,
+     "squall": 354,
+     "scattered": 470
     },
-    "fair": 0.19
+    "fair": 0.17
    }
   },
   "untouched": {
@@ -43,6 +43,11 @@
    "qual": true,
    "pby": true,
    "storm": true
+  },
+  "typhoon": {
+   "rookie": 0,
+   "veteran": 0,
+   "ace": 549
   },
   "rookieStorm": true,
   "sea": {
@@ -80,10 +85,10 @@
    },
    "lowcloud": {
     "sea": 1.37,
-    "shallowG": 0.313,
-    "deepG": 0.116,
+    "shallowG": 0.297,
+    "deepG": 0.109,
     "fogFar": 3300,
-    "sun": 0.5,
+    "sun": 0.48,
     "rain": true
    },
    "fog": {
@@ -96,26 +101,34 @@
    },
    "rain": {
     "sea": 1.55,
-    "shallowG": 0.317,
-    "deepG": 0.117,
+    "shallowG": 0.29,
+    "deepG": 0.105,
     "fogFar": 2700,
-    "sun": 0.42,
+    "sun": 0.39,
     "rain": true
    },
    "squall": {
-    "sea": 1.93,
-    "shallowG": 0.313,
-    "deepG": 0.116,
+    "sea": 2.01,
+    "shallowG": 0.264,
+    "deepG": 0.095,
     "fogFar": 2100,
-    "sun": 0.42,
+    "sun": 0.32,
     "rain": true
    },
    "storm": {
-    "sea": 2.14,
-    "shallowG": 0.313,
-    "deepG": 0.116,
+    "sea": 2.31,
+    "shallowG": 0.237,
+    "deepG": 0.084,
     "fogFar": 1600,
-    "sun": 0.36,
+    "sun": 0.23,
+    "rain": true
+   },
+   "typhoon": {
+    "sea": 3.18,
+    "shallowG": 0.215,
+    "deepG": 0.074,
+    "fogFar": 1300,
+    "sun": 0.17,
     "rain": true
    }
   },
@@ -129,21 +142,21 @@
   "freeMet": 0,
   "time": {
    "rookie": {
-    "day": 2201,
-    "dawn": 389,
-    "dusk": 410,
+    "day": 2230,
+    "dawn": 386,
+    "dusk": 384,
     "night": 0
    },
    "veteran": {
-    "day": 2038,
-    "dawn": 421,
-    "dusk": 541,
+    "day": 2013,
+    "dawn": 458,
+    "dusk": 529,
     "night": 0
    },
    "ace": {
-    "day": 1948,
-    "dawn": 473,
-    "dusk": 579,
+    "day": 1987,
+    "dawn": 417,
+    "dusk": 596,
     "night": 0
    }
   },
@@ -155,32 +168,86 @@
    "nearCarrier": 4908.14867020871
   },
   "front": {
-   "w0": "lowcloud",
+   "w0": "rain",
    "steps": [
     {
-     "from": "lowcloud",
-     "to": "broken",
-     "said": "WEATHER — FRONT PASSING — BROKEN CLOUD BEHIND IT"
+     "from": "rain",
+     "to": "rain",
+     "line": true,
+     "cells": 5,
+     "inSky": 5,
+     "said": "WEATHER — SQUALL LINE BUILDING 12 O'CLOCK, 3 MILES, MOVING IN FROM THE EAST"
     },
     {
-     "from": "broken",
-     "to": "scattered",
-     "said": "WEATHER — SHOWERS BUILDING AROUND YOU — FLY BETWEEN THE CELLS"
+     "from": "rain",
+     "to": "squall",
+     "line": false,
+     "cells": 0,
+     "inSky": 0,
+     "said": "WEATHER — SQUALL LINE — HEAVY SHOWERS AHEAD"
     },
     {
-     "from": "scattered",
-     "to": "scattered",
+     "from": "squall",
+     "to": "squall",
+     "line": true,
+     "cells": 5,
+     "inSky": 10,
+     "said": "WEATHER — SQUALL LINE BUILDING 12 O'CLOCK, 3 MILES, MOVING IN FROM THE EAST. LIGHTNING IN IT"
+    },
+    {
+     "from": "squall",
+     "to": "storm",
+     "line": false,
+     "cells": 0,
+     "inSky": 0,
+     "said": "WEATHER — THUNDERSTORM BUILDING — LIGHTNING TO THE WEST"
+    },
+    {
+     "from": "storm",
+     "to": "rain",
+     "line": false,
+     "cells": 0,
+     "inSky": 0,
+     "said": "WEATHER — FRONT PASSING — RAIN FRONT BEHIND IT"
+    },
+    {
+     "from": "rain",
+     "to": "rain",
+     "line": false,
+     "cells": 0,
+     "inSky": 0,
      "said": null
     },
     {
-     "from": "scattered",
-     "to": "scattered",
+     "from": "rain",
+     "to": "rain",
+     "line": false,
+     "cells": 0,
+     "inSky": 0,
+     "said": null
+    },
+    {
+     "from": "rain",
+     "to": "rain",
+     "line": false,
+     "cells": 0,
+     "inSky": 0,
      "said": null
     }
    ],
-   "changes": 2,
+   "changes": 3,
    "rankOk": true,
-   "brief": true
+   "brief": true,
+   "final": "rain",
+   "keptLine": 0
+  },
+  "arrive": {
+   "line": true,
+   "next": "squall",
+   "t": 138,
+   "moved": 4692,
+   "weather": "squall",
+   "warned": true
   }
  }
 }

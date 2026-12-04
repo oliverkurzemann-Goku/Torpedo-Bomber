@@ -7,6 +7,8 @@
   "post": true,
   "shade": 0.55,
   "waveTex": false,
+  "seaDraws": {},
+  "finish": null,
   "menu": "standard",
   "gl": 0,
   "errors": []
@@ -19,13 +21,25 @@
   "post": true,
   "shade": 0.55,
   "waveTex": true,
+  "seaDraws": {
+   "fleet": 9,
+   "sunward": 8,
+   "coast": 10
+  },
+  "finish": {
+   "lamps": true,
+   "particles": 28,
+   "flash": 0.8,
+   "wetness": 0.85,
+   "gardens": 1825
+  },
   "menu": "ultra",
   "gl": 0,
   "errors": []
  },
  "changed": {
-  "fleet": 0.512,
+  "fleet": 0.549,
   "sunward": 0.643,
-  "coast": 0.496
+  "coast": 0.519
  }
 }

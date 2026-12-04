@@ -36,10 +36,11 @@ const report={};
    out.dist={};for(const diff of ['rookie','veteran','ace']){DIFF=diff;const c={},n=3000;let f=0;for(let k=0;k<n;k++){const w=rollPacificWeather(['broken','haze'],m);c[w]=(c[w]||0)+1;if(fair.has(w))f++;}out.dist[diff]={counts:c,fair:+(f/n).toFixed(2)};}
    DIFF='ace';out.untouched={free:Array.from({length:60},()=>rollPacificWeather(['clear'],MISSIONS.find(x=>x.free))).every(w=>w==='clear'),qual:Array.from({length:60},()=>rollPacificWeather(['clear'],MISSIONS.find(x=>x.qual))).every(w=>w==='clear'),pby:Array.from({length:400},()=>rollPacificWeather(['clear'],MISSIONS.find(x=>x.pby))).every(w=>WX_RANK[w]<=5)&&Array.from({length:400},()=>rollPacificWeather(['storm'],MISSIONS.find(x=>x.pby))).every(w=>w==='storm'),   // Build 264: the Catalina is rolled too, but a roll never takes it past a heavy shower (a plan that already lists a storm keeps it)
    
-    storm:Array.from({length:60},()=>rollPacificWeather(['storm'],m)).every(w=>w==='storm')};
+    storm:Array.from({length:60},()=>rollPacificWeather(['storm'],m)).every(w=>w==='storm'||w==='typhoon')};   // Build 302: an Ace's storm may become a typhoon
+   out.typhoon={};for(const diff of ['rookie','veteran','ace']){DIFF=diff;out.typhoon[diff]=Array.from({length:600},()=>rollPacificWeather(['storm'],m)).filter(w=>w==='typhoon').length;}
    DIFF='rookie';out.rookieStorm=Array.from({length:60},()=>rollPacificWeather(['storm'],m)).every(w=>w==='storm');
    // the sea and its colours follow the weather
-   DIFF='veteran';out.sea={};for(const w of ['clear','broken','haze','scattered','lowcloud','fog','rain','squall','storm']){weather=w;applyWeather();out.sea[w]={sea:+seaState.toFixed(2),shallowG:+seaUniforms.uShallow.value.g.toFixed(3),deepG:+seaUniforms.uDeep.value.g.toFixed(3),fogFar:Math.round(scene.fog.far),sun:+sun.intensity.toFixed(2),rain:rainMesh?rainMesh.visible:false};}
+   DIFF='veteran';out.sea={};for(const w of ['clear','broken','haze','scattered','lowcloud','fog','rain','squall','storm','typhoon']){weather=w;applyWeather();out.sea[w]={sea:+seaState.toFixed(2),shallowG:+seaUniforms.uShallow.value.g.toFixed(3),deepG:+seaUniforms.uDeep.value.g.toFixed(3),fogFar:Math.round(scene.fog.far),sun:+sun.intensity.toFixed(2),rain:rainMesh?rainMesh.visible:false};}
    // a met report at the start of a sortie, whatever the roll gave (the draw is forced to the worst: Math.random = .95)
    const real=Math.random;Math.random=()=>.95;DIFF='veteran';const pre=choosePacificPlan(idx);Math.random=real;const orig=choosePacificPlan;choosePacificPlan=()=>pre;
    allSaid.length=0;const i2=await begin('Sortie 3','veteran');choosePacificPlan=orig;out.met={weather,planned:pre.weather,said:allSaid.filter(t=>/MET REPORT/.test(t))};
@@ -50,22 +51,37 @@ const report={};
    out.timePractice=[MISSIONS.find(x=>x.free),MISSIONS.find(x=>x.qual)].every(x=>Array.from({length:200},()=>rollPacificTime(x)).every(t=>t===null));
    const cells=MaritimeWeather.cellsFor('scattered',-8000,m.targets);out.scattered={cells:cells.length,cb:cells.filter(c=>c.cb).length,shower:cells.filter(c=>c.shower).length,
     nearCarrier:Math.min(...cells.map(c=>Math.hypot(c.x+8000,c.z)))};
-   DIFF='veteran';await begin('Sortie 3','veteran');state=ST.FLIGHT;P.alive=true;const w0=weather,steps=[];
-   for(let k=0;k<4;k++){wxFront.t=0;allSaid.length=0;const before=weather;updatePacificFront(.1);steps.push({from:before,to:weather,said:allSaid.find(t=>/^WEATHER — /.test(t))||null});}
-   out.front={w0,steps,changes:wxFront.changes,rankOk:steps.every(s=>s.from===s.to||WX_STEP[s.from].includes(s.to)||WX_STEP[s.to].includes(s.from)),brief:!!wxFront};
+   DIFF='veteran';await begin('Sortie 3','veteran');state=ST.FLIGHT;P.alive=true;weather='rain';applyWeather();wxFront.last='rain';const w0=weather,steps=[];
+   // Build 302: worse is forced (Math.random=.1): rain > heavy showers > thunderstorm come in as visible squall lines, then the fronts stop (at most 3 changes)
+   const real2=Math.random;Math.random=()=>.1;
+   for(let k=0;k<8;k++){allSaid.length=0;const before=weather;let line=null;
+    if(wxFront.line){line=wxFront.line;wxFront.line.t=201;}else wxFront.t=0;
+    updatePacificFront(.1);steps.push({from:before,to:weather,line:!!wxFront.line,cells:wxFront.line?wxFront.line.cells.length:0,inSky:wxFront.line?maritimeWeather.cells.filter(c=>c.front).length:0,said:allSaid.find(t=>/^WEATHER — /.test(t))||null});}
+   Math.random=real2;
+   out.front={w0,steps,changes:wxFront.changes,rankOk:steps.every(s=>s.from===s.to||WX_STEP[s.from].includes(s.to)||WX_STEP[s.to].includes(s.from)),brief:!!wxFront,final:weather,keptLine:maritimeWeather.cells.filter(c=>c.front).length};
+   // a line coming in for real: it moves toward the aircraft and changes the weather when it arrives
+   await begin('Sortie 3','veteran');state=ST.FLIGHT;P.alive=true;weather='rain';applyWeather();wxFront.last=weather;Math.random=()=>.1;wxFront.t=0;updatePacificFront(.1);Math.random=real2;
+   const L=wxFront.line;out.arrive={line:!!L,next:L?.next};
+   if(L){const x0=L.cells[0].x;let t=0;camera.position.copy(P.pos);for(;t<240&&wxFront.line;t+=.5){maritimeWeather.render(.5,camera,renderer);updatePacificFront(.5);}
+    out.arrive={...out.arrive,t,moved:x0-L.cells[0].x,weather,warned:L.warned};}
    return out;});
   report.weather=R;
   console.log(JSON.stringify(R.dist),JSON.stringify(R.sea),JSON.stringify(R.met));
   // Build 301: rougher by default (the user found the Pacific "far too nice") - a Rookie may meet heavy showers, never a storm
   assert.ok(!R.dist.rookie.counts.storm,'the Rookie never rolls a storm: '+JSON.stringify(R.dist.rookie));
-  assert.ok(R.dist.rookie.fair>=.28&&R.dist.rookie.fair<=.48&&R.dist.veteran.fair>=.16&&R.dist.veteran.fair<=.34&&R.dist.ace.fair>=.1&&R.dist.ace.fair<=.27&&R.dist.rookie.fair>R.dist.veteran.fair&&R.dist.veteran.fair>R.dist.ace.fair,'fair weather by difficulty (Rookie > Veteran > Ace, about 38 / 26 / 19 %): '+JSON.stringify(R.dist));
+  assert.ok(R.dist.rookie.fair>=.22&&R.dist.rookie.fair<=.42&&R.dist.veteran.fair>=.12&&R.dist.veteran.fair<=.3&&R.dist.ace.fair>=.08&&R.dist.ace.fair<=.24&&R.dist.rookie.fair>R.dist.veteran.fair&&R.dist.veteran.fair>R.dist.ace.fair,'fair weather by difficulty (Rookie > Veteran > Ace; Build 302: about 32 / 21 / 16 %): '+JSON.stringify(R.dist));
+  assert.ok(R.typhoon.ace>0&&R.typhoon.veteran===0&&R.typhoon.rookie===0,'only an Ace meets a typhoon: '+JSON.stringify(R.typhoon));
   assert.ok(['rookie','veteran','ace'].every(d=>R.dist[d].counts.scattered>150),'shower towers in the roll: '+JSON.stringify(R.dist));
   const T=R.time;assert.ok(['rookie','veteran','ace'].every(d=>T[d].night===0&&T[d].dawn>200&&T[d].dusk>250&&T[d].day>1800),'dawn and dusk strikes, never night: '+JSON.stringify(T));
   assert.ok(R.timePractice,'practice keeps the chosen time');
   assert.ok(R.scattered.cells===4&&R.scattered.cb===0&&R.scattered.shower===4&&R.scattered.nearCarrier>3000,'scattered showers: four towers, no CB, clear of the carrier '+JSON.stringify(R.scattered));
-  assert.ok(R.front.brief&&R.front.changes===2&&R.front.steps.filter(s=>s.from!==s.to).length===2&&R.front.steps.slice(0,2).every(s=>s.said)&&R.front.rankOk,'fronts: two one-step changes announced, then no more '+JSON.stringify(R.front));
+  const F=R.front;
+  assert.ok(F.brief&&F.changes===3&&F.steps.filter(s=>s.from!==s.to).length===3&&F.rankOk&&F.steps.filter(s=>s.from!==s.to).every(s=>/^WEATHER — /.test(s.said||'')),'fronts: three one-step changes, announced, then no more '+JSON.stringify(F));
+  assert.ok(F.steps.some(s=>s.line&&s.cells===5&&s.inSky===5&&/SQUALL LINE BUILDING/.test(s.said||'')),'heavy weather comes in as a visible squall line '+JSON.stringify(F.steps));
+  assert.ok(R.arrive.line&&R.arrive.next==='squall'&&R.arrive.weather==='squall'&&R.arrive.moved>1000&&R.arrive.warned&&R.arrive.t<200,'the line moves in and brings the showers when it arrives '+JSON.stringify(R.arrive));
   assert.ok(R.untouched.free&&R.untouched.qual&&R.untouched.pby&&R.untouched.storm&&R.rookieStorm,'practice and qualification keep their weather, the Catalina is rolled but never past a heavy shower, a storm stays a storm: '+JSON.stringify(R.untouched));
-  const S=R.sea,order=['clear','broken','haze','lowcloud','rain','squall','storm'];
+  const S=R.sea,order=['clear','broken','haze','lowcloud','rain','squall','storm','typhoon'];
+  assert.ok(S.typhoon.sea>3&&S.typhoon.fogFar<=1300&&S.storm.sea>2.2,'a typhoon sea: '+S.typhoon.sea);
   assert.ok(Math.abs(S.clear.sea-1)<.01&&Math.abs(S.broken.sea-1.08)<.02&&Math.abs(S.lowcloud.sea-1.36)<.02&&Math.abs(S.rain.sea-1.55)<.02&&S.squall.sea>1.85&&S.storm.sea>2.0&&S.fog.sea<1.05,'the swell per weather: '+JSON.stringify(Object.fromEntries(Object.entries(S).map(([k,v])=>[k,v.sea]))));
   assert.ok(order.every((w,k)=>k===0||S[w].sea>=S[order[k-1]].sea-1e-9),'the sea never gets calmer with worse weather: '+order.map(w=>S[w].sea).join(' '));
   assert.ok(S.lowcloud.shallowG<S.clear.shallowG-.03&&S.rain.shallowG<S.clear.shallowG-.03&&S.rain.deepG<S.clear.deepG,'grey-green water under cloud: '+JSON.stringify({clear:S.clear.shallowG,lowcloud:S.lowcloud.shallowG,rain:S.rain.shallowG}));
@@ -73,7 +89,7 @@ const report={};
   assert.ok(R.met.weather===R.met.planned&&R.met.said.length===1&&/MET REPORT — /.test(R.met.said[0])&&R.freeMet===0,'one met report at the start of a sortie, none in practice: '+JSON.stringify(R.met)+' '+R.freeMet);
   // eyes on it: the same carrier in every weather (written when WX_SHOTS is set)
   await page.evaluate(async()=>{await begin('Sortie 3','veteran');});
-  for(const w of ['clear','broken','haze','scattered','lowcloud','rain','squall']){await page.evaluate(w=>{weather=w;applyWeather();},w);await shot('wx-'+w);}
+  for(const w of ['clear','broken','haze','scattered','lowcloud','rain','squall','storm','typhoon']){await page.evaluate(w=>{weather=w;applyWeather();},w);await shot('wx-'+w);}
   assert.deepEqual(missing,[],'no missing files: '+missing.join(', '));assert.deepEqual(errors,[],'page errors: '+errors.slice(0,4).join(' | '));
   fs.mkdirSync(path.join(root,'app/release'),{recursive:true});fs.writeFileSync(path.join(root,'app/release/pacific-weather-browser.json'),JSON.stringify(report,null,1));
   console.log('Pacific weather WebGL: the roll by difficulty, the swell, the water colour and the met report OK');

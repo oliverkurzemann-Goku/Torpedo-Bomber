@@ -12,6 +12,8 @@ const weather={
  storm:{label:'Thunderstorm',near:160,far:1600,base:480,depth:1100,clouds:40,cover:1,rain:1.8,gust:.65,color:0x677580,sun:.27},
  // Build 301: shower towers with sun between them (Pacific), and falling snow (Rhine winter, no rain streaks)
  scattered:{label:'Scattered showers',near:1100,far:7600,base:700,depth:900,clouds:36,cover:.66,rain:.1,gust:.3,color:0xa0afb8,sun:.66},
+ // Build 302: a typhoon (Pacific; Typhoon Connie struck the fleet off Okinawa on 5 June 1945)
+ typhoon:{label:'Typhoon',near:110,far:1300,base:260,depth:1300,clouds:40,cover:1,rain:2.6,gust:1,color:0x48535b,sun:.18},
  snow:{label:'Snow showers',near:280,far:2600,base:520,depth:520,clouds:40,cover:.97,rain:0,snow:1,gust:.26,color:0xb9c2c9,sun:.42}
 };
 const wx=n=>weather[n]||weather.clear;

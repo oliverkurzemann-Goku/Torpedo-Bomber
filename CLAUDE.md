@@ -1,5 +1,71 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**04.12.2026, Build 302: Pazifikwetter dramatisch – Blitze mit Donner, Regenvorhänge, Wasserhosen, aufziehende Squall-Lines, Taifun, dunkler Sturmhimmel und schwere See, Sonnenstrahlen.**
+Nutzer: „Warte noch. Panzer + Winter – super. Wetter im Pazifik ist noch viel zu langweilig.... es soll viel dramatischer werden...“
+- **Vorher gemessen (Bilder im echten Spiel):** Ein Gewitter sah aus wie ein trüber, ruhiger Tag: heller Himmel, glattes Meer, keine Wolkentürme im Bild. Der Blitz war nur ein Aufhellen des Bildschirms.
+- **Neu `storm-fx.js` (`StormFX`), je ein Draw-Call:**
+  - **Blitze:** gezackte Wolke-Meer-Blitze mit Ästen und Nachblitzen, dazu Blitze in der Wolke. Häufigkeit: Gewitter alle 2,4–6,5 s, Taifun alle 1,6–4,6 s, Schauer alle 8–20 s.
+  - Der Lichtblitz hellt Sonne, Himmelslicht, Meer, Wolken und Bild auf, abhängig von der Entfernung.
+  - **Donner:** kommt nach Entfernung / 343 m/s (höchstens 14 s), ist rollend und tief, nah mit Knall (`sfxThunder`, `thunderFor`).
+  - **Regenvorhänge:** dunkle, schräg fallende Regenschleier unter jeder Gewitter- und Schauerzelle bis aufs Meer.
+  - **Wasserhosen:** Gewitter 1 sicher + 1 zu 50 %, Taifun 2, Schauer 1 zu 55 %. Ein drehender Trichter mit Gischt, der mit seiner Zelle wandert.
+  - **Sonnenstrahlen:** unter echten Wolken, schräg zur Sonne, am stärksten im Blick zur Sonne. Nur bei Tag, Morgen- und Abendlicht.
+- **`maritime-weather.js`:**
+  - Gewitter 5 Zellen (3 auf der Route, 2 rund um die Flotte, 4,6–8,5 km), Taifun 7. Neue Zellen überlappen nie mit vorhandenen.
+  - Höhere Türme mit breitem Amboss, fast schwarzem Fuß und sonnigem Kopf, dazu dunkle Fetzenwolken unter der Basis.
+  - Wolkenteile liegen jetzt relativ zur Zelle, damit Zellen wandern können.
+  - Kapazität 320 Wolkenteile.
+  - Neu `addFront` (Squall-Line) und `clearFronts`; `reset(...,{keepFronts})`.
+  - Grundturbulenz unter der Wolke (`turb`).
+  - Seenebelbänke nur noch bei Nebel, tiefer Bewölkung und Regen. Bei Sturm verdeckten sie die hohe See flächig grau.
+  - Schauertürme unten breiter (wirkten wie Säulen).
+- **`torpedo-carrier.html`:**
+  - Wetterwerte:
+    - neue Größe `gloom` (dunkelt Himmel, Nebel, Meer und Wolken ab, mit hellerem Streifen am Horizont), dazu mehr Seegang.
+    - Seegang: Gewitter 2,31, Schauer 2,01, neu **Taifun** 3,18 (Sicht 1,3 km).
+  - Meer: neue Uniform `uStorm` mit Schaumstreifen längs des Winds und Gischt von den Kämmen.
+  - Zwei Korrekturen am Meer:
+    - Die Schaumschwelle der Standard-Grafik steigt jetzt mit dem Seegang (vorher war das Sturmmeer fast weiß).
+    - Die Ultra-Kammflecken sind aufgebrochen (sie lagen bei hoher See als regelmäßiges Punktraster).
+  - **Wetterleiter:**
+    - Regen → Schauer/Gewitter, Gewitter → Taifun (nur Ace, `WX_CAP` ace 7).
+    - Schönwetter-Anteil gemessen: Rookie 32 %, Veteran 20 %, Ace 16–17 % (vorher 37/26/21 %).
+  - **Fronten:**
+    - Erste Front nach 100–200 s, höchstens 3 Wechsel, Verschlechterung zu 68 %.
+    - Bringt eine Front Schauer, Gewitter oder Taifun, baut sich 5 km im Osten (Wind von +X) eine **sichtbare Squall-Line** aus 5 Zellen auf und zieht mit 34 m/s heran (`wxFront.line`, `frontKeep`).
+    - Funk beim Aufbau, eine Warnung unter 3,2 km, Wetterwechsel bei Ankunft (oder spätestens nach 200 s).
+  - **Gefahren (`updateStormHazards`):**
+    - Wasserhose: Funk bei Sichtung unter 4,2 km. Im Trichter starkes Rollen und Steigen, Schaden 9×k×dmg/s, Warnzeile, Absturz möglich.
+    - Im Zellkern (Intensität > 0,45) schlägt zu 7 % je Sekunde (× Intensität) ein Blitz ins Flugzeug: Schaden 5×dmg, Funk „LIGHTNING STRIKE“.
+  - Sturmböen rütteln die Kamera. Wasserhosen stehen auf der Minikarte.
+  - Wind- und Regenton: ein Rauschquelle mit Bandpass für das Heulen und Hochpass für das Trommeln (`updateWeatherAudio`).
+  - Briefingzeilen THUNDERSTORMS, SQUALLS und TYPHOON WARNING (Taifun Connie traf die Flotte am 5. Juni 1945 vor Okinawa).
+  - Freiflug-Wettermenü mit Scattered showers und Typhoon.
+  - Der alte Bildschirm-Blitz `updateStorm` ist entfernt.
+- **Gemessen im echten Spiel:**
+  - Neu `okinawa/tests/storm-browser.cjs` → `app/release/storm-browser.json`, Bilder `test-visuals/build302-{storm-lightning,waterspout,typhoon}.png`:
+    - 13 Einschläge in 60 s mit Donnerverzögerung 6,7–14 s.
+    - Ein naher Blitz hellt das Bild auf (Mittel 82 → 87).
+    - Die Wasserhose wird gemeldet und kostet im Trichter 14 % Rumpf in 2 s.
+    - Ein Blitzeinschlag gibt es nur im Zellkern.
+    - Taifun: Seegang 3,18, 7 Zellen, 2 Wasserhosen.
+    - Bei Scattered showers kein Blitz, aber Sonnenstrahlen.
+    - Standard- und Ultra-Shader ohne Fehler.
+  - Neu `okinawa/tests/storm-fx.cjs` (Unit, echtes r128): Blitzgeometrie, Häufigkeit; 20/60/120 FPS ergeben gleich viele Einschläge (19/19/19).
+  - Angepasst:
+    - `maritime-weather.cjs` (5/7 Zellen, keine Nebelbänke im Sturm, Kontrast, wandernde Front, Turbulenz).
+    - `pacific-weather-browser.cjs` (neue Anteile, nur Ace bekommt Taifun, Squall-Line baut sich auf, zieht heran und bringt den Wechsel).
+    - `carrier-weather-gear-browser.cjs` (5 Gewitterzellen, ≤ 320 Teile).
+  - Grün: Syntax, `maritime-weather`, `storm-fx`, `storm-browser`, `pacific-weather-browser`, `carrier-weather-gear-browser`.
+- Kennungen 302 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, Duell-Test; `sortie-systems.js`/`maritime-weather.js`/`storm-fx.js?v=302`).
+**Offen:**
+- Kein iPad-Test: die Kosten der neuen Effekte am M1 sind ungemessen.
+- Wasserhosen und Regenvorhänge sind Billboard-/Shader-Effekte, keine Volumen.
+- Sonnenstrahlen sieht man nur deutlich im Blick zur Sonne.
+- Squall-Lines kommen immer aus Osten.
+- Front und Squall-Line werden nicht im Checkpoint gespeichert.
+- Wie dramatisch es sich anfühlt, kann nur ein Flug zeigen; Stellschrauben sind `RATE`, `SPOUTS`, `BEAMS` in `storm-fx.js`, `gloom`/`turb` in `torpedo-carrier.html` und `WX_ODDS`.
+
 **04.12.2026, Build 301: Jahreszeiten am Rhein (Schnee im Winter), Panzerspuren, die zu versteckten Panzern führen, und abwechslungsreicheres Pazifikwetter (Schauertürme, Morgen- und Abenddämmerung, Wetterfronten im Einsatz).**
 Nutzer: „Im Pazifik ist das Wetter viel zu schön und eintönig. Es fehlt generell noch Abwechslung. Auch bei Rhein könnte es Jahreszeiten oder Schnee geben. (Panzerspuren im Schnee um sie zu finden… Generell wären Spuren von Panzern gut.“
 - **Jahreszeiten (neu `season.js`, `Season`; Einbau `remagen-mission.html` Block „SEASONS AND GROUND TRACKS“, `applySeason`):**
@@ -1635,7 +1701,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 301 · Thunderbolt Squadron BUILD 301 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 302 · Thunderbolt Squadron BUILD 302 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des
