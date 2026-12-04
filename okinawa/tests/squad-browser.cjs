@@ -202,13 +202,14 @@ const server=http.createServer((req,res)=>{
    const before=w0.hp;squadHit(w0,Math.min(5,before*.2),'test');const afterHit=w0.hp;
    squadHit(w0,1e6,'test');
    return {trace,ammo0,hpDrop:enemyAir.some((e,i)=>e.hp<hp0[i]-1e-6||!e.alive),ammoUsed:squad.some((w,i)=>w.ammo<ammo0[i]),airTask,pickedWingman,pickedPlayer,minAgl:+minAgl.toFixed(0),hit,
+    probeInfo:{alive:probe.alive,bomber:!!probe.bomber,w0:w0.pos.toArray().map(v=>+v.toFixed?.(0)),phase:w0.phase,player:P.pos.toArray().map(v=>+v.toFixed(0)),n:squad.length},
     picks,farPicks,hitWorks:afterHit<before,down:!w0.alive,lost:squadStats.lost,n0,
     minimap:(()=>{try{drawMinimap();return true;}catch(e){return String(e);}})(),status:squadStatusText(),stats:{...squadStats}};
   });
   assert.ok(report.air.airTask>200,'the wingmen engaged ('+report.air.airTask+' frames in the air task)');
   assert.ok(report.air.ammoUsed,'they fired '+JSON.stringify(report.air));   // whether a burst hits is up to the sky: reported, not asserted
   assert.ok(report.air.minAgl>30,'height kept '+report.air.minAgl);
-  assert.ok(report.air.picks>=30,'a fighter next to a wingman and far from you picks him '+report.air.picks);
+  assert.ok(report.air.picks>=30,'a fighter next to a wingman and far from you picks him '+report.air.picks+' '+JSON.stringify({probe:report.air.probeInfo,trace:report.air.trace.slice(-3),stats:report.air.stats}));
   assert.ok(report.air.farPicks<=24,'but not when he is far away '+report.air.farPicks);
   assert.ok(report.air.hitWorks&&report.air.down&&report.air.lost>=1,'a wingman can be hit and shot down '+JSON.stringify(report.air.stats));
   assert.equal(report.air.minimap,true,'the minimap draws the section');
