@@ -35,11 +35,13 @@
    "moon": "",
    "dumbo": "",
    "blackcat": "",
-   "blitz": ""
+   "blitz": "",
+   "hunt": "",
+   "patrol": ""
   },
   "rotte": 1,
   "libs": 2,
-  "count": 35,
+  "count": 37,
   "brief": true
  },
  "takeoff": {
@@ -53,10 +55,10 @@
    "gridAgl": 1.887021273494213,
    "liftSpeed": 53.83962042540352,
    "tMove": 1.85,
-   "tRoll": 2.85,
+   "tRoll": 2.95,
    "tLift": 15.350000000000001,
-   "tClimb": 18.55,
-   "tFly": 29.400000000000002,
+   "tClimb": 18.650000000000002,
+   "tFly": 29.5,
    "liftDist": 460.3085370285489,
    "restedBeforeMove": true,
    "gearAtFly": 0,
@@ -64,7 +66,7 @@
    "bad": false,
    "phase": "fly",
    "alive": true,
-   "gap": 177
+   "gap": 350
   },
   "60": {
    "n": 1,
@@ -76,10 +78,10 @@
    "gridAgl": 1.887021273494213,
    "liftSpeed": 53.77304145707936,
    "tMove": 1.8833333333333333,
-   "tRoll": 3.1333333333333333,
+   "tRoll": 2.9166666666666665,
    "tLift": 15.416666666666666,
-   "tClimb": 18.833333333333332,
-   "tFly": 29.633333333333333,
+   "tClimb": 18.616666666666667,
+   "tFly": 29.416666666666668,
    "liftDist": 458.1830958630344,
    "restedBeforeMove": true,
    "gearAtFly": 0,
@@ -87,7 +89,7 @@
    "bad": false,
    "phase": "fly",
    "alive": true,
-   "gap": 196
+   "gap": 179
   },
   "120": {
    "n": 1,
@@ -99,10 +101,10 @@
    "gridAgl": 1.887021273494213,
    "liftSpeed": 53.75648989197149,
    "tMove": 1.9,
-   "tRoll": 2.841666666666667,
+   "tRoll": 3.091666666666667,
    "tLift": 15.424999999999999,
-   "tClimb": 18.541666666666668,
-   "tFly": 29.333333333333332,
+   "tClimb": 18.791666666666668,
+   "tFly": 29.583333333333332,
    "liftDist": 457.6547061107631,
    "restedBeforeMove": true,
    "gearAtFly": 0,
@@ -110,25 +112,25 @@
    "bad": false,
    "phase": "fly",
    "alive": true,
-   "gap": 351
+   "gap": 353
   }
  },
  "ground": {
   "sawGround": true,
   "volleys": 48,
-  "rocketShots": 4,
-  "rocketsUsed": 4,
+  "rocketShots": 8,
+  "rocketsUsed": 8,
   "bombsUsed": 0,
   "ammoUsed": 128,
   "hurt": true,
-  "kills": 2,
+  "kills": 1,
   "squadKills": 0,
-  "minAgl": 64,
+  "minAgl": 67,
   "alive": true,
   "pAlive": true,
-  "formMax": null,
+  "formMax": 79,
   "nan": false,
-  "status": "TWO ATTACKING FUEL TRUCK"
+  "status": "TWO ATTACKING SD.KFZ. 251"
  },
  "orders": {
   "start": {
@@ -224,14 +226,14 @@
       "tk": "air",
       "ammo": 1200,
       "hp": 86,
-      "d": 221
+      "d": 241
      },
      {
       "ph": "fly",
-      "tk": "air",
+      "tk": "cover",
       "ammo": 1200,
       "hp": 86,
-      "d": 85
+      "d": 162
      }
     ],
     "foes": 6
@@ -242,16 +244,16 @@
      {
       "ph": "fly",
       "tk": "air",
-      "ammo": 1164,
+      "ammo": 1200,
       "hp": 86,
-      "d": 263
+      "d": 484
      },
      {
       "ph": "fly",
       "tk": "air",
       "ammo": 1200,
       "hp": 86,
-      "d": 692
+      "d": 411
      }
     ],
     "foes": 6
@@ -262,16 +264,16 @@
      {
       "ph": "fly",
       "tk": "air",
-      "ammo": 1095,
-      "hp": 81,
-      "d": 513
+      "ammo": 1140,
+      "hp": 86,
+      "d": 410
      },
      {
       "ph": "fly",
       "tk": "air",
-      "ammo": 1200,
+      "ammo": 1155,
       "hp": 86,
-      "d": 1661
+      "d": 423
      }
     ],
     "foes": 6
@@ -282,16 +284,16 @@
      {
       "ph": "fly",
       "tk": "air",
-      "ammo": 975,
-      "hp": 48,
-      "d": 1584
+      "ammo": 1101,
+      "hp": 86,
+      "d": 705
      },
      {
       "ph": "fly",
       "tk": "air",
-      "ammo": 1200,
-      "hp": 86,
-      "d": 2591
+      "ammo": 1083,
+      "hp": 49,
+      "d": 536
      }
     ],
     "foes": 6
@@ -302,16 +304,16 @@
      {
       "ph": "fly",
       "tk": "air",
-      "ammo": 915,
-      "hp": 38,
-      "d": 2617
+      "ammo": 1101,
+      "hp": 56,
+      "d": 1798
      },
      {
       "ph": "fly",
       "tk": "air",
-      "ammo": 1200,
-      "hp": 86,
-      "d": 3609
+      "ammo": 1083,
+      "hp": 49,
+      "d": 1461
      }
     ],
     "foes": 6
@@ -320,18 +322,18 @@
     "t": 24,
     "w": [
      {
-      "ph": "fly",
-      "tk": "air",
-      "ammo": 915,
-      "hp": 36,
-      "d": 3402
+      "ph": "land",
+      "tk": "rtb",
+      "ammo": 1101,
+      "hp": 19,
+      "d": 2417
      },
      {
       "ph": "fly",
-      "tk": "cover",
-      "ammo": 1200,
-      "hp": 86,
-      "d": 4089
+      "tk": "air",
+      "ammo": 1083,
+      "hp": 49,
+      "d": 1553
      }
     ],
     "foes": 6
@@ -340,18 +342,18 @@
     "t": 28,
     "w": [
      {
-      "ph": "fly",
-      "tk": "air",
-      "ammo": 915,
-      "hp": 36,
-      "d": 4410
+      "ph": "land",
+      "tk": "rtb",
+      "ammo": 1101,
+      "hp": 19,
+      "d": 2880
      },
      {
       "ph": "fly",
-      "tk": "cover",
-      "ammo": 1200,
-      "hp": 86,
-      "d": 4233
+      "tk": "air",
+      "ammo": 1083,
+      "hp": 49,
+      "d": 2502
      }
     ],
     "foes": 6
@@ -362,16 +364,16 @@
      {
       "ph": "land",
       "tk": "rtb",
-      "ammo": 846,
-      "hp": 28,
-      "d": 5003
+      "ammo": 1101,
+      "hp": 19,
+      "d": 3573
      },
      {
       "ph": "fly",
-      "tk": "cover",
-      "ammo": 1200,
-      "hp": 86,
-      "d": 4373
+      "tk": "air",
+      "ammo": 1083,
+      "hp": 49,
+      "d": 2840
      }
     ],
     "foes": 6
@@ -382,16 +384,16 @@
      {
       "ph": "land",
       "tk": "rtb",
-      "ammo": 846,
-      "hp": 28,
-      "d": 5857
+      "ammo": 1101,
+      "hp": 19,
+      "d": 4428
      },
      {
       "ph": "fly",
       "tk": "cover",
-      "ammo": 1200,
-      "hp": 86,
-      "d": 4521
+      "ammo": 1083,
+      "hp": 49,
+      "d": 2932
      }
     ],
     "foes": 6
@@ -402,16 +404,16 @@
      {
       "ph": "land",
       "tk": "rtb",
-      "ammo": 846,
-      "hp": 28,
-      "d": 6635
+      "ammo": 1101,
+      "hp": 19,
+      "d": 5384
      },
      {
       "ph": "fly",
       "tk": "cover",
-      "ammo": 1200,
-      "hp": 86,
-      "d": 4674
+      "ammo": 1083,
+      "hp": 49,
+      "d": 3064
      }
     ],
     "foes": 6
@@ -422,16 +424,16 @@
      {
       "ph": "land",
       "tk": "rtb",
-      "ammo": 846,
-      "hp": 28,
-      "d": 7258
+      "ammo": 1101,
+      "hp": 19,
+      "d": 6396
      },
      {
       "ph": "fly",
-      "tk": "form",
-      "ammo": 1200,
-      "hp": 86,
-      "d": 4825
+      "tk": "cover",
+      "ammo": 1083,
+      "hp": 49,
+      "d": 3223
      }
     ],
     "foes": 6
@@ -442,16 +444,16 @@
      {
       "ph": "land",
       "tk": "rtb",
-      "ammo": 846,
-      "hp": 28,
-      "d": 7730
+      "ammo": 1101,
+      "hp": 19,
+      "d": 7377
      },
      {
       "ph": "fly",
-      "tk": "form",
-      "ammo": 1200,
-      "hp": 86,
-      "d": 4973
+      "tk": "cover",
+      "ammo": 1083,
+      "hp": 49,
+      "d": 3394
      }
     ],
     "foes": 6
@@ -462,16 +464,16 @@
      {
       "ph": "land",
       "tk": "rtb",
-      "ammo": 846,
-      "hp": 28,
-      "d": 8169
+      "ammo": 1101,
+      "hp": 19,
+      "d": 8270
      },
      {
       "ph": "fly",
-      "tk": "form",
-      "ammo": 1200,
-      "hp": 86,
-      "d": 5116
+      "tk": "cover",
+      "ammo": 1083,
+      "hp": 49,
+      "d": 3566
      }
     ],
     "foes": 6
@@ -482,16 +484,16 @@
      {
       "ph": "land",
       "tk": "rtb",
-      "ammo": 846,
-      "hp": 28,
-      "d": 8620
+      "ammo": 1101,
+      "hp": 19,
+      "d": 9081
      },
      {
       "ph": "fly",
-      "tk": "form",
-      "ammo": 1200,
-      "hp": 86,
-      "d": 5253
+      "tk": "cover",
+      "ammo": 1083,
+      "hp": 49,
+      "d": 3735
      }
     ],
     "foes": 6
@@ -502,16 +504,16 @@
      {
       "ph": "land",
       "tk": "rtb",
-      "ammo": 846,
-      "hp": 28,
-      "d": 9076
+      "ammo": 1101,
+      "hp": 19,
+      "d": 9909
      },
      {
       "ph": "fly",
-      "tk": "form",
-      "ammo": 1200,
-      "hp": 86,
-      "d": 5383
+      "tk": "cover",
+      "ammo": 1083,
+      "hp": 49,
+      "d": 3899
      }
     ],
     "foes": 6
@@ -522,16 +524,16 @@
      {
       "ph": "land",
       "tk": "rtb",
-      "ammo": 846,
-      "hp": 28,
-      "d": 9537
+      "ammo": 1101,
+      "hp": 19,
+      "d": 10758
      },
      {
       "ph": "fly",
-      "tk": "form",
-      "ammo": 1200,
-      "hp": 86,
-      "d": 5506
+      "tk": "cover",
+      "ammo": 1083,
+      "hp": 49,
+      "d": 4054
      }
     ],
     "foes": 6
@@ -542,16 +544,16 @@
      {
       "ph": "land",
       "tk": "rtb",
-      "ammo": 846,
-      "hp": 28,
-      "d": 10002
+      "ammo": 1101,
+      "hp": 19,
+      "d": 11621
      },
      {
       "ph": "fly",
-      "tk": "form",
-      "ammo": 1200,
-      "hp": 81,
-      "d": 5621
+      "tk": "cover",
+      "ammo": 1083,
+      "hp": 49,
+      "d": 4201
      }
     ],
     "foes": 6
@@ -562,16 +564,16 @@
      {
       "ph": "land",
       "tk": "rtb",
-      "ammo": 846,
-      "hp": 28,
-      "d": 10472
+      "ammo": 1101,
+      "hp": 19,
+      "d": 12495
      },
      {
       "ph": "fly",
-      "tk": "form",
-      "ammo": 1200,
-      "hp": 78,
-      "d": 5730
+      "tk": "cover",
+      "ammo": 1083,
+      "hp": 49,
+      "d": 4337
      }
     ],
     "foes": 6
@@ -582,16 +584,16 @@
      {
       "ph": "land",
       "tk": "rtb",
-      "ammo": 846,
-      "hp": 28,
-      "d": 10853
+      "ammo": 1101,
+      "hp": 19,
+      "d": 13379
      },
      {
       "ph": "fly",
-      "tk": "form",
-      "ammo": 1200,
-      "hp": 78,
-      "d": 5711
+      "tk": "cover",
+      "ammo": 1083,
+      "hp": 49,
+      "d": 4464
      }
     ],
     "foes": 6
@@ -602,16 +604,16 @@
      {
       "ph": "land",
       "tk": "rtb",
-      "ammo": 846,
-      "hp": 28,
-      "d": 10962
+      "ammo": 1101,
+      "hp": 19,
+      "d": 14271
      },
      {
       "ph": "fly",
-      "tk": "form",
-      "ammo": 1200,
-      "hp": 78,
-      "d": 5310
+      "tk": "cover",
+      "ammo": 1083,
+      "hp": 49,
+      "d": 4582
      }
     ],
     "foes": 6
@@ -622,16 +624,16 @@
      {
       "ph": "land",
       "tk": "rtb",
-      "ammo": 846,
-      "hp": 28,
-      "d": 11103
+      "ammo": 1101,
+      "hp": 19,
+      "d": 15169
      },
      {
       "ph": "fly",
-      "tk": "form",
-      "ammo": 1200,
-      "hp": 78,
-      "d": 4922
+      "tk": "cover",
+      "ammo": 1083,
+      "hp": 49,
+      "d": 4692
      }
     ],
     "foes": 6
@@ -642,16 +644,16 @@
      {
       "ph": "land",
       "tk": "rtb",
-      "ammo": 846,
-      "hp": 28,
-      "d": 11274
+      "ammo": 1101,
+      "hp": 19,
+      "d": 16072
      },
      {
       "ph": "fly",
       "tk": "cover",
-      "ammo": 1200,
-      "hp": 78,
-      "d": 4554
+      "ammo": 1083,
+      "hp": 49,
+      "d": 4794
      }
     ],
     "foes": 6
@@ -662,16 +664,16 @@
      {
       "ph": "land",
       "tk": "rtb",
-      "ammo": 846,
-      "hp": 28,
-      "d": 11474
+      "ammo": 1101,
+      "hp": 19,
+      "d": 16980
      },
      {
       "ph": "fly",
-      "tk": "cover",
-      "ammo": 1200,
-      "hp": 78,
-      "d": 4400
+      "tk": "form",
+      "ammo": 1083,
+      "hp": 49,
+      "d": 4887
      }
     ],
     "foes": 6
@@ -682,16 +684,16 @@
      {
       "ph": "land",
       "tk": "rtb",
-      "ammo": 846,
-      "hp": 28,
-      "d": 11702
+      "ammo": 1101,
+      "hp": 19,
+      "d": 17892
      },
      {
       "ph": "fly",
-      "tk": "cover",
-      "ammo": 1200,
-      "hp": 78,
-      "d": 4379
+      "tk": "form",
+      "ammo": 1083,
+      "hp": 49,
+      "d": 4974
      }
     ],
     "foes": 6
@@ -701,21 +703,37 @@
    1200,
    1200
   ],
-  "hpDrop": false,
+  "hpDrop": true,
   "ammoUsed": true,
-  "airTask": 3069,
-  "pickedWingman": 248,
-  "pickedPlayer": 152,
-  "minAgl": 357,
+  "airTask": 3038,
+  "pickedWingman": 247,
+  "pickedPlayer": 153,
+  "minAgl": 338,
   "hit": true,
+  "probeInfo": {
+   "alive": true,
+   "bomber": false,
+   "w0": [
+    23080,
+    694,
+    25250
+   ],
+   "phase": "fly",
+   "player": [
+    23380,
+    694,
+    25250
+   ],
+   "n": 2
+  },
   "picks": 40,
-  "farPicks": 9,
+  "farPicks": 10,
   "hitWorks": true,
   "down": true,
   "lost": 1,
   "n0": 2,
   "minimap": true,
-  "status": "TWO LOST · THREE HIGH COVER",
+  "status": "TWO LOST · THREE IN FORMATION",
   "stats": {
    "kills": 0,
    "lost": 1
@@ -757,23 +775,23 @@
   "positions": [
    {
     "pos": [
-     19395.66382876254,
-     1449.5171487319749,
-     20163.244452708856
+     18122.114325217364,
+     762.3968373205457,
+     20671.068794404415
     ],
-    "hp": 82.21999999999998,
+    "hp": 67.09999999999994,
     "phase": "fly",
-    "ammo": 963
+    "ammo": 1011
    },
    {
     "pos": [
-     18305.00361680316,
-     1479.4819649585302,
-     20814.680354421296
+     19222.742573928186,
+     705.0695409618062,
+     19982.894388826517
     ],
-    "hp": 63.319999999999915,
+    "hp": 79.69999999999997,
     "phase": "fly",
-    "ammo": 1179
+    "ammo": 1200
    }
   ],
   "kills": {
