@@ -1,5 +1,19 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**04.12.2026, Build 299: Kurzes schwarzes Flackern bei „60 FPS halten" behoben – ein Auflösungswechsel leerte die Bildfläche nach dem Zeichnen.**
+Nutzer: vier iPad-Bilder Build 298 (54–60 FPS, „step 4/6" bzw. „6/6 + AO off, soft shadows off, trees"): „Funktioniert sehr gut, ist flüssig. Manchmal gibt es ein kurzes schwarzes Flackern am Bildschirm, aber nicht, wenn AO/trees/soft shadows angezeigt wird."
+- **Ursache (im echten Spiel nachgestellt):**
+  - `graphicsQuality.sample()` läuft in der Bildschleife NACH dem Zeichnen. Stellt es die Auflösung um, ruft es sofort `applyGraphics()` → `renderer.setSize()`.
+  - Eine Canvas mit neuer Größe ist leer. Der Browser zeigt in diesem Bild die leere Canvas, also den schwarzen Seitenhintergrund (`body{background:#000}`).
+  - Entlastungsstufen (Build 298) ändern die Auflösung nicht. Deshalb kein Flackern, solange sie aktiv sind; die Beobachtung des Nutzers passt genau.
+- **Fix (beide Spiele):** Während `sample()` läuft, werden Änderungen nur vorgemerkt (`graphicsSampling`/`graphicsApplyPending`) und zu Beginn des nächsten Bildes vor dem Zeichnen angewendet. Menü- und Testaufrufe außerhalb der Bildschleife wirken weiter sofort.
+- **Gemessen** (neu `okinawa/tests/resize-flash-browser.cjs`, echte `animate()` beider Spiele, Pixelverhältnis 2, 30-FPS-Bilder senken, 60-FPS-Bilder heben die Auflösung; Canvas direkt nach jedem Bild gelesen):
+  - Alt (`OLD_HEAD=1`): Rhein und Pazifik je 3 Auflösungswechsel (2 → 1,5 → 1,75), alle 3 Bilder komplett leer (0 % helle Bildpunkte).
+  - Neu: dieselben 3 Wechsel, 0 leere Bilder (in jedem der 624 Bilder ≥ 99,9 % der Bildpunkte gezeichnet) → `app/release/resize-flash-browser.json`.
+- Syntax, `graphics-quality`, `graphics-framerate`, `start-menu`, `campaign`, `runtime-safety`, `game-integration` grün.
+- Kennungen 299 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, Duell-Test). `graphics-quality.js` unverändert (`?v=298`).
+**Offen:** kein iPad-Test. Jeder Auflösungswechsel legt weiterhin die Bildpuffer neu an (ein etwas längeres Bild), nur nicht mehr schwarz.
+
 **03.12.2026, Build 298: „60 FPS halten“ entlastet die Grafikkarte, wenn die Auflösung schon ganz unten ist (Umgebungsverdeckung aus, dann einfache Schatten, dann Bäume früher vereinfacht), und nimmt das zurück, sobald es wieder reicht.**
 Nutzer: iPad-Bilder Build 296 (vier) und Build 297 (drei), Rhein Ultra/High, jetzt mit „60 FPS halten“; danach „Ok“ auf meinen Vorschlag (1 frühere Baumvereinfachung, 2 AO/PCSS abschalten, wenn die Auflösung schon unten ist).
 - **Was die Bilder zeigen:**
@@ -1573,7 +1587,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 298 · Thunderbolt Squadron BUILD 298 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 299 · Thunderbolt Squadron BUILD 299 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

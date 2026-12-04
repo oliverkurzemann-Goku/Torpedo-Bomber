@@ -1,0 +1,22 @@
+{
+ "rhine": {
+  "start": 2,
+  "min": 1.5,
+  "end": 1.75,
+  "changes": 3,
+  "blankAtChange": 0,
+  "blank": 0,
+  "minLit": 0.999609375,
+  "frames": 624
+ },
+ "pacific": {
+  "start": 2,
+  "min": 1.5,
+  "end": 1.75,
+  "changes": 3,
+  "blankAtChange": 0,
+  "blank": 0,
+  "minLit": 0.99921875,
+  "frames": 624
+ }
+}
