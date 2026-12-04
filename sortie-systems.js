@@ -55,8 +55,9 @@ function fadeClouds(pool,camera,center,half){
  }
 }
 function smooth(a,b,x){const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);}
-function visibility(scene,pool,pos,name,dt,sea,local){
- const w=wx(name);let inside=0;
+function visibility(scene,pool,pos,name,dt,sea,local,mix=null){
+ let w=wx(name);let inside=0;
+ if(mix&&mix.k<1&&mix.from!==name){const a=wx(mix.from),k=mix.k;w={...w,far:a.far+(w.far-a.far)*k,near:a.near+(w.near-a.near)*k};}   // Build 303: a passing front changes the visibility gradually
  for(const c of pool){if(!c.visible)continue;
   const d=Math.hypot((pos.x-c.position.x)/(c.userData.wxRadius||700),
    (pos.z-c.position.z)/(c.userData.wxRadius||700),

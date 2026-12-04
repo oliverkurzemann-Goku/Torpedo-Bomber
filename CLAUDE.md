@@ -1,5 +1,20 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**05.12.2026, Build 303: Die Wetterwahl im Menü gilt für jeden Einsatz (beide Spiele); Wetterwechsel im Flug blenden über eine Minute statt schlagartig.**
+Nutzer, mit zwei iPad-Bildern (beide noch **BUILD 301** aus dem Cache): „Lichteffekte in der Abenddämmerung sehr cool, auch beim Durchfliegen der Wolken … Aber: habe Thunderstorm ausgewählt. Beim Bild mit Sonnenschein habe ich heavy rain als Wetter ausgewählt … bei der Mission war dann schlagartig Haze. Bitte ordentlich umsetzen.“
+- **Ursache 1, im Code gefunden:** Das Menü hieß „Free flight weather“ und galt nur für den Freiflug. Kampfeinsätze würfelten ihr eigenes Wetter (Plan + Schwierigkeitsschritte), dazu kamen Fronten und Planereignisse. Die Bilder zeigen beide „SCATTERED SHOWERS“, obwohl der Nutzer Gewitter bzw. Regen gewählt hatte.
+- **Ursache 2:** Fronten (Build 301/302), Wetterereignisse der Pläne und der Rückflugregen riefen `applyWeather()` direkt auf. Himmel, Nebel, Licht, Meer und alle Wolkenzellen wechselten in einem Bild. Gemessen (echtes Spiel, Gewitter → Haze): mittlere Bildhelligkeit 55 Stufen Sprung in einem Bild.
+- **Menü (beide Spiele):** heißt jetzt „Weather“. Erste Wahl „Forecast (varies by sortie)“ (Vorgabe) = wie bisher: gewürfelt, mit Fronten. Jede andere Wahl gilt für **jeden** Einsatz: kein Würfeln, keine Fronten, keine Planereignisse, kein Rückflugregen, keine Nacht-Herabstufung (`weatherPinned`, `menuWeather()`, `chosenWx`). Gespeichert (`tc_weather` / `re_weather`). Neu im Menü: „Haze“. Pazifik-Briefing: Zeile „WEATHER … as chosen in the menu“. Rhein: „Snow showers“ für jeden Einsatz macht bei „Season: Vary“ Winter. Freiflug mit „Forecast“ = Clear wie bisher. Hangar-Einsätze behalten ihr eigenes Wetter.
+- **Weicher Wechsel (nur Pazifik, `changeWeather(next,{keepFronts,secs})`, Vorgabe 55 s, Squall-Line-Ankunft 35 s):**
+  - `wxLook()` nimmt das Aussehen vorher und nachher auf (Nebel-/Hintergrundfarbe, Himmel oben/unten/Sonnenfarbe, Sonne, Halbkugellicht, Meeresfarben, Seegang, Sturmschaum, Wolkenschatten, Sonnensprite, Wolkenpool je Wolke: Sichtbarkeit, Höhe, Größe, Farbe und Deckkraft je Puff). `wxPaint()` blendet mit Smoothstep, `updateWeatherBlend()` jedes Flugbild, Himmelslicht wird halb und am Ende neu gebacken.
+  - Sichtweite: `FlightOps.visibility(..., mix)` blendet near/far zwischen beiden Wetterlagen.
+  - `maritime-weather.js`: `reset(..., {fade})` – alte Zellen und Nebelbänke lösen sich auf (`leaving`, `fade` → 0), neue wachsen von der Basis nach oben (`fade` 0 → 1); Deckkraft je Instanz (Attribut `aFade`, Cache-Schlüssel `maritime-height-fog-303`), Kapazität 520 (alt + neu, Taifun + Squall-Line). Bedingungen (Regen, Zellkern, Warnung) folgen `fade`; der allgemeine Regen blendet über `mix`.
+  - `storm-fx.js`: Blitze erst aus Zellen mit `fade>.6`; Regenvorhänge über `instanceColor.g`; Wasserhose senkt sich aus der Wolke (`uFade`, Gefahr × Einblendung), unter einer sich auflösenden Zelle bleibt sie, bis die Zelle weg ist; Sonnenstrahlen-Stärke folgt in ~9 s.
+  - Der Spielname `weather` (Sicht für Zielsuche, Torpedo-Kapitäne) wechselt sofort; nur das Bild blendet.
+- **Gemessen im echten Spiel** (neu `okinawa/tests/weather-choice-browser.cjs` → `app/release/weather-choice-browser.json`, Bild `test-visuals/build303-storm-building.png`): Ace mit „Thunderstorm“: 12 von 12 Plänen Gewitter, keine Front, Planereignis ändert nichts; „Forecast“: 7 verschiedene Lagen in 200 Würfen, Fronten an. Gewitter → Haze: größter Helligkeitsschritt je 1,5 s 3,7 (alter Sprung 55), nach 1,5 s stehen alle 5 Türme noch, nach 27 s halb aufgelöst, nach 62 s weg, Seegang 2,31 → 1,10. Haze → Gewitter: erster Blitz nach 39 s, dann 5 Zellen, Wasserhose. Regen klingt ab (0,65 → 0,59 nach 10 s → 0). Rhein: gewähltes Gewitter 8 von 8, gespeichert.
+- Kennungen 303 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, Duell-Test, `sortie-systems.js`/`maritime-weather.js`/`storm-fx.js?v=303`).
+**Offen:** kein iPad-Test (die Bilder des Nutzers waren noch Build 301: bitte mit `?v=303` laden). Rhein-Wetterwechsel im Flug (Planereignisse bei „Forecast“) springen weiterhin. Während der Überblendung sind kurz alte und neue Wolken gleichzeitig gezeichnet (bis 520 Instanzen, ein Draw-Call).
+
 **04.12.2026, Build 302: Pazifikwetter dramatisch – Blitze mit Donner, Regenvorhänge, Wasserhosen, aufziehende Squall-Lines, Taifun, dunkler Sturmhimmel und schwere See, Sonnenstrahlen.**
 Nutzer: „Warte noch. Panzer + Winter – super. Wetter im Pazifik ist noch viel zu langweilig.... es soll viel dramatischer werden...“
 - **Vorher gemessen (Bilder im echten Spiel):** Ein Gewitter sah aus wie ein trüber, ruhiger Tag: heller Himmel, glattes Meer, keine Wolkentürme im Bild. Der Blitz war nur ein Aufhellen des Bildschirms.
@@ -1701,7 +1716,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 302 · Thunderbolt Squadron BUILD 302 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 303 · Thunderbolt Squadron BUILD 303 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

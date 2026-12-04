@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 302,
+  "build": 303,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 167707719,
+    "bytes": 167718709,
     "fileCount": 411,
     "modelCount": 65,
-    "manifestSha256": "103da16f3253e65204e73e0a020a5ab84f2a1eeacca79f77c3de51f8022e4828"
+    "manifestSha256": "d083d227ef641447c1e096aa7df9458d6e3381e6bf9a93e19b5d8900d6db0b6e"
   },
   "files": [
     {
@@ -913,7 +913,7 @@
     {
       "path": "hangar.html",
       "bytes": 4919,
-      "sha256": "317d0666498975f5a377f5fe9e80a271c6eb28153f0b3dd35e13e8b9b93d8db6",
+      "sha256": "c08e54f194e8fbe188fa5c75bf45eed3f77f38a8c2023aff10b92d0f2d004f67",
       "kind": "code-or-notice"
     },
     {
@@ -925,7 +925,7 @@
     {
       "path": "index.html",
       "bytes": 7912,
-      "sha256": "760bef7a873cd831c1c79ce02ca34109b4984398d4d1cd2a93fd04001f134d8c",
+      "sha256": "5b7c76442d50a9d726a687373a72bdf0bcbc68d376244a451039b64375fddf17",
       "kind": "code-or-notice"
     },
     {
@@ -936,8 +936,8 @@
     },
     {
       "path": "maritime-weather.js",
-      "bytes": 13487,
-      "sha256": "aef24268442689aa8478e353980a7be26213622e81d7f5a61e70ef9c04748d33",
+      "bytes": 16200,
+      "sha256": "8e135b40c2daa7b8592e96adf046fa8059add4c847b5dd9fb2dabb4ed602a29b",
       "kind": "code-or-notice"
     },
     {
@@ -1104,8 +1104,8 @@
     },
     {
       "path": "remagen-mission.html",
-      "bytes": 664742,
-      "sha256": "e899507161b57371bee541c7df4e4040c25446f955c81eb69a1bc0010a358a24",
+      "bytes": 665488,
+      "sha256": "dc104a2e07d88566da131299eabcdf3e67464f2fac252c3d218f08a9fb6b00a9",
       "kind": "code-or-notice"
     },
     {
@@ -1188,8 +1188,8 @@
     },
     {
       "path": "sortie-systems.js",
-      "bytes": 12993,
-      "sha256": "38cf3d21e28755a789c06fd35703c36512d35967870cb2956dcdbdebcffe1a66",
+      "bytes": 13196,
+      "sha256": "4921e2e8b569b5d6ad7d3fe0bbcbbb1de2a092581db48c272c6f9fb352be53ae",
       "kind": "code-or-notice"
     },
     {
@@ -1230,8 +1230,8 @@
     },
     {
       "path": "storm-fx.js",
-      "bytes": 19864,
-      "sha256": "645455e3dfbd67fc4cc08d93c5950af04f587f3419dd1296ab2ae41e908ca288",
+      "bytes": 21488,
+      "sha256": "93a91a14495ca96d317852d7098688e707f05ee5906730e064e03986afd2e84d",
       "kind": "code-or-notice"
     },
     {
@@ -2394,8 +2394,8 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 604847,
-      "sha256": "861024665193c07c311dfb35b745d4094cde50c5d8149388851a550705164e00",
+      "bytes": 610551,
+      "sha256": "2a957f314d01e8873ec0caa0ba47d789b60e853e63df5320134d575988b399e7",
       "kind": "code-or-notice"
     },
     {

@@ -304,7 +304,7 @@
   padding:4px 10px;border-radius:8px;background:rgba(10,18,26,.66);color:#e8f0e0;font:600 11px/1.35 ui-monospace,Menlo,monospace;
   white-space:pre;text-align:center;pointer-events:none;z-index:30}
 </style>
-<link rel="stylesheet" href="menu-layout.css?v=302">
+<link rel="stylesheet" href="menu-layout.css?v=303">
 <style>
 #jetCrewControls{position:fixed;z-index:12;top:max(68px,calc(env(safe-area-inset-top) + 68px));left:50%;transform:translateX(-50%);gap:6px;display:flex;align-items:center}
 #jetCrewControls[hidden],#jetReticle[hidden]{display:none}
@@ -380,7 +380,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
   <div id="perfHud" hidden></div>
   <div id="ltn" style="position:fixed;inset:0;background:#e6ecff;opacity:0;pointer-events:none;z-index:40;"></div>
   <div id="radio"></div>
-  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">BUILD 302</div>
+  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">BUILD 303</div>
 
   <!-- Optical landing aid -->
   <div id="lso">
@@ -436,7 +436,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
 
 <!-- Menu -->
 <div class="overlay" id="menu" data-campaign="pacific">
-  <div class="menuTop"><a id="selBtn" href="index.html?v=302">&#9664; Change Game</a><span class="menuMeta">PACIFIC OPERATIONS<br>BUILD 302</span></div>
+  <div class="menuTop"><a id="selBtn" href="index.html?v=303">&#9664; Change Game</a><span class="menuMeta">PACIFIC OPERATIONS<br>BUILD 303</span></div>
   <div class="card menuCard">
     <aside class="menuOverview" aria-label="Campaign and pilot options">
     <div class="campaignArt" aria-hidden="true"></div>
@@ -462,7 +462,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
       <label class="weatherPick" for="pacificSceneryMenu">Pacific scenery<select id="pacificSceneryMenu"><option value="standard">Standard</option><option value="ultra">Ultra High</option></select></label>
       <label class="weatherPick" for="frameRateMenu">Frame rate<select id="frameRateMenu"><option value="hold60">60 FPS (resolution adapts)</option><option value="cap30">30 FPS steady (full resolution)</option><option value="free">Unlimited (as fast as possible)</option></select></label>
       <label class="toggle"><input id="perfMenu" type="checkbox"> Performance overlay</label>
-      <label class="weatherPick" for="practiceWx">Free flight weather<select id="practiceWx"><option value="clear">Clear</option><option value="broken">Broken cloud</option><option value="lowcloud">Low overcast</option><option value="fog">Fog</option><option value="rain">Rain</option><option value="scattered">Scattered showers</option><option value="squall">Heavy showers</option><option value="storm">Thunderstorm</option><option value="typhoon">Typhoon</option></select></label>
+      <label class="weatherPick" for="practiceWx">Weather<select id="practiceWx"><option value="auto">Forecast (varies by sortie)</option><option value="clear">Clear</option><option value="broken">Broken cloud</option><option value="haze">Haze</option><option value="lowcloud">Low overcast</option><option value="fog">Fog</option><option value="rain">Rain</option><option value="scattered">Scattered showers</option><option value="squall">Heavy showers</option><option value="storm">Thunderstorm</option><option value="typhoon">Typhoon</option></select></label>
       <button type="button" id="resetPacificEffects" style="min-height:44px">Reset harbor / convoy campaign effects</button>
     <div class="credit">
       Aircraft: &ldquo;Grumman Tbm Avenger&rdquo; by helijah &amp; &ldquo;Mitsubishi A6M3 Zero&rdquo; by Mamoru&#95;Morimoto (sketchfab.com), CC&#8209;BY&#8209;4.0.
@@ -471,7 +471,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
     </aside>
     <section class="missionPanel" aria-label="Mission selection">
       <div class="secLbl">Choose your sortie · Pacific operations</div>
-      <a class="hangarLink" href="hangar.html?theatre=pacific&amp;v=302">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
+      <a class="hangarLink" href="hangar.html?theatre=pacific&amp;v=303">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
 <div id="missionSel" role="group" aria-label="Pacific missions"></div>
       <div id="missionBlurb" class="missionBlurb" aria-live="polite"></div>
       <div class="menuConfig">
@@ -592,7 +592,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
 <script>MenuHelp.install({game:'pacific',seenKey:'tc_howto_seen',graphics:{quality:'graphicsMenu',frame:'frameRateMenu',scenery:'pacificSceneryMenu',perf:'perfMenu'}});   // Build 296: How to Play + Graphics dialogs</script>
 <script src="audio/weapon-sound.js?v=144"></script>
 <script src="audio/flight-atmosphere.js?v=175"></script>
-<script src="sortie-systems.js?v=302"></script>
+<script src="sortie-systems.js?v=303"></script>
 <script src="flight-envelope.js?v=294"></script>
 <script src="flight-dynamics.js?v=294"></script>
 <script src="flight-core.js?v=294"></script>
@@ -610,8 +610,8 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
 <script src="pacific-theater.js?v=248"></script>
 <script src="pby-patrol.js?v=267"></script>
 <script src="carrier-recovery.js?v=198"></script>
-<script src="maritime-weather.js?v=302"></script>
-<script src="storm-fx.js?v=302"></script>
+<script src="maritime-weather.js?v=303"></script>
+<script src="storm-fx.js?v=303"></script>
 <script>
 "use strict";
 /* ============================================================
@@ -681,6 +681,7 @@ const DIFFS = {
 function D(){ return DIFFS[DIFF]||DIFFS.veteran; }
 let seaState=1.0;   // 1=calm, up to ~2.5=rough — set per sortie, drives waves + deck motion
 let weather='clear'; // 'clear' | 'haze' | 'rain' | 'storm' — set per sortie
+let weatherPinned=false;   // Build 303: the player chose this sortie's weather in the menu (no roll, no fronts, no plan weather events)
 // Build 262: the Pacific was nearly always fair ("the weather is mostly too nice"): the milder lanes of the shared table are greyer, lower and wetter here (this page loads its own copy,
 // the Rhine game keeps the original values), and every weather carries a `swell` that lifts the sea (seaState = 1 + rain * .55 + swell: waves, whitecaps, deck motion)
 Object.assign(FlightOps.weather.broken,{near:1000,far:6800,cover:.74,sun:.58,color:0xa3b1b8,clouds:34,gust:.17,swell:.08});
@@ -1274,6 +1275,11 @@ function init(){
   ultraSpray=PacificUltraFinish.spray(THREE,scene,(x,z)=>seaHeightAt(x,z,seaUniforms.uTime.value));
   applyPacificScenery();
   {const el=document.getElementById('pacificSceneryMenu');if(el)el.onchange=()=>setPacificScenery(el.value);}
+  // Build 303 (user: "I chose thunderstorm ... and the mission had scattered showers"): the weather menu applies to every
+  // sortie, not only to free flight. "Forecast" keeps the sortie's own (rolled, changing) weather. Remembered.
+  {const el=document.getElementById('practiceWx');if(el){let v=null;try{v=localStorage.getItem('tc_weather');}catch(e){}
+    if(v&&[...el.options].some(o=>o.value===v))el.value=v;else el.value='auto';
+    el.onchange=()=>{try{localStorage.setItem('tc_weather',el.value);}catch(e){}};}}
   buildIslands();
   buildCarrier();
   carrierOutfitting=CarrierOutfitting.create(THREE);
@@ -2471,13 +2477,15 @@ function rollPacificTime(m){
   if(k==='sub')return r<odds[0]?'dusk':r<odds[0]+.15?'dawn':null;   // no night: she is a sliver on a dark sea
   return null;
 }
+function menuWeather(){const v=document.getElementById('practiceWx')?.value;return v&&v!=='auto'&&WX[v]?v:null;}
 function choosePacificPlan(i){
- if(MISSIONS[i].custom){const c=MISSIONS[i].custom;return {config:FlightOps.withPhases(MISSIONS[i],CustomSortie.operation(c)),weather:c.weather,wind:2};}
- const config={...(MISSIONS[i].operation?PacificTheater.plan(MISSIONS[i]):FlightPlans.pacific[i]||{}),practice:!!(MISSIONS[i].free||MISSIONS[i].qual)},names=MISSIONS[i].free?[document.getElementById('practiceWx').value||'clear']:config.weather||[MISSIONS[i].weather||'clear'];
+ if(MISSIONS[i].custom){const c=MISSIONS[i].custom;return {config:FlightOps.withPhases(MISSIONS[i],CustomSortie.operation(c)),weather:c.weather,wind:2,pinned:true};}
+ const chosen=menuWeather();
+ const config={...(MISSIONS[i].operation?PacificTheater.plan(MISSIONS[i]):FlightPlans.pacific[i]||{}),practice:!!(MISSIONS[i].free||MISSIONS[i].qual)},names=MISSIONS[i].free?[chosen||'clear']:config.weather||[MISSIONS[i].weather||'clear'];
  if(!config.practice&&!MISSIONS[i].defend&&config.deadline)config.deadline+=180;
- const time=rollPacificTime(MISSIONS[i]);let weather=rollPacificWeather(names,MISSIONS[i]);
- if(time==='night'&&WX_RANK[weather]>3)weather='lowcloud';   // a night search in a downpour would be a lottery
- return {config:config.phases?config:FlightOps.withPhases(MISSIONS[i],config),weather,time,wind:(Math.random()<.5?-1:1)*Math.min(6,2+i*.28)};
+ const time=rollPacificTime(MISSIONS[i]);let weather=chosen||rollPacificWeather(names,MISSIONS[i]);
+ if(!chosen&&time==='night'&&WX_RANK[weather]>3)weather='lowcloud';   // a night search in a downpour would be a lottery
+ return {config:config.phases?config:FlightOps.withPhases(MISSIONS[i],config),weather,time,pinned:!!chosen||!!MISSIONS[i].free,wind:(Math.random()<.5?-1:1)*Math.min(6,2+i*.28)};
 }
 // Build 301: weather fronts during the sortie. Every 2.5-4.5 min (at most twice) the weather steps one rung worse
 // or better, announced on the radio. Practice, hangar and Catalina sorties keep theirs; automation keeps the plan.
@@ -2487,7 +2495,7 @@ const FRONT_WORDS={broken:'CLOUD BUILDING OVER THE FLEET',haze:'HAZE THICKENING 
   typhoon:'TYPHOON — THE EYEWALL IS ON US. KEEP IT LOW AND HEAD FOR THE SHIP'};
 function startPacificFront(m){
   wxFront=null;
-  if(!m||m.free||m.qual||m.custom||m.pby||m.secretJet)return;
+  if(!m||m.free||m.qual||m.custom||m.pby||m.secretJet||weatherPinned)return;   // Build 303: a chosen weather stays
   if(navigator.webdriver&&!window.__wxRoll)return;
   wxFront={t:100+Math.random()*100,changes:0,last:weather,line:null};
 }
@@ -2507,7 +2515,7 @@ function updatePacificFront(dt){
     const ahead=(P.pos.x-cx)*L.ux+(P.pos.z-cz)*L.uz;   // how far the line still has to come
     if(!L.warned&&ahead<3200){L.warned=true;radioSay('WEATHER — SQUALL LINE '+frontWords(cx,cz)+'. IT WILL BE ON US IN A MINUTE');}
     if(ahead<450||L.t>200){
-      weather=L.next;wxFront.last=L.next;wxFront.changes++;wxFront.line=null;frontKeep=true;try{applyWeather();}finally{frontKeep=false;}
+      wxFront.last=L.next;wxFront.changes++;wxFront.line=null;changeWeather(L.next,{keepFronts:true,secs:35});   // the line is on you: the sky closes in quickly
       radioSay('WEATHER — '+L.words);flash(WX[L.next].label.toUpperCase(),1600);shake(.6);
     }
     return;
@@ -2529,7 +2537,7 @@ function updatePacificFront(dt){
     radioSay('WEATHER — SQUALL LINE BUILDING '+frontWords(x,z)+', MOVING IN FROM THE EAST'+(next==='typhoon'?'. TYPHOON BEHIND IT':next==='storm'?'. LIGHTNING IN IT':''));
     return;
   }
-  weather=next;wxFront.last=next;wxFront.changes++;applyWeather();
+  wxFront.last=next;wxFront.changes++;changeWeather(next);
   radioSay('WEATHER — '+words);flash(WX[next].label.toUpperCase(),1600);
 }
 function updatePacificOperation(dt){
@@ -2540,7 +2548,7 @@ function updatePacificOperation(dt){
  const kills=sortieShipsSunk+shoreTargets.filter(t=>!t.alive).length+raiders.filter(r=>!r.alive).length;
  const located=kills>0||(hasRaiders()?raiders.some(r=>r.alive&&P.pos.distanceTo(r.pos)<4500)||supportFleet.some(s=>P.pos.distanceTo(s.group.position)<1600):ships.some(s=>s.alive&&!s.def.neutral&&P.pos.distanceTo(s.group.position)<2300));
  for(const e of pacificOps.tick(dt,{pos:P.pos,kills,clear,located,complete:P.rtb||clear&&pacificOps.ready()})){
-  if(e.weather){weather=e.weather;applyWeather();}
+  if(e.weather&&!weatherPinned)changeWeather(e.weather);   // Build 303: a weather the player chose stays as chosen
   for(let i=0;i<(e.fighters||0);i++)spawnZero(i,e.fighters);
   for(let i=0;i<(e.raiders||0);i++)isUSDefense()?((e.betty||MISSIONS[mission].betty)&&MISSIONS[mission].theater==='fleet'?spawnBettyRaider(i,e.raiders):spawnJapaneseRaider(i,e.raiders)):spawnRaider(i,e.raiders);
   if(e.recon)addScore(250);
@@ -2689,7 +2697,7 @@ function startMission(idx){
   carrierHP=100; qualTraps=0; qualStep=0;
   seaState=m.sea||1.0;
   if(seaUniforms) seaUniforms.uSeaState.value=seaState;
-  weather=pacificPlan.weather;
+  weather=pacificPlan.weather;weatherPinned=!!pacificPlan.pinned;
   applyWeather();
   if(!m.free&&!m.qual&&weather!=='clear'&&WX[weather])radioSay('MET REPORT — '+WX[weather].label.toUpperCase()+', VISIBILITY '+(WX[weather].fogFar/1000).toFixed(1)+' KM'+(seaState>1.45?', HEAVY SEA — EXPECT A LIVELY DECK':seaState>1.2?', MODERATE SWELL':'')+'.');   // Build 262
   startPacificFront(m);
@@ -2791,6 +2799,7 @@ function startMission(idx){
   document.getElementById('briefSub').textContent=m.sub;
   document.getElementById('briefBody').innerHTML=m.body+'<br><br><b>HANDLING</b> '+(m.secretJet?'Test flight · 900 km/h dry, 1,600 km/h with afterburner. The pilot levels out and holds heading while you man a turret.':FlightDynamics.profile(m.pby?'pby':m.defend?'zero':m.corsair?'corsair':m.sbd?'sbd':'avenger').character)+PacificTheater.effectText(m)+FlightOps.briefText(weather,pacificPlan.config,{headwind:Math.abs(pacificPlan.wind)})+(m.pby&&timeMode!=='day'&&!m.time?'<br><b>LIGHT</b> '+timeMode.toUpperCase()+' search: the dye and the raft fade with the light'+(timeMode==='night'?'; drop a FLARE to light the sea.':'.'):'')
     +(!m.pby&&timeMode!=='day'&&!m.time?'<br><b>LIGHT</b> '+(timeMode==='dawn'?'Dawn strike: low sun in the east.':'Dusk strike: recover before dark.'):'')
+    +(weatherPinned&&!m.free&&!m.custom?'<br><b>WEATHER</b> '+WX[weather].label+' as chosen in the menu; it holds for the whole sortie.':'')
     +(wxFront?'<br><b>FRONTS</b> The weather can change during the sortie; listen for the met calls. A squall line can be seen coming in from the east.':'')
     +(weather==='typhoon'?'<br><b>TYPHOON WARNING</b> Typhoon conditions over the fleet (as off Okinawa on 5 June 1945): visibility about a kilometre, a violent sea and a pitching deck, lightning and waterspouts. Stay low, stay clear of the cells.':
       weather==='storm'?'<br><b>THUNDERSTORMS</b> Lightning in the cells; waterspouts under them. Do not fly into a cell or a waterspout.':weather==='squall'?'<br><b>SQUALLS</b> Heavy showers with lightning and the odd waterspout.':'');
@@ -3430,7 +3439,7 @@ function checkObjectiveCleared(){
   }
   if(cleared && (!pacificOps||pacificOps.ready()) && !P.rtb){
     P.rtb=true;addScore(500);
-    if(MISSIONS[mission].returnWeather){weather=MISSIONS[mission].returnWeather;applyWeather();}
+    if(MISSIONS[mission].returnWeather&&!weatherPinned)changeWeather(MISSIONS[mission].returnWeather);
     flash(MISSIONS[mission].theater==='escort'?'CONVOY SAFE  +500 — RETURN TO SHIP':MISSIONS[mission].returnWeather?'TARGET DOWN — RAIN AT THE SHIP, CHECK YOUR FUEL':'TARGETS DOWN  +500 — RETURN TO SHIP',1800);
   }
 }
@@ -5519,15 +5528,16 @@ let rainMesh=null,maritimeWeather=null;
 function buildRain(){
   rainMesh=maritimeWeather?.rainMesh||null;
 }
-function applyWeather(){
+function applyWeather(opts={}){
+  if(!opts.fade)wxBlend=null;
   pacSkyInWeather=true;applyTimeOfDay(timeMode);
   const w=WX[weather]||WX.clear;
   if(scene.fog){ scene.fog.near=w.fogNear; scene.fog.far=w.fogFar; }
   if(seaUniforms){ seaUniforms.uFogNear.value=w.fogNear; seaUniforms.uFogFar.value=w.fogFar; }
   FlightOps.clouds(clouds,weather);
-  maritimeWeather?.reset(weather,carrierX,MISSIONS[mission]?.targets.map(t=>({x:t.pos[0],z:t.pos[2]}))||[],{keepFronts:frontKeep});
+  maritimeWeather?.reset(weather,carrierX,MISSIONS[mission]?.targets.map(t=>({x:t.pos[0],z:t.pos[2]}))||[],{keepFronts:frontKeep,fade:opts.fade||0});
   if(maritimeWeather){maritimeWeather.layers.material.color.setHex(timeMode==='night'?0x374657:timeMode==='dusk'||timeMode==='dawn'?0xe2c5ac:0xffffff);maritimeWeather.layers.material.userData.base=maritimeWeather.layers.material.color.clone();}
-  stormFx?.reset(weather,{timeMode,cells:maritimeWeather?.cells||[]});spoutCalled=new WeakSet();
+  stormFx?.reset(weather,{timeMode,cells:maritimeWeather?.cells||[],fade:opts.fade||0});if(!opts.fade)spoutCalled=new WeakSet();
   const mood=new THREE.Color(w.color);
   // Build 285: at dawn and dusk the weather's daylight grey (broken 0xa3b1b8) used to REPLACE the warm haze of the
   // time of day, so distant hills faded to blue-white under an orange sky. Now the weather tints the warm haze by the
@@ -5559,6 +5569,62 @@ function applyWeather(){
   if(rainMesh)rainMesh.visible=w.rain>0;
   pacSkyInWeather=false;applyPacificSkyLight();   // Build 291: the sky light follows the weather
 }
+// Build 303 (user: "I chose heavy rain ... and in the mission it was suddenly haze"): a change of weather in flight
+// (a front, a plan event, the reserve sortie's rain) no longer switches the sky in one frame. changeWeather() takes
+// the look of the old weather and of the new one and blends sky, fog, light, sea colour, sea state and the cloud
+// layer between them over `secs`; the thunderheads and fog banks dissolve or build (maritime-weather.js fade) and
+// lightning starts only once a new thunderhead has grown. The gameplay name (`weather`) changes at once.
+let wxBlend=null;
+const WX_BLEND_SECS=55;
+function wxLook(){
+  const C=c=>c.clone(),U=seaUniforms;
+  return {fog:C(scene.fog.color),bg:C(scene.background),sun:sun?.intensity??0,hemi:hemiLight?.intensity??0,hemiBase:hemiLight?.userData.base??0,
+    sky:skyMat?[C(skyMat.uniforms.top.value),C(skyMat.uniforms.bot.value),C(skyMat.uniforms.sunCol.value)]:null,
+    sea:U?{deep:C(U.uDeep.value),shallow:C(U.uShallow.value),zen:C(U.uZenith.value),hor:C(U.uHorizon.value),fogc:C(U.uFogColor.value),
+      state:U.uSeaState.value,storm:U.uStorm.value,shade:U.uCloudShade.value}:null,seaState,
+    layer:maritimeWeather?.layers.material.userData.base?.clone()||null,sunVis:sunSprite?.visible??false,rain:!!rainMesh?.visible,
+    clouds:clouds.map(cl=>({vis:cl.visible,y:cl.position.y,sx:cl.scale.x,sy:cl.scale.y,r:cl.userData.wxRadius,d:cl.userData.wxDepth,
+      puffs:cl.children.map(p=>p.material?{c:C(p.material.color),o:p.userData.wxOpacity??p.material.opacity}:null)}))};
+}
+function wxPaint(a,b,k){
+  const L=(x,y)=>x+(y-x)*k,LC=(t,x,y)=>t.copy(x).lerp(y,k),U=seaUniforms;
+  LC(scene.fog.color,a.fog,b.fog);LC(scene.background,a.bg,b.bg);
+  if(sun)sun.intensity=L(a.sun,b.sun);
+  if(hemiLight){hemiLight.intensity=L(a.hemi,b.hemi);hemiLight.userData.base=L(a.hemiBase,b.hemiBase);}
+  if(skyMat&&a.sky&&b.sky){LC(skyMat.uniforms.top.value,a.sky[0],b.sky[0]);LC(skyMat.uniforms.bot.value,a.sky[1],b.sky[1]);LC(skyMat.uniforms.sunCol.value,a.sky[2],b.sky[2]);}
+  if(U&&a.sea&&b.sea){LC(U.uDeep.value,a.sea.deep,b.sea.deep);LC(U.uShallow.value,a.sea.shallow,b.sea.shallow);LC(U.uZenith.value,a.sea.zen,b.sea.zen);
+    LC(U.uHorizon.value,a.sea.hor,b.sea.hor);LC(U.uFogColor.value,a.sea.fogc,b.sea.fogc);
+    U.uSeaState.value=L(a.sea.state,b.sea.state);U.uStorm.value=L(a.sea.storm,b.sea.storm);U.uCloudShade.value=L(a.sea.shade,b.sea.shade);}
+  seaState=L(a.seaState,b.seaState);   // the sea builds up (or calms) with the weather
+  const lm=maritimeWeather?.layers.material;if(lm&&a.layer&&b.layer){lm.userData.base.copy(a.layer).lerp(b.layer,k);}
+  if(sunSprite){const o=L(a.sunVis?1:0,b.sunVis?1:0);sunSprite.material.opacity=o;sunSprite.visible=o>.01;}
+  if(rainMesh)rainMesh.visible=k<.5?a.rain:b.rain;
+  clouds.forEach((cl,i)=>{const x=a.clouds[i],y=b.clouds[i];if(!x||!y)return;
+    cl.visible=x.vis||y.vis;cl.position.y=L(x.y,y.y);cl.scale.set(L(x.sx,y.sx),L(x.sy,y.sy),L(x.sx,y.sx));
+    cl.userData.wxRadius=L(x.r,y.r);cl.userData.wxDepth=L(x.d,y.d);
+    cl.children.forEach((p,j)=>{const u=x.puffs[j],v=y.puffs[j];if(!u||!v)return;p.material.color.copy(u.c).lerp(v.c,k);
+      p.userData.wxOpacity=L(x.vis?u.o:0,y.vis?v.o:0);});
+  });
+}
+function changeWeather(next,{keepFronts=false,secs=WX_BLEND_SECS}={}){
+  if(!WX[next])return;
+  const live=state===ST.FLIGHT&&secs>0&&!!scene.fog&&!!skyMat;
+  if(!live){weather=next;frontKeep=keepFronts;try{applyWeather();}finally{frontKeep=false;}return;}
+  if(wxBlend)wxPaint(wxBlend.from,wxBlend.to,wxBlend.k);   // a second change mid-blend starts from what is on screen now
+  const from=wxLook(),prev=wxBlend?wxBlend.prev:weather,prevRain=wxBlend?wxBlend.prevRain:(WX[weather]?.rain||0);
+  weather=next;frontKeep=keepFronts;try{applyWeather({fade:secs});}finally{frontKeep=false;}
+  const to=wxLook();
+  wxBlend={from,to,t:0,dur:secs,k:0,prev,prevRain,bake:secs*.5};
+  wxPaint(from,to,0);
+}
+function updateWeatherBlend(dt){
+  if(!wxBlend)return;
+  const b=wxBlend;b.t+=dt;const x=Math.min(1,b.t/b.dur);b.k=x*x*(3-2*x);
+  wxPaint(b.from,b.to,b.k);
+  if(b.t>=b.bake&&b.bake<b.dur){b.bake=b.dur;applyPacificSkyLight();}   // the sky light follows halfway and at the end
+  if(x>=1){wxBlend=null;if(sunSprite)sunSprite.material.opacity=1;applyPacificSkyLight();}
+}
+function weatherMix(){return wxBlend?{from:wxBlend.prev,k:wxBlend.k}:null;}
 function updateRain(dt){
   const local=maritimeWeather?.render(dt,camera,renderer,flightQuality?.budget,
     pacificUltra?-(windHead+windGust)*.62:0,pacificUltra?windZ*.62:0);
@@ -7086,7 +7152,7 @@ function loadPlaneModel(){
       }
       window.__eyeDbg='EYE '+COCKPIT_EYE.map(v=>v.toFixed(2)).join('/');
       const btEl=document.getElementById('buildTag');
-      if(btEl) btEl.textContent='BUILD 302 · '+window.__eyeDbg;
+      if(btEl) btEl.textContent='BUILD 303 · '+window.__eyeDbg;
       let seat=null;
       model.traverse(function(o){
         if(!o.isMesh||!o.material) return;
@@ -8669,7 +8735,7 @@ function setupUIButtons(){
   if(dbgT2) dbgT2.onclick=()=>{
     dbgOn=!dbgOn; GameRuntime.storage.setItem('dbgOn',dbgOn?'1':'0');
     const db=document.getElementById('dbgBox'); if(db) db.textContent=dbgOn?'✓':'';
-    if(!dbgOn){ const bt=document.getElementById('buildTag'); if(bt) bt.textContent='BUILD 302'; }
+    if(!dbgOn){ const bt=document.getElementById('buildTag'); if(bt) bt.textContent='BUILD 303'; }
   };
   const lu=document.getElementById('lookUp'), ld=document.getElementById('lookDn');
   let _lookT=0;
@@ -8685,7 +8751,7 @@ function setupUIButtons(){
   if(pb) pb.addEventListener('pointerdown',e=>{ e.preventDefault(); togglePause(); });
   const rb=document.getElementById('resumeBtn'); if(rb) rb.onclick=resumeGame;
   const mb=document.getElementById('menuBtn'); if(mb) mb.onclick=exitToMenu;
-  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenu(true);window.location.href='index.html?v=302';};
+  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenu(true);window.location.href='index.html?v=303';};
   document.getElementById('resultBtn').onclick=()=>{
     // the logbook borrows this screen from the menu — send the player straight back
     if(logbookOpen){ logbookOpen=false; showOverlay('menu'); return; }
@@ -9025,7 +9091,7 @@ function animate(){
     notice.style.cssText='position:fixed;inset:0;z-index:999998;background:rgba(15,20,15,.95);color:#e8ddbc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font:16px system-ui';
     const title=document.createElement('h2');title.textContent='Simulation interrupted';
     const detail=document.createElement('p');
-    detail.textContent='BUILD 302 · '+(MISSIONS[mission]?.sub||'Menu')+' · '+error.message;
+    detail.textContent='BUILD 303 · '+(MISSIONS[mission]?.sub||'Menu')+' · '+error.message;
     const reload=document.createElement('button');reload.textContent='Reload game';
     reload.style.cssText='padding:12px 24px;font:inherit';reload.onclick=()=>location.reload();
     notice.appendChild(title);notice.appendChild(detail);notice.appendChild(reload);document.body.appendChild(notice);
@@ -9108,7 +9174,8 @@ function animateFrame(){
     const localWx=maritimeWeather?.disturb(P,dt,damage=>{P.hull=Math.max(0,P.hull-damage);registerHit();if(P.hull<=0)crash('CB DAMAGE','The aircraft broke up in severe convective turbulence.');});
     lastLocalRain=localWx?.rain||0;
     const hazard=document.getElementById('wxHazard');if(hazard){hazard.hidden=!localWx?.warning;hazard.textContent=localWx?.warning||'';}
-    FlightOps.visibility(scene,clouds,P.pos,weather,dt,seaUniforms,localWx);
+    updateWeatherBlend(dt);
+    FlightOps.visibility(scene,clouds,P.pos,weather,dt,seaUniforms,localWx,weatherMix());
     updateGust(dt); updateStormHazards(dt,localWx);
     GameRuntime.frames.mark('flight');
     updateTorpedoes(dt);
