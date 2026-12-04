@@ -5142,12 +5142,37 @@ function squadLand(w,dt){
   if(Math.abs(dz)>.5){w.pos.z+=Math.sign(dz)*Math.min(Math.abs(dz),3*dt);w.heading=-Math.PI/2+Math.sign(dz)*.0;}
   w.spd=0;poseSquadGround(w,dt);
 }
+// Build 300: the wingman's take-off rockets are seen as well (same pods as the player, rato-pods.js). Squad.takeoffRoll
+// lights them (w.rato counts the burn); 'mounted' on the grid -> 'burning' -> 'spent' (the Me 262 keeps the tubes);
+// a type that drops its pods (Ar 234) lets them go on parachutes above 25 m. A wingman who starts in the air has none.
+function updateSquadRato(w,dt){
+  const spec=RatoPods.SPEC[w.kind],rato=FlightCore.SOURCES[w.kind]?.rato;
+  if(w.ratoPods===undefined)w.ratoPods=spec&&rato&&w.phase==='grid'?'mounted':'gone';
+  if(w.ratoPods==='gone')return;
+  RatoPods.attach(THREE,w.group,w.kind);
+  if(w.ratoPods==='mounted'&&w.rato!=null){
+    w.ratoPods='burning';w.group.updateMatrixWorld(true);
+    const fwd=squadNose(w);
+    w.group.getObjectByName('ratoPods')?.children.forEach(pod=>combatFX?.launch(pod.localToWorld(pod.userData.tail.clone()),fwd));
+  }
+  // takeoffRoll counts the burn only on the ground; after lift-off the rockets burn out in the air (the flame, not extra thrust)
+  if(w.ratoPods==='burning'&&w.phase!=='grid'&&w.phase!=='roll')w.rato+=dt;
+  if(w.ratoPods==='burning'&&w.rato>=rato.burn)w.ratoPods='spent';
+  if(w.ratoPods==='burning'){w.group.updateMatrixWorld(true);
+    RatoPods.update(THREE,w.group,w.kind,{phase:'burning',t:w.rato,burn:rato.burn,dt,travel:w.spd*dt,
+      emit:(p,size,life,color)=>combatFX?.trail(p,size,life,color)});}
+  else RatoPods.update(THREE,w.group,w.kind,{phase:'cold',t:0,burn:1,dt});
+  if(spec.jettison&&w.ratoPods==='spent'&&w.phase!=='grid'&&w.phase!=='roll'&&w.pos.y-groundY(w.pos.x,w.pos.z)>25){
+    ratoDropped.push(...RatoPods.jettison(THREE,w.group,scene,squadNose(w).multiplyScalar(w.spd)));w.ratoPods='gone';
+  }
+}
 function updateSquad(dt){
   squadSayT=Math.max(0,squadSayT-dt);syncWingBtn();
   for(const w of squad){
     if(!w.alive)continue;
     w.assist=aeroMode?0:1;   // an ARCADE leader flies on the generous thrust law: the wingman gets the same help, REALISTIC none
     w.taskT+=dt;w.cool=Math.max(0,w.cool-dt);w.decideT-=dt;w.hitSaidT=Math.max(0,(w.hitSaidT||0)-dt);
+    if(typeof RatoPods!=='undefined')updateSquadRato(w,dt);
     if(w.phase==='grid'||w.phase==='roll'||w.phase==='climb'){squadTakeoff(w,dt);continue;}
     if(w.phase==='land'||w.phase==='rollout'||w.phase==='parked'){squadLand(w,dt);continue;}
     if(w.decideT<=0){w.decideT=.5;squadDecide(w);if(w.phase==='land'){squadLand(w,dt);continue;}}

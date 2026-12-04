@@ -45,7 +45,8 @@ const server=http.createServer((req,res)=>{
     const dist=range+hull.beam/2,tof=dist/23,aimX=s.group.position.x+f.x*(speed*tof+aim*hull.length),aimZ=s.group.position.z+f.z*(speed*tof+aim*hull.length);
     P.alive=true;P.onDeck=false;P.onGround=false;P.torps=2;P.roll=0;P.spd=55;P.heading=Math.atan2(dir.z,dir.x);
     P.pos.set(aimX-dir.x*dist,30,aimZ-dir.z*dist);torpedoReport.length=0;said.length=0;
-    const yaw0=TorpedoAttack.yaw(s);dropTorpedo();const fish=torpedoes[torpedoes.length-1];let runMax=0,steps=0,minYaw=0;
+    const yaw0=TorpedoAttack.yaw(s);updatePlaneMesh(0);planeGroup.updateMatrixWorld(true);AvengerBay.pose(gltfRoot,1,1);dropTorpedo();   // Build 220+: the bay is open before the fish can drop (the game opens it in the run-in)
+    const fish=torpedoes[torpedoes.length-1];let runMax=0,steps=0,minYaw=0;
     let maxYaw=0;while(torpedoes.length&&steps<fps*seconds){updateTorpedoes(1/fps);updateShips(1/fps);runMax=Math.max(runMax,fish.run||0);steps++;maxYaw=Math.max(maxYaw,Math.abs(TorpedoAttack.wrap(TorpedoAttack.yaw(s)-yaw0)));}
     const yawHit=TorpedoAttack.yaw(s);
     for(let k=0;k<fps*after;k++)updateShips(1/fps);

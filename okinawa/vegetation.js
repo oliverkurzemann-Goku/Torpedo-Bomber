@@ -215,12 +215,16 @@ function place(world,options={}){
     if(world.shoreDistance(x,z)<12||world.nearRoad(x,z))continue;
     if(Math.hypot(x-home.x,z-home.z)<lot-4)continue;
     if(rand()<.12)continue;
-    add('fukugi',x+(rand()-.5)*2.4,z+(rand()-.5)*2.4,7+rand()*7);
+    // Build 300: the road test is made on the planted spot; the 1.2 m jitter used to push a tree onto a lane.
+    const fx=x+(rand()-.5)*2.4,fz=z+(rand()-.5)*2.4,fs=7+rand()*7;
+    if(!world.nearRoad(fx,fz))add('fukugi',fx,fz,fs);
    }
   }
  }
  // 3) Banyans: one on each village square and a few at the hamlets.
- for(const t of towns){const a=rand()*6.28,x=t.x+Math.cos(a)*14,z=t.z+Math.sin(a)*14;if(world.shoreDistance(x,z)>20&&!world.nearHouse(x,z))add('banyan',x,z,13+rand()*5);}
+ // Build 300: the square's banyan used to ignore the village road and could stand in it; up to six bearings are tried.
+ for(const t of towns){const a0=rand()*6.28;for(let k=0;k<6;k++){const a=a0+k*1.047,x=t.x+Math.cos(a)*14,z=t.z+Math.sin(a)*14;
+  if(world.shoreDistance(x,z)>20&&!world.nearHouse(x,z)&&!world.nearRoad(x,z)){add('banyan',x,z,13+rand()*5);break;}}}
  for(const c of world.hamletCenters||[]){if(rand()<.55)continue;const x=c[0]+(rand()-.5)*60,z=c[1]+(rand()-.5)*60;
   if(world.shoreDistance(x,z)>40&&!world.nearHouse(x,z)&&!world.nearRoad(x,z))add('banyan',x,z,12+rand()*6);}
  // 4) Bamboo clumps at village edges.

@@ -1,5 +1,25 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**04.12.2026, Build 300: Okinawa – keine Bäume mehr auf Straßen; Me-262-Rottenflieger zeigen ihre Startraketen; vier lange rote Tests geklärt (drei waren veraltete Tests, einer ist auf dem aktuellen Stand grün).**
+Nutzer: „Ok. Dann verbessere jetzt weiter das Spiel“ (nach Build 299). Ich habe die bekannten roten Tests aus den Builds 290–297 abgearbeitet, weil sie auf echte Spielfehler zeigen könnten.
+- **Bäume auf Okinawa-Straßen (echter Fehler, `okinawa/vegetation.js`):** In der echten Welt (Spieloptionen, 32 533 Bäume) standen 2 Bäume auf einer Straße.
+  - Ein Fukugi wurde vor seinem Versatz von bis zu 1,2 m gegen die Straße geprüft, der Versatz schob ihn auf den Weg. Jetzt wird die gepflanzte Stelle geprüft.
+  - Der Banyan am Dorfplatz prüfte die Straße gar nicht. Jetzt werden bis zu sechs Richtungen versucht.
+  - Danach: 0 Bäume auf Straßen. `feedback-browser` (Pazifik) grün: 30 Straßen, 36 Feldwege.
+  - Achtung beim Messen: `treeIndex.cells` führt einen großen Baum in jeder berührten Zelle (gleicher Baum mehrfach in `.flat()`).
+- **Me-262-Rottenflieger zünden sichtbare Startraketen (`remagen-mission.html` `updateSquadRato`):**
+  - Dieselben Rohre wie beim Spieler (`rato-pods.js`). Zustand `w.ratoPods`: `mounted` auf dem Startplatz, `burning` sobald `Squad.takeoffRoll` zündet (Blitz, Flamme, Rauch), `spent`.
+  - Nach dem Abheben brennen sie in der Luft aus: nur die Flamme, kein zusätzlicher Schub; der Schub bleibt wie bisher nur am Boden.
+  - Eine Ar 234 würde ihre Behälter wie der Spieler abwerfen. Ein Rottenflieger, der in der Luft startet, hat keine Rohre.
+  - Gemessen (neu `okinawa/tests/squad-rato-browser.cjs`, „Jet Interceptor“): 2 Rohre am Startplatz, Zündung beim Startlauf nach 20,6 s bei 34,6 m/s, 2 Flammen, Abheben nach 26,1 s mit noch brennenden Raketen, ausgebrannt in 186 m, Rohre bleiben. Bild `test-visuals/build300-wingman-rato.png`.
+- **Rote Tests, geklärt:**
+  - `squad-browser` „they fired“ (seit Build 295 rot): auf dem aktuellen Stand grün, die Rottenflieger schießen im `libs`-Luftkampf. Nicht untersucht, welcher Build es behoben hat.
+  - `torpedo-attack-browser` (600-m-Querschuss): Testfehler, kein Spielfehler. Seit Build 220 wirft `dropTorpedo` erst bei offenem Schacht (`P.avengerBayPending`), und der Test versetzte das Flugzeug, ohne das Modell nachzuziehen. Der Torpedo startete deshalb an der alten Stelle. Der Test öffnet jetzt den Schacht und ruft `updatePlaneMesh`. Danach grün: Treffer bei 20/60/120 FPS, nicht scharf, Bugschuss, Zerstörer, Heck/Ruder.
+  - `mission-regressions-browser` „Village detail budget“: Mit `islandDetail` sind 16 Detailhäuser gewollt (`world.js`), der Test verlangte noch 12. Angepasst, grün.
+  - `browser-smoke` SBD-Leuchtspur (`{lit:2,changed:3}`): Die zwei MGs auf der Motorhaube liegen Zentimeter auseinander, ihre Spuren teilen sich in ~300 m die Bildpunkte. Jede Seite bleibt sichtbar. Grenze für die SBD 2 statt 4.
+- Kennungen 300 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, Duell-Test, `okinawa/vegetation.js?v=300`).
+**Offen:** kein iPad-Test. Weiter rot und nicht untersucht: `fleet-audio`, `pacific-audio`, `deck-night`, `corsair-loadouts`, `sortie-preview`, `combat-sorties`, `aircraft-systems`, `climb-out`, `pacific-core`, `render-budget`.
+
 **04.12.2026, Build 299: Kurzes schwarzes Flackern bei „60 FPS halten" behoben – ein Auflösungswechsel leerte die Bildfläche nach dem Zeichnen.**
 Nutzer: vier iPad-Bilder Build 298 (54–60 FPS, „step 4/6" bzw. „6/6 + AO off, soft shadows off, trees"): „Funktioniert sehr gut, ist flüssig. Manchmal gibt es ein kurzes schwarzes Flackern am Bildschirm, aber nicht, wenn AO/trees/soft shadows angezeigt wird."
 - **Ursache (im echten Spiel nachgestellt):**
@@ -1587,7 +1607,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 299 · Thunderbolt Squadron BUILD 299 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 300 · Thunderbolt Squadron BUILD 300 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des
