@@ -3,39 +3,39 @@
   "dist": {
    "rookie": {
     "counts": {
-     "haze": 567,
-     "scattered": 524,
-     "lowcloud": 595,
-     "fog": 395,
-     "squall": 203,
-     "rain": 376,
-     "broken": 340
+     "scattered": 491,
+     "broken": 346,
+     "lowcloud": 635,
+     "fog": 378,
+     "haze": 595,
+     "squall": 214,
+     "rain": 341
     },
-    "fair": 0.3
+    "fair": 0.31
    },
    "veteran": {
     "counts": {
-     "fog": 406,
-     "scattered": 501,
-     "lowcloud": 644,
-     "haze": 429,
-     "broken": 222,
-     "rain": 489,
-     "squall": 309
+     "fog": 425,
+     "lowcloud": 603,
+     "scattered": 510,
+     "squall": 296,
+     "haze": 436,
+     "rain": 529,
+     "broken": 201
     },
-    "fair": 0.22
+    "fair": 0.21
    },
    "ace": {
     "counts": {
-     "squall": 342,
-     "rain": 611,
-     "broken": 151,
-     "fog": 441,
-     "haze": 347,
-     "lowcloud": 662,
-     "scattered": 446
+     "fog": 449,
+     "haze": 317,
+     "broken": 156,
+     "rain": 604,
+     "squall": 335,
+     "scattered": 463,
+     "lowcloud": 676
     },
-    "fair": 0.17
+    "fair": 0.16
    }
   },
   "untouched": {
@@ -47,7 +47,7 @@
   "typhoon": {
    "rookie": 0,
    "veteran": 0,
-   "ace": 536
+   "ace": 535
   },
   "rookieStorm": true,
   "sea": {
@@ -111,7 +111,7 @@
     "sea": 2.28,
     "shallowG": 0.236,
     "deepG": 0.083,
-    "fogFar": 2300,
+    "fogFar": 1300,
     "sun": 0.26,
     "rain": true
    },
@@ -119,7 +119,7 @@
     "sea": 2.31,
     "shallowG": 0.226,
     "deepG": 0.078,
-    "fogFar": 2000,
+    "fogFar": 1500,
     "sun": 0.23,
     "rain": true
    },
@@ -136,26 +136,26 @@
    "weather": "squall",
    "planned": "squall",
    "said": [
-    "MET REPORT — HEAVY SHOWERS, VISIBILITY 2.3 KM, HEAVY SEA — EXPECT A LIVELY DECK."
+    "MET REPORT — HEAVY SHOWERS, VISIBILITY 1.3 KM, HEAVY SEA — EXPECT A LIVELY DECK."
    ]
   },
   "freeMet": 0,
   "time": {
    "rookie": {
-    "day": 2257,
-    "dawn": 347,
-    "dusk": 396,
+    "day": 2182,
+    "dawn": 382,
+    "dusk": 436,
     "night": 0
    },
    "veteran": {
-    "day": 2017,
-    "dawn": 464,
-    "dusk": 519,
+    "day": 2016,
+    "dawn": 396,
+    "dusk": 588,
     "night": 0
    },
    "ace": {
-    "day": 1949,
-    "dawn": 455,
+    "day": 1966,
+    "dawn": 438,
     "dusk": 596,
     "night": 0
    }

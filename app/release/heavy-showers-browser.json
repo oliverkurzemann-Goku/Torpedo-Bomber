@@ -11,8 +11,8 @@
   "rain": 0.86,
   "exposure": 0,
   "far": 1300,
-  "mean": 71.4,
-  "streakPixels": 13818,
+  "mean": 71.6,
+  "streakPixels": 13812,
   "seaState": 2.28,
   "turb": 0.38,
   "program": true
@@ -28,6 +28,6 @@
   "rain": 1.5,
   "far": 220,
   "drops": 8000,
-  "streakPixels": 19007
+  "streakPixels": 19008
  }
 }
