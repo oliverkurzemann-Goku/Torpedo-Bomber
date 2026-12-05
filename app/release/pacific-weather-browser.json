@@ -3,39 +3,39 @@
   "dist": {
    "rookie": {
     "counts": {
-     "rain": 331,
-     "haze": 596,
-     "fog": 391,
-     "scattered": 499,
-     "broken": 369,
-     "lowcloud": 599,
-     "squall": 215
+     "haze": 565,
+     "lowcloud": 642,
+     "rain": 355,
+     "scattered": 477,
+     "fog": 354,
+     "broken": 402,
+     "squall": 205
     },
     "fair": 0.32
    },
    "veteran": {
     "counts": {
-     "rain": 474,
-     "squall": 307,
-     "fog": 425,
-     "lowcloud": 658,
-     "haze": 422,
-     "scattered": 490,
-     "broken": 224
+     "fog": 429,
+     "scattered": 509,
+     "broken": 191,
+     "lowcloud": 642,
+     "squall": 269,
+     "rain": 511,
+     "haze": 449
     },
-    "fair": 0.22
+    "fair": 0.21
    },
    "ace": {
     "counts": {
-     "scattered": 463,
-     "lowcloud": 642,
-     "fog": 452,
-     "squall": 339,
-     "broken": 129,
-     "rain": 620,
-     "haze": 355
+     "lowcloud": 653,
+     "rain": 602,
+     "fog": 467,
+     "scattered": 482,
+     "squall": 343,
+     "haze": 316,
+     "broken": 137
     },
-    "fair": 0.16
+    "fair": 0.15
    }
   },
   "untouched": {
@@ -47,7 +47,7 @@
   "typhoon": {
    "rookie": 0,
    "veteran": 0,
-   "ace": 549
+   "ace": 550
   },
   "rookieStorm": true,
   "sea": {
@@ -108,19 +108,19 @@
     "rain": true
    },
    "squall": {
-    "sea": 2.01,
-    "shallowG": 0.264,
-    "deepG": 0.095,
-    "fogFar": 2100,
-    "sun": 0.32,
+    "sea": 2,
+    "shallowG": 0.304,
+    "deepG": 0.109,
+    "fogFar": 5200,
+    "sun": 0.68,
     "rain": true
    },
    "storm": {
     "sea": 2.31,
-    "shallowG": 0.237,
-    "deepG": 0.084,
-    "fogFar": 1600,
-    "sun": 0.23,
+    "shallowG": 0.256,
+    "deepG": 0.091,
+    "fogFar": 3800,
+    "sun": 0.4,
     "rain": true
    },
    "typhoon": {
@@ -136,27 +136,27 @@
    "weather": "squall",
    "planned": "squall",
    "said": [
-    "MET REPORT — HEAVY SHOWERS, VISIBILITY 2.1 KM, HEAVY SEA — EXPECT A LIVELY DECK."
+    "MET REPORT — HEAVY SHOWERS, VISIBILITY 5.2 KM, HEAVY SEA — EXPECT A LIVELY DECK."
    ]
   },
   "freeMet": 0,
   "time": {
    "rookie": {
-    "day": 2235,
-    "dawn": 344,
-    "dusk": 421,
+    "day": 2190,
+    "dawn": 368,
+    "dusk": 442,
     "night": 0
    },
    "veteran": {
-    "day": 1990,
-    "dawn": 450,
-    "dusk": 560,
+    "day": 1983,
+    "dawn": 459,
+    "dusk": 558,
     "night": 0
    },
    "ace": {
-    "day": 1919,
-    "dawn": 447,
-    "dusk": 634,
+    "day": 1956,
+    "dawn": 421,
+    "dusk": 623,
     "night": 0
    }
   },

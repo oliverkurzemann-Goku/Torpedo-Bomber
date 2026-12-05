@@ -1,0 +1,30 @@
+{
+ "sky": {
+  "cells": 6,
+  "small": 14,
+  "leaving": 0,
+  "cb": 6,
+  "fronts": 0,
+  "banks": 0,
+  "puffs": 380,
+  "draws": 2,
+  "rain": 0.5131987296915359,
+  "exposure": 0,
+  "far": 5200,
+  "program": true
+ },
+ "cloud": {
+  "pixels": 150987,
+  "share": 0.152,
+  "p05": 131,
+  "p50": 192,
+  "p95": 219
+ },
+ "sorted": true,
+ "shower": {
+  "rain": 1.5,
+  "far": 671,
+  "drops": 6000,
+  "streakPixels": 2337
+ }
+}

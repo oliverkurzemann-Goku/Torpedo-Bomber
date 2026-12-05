@@ -2,11 +2,12 @@
  "brief": true,
  "sky": {
   "cells": 5,
+  "small": 9,
   "leaving": 0,
   "cb": 5,
   "fronts": 0,
   "banks": 0,
-  "puffs": 170,
+  "puffs": 363,
   "draws": 2,
   "rain": 1.1667876172874183,
   "exposure": 0,
@@ -15,45 +16,43 @@
   "bolts": 0,
   "curtains": 25,
   "spouts": 1,
-  "beams": 3,
+  "beams": 2,
   "flash": 0,
   "boltTris": 0,
   "sea": 2.31,
-  "top": "2b3846"
+  "top": "324355"
  },
  "thunder": {
-  "count": 15,
-  "strikes": 15,
-  "maxFlash": 0.8,
+  "count": 13,
+  "strikes": 13,
+  "maxFlash": 0.81,
   "delays": [
-   9,
-   14,
-   10.19,
-   14,
-   14,
-   6.5,
+   8.06,
+   9.4,
+   10.01,
    14,
    14,
-   9.56,
-   10.02,
-   10.15,
-   9.61,
-   8.56,
+   10.34,
+   13.72,
    14,
-   9.93
+   9.39,
+   14,
+   14,
+   14,
+   14
   ],
   "ok": true
  },
  "flash": {
-  "dark": 84.6,
-  "lit": 89.3,
+  "dark": 104.6,
+  "lit": 112.9,
   "flash": 0.72,
-  "tris": 256
+  "tris": 416
  },
  "spoutCall": "WATERSPOUT — 12 O'CLOCK, 1.6 MILES. STAY CLEAR OF IT",
  "spout": {
   "hull": 85.6,
-  "roll": 3.265,
+  "roll": 1.207,
   "said": "WATERSPOUT — YOU ARE IN IT! PULL OUT!",
   "hazardText": "IN THE WATERSPOUT — TURN AWAY",
   "far": 0

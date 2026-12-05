@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 303,
+  "build": 304,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 167718709,
+    "bytes": 167730033,
     "fileCount": 411,
     "modelCount": 65,
-    "manifestSha256": "d083d227ef641447c1e096aa7df9458d6e3381e6bf9a93e19b5d8900d6db0b6e"
+    "manifestSha256": "a05d5931f2ab7f1dfba79671307fc3a54490ea21c4bf602651afa7e148add253"
   },
   "files": [
     {
@@ -913,7 +913,7 @@
     {
       "path": "hangar.html",
       "bytes": 4919,
-      "sha256": "c08e54f194e8fbe188fa5c75bf45eed3f77f38a8c2023aff10b92d0f2d004f67",
+      "sha256": "a113cd3b16153748865c3d797c1cdfd7015f238ce6c9b0ef9ef86ecb43f0fe68",
       "kind": "code-or-notice"
     },
     {
@@ -925,7 +925,7 @@
     {
       "path": "index.html",
       "bytes": 7912,
-      "sha256": "5b7c76442d50a9d726a687373a72bdf0bcbc68d376244a451039b64375fddf17",
+      "sha256": "a334b3ad666482f11994fe6e79659624b0570d461d6742203bc23e9f9fb1b046",
       "kind": "code-or-notice"
     },
     {
@@ -936,8 +936,8 @@
     },
     {
       "path": "maritime-weather.js",
-      "bytes": 16200,
-      "sha256": "8e135b40c2daa7b8592e96adf046fa8059add4c847b5dd9fb2dabb4ed602a29b",
+      "bytes": 25299,
+      "sha256": "b8e2bd9433f0d6759058f267eddd9fce8791572e6f9b09162c295264e73ff7ca",
       "kind": "code-or-notice"
     },
     {
@@ -1105,7 +1105,7 @@
     {
       "path": "remagen-mission.html",
       "bytes": 665488,
-      "sha256": "dc104a2e07d88566da131299eabcdf3e67464f2fac252c3d218f08a9fb6b00a9",
+      "sha256": "7a30c60c8780f1144531488619b13536408f5d14c2ae21415f99d25edd7313f2",
       "kind": "code-or-notice"
     },
     {
@@ -2394,8 +2394,8 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 610551,
-      "sha256": "2a957f314d01e8873ec0caa0ba47d789b60e853e63df5320134d575988b399e7",
+      "bytes": 612776,
+      "sha256": "1e0b2d1749476917fc3b6ec038c559adfce07679aaf01a3d352a6f095cb70042",
       "kind": "code-or-notice"
     },
     {

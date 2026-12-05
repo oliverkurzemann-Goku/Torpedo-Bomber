@@ -1,5 +1,44 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**05.12.2026, Build 304: Heavy showers und Gewitter als beleuchtete Wolkentürme (sonnige Köpfe, dunkle Basis, kleine Cumulus dazwischen); sichtbarer Regen unter einem Schauer.**
+Nutzer, mit iPad-Bild Build 303 (Heavy showers, 198 ft) und einem Foto von Cumulustürmen aus einem Cockpit: „cool umgesetzt mit Turbulenzen in der Wasserhose, Lichteffekte cool. Aber das Foto zeigt heavy rain ... das ist kein heavy rain. Schau das echte Foto an ... vielleicht nicht ganz so schlimm ... dramatischer.“
+- **Vorher gemessen** (neu `okinawa/tests/heavy-showers-browser.cjs`, echtes Spiel, Sortie 3, Heavy showers, 6,5 km vor einem Turm, Wolkenschicht an/aus):
+  - Wolkenpixel nur 2,6 % des Bildes, Helligkeit 102–121 (5./95. Perzentil): ein flaches Grau im Grau.
+  - Sicht 2,1 km, also verschwanden die Türme im Nebel.
+  - Unter einem Schauer 25 Regenpixel: kein sichtbarer Regen.
+- **`maritime-weather.js`:**
+  - Jede Wolkenteil-Scheibe ist jetzt ein beleuchteter Blumenkohl-Ballen. `makeBillows`: 2×2-Atlas 256², RG = Normale, B = Dicke, A = Dichte; ohne Rand-Dunst (die Rauschfunktion trägt nur ab).
+  - Shader (`onBeforeCompile`, Cache-Schlüssel `maritime-lit-billows-304`): Sonne aus der Weltrichtung, Himmels- und Bodenumgebungslicht, Silberrand gegen die Sonne.
+  - Licht des ganzen Turms über eine Teil-Normale (`aBulk`, Platz auf der Turmoberfläche). Ballennormale und Variante (`aVar`, 8 inkl. Spiegelung) je Instanz.
+  - Teile stehen aufrecht (`lookAt` Kamera, Weltoben) und werden **jedes Bild fern nach nah sortiert** (InstancedMesh sortiert nicht; ohne das wirkte es wie Popcorn).
+  - Neuer Turmaufbau: 4–7 Ebenen × 5 Ballen, Flankenbeulen, 10 Kronen-Ballen, Amboss aus 9 Teilen, Basis aus 4 dunklen Teilen, Fetzen. `shade` ist die Albedo (quadriert).
+  - Hohe Wolken entgehen dem Dunst bis `uCloudFar`: Schauer 22 km, Gewitter 15 km, Taifun 4,8 km.
+  - Heavy showers: 6 Türme (3 um die Flotte), größer. Neu `smallFor`: kleine Cumulus zwischen den Türmen (Schauer 14, Gewitter 9, Scattered 12, Broken 10). Sie regnen nicht und gehen nicht in `report().cells` ein (`small`).
+  - Unter einem Schauer schließt der Regen die Sicht (`sample().far` bis 700 m).
+  - Regen: 6 000 Striche in einer 90×60×90-m-Box statt 1 000 Punkte in 180×100×180 m. Größere Striche, die immer fallen.
+  - Kapazität 960 Teile.
+- **`torpedo-carrier.html`:**
+  - `cloudLight(w)` liefert das Licht nach Tageszeit und Wetter. `wxLook`/`wxPaint` blenden es bei Wetterwechseln mit.
+  - Pazifik-Werte Heavy showers: Sicht 480/5 200 m, Bedeckung .8, Sonne .55, gloom .22, Regen .9 (der Seegang bleibt 2,0 über `swell` .5).
+  - Gewitter: Sicht 360/3 800 m, Sonne .36, gloom .55 (Seegang unverändert 2,31).
+- **Nachher, gleiche Messung:**
+  - Wolkenpixel 15,3 % des Bildes, Helligkeit 131–216.
+  - Sicht zwischen den Schauern 5,2 km, unter dem Schauer 671 m.
+  - 2 349 Regenpixel, Teile fern nach nah sortiert.
+  - Bild `test-visuals/build304-heavy-showers.png`, Werte `app/release/heavy-showers-browser.json`.
+  - Bilder von Hand angesehen: Schauer und Gewitter von vorn, gegen die Sonne und seitlich, unter dem Schauer, Dämmerung, Taifun (dunkelgrau), Scattered.
+- **Tests:**
+  - `maritime-weather.cjs`: Atlas, Normalen nach außen, Ränder leer, Teil-Normalen, dunkle Basis und weiße Krone, Sortierung, 6 Türme, Schauer-Sicht, kleine Cumulus ohne Wirkung, Regenbudget, Box ±45/30.
+  - `carrier-weather-gear-browser`: höchstens 480 Teile, höchstens 6 000 Tropfen.
+  - Grün: Syntax, alle Okinawa-Unit-Tests, `heavy-showers`, `storm`, `carrier-weather-gear`, `pacific-ultra`, `weather-choice`, `pacific-weather`, `checkpoint`.
+- Kennungen 304 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, Duell-Test, `maritime-weather.js`/`storm-fx.js`/`sortie-systems.js?v=304`).
+**Offen:**
+- Kein iPad-Test. Die Kosten sind am M1 ungemessen: bis ~380 große, halbtransparente Flächen übereinander (Überzeichnung), Sortieren und `lookAt` je Teil und Bild (CPU), 6 000 Regenpunkte.
+- Wolken sind weiter Billboards, kein Volumen. Aus nächster Nähe sieht man einzelne Ballen.
+- Die allgemeine Wolkenschicht (`FlightOps.clouds`, weiche Sprites) ist unverändert und wirkt neben den Türmen weich.
+- Der Rhein ist unverändert.
+- Beim Testen gefunden: Der Himmelsdom folgt der Kamera nur in `animate()`. Testskripte, die die Kamera anders bewegen, müssen `skyDome.position` selbst setzen, sonst entsteht eine harte senkrechte Kante im Himmel. Das ist kein Spielfehler.
+
 **05.12.2026, Build 303: Die Wetterwahl im Menü gilt für jeden Einsatz (beide Spiele); Wetterwechsel im Flug blenden über eine Minute statt schlagartig.**
 Nutzer, mit zwei iPad-Bildern (beide noch **BUILD 301** aus dem Cache): „Lichteffekte in der Abenddämmerung sehr cool, auch beim Durchfliegen der Wolken … Aber: habe Thunderstorm ausgewählt. Beim Bild mit Sonnenschein habe ich heavy rain als Wetter ausgewählt … bei der Mission war dann schlagartig Haze. Bitte ordentlich umsetzen.“
 - **Ursache 1, im Code gefunden:** Das Menü hieß „Free flight weather“ und galt nur für den Freiflug. Kampfeinsätze würfelten ihr eigenes Wetter (Plan + Schwierigkeitsschritte), dazu kamen Fronten und Planereignisse. Die Bilder zeigen beide „SCATTERED SHOWERS“, obwohl der Nutzer Gewitter bzw. Regen gewählt hatte.
@@ -1716,7 +1755,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 303 · Thunderbolt Squadron BUILD 303 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 304 · Thunderbolt Squadron BUILD 304 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

@@ -14,12 +14,30 @@ for(const name of ['clear','haze','fog','lowcloud','rain','squall','storm','typh
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x8b989e,160,1600);
 const texture=new THREE.DataTexture(new Uint8Array(4*4*4).fill(255),4,4,THREE.RGBAFormat);
 const weather=Weather.create(THREE,scene,texture);weather.reset('storm');
-// Build 302: five thunderheads (three on the route, two around the fleet), no flat sea fog in a gale, at most 320 parts
-assert.equal(weather.cells.length,5);assert.equal(weather.banks.length,0);assert(weather.layers.count<=320);
-weather.reset('typhoon');assert.equal(weather.cells.filter(c=>c.cb).length,7);assert(weather.layers.count<=320);
+// Build 302: five thunderheads (three on the route, two around the fleet), no flat sea fog in a gale
+// Build 304: plus small heaped cumulus between them; ~50-60 lit billows a tower (budget: the pool of 960)
+assert.equal(weather.cells.filter(c=>!c.small).length,5);assert.equal(weather.report().cells,5);assert(weather.report().small>0);assert.equal(weather.banks.length,0);assert(weather.layers.count<=480,'storm parts '+weather.layers.count);
+weather.reset('typhoon');assert.equal(weather.cells.filter(c=>c.cb).length,7);assert(weather.layers.count<=520,'typhoon parts '+weather.layers.count);
+weather.reset('squall');assert.equal(weather.report().cb,6,'heavy showers: six towers');
+{const all=Weather.cellsFor('squall',500,[{x:8000,z:1000}]).concat(Weather.smallFor('squall',500));   // the small cumulus never rain and never hide the towers
+ const towers=all.filter(c=>!c.small);for(const c of all.filter(c=>c.small)){const p={x:c.x,y:200,z:c.z},a=Weather.sample('squall',all,[],p),b=Weather.sample('squall',towers,[],p);assert(a.intensity===b.intensity&&a.rain===b.rain&&a.far===b.far);}
+ const t=all.find(c=>c.cb),under=Weather.sample('squall',all,[],{x:t.x,y:100,z:t.z}),clear=Weather.sample('squall',all,[],{x:t.x+t.radius*3,y:100,z:t.z});
+ assert(under.rain>1&&under.far<1500&&clear.far>under.far,'under a shower the rain closes the view in');}
 weather.reset('rain');assert.equal(weather.banks.length,2);
 // a heavy cell is dark underneath and bright on top
-{const parts=Weather.cellParts(Weather.cellsFor('storm',0)[0]);const shades=parts.map(p=>p.shade);assert(Math.min(...shades)<.3&&Math.max(...shades)>.9,'contrast '+Math.min(...shades)+' '+Math.max(...shades));}
+{const parts=Weather.cellParts(Weather.cellsFor('storm',0)[0]);const shades=parts.map(p=>p.shade*p.shade);assert(Math.min(...shades)<.12&&Math.max(...shades)>.9,'contrast '+Math.min(...shades)+' '+Math.max(...shades));
+ // Build 304: every part knows where it sits on the tower (lights the tower as one body) and which billow of the atlas it shows
+ assert(parts.every(p=>p.n&&Math.abs(Math.hypot(...p.n)-1)<1e-6&&p.v>=0&&p.v<8));
+ const base=parts.filter(p=>p.n[1]<-.8),crown=parts.filter(p=>p.n[1]>.7);assert(base.length>=4&&crown.length>=8);
+ assert(Math.max(...base.map(p=>p.shade))<Math.min(...crown.map(p=>p.shade)),'dark base, white crown');}
+// Build 304: the billow atlas - four cauliflower shapes with normals (RG), thickness (B) and density (A); transparent margins
+{const tex=Weather.makeBillows(THREE),d=tex.image.data,W=tex.image.width;assert.equal(W,256);
+ const at=(x,y,c)=>d[(y*W+x)*4+c];let solid=0;for(let cell=0;cell<4;cell++){const ox=(cell%2)*128,oy=(cell>>1)*128;
+  assert.equal(at(ox+1,oy+64,3),0);assert.equal(at(ox+64,oy+126,3),0);assert(at(ox+64,oy+58,3)>200,'a dense middle');
+  // the normal leans outward on the left and right flanks and upward on top
+  let l=0,r=0;for(let y=40;y<80;y++){for(let x=ox+8;x<ox+60;x++)if(at(x,oy+y,3)>128&&at(x,oy+y,3)<250){l+=at(x,oy+y,0)-128;break;}for(let x=ox+120;x>ox+68;x--)if(at(x,oy+y,3)>128&&at(x,oy+y,3)<250){r+=at(x,oy+y,0)-128;break;}}
+  assert(l<0&&r>0,'normals lean out '+l+' '+r);for(let i=0;i<128*128;i++)if(d[(((i>>7)+oy)*W+ox+(i&127))*4+3]>128)solid++;}
+ assert(solid>4*128*128*.25&&solid<4*128*128*.75,'billows fill part of the quad: '+solid);tex.dispose();}
 // a squall line moves in and is kept through a weather change when asked, dropped otherwise
 weather.reset('broken',0);const line=weather.addFront({x:6000,z:0,dx:-1,dz:0,speed:30,count:4});
 assert.equal(line.length,4);assert(line.every(c=>c.cb&&c.front&&c.vx===-30));
@@ -34,10 +52,13 @@ weather.reset('storm');
 const camera=new THREE.PerspectiveCamera();camera.position.set(weather.cells[0].x,180,weather.cells[0].z);
 const renderer={getPixelRatio:()=>1.5};weather.render(.05,camera,renderer,{rain:.4});
 assert(weather.rainMesh.isPoints&&!weather.rainMesh.isInstancedMesh,'rain is tiny drops, never long cylinders');
-assert(weather.rainMesh.visible&&weather.rainMesh.geometry.drawRange.count<=400);
+assert(weather.rainMesh.visible&&weather.rainMesh.geometry.drawRange.count<=6000*.4+1,'the rain budget caps the drops');
 const before=weather.rainMesh.geometry.attributes.position.array.slice();camera.position.x+=3;weather.render(.05,camera,renderer,{rain:.4});
 assert(before.some((v,i)=>v!==weather.rainMesh.geometry.attributes.position.array[i]));
-const a=weather.rainMesh.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){assert(Math.abs(a[i])<=90&&Math.abs(a[i+1])<=50&&Math.abs(a[i+2])<=90);}
+const a=weather.rainMesh.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){assert(Math.abs(a[i])<=45&&Math.abs(a[i+1])<=30&&Math.abs(a[i+2])<=45);}
+// Build 304: the billows are drawn far to near (an instanced mesh is not sorted)
+{const L=weather.layers,m=new THREE.Matrix4(),v=new THREE.Vector3(),d=[];for(let i=0;i<L.count;i++){L.getMatrixAt(i,m);d.push(v.setFromMatrixPosition(m).distanceTo(camera.position));}
+ assert(L.count>100&&d.every((x,i)=>i===0||x<=d[i-1]+40),'sorted far to near');}
 const cell=weather.cells[0],p={alive:true,hull:100,pos:new THREE.Vector3(cell.x,900,cell.z),vSpeed:0,rollVel:0,pitchVel:0};let damage=0;
 for(let i=0;i<600;i++){weather.render(.02,camera,renderer);weather.disturb(p,.02,n=>damage+=n);}
 assert(damage>0&&Math.abs(p.pos.y-900)>1,'sustained CB penetration affects flight');
