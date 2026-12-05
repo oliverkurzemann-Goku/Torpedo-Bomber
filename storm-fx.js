@@ -13,9 +13,9 @@
  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
  const hash=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v);};
  // seconds between strikes [min,max] by weather; none in fair weather
- const RATE={storm:[2.4,6.5],typhoon:[1.6,4.6],squall:[8,20]};
- const SPOUTS={storm:[1,.5],typhoon:[2,0],squall:[0,.55]};   // [sure, chance of one more]
- const BEAMS={scattered:[.5,1],broken:[.38,.85],squall:[.28,.8],haze:[.22,.5],lowcloud:[.12,.45],rain:[.08,.35],storm:[.07,.4]};   // [share of grid cells with a beam, strength]
+ const RATE={storm:[2.4,6.5],typhoon:[1.6,4.6],squall:[5,12]};   // Build 305: heavy showers rumble more often
+ const SPOUTS={storm:[1,.5],typhoon:[2,0],squall:[1,.4]};   // [sure, chance of one more]
+ const BEAMS={scattered:[.5,1],broken:[.38,.85],squall:[.06,.35],haze:[.22,.5],lowcloud:[.12,.45],rain:[.08,.35],storm:[.07,.4]};   // [share of grid cells with a beam, strength]
  const NOISE=`float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}`;
  const FOG=`uniform vec3 uFogColor;uniform float uFogNear,uFogFar;

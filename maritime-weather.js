@@ -5,7 +5,9 @@
  * turbulence in heavy weather. Cloud parts are stored relative to their cell so a cell can move.
  * Build 304 (user, a cockpit photo of towering cumulus: "that is not heavy rain ... more dramatic"): the parts are lit
  * cauliflower billows (atlas with normals), drawn far to near, the tower lit as one body; small cumulus between the towers;
- * heavy showers are six towers; under a shower the rain closes the view in and falls as visible streaks. */
+ * heavy showers are six towers; under a shower the rain closes the view in and falls as visible streaks.
+ * Build 305 (user: "wilder, not milder - proper rotten weather"): no fair-weather cumulus in heavy showers, a wall of rain
+ * (~400 m) under a tower, denser and more opaque rain streaks. */
 (function(root){
  'use strict';
  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
@@ -42,7 +44,7 @@
   });
  }
  // Build 304: small cumulus between the towers (the photo: a sky full of heaped cloud, not grey smudges), anchored like the cells
- const SMALL={squall:14,storm:9,scattered:12,broken:10};
+ const SMALL={squall:0,storm:9,scattered:12,broken:10};   // Build 305: none in a downpour - fair-weather cumulus under a slate overcast looked wrong
  function smallFor(name,home=0){
   return Array.from({length:SMALL[name]||0},(_,i)=>{const a=hash(i*7.3+2)*Math.PI*2,r=2200+hash(i*3.1+5)*9000,R=380+hash(i*5.7)*320;
    return {x:home+Math.cos(a)*r,z:Math.sin(a)*r,radius:R,base:name==='storm'?650:780,top:(name==='storm'?650:780)+R*(1.3+hash(i*9.1)*1.4),cb:false,shower:false,small:true,seed:60+i,vx:0,vz:0};});
@@ -70,7 +72,7 @@
   rain=Math.max(rain,w.rain*below*front);
   const turb=(w.turb||0)*smooth((w.base+1500-pos.y)/900);   // Build 302: heavy weather is rough below and around the cloud, not only in a cell
   // Build 304: under a shower the rain itself closes the view in (between the showers you see the towers far off)
-  const wet=shower>.25?Math.max(700,4200-shower*1900):Infinity;
+  const wet=shower>.25?Math.max(350,2800-shower*1600):Infinity;   // Build 305: a wall of rain under a tower
   return {intensity,fog,rain,warning,turb,far:Math.min(wet,intensity>.02?Math.max(140,1800*(1-intensity)):fog>.02?Math.max(250,3000*(1-fog)):Infinity)};
  }
  // the cloud parts of one cell, relative to it (a front cell moves; its parts move with it)
@@ -172,15 +174,15 @@
   const varAttr=new THREE.InstancedBufferAttribute(new Float32Array(capacity),1);cloudGeo.setAttribute('aVar',varAttr);
   const bulkAttr=new THREE.InstancedBufferAttribute(new Float32Array(capacity*3).fill(0),3);cloudGeo.setAttribute('aBulk',bulkAttr);
   const layers=new THREE.InstancedMesh(cloudGeo,cloudMat,capacity);layers.frustumCulled=false;layers.count=0;group.add(layers);
-  const drops=6000,positions=new Float32Array(drops*3);
+  const drops=8000,positions=new Float32Array(drops*3);
   const BX=90,BY=60;   // Build 304: a denser box of drops round the camera (heavy rain read as a few specks)
   for(let i=0;i<drops;i++){positions[i*3]=(hash(i*3)-.5)*BX;positions[i*3+1]=(hash(i*3+1)-.5)*BY;positions[i*3+2]=(hash(i*3+2)-.5)*BX;}
   const rainGeo=new THREE.BufferGeometry();rainGeo.setAttribute('position',new THREE.BufferAttribute(positions,3).setUsage(THREE.DynamicDrawUsage));
   const uniforms={uRatio:{value:1},uWet:{value:0},uNear:{value:0},uFar:{value:3000},uFog:{value:new THREE.Color(0x9ba7ac)},
    uLean:{value:0},uStreak:{value:0}};
   const rainMat=new THREE.ShaderMaterial({uniforms,transparent:true,depthWrite:false,
-   vertexShader:'uniform float uRatio,uStreak;varying float vDepth;void main(){vec4 p=modelViewMatrix*vec4(position,1.0);vDepth=-p.z;gl_Position=projectionMatrix*p;gl_PointSize=clamp(150.0/max(1.0,-p.z),1.5,15.0)*uRatio*(1.0+uStreak*0.6);}',
-   fragmentShader:'uniform float uWet,uNear,uFar,uLean,uStreak;uniform vec3 uFog;varying float vDepth;void main(){vec2 p=gl_PointCoord-0.5;p.x=(p.x-p.y*uLean)*(1.6+3.4*uStreak);float a=(1.0-smoothstep(0.12,0.5,length(p)))*min(0.7,0.26+uWet*0.2);if(a<0.02)discard;float f=smoothstep(uNear,uFar,vDepth);gl_FragColor=vec4(mix(vec3(0.72,0.78,0.81),uFog,f),a*(1.0-f));}'});
+   vertexShader:'uniform float uRatio,uStreak;varying float vDepth;void main(){vec4 p=modelViewMatrix*vec4(position,1.0);vDepth=-p.z;gl_Position=projectionMatrix*p;gl_PointSize=clamp(230.0/max(1.0,-p.z),2.0,26.0)*uRatio*(1.0+uStreak*0.8);}',
+   fragmentShader:'uniform float uWet,uNear,uFar,uLean,uStreak;uniform vec3 uFog;varying float vDepth;void main(){vec2 p=gl_PointCoord-0.5;p.x=(p.x-p.y*uLean)*(1.6+3.4*uStreak);float a=(1.0-smoothstep(0.12,0.5,length(p)))*min(0.85,0.32+uWet*0.3);if(a<0.02)discard;float f=smoothstep(uNear,uFar,vDepth);gl_FragColor=vec4(mix(vec3(0.8,0.85,0.88),uFog,f),a*(1.0-f));}'});
   const rainMesh=new THREE.Points(rainGeo,rainMat);rainMesh.name='fineMaritimeRain';rainMesh.frustumCulled=false;rainMesh.visible=false;scene.add(rainMesh);
   const order=[],NUP=[0,.3,0],dummy=new THREE.Object3D(),color=new THREE.Color(),lastCamera=new THREE.Vector3(),drift=new THREE.Vector3();
   let cells=[],banks=[],parts=[],name='clear',time=0,exposure=0,damageTimer=0,lastWet=0,cameraReady=false,mix=null,fadeSecs=0;

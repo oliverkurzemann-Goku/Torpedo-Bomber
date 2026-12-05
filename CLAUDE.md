@@ -1,5 +1,29 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**05.12.2026, Build 305: Heavy showers sind jetzt richtiges Mistwetter: dunkler Himmel, Regen überall, 2,3 km Sicht, schwere See, Böen, öfter Blitze; unter einem Turm eine Regenwand.**
+Nutzer zu Build 304: „Ok, das war ein Missverständnis. Heavy rain, ich wollte es wilder, dramatischer ... nicht milder. So richtiges Scheißwetter.“ Build 304 hatte „vielleicht nicht ganz so schlimm“ als „milder“ gelesen: helle Türme, blauer Himmel und kleine Cumulus dazwischen, 5,2 km Sicht. Das war falsch.
+- **Pazifik-Werte Heavy showers (`torpedo-carrier.html`):**
+  - Sicht 240/2 300 m, Wolkenbasis 380 m, Bedeckung 1, Sonne .24, gloom .64, Regen 1,5.
+  - Seegang 2,28 (`swell` .45), Turbulenz .38 (Böen schütteln die Kamera ab .3), Böen .62, Farbe 0x56636c.
+  - Gewitter mindestens so schlimm: Sicht 220/2 000 m, Sonne .22, gloom .72, Turbulenz .42.
+  - Meer bei gloom > .5 bleigrau statt türkis.
+- **Licht der Türme (`cloudLight`):**
+  - Bei gloom .5–.8 bekommen die Türme nur .62 der Sonne, wirken also dunkelgrau aus dem Dunst.
+  - Sie entgehen dem Dunst nur bis 7 km (vorher 15–22 km); Taifun unverändert 4,8 km.
+- **`maritime-weather.js`:**
+  - Keine kleinen Schönwetter-Cumulus mehr in Heavy showers (`SMALL.squall` 0).
+  - Unter einem Turm schließt der Regen die Sicht bis 350 m (`2800-shower*1600`).
+  - Regen: 8 000 statt 6 000 Striche, größer (bis 26 px), heller und deckender.
+- **`storm-fx.js`:** Heavy showers mit Blitzen alle 5–12 s (vorher 8–20 s), sicher eine Wasserhose (+40 % eine zweite), kaum Sonnenstrahlen.
+- **Gemessen** (`heavy-showers-browser.cjs` umgeschrieben, gleiche Stelle 6,5 km vor einem Turm):
+  - Bildhelligkeit 77 gegen 134 bei Clear.
+  - Regen dort 0,86, 13 600 Regenpixel; Sicht 2 300 m, Seegang 2,28, Turbulenz .38.
+  - Unter dem Turm Regen 1,5, Sicht 399 m, 8 000 Tropfen.
+  - Bilder `test-visuals/build305-heavy-showers.png`, `build305-under-tower.png`.
+- Nebenbei: In `carrier-weather-gear-browser.cjs` hatte ein `//`-Kommentar in Build 304 zwei Prüfungen verschluckt (Storm-Pixel, Screenshot). Jetzt `/* */`.
+- Kennungen 305 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, Duell-/Storm-Test, `maritime-weather.js`/`storm-fx.js?v=305`).
+**Offen:** kein iPad-Test, Kosten am M1 ungemessen (8 000 Regenpunkte, Überzeichnung der Türme). Die Landung bei Seegang 2,28 ist so schwer wie im Gewitter. Wolken sind weiter Billboards.
+
 **05.12.2026, Build 304: Heavy showers und Gewitter als beleuchtete Wolkentürme (sonnige Köpfe, dunkle Basis, kleine Cumulus dazwischen); sichtbarer Regen unter einem Schauer.**
 Nutzer, mit iPad-Bild Build 303 (Heavy showers, 198 ft) und einem Foto von Cumulustürmen aus einem Cockpit: „cool umgesetzt mit Turbulenzen in der Wasserhose, Lichteffekte cool. Aber das Foto zeigt heavy rain ... das ist kein heavy rain. Schau das echte Foto an ... vielleicht nicht ganz so schlimm ... dramatischer.“
 - **Vorher gemessen** (neu `okinawa/tests/heavy-showers-browser.cjs`, echtes Spiel, Sortie 3, Heavy showers, 6,5 km vor einem Turm, Wolkenschicht an/aus):
@@ -1755,7 +1779,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 304 · Thunderbolt Squadron BUILD 304 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 305 · Thunderbolt Squadron BUILD 305 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

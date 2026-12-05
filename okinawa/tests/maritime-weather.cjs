@@ -19,10 +19,11 @@ const weather=Weather.create(THREE,scene,texture);weather.reset('storm');
 assert.equal(weather.cells.filter(c=>!c.small).length,5);assert.equal(weather.report().cells,5);assert(weather.report().small>0);assert.equal(weather.banks.length,0);assert(weather.layers.count<=480,'storm parts '+weather.layers.count);
 weather.reset('typhoon');assert.equal(weather.cells.filter(c=>c.cb).length,7);assert(weather.layers.count<=520,'typhoon parts '+weather.layers.count);
 weather.reset('squall');assert.equal(weather.report().cb,6,'heavy showers: six towers');
-{const all=Weather.cellsFor('squall',500,[{x:8000,z:1000}]).concat(Weather.smallFor('squall',500));   // the small cumulus never rain and never hide the towers
- const towers=all.filter(c=>!c.small);for(const c of all.filter(c=>c.small)){const p={x:c.x,y:200,z:c.z},a=Weather.sample('squall',all,[],p),b=Weather.sample('squall',towers,[],p);assert(a.intensity===b.intensity&&a.rain===b.rain&&a.far===b.far);}
- const t=all.find(c=>c.cb),under=Weather.sample('squall',all,[],{x:t.x,y:100,z:t.z}),clear=Weather.sample('squall',all,[],{x:t.x+t.radius*3,y:100,z:t.z});
- assert(under.rain>1&&under.far<1500&&clear.far>under.far,'under a shower the rain closes the view in');}
+assert.equal(Weather.smallFor('squall',500).length,0,'Build 305: no fair-weather cumulus in a downpour');
+{const all=Weather.cellsFor('storm',500,[{x:8000,z:1000}]).concat(Weather.smallFor('storm',500));   // the small cumulus never rain and never hide the towers
+ const towers=all.filter(c=>!c.small);assert(all.length>towers.length);for(const c of all.filter(c=>c.small)){const p={x:c.x,y:200,z:c.z},a=Weather.sample('storm',all,[],p),b=Weather.sample('storm',towers,[],p);assert(a.intensity===b.intensity&&a.rain===b.rain&&a.far===b.far);}
+ const sq=Weather.cellsFor('squall',500,[{x:8000,z:1000}]),t=sq.find(c=>c.cb),under=Weather.sample('squall',sq,[],{x:t.x,y:100,z:t.z}),clear=Weather.sample('squall',sq,[],{x:t.x+t.radius*3,y:100,z:t.z});
+ assert(under.rain>1&&under.far<600&&clear.far>under.far,'under a shower a wall of rain closes the view in: '+under.far);}
 weather.reset('rain');assert.equal(weather.banks.length,2);
 // a heavy cell is dark underneath and bright on top
 {const parts=Weather.cellParts(Weather.cellsFor('storm',0)[0]);const shades=parts.map(p=>p.shade*p.shade);assert(Math.min(...shades)<.12&&Math.max(...shades)>.9,'contrast '+Math.min(...shades)+' '+Math.max(...shades));
@@ -52,7 +53,7 @@ weather.reset('storm');
 const camera=new THREE.PerspectiveCamera();camera.position.set(weather.cells[0].x,180,weather.cells[0].z);
 const renderer={getPixelRatio:()=>1.5};weather.render(.05,camera,renderer,{rain:.4});
 assert(weather.rainMesh.isPoints&&!weather.rainMesh.isInstancedMesh,'rain is tiny drops, never long cylinders');
-assert(weather.rainMesh.visible&&weather.rainMesh.geometry.drawRange.count<=6000*.4+1,'the rain budget caps the drops');
+assert(weather.rainMesh.visible&&weather.rainMesh.geometry.drawRange.count<=8000*.4+1,'the rain budget caps the drops');
 const before=weather.rainMesh.geometry.attributes.position.array.slice();camera.position.x+=3;weather.render(.05,camera,renderer,{rain:.4});
 assert(before.some((v,i)=>v!==weather.rainMesh.geometry.attributes.position.array[i]));
 const a=weather.rainMesh.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){assert(Math.abs(a[i])<=45&&Math.abs(a[i+1])<=30&&Math.abs(a[i+2])<=45);}

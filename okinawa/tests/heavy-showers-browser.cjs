@@ -1,5 +1,5 @@
-/* Build 304, real game (user, with a cockpit photo of towering cumulus: "that is not heavy rain ... more dramatic"): heavy showers
- * are lit towers - sunlit tops, a dark base, small cumulus between them - and the rain is visible streaks under a shower.
+/* Build 304/305, real game (user: "heavy rain - wilder, more dramatic, not milder. Proper rotten weather"): heavy showers are a
+ * dark downpour - slate sky, heavy rain everywhere below the cloud, ~2.3 km visibility, a heavy sea, a wall of rain under a tower.
  * Measures the actual framebuffer with the cloud layer on and off. GAME_TEST_CHROME selects Chrome. */
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
@@ -24,7 +24,7 @@ const server=http.createServer((req,res)=>{
   const page=await browser.newPage({viewport:{width:1194,height:834},hasTouch:true}),errors=[];page.setDefaultTimeout(300000);
   page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(/Shader Error|VALIDATE_STATUS|not compiled/i.test(m.text())||(m.type()==='error'&&!/404/.test(m.text())))errors.push(m.text());});
   await page.addInitScript(()=>{window.requestAnimationFrame=()=>0;});
-  await page.goto('http://127.0.0.1:'+server.address().port+'/torpedo-carrier.html?v=304&scenery=ultra');
+  await page.goto('http://127.0.0.1:'+server.address().port+'/torpedo-carrier.html?v=305&scenery=ultra');
   await page.waitForFunction(()=>state===ST.MENU,null,{polling:100});
   const shots={};
   const R=await page.evaluate(async()=>{
@@ -35,36 +35,40 @@ const server=http.createServer((req,res)=>{
      FlightOps.visibility(scene,clouds,P.pos,weather,dt,seaUniforms,maritimeWeather.conditions(P.pos),weatherMix());}skyDome.position.copy(camera.position);return c;};
    const grab=()=>{renderPacific();const gl=renderer.getContext(),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,px=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,px);return {w,h,px};};
    const lum=(p,i)=>.299*p[i]+.587*p[i+1]+.114*p[i+2];
-   // 1) six towers 6.5 km off, sun behind the camera: the cloud pixels span bright tops to dark bases
-   const c=await fly('squall',c=>{P.pos.set(c.x-6500,60,c.z+300);P.heading=Math.atan2(-300,6500);});
-   out.sky={...maritimeWeather.report(),far:+scene.fog.far.toFixed(0),program:renderer.info.programs.some(p=>p.cacheKey&&/lit-billows-304/.test(p.cacheKey))};
-   const on=grab();maritimeWeather.layers.visible=false;const off=grab();maritimeWeather.layers.visible=true;
-   const ls=[];for(let i=0;i<on.px.length;i+=4){if(Math.abs(on.px[i]-off.px[i])+Math.abs(on.px[i+1]-off.px[i+1])+Math.abs(on.px[i+2]-off.px[i+2])>24)ls.push(lum(on.px,i));}
-   ls.sort((a,b)=>a-b);const q=k=>+ls[Math.floor(ls.length*k)].toFixed(0);
-   out.cloud={pixels:ls.length,share:+(ls.length/(on.w*on.h)).toFixed(3),p05:q(.05),p50:q(.5),p95:q(.95)};
-   // the billows are drawn far to near
+   const mean=f=>{let t=0;for(let i=0;i<f.px.length;i+=4)t+=lum(f.px,i);return +(t/(f.px.length/4)).toFixed(1);};
+   const streaks=()=>{const r1=grab();maritimeWeather.rainMesh.visible=false;const r0=grab();maritimeWeather.rainMesh.visible=true;let n=0;for(let i=0;i<r1.px.length;i+=4)if(lum(r1.px,i)-lum(r0.px,i)>18)n++;return n;};
+   const between=c=>{P.pos.set(c.x-6500,60,c.z+300);P.heading=Math.atan2(-300,6500);};
+   // 1) heavy showers, 6.5 km from a tower: a dark slate sky, heavy rain here too, visibility a little over 2 km
+   const c=await fly('squall',between),spot={x:c.x,z:c.z};
+   const here=maritimeWeather.conditions(P.pos);
+   out.sky={...maritimeWeather.report(),far:+scene.fog.far.toFixed(0),mean:mean(grab()),rain:+here.rain.toFixed(2),streakPixels:streaks(),seaState:+seaState.toFixed(2),turb:+here.turb.toFixed(2),
+    program:renderer.info.programs.some(p=>p.cacheKey&&/lit-billows-304/.test(p.cacheKey))};
    {const L=maritimeWeather.layers,m=new THREE.Matrix4(),v=new THREE.Vector3(),d=[];for(let i=0;i<L.count;i++){L.getMatrixAt(i,m);d.push(v.setFromMatrixPosition(m).distanceTo(camera.position));}
     out.sorted=d.every((x,i)=>i===0||x<=d[i-1]+40);}
-   // 2) under a shower: rain streaks in the picture and the view closes in
+   // 0) the same spot on a clear day, for the brightness of the picture
+   await fly('clear',()=>between(spot));out.clearMean=mean(grab());
+   // 2) under a tower: a wall of rain
    await fly('squall',c=>{P.pos.set(c.x-c.radius*.3,60,c.z+300);P.heading=.5;});
    const wet=maritimeWeather.conditions(P.pos);
-   const r1=grab();maritimeWeather.rainMesh.visible=false;const r0=grab();
-   let streak=0;for(let i=0;i<r1.px.length;i+=4)if(lum(r1.px,i)-lum(r0.px,i)>18)streak++;
-   out.shower={rain:+wet.rain.toFixed(2),far:Math.round(wet.far),drops:maritimeWeather.rainMesh.geometry.drawRange.count,streakPixels:streak};
+   {renderPacific();out.underShot=renderer.domElement.toDataURL('image/png');}
+   out.shower={rain:+wet.rain.toFixed(2),far:Math.round(wet.far),drops:maritimeWeather.rainMesh.geometry.drawRange.count,streakPixels:streaks()};
    return out;});
   const shot=await page.evaluate(async()=>{document.getElementById('practiceWx').value='squall';startMission(MISSIONS.findIndex(m=>m.title==='Sortie 3'));launch();state=ST.FLIGHT;
    const k=maritimeWeather.cells[0];P.pos.set(k.x-6500,60,k.z+300);P.heading=Math.atan2(-300,6500);for(let i=0;i<60;i++){skyDome.position.copy(camera.position);updatePlaneMesh(1/30);updateCamera(1/30);updateClouds();updateRain(1/30);}
    skyDome.position.copy(camera.position);renderPacific();return renderer.domElement.toDataURL('image/png');});
-  fs.mkdirSync(path.join(root,'test-visuals'),{recursive:true});fs.writeFileSync(path.join(root,'test-visuals','build304-heavy-showers.png'),Buffer.from(shot.split(',')[1],'base64'));
+  fs.mkdirSync(path.join(root,'test-visuals'),{recursive:true});fs.writeFileSync(path.join(root,'test-visuals','build305-heavy-showers.png'),Buffer.from(shot.split(',')[1],'base64'));
+  fs.mkdirSync(path.join(root,'test-visuals'),{recursive:true});fs.writeFileSync(path.join(root,'test-visuals','build305-under-tower.png'),Buffer.from(R.underShot.split(',')[1],'base64'));delete R.underShot;
   console.log(JSON.stringify(R));if(process.env.PROBE)process.exit(0);
   assert.deepEqual(errors,[]);
-  assert.equal(R.sky.cb,6,'heavy showers: six towers');assert(R.sky.small>=10,'small cumulus between them');assert(R.sky.far>=5000,'between the showers the towers are seen far off');
-  assert(R.cloud.share>.05,'the towers fill part of the picture: '+R.cloud.share);
-  assert(R.cloud.p95>=205,'sunlit tops: '+R.cloud.p95);assert(R.cloud.p05<=145,'dark bases: '+R.cloud.p05);assert(R.cloud.p95-R.cloud.p05>=70,'contrast in the towers');
+  assert.equal(R.sky.cb,6,'heavy showers: six towers');assert.equal(R.sky.small,0,'no fair-weather cumulus in a downpour');
+  assert(R.sky.far<=2500,'visibility a little over 2 km: '+R.sky.far);
+  assert(R.sky.mean<R.clearMean*.6,'a dark sky - picture brightness '+R.sky.mean+' against '+R.clearMean+' on a clear day');
+  assert(R.sky.rain>.5&&R.sky.streakPixels>1500,'heavy rain between the towers too: '+R.sky.rain+' / '+R.sky.streakPixels);
+  assert(R.sky.seaState>=2.2&&R.sky.turb>.3,'a heavy sea and rough air');
   assert(R.sorted,'billows far to near');
-  assert(R.shower.rain>1&&R.shower.far<1500,'under a shower: heavy rain closes the view in');
-  assert(R.shower.drops>=4000&&R.shower.streakPixels>1500,'rain streaks in the picture: '+R.shower.streakPixels);
+  assert(R.shower.rain>1.3&&R.shower.far<600,'under a tower: a wall of rain');
+  assert(R.shower.drops>=7000&&R.shower.streakPixels>R.sky.streakPixels*.8,'rain streaks in the picture: '+R.shower.streakPixels);
   fs.mkdirSync(path.join(root,'app/release'),{recursive:true});fs.writeFileSync(path.join(root,'app/release/heavy-showers-browser.json'),JSON.stringify(R,null,1)+'\n');
-  console.log('Heavy showers WebGL: lit towers (bright tops, dark bases), small cumulus, sorted billows, rain streaks under a shower OK');
+  console.log('Heavy showers WebGL: dark downpour, rain everywhere, 2.3 km visibility, heavy sea, a wall of rain under a tower OK');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exit(1);});

@@ -304,7 +304,7 @@
   padding:4px 10px;border-radius:8px;background:rgba(10,18,26,.66);color:#e8f0e0;font:600 11px/1.35 ui-monospace,Menlo,monospace;
   white-space:pre;text-align:center;pointer-events:none;z-index:30}
 </style>
-<link rel="stylesheet" href="menu-layout.css?v=304">
+<link rel="stylesheet" href="menu-layout.css?v=305">
 <style>
 #jetCrewControls{position:fixed;z-index:12;top:max(68px,calc(env(safe-area-inset-top) + 68px));left:50%;transform:translateX(-50%);gap:6px;display:flex;align-items:center}
 #jetCrewControls[hidden],#jetReticle[hidden]{display:none}
@@ -380,7 +380,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
   <div id="perfHud" hidden></div>
   <div id="ltn" style="position:fixed;inset:0;background:#e6ecff;opacity:0;pointer-events:none;z-index:40;"></div>
   <div id="radio"></div>
-  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">BUILD 304</div>
+  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">BUILD 305</div>
 
   <!-- Optical landing aid -->
   <div id="lso">
@@ -436,7 +436,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
 
 <!-- Menu -->
 <div class="overlay" id="menu" data-campaign="pacific">
-  <div class="menuTop"><a id="selBtn" href="index.html?v=304">&#9664; Change Game</a><span class="menuMeta">PACIFIC OPERATIONS<br>BUILD 304</span></div>
+  <div class="menuTop"><a id="selBtn" href="index.html?v=305">&#9664; Change Game</a><span class="menuMeta">PACIFIC OPERATIONS<br>BUILD 305</span></div>
   <div class="card menuCard">
     <aside class="menuOverview" aria-label="Campaign and pilot options">
     <div class="campaignArt" aria-hidden="true"></div>
@@ -471,7 +471,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
     </aside>
     <section class="missionPanel" aria-label="Mission selection">
       <div class="secLbl">Choose your sortie · Pacific operations</div>
-      <a class="hangarLink" href="hangar.html?theatre=pacific&amp;v=304">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
+      <a class="hangarLink" href="hangar.html?theatre=pacific&amp;v=305">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
 <div id="missionSel" role="group" aria-label="Pacific missions"></div>
       <div id="missionBlurb" class="missionBlurb" aria-live="polite"></div>
       <div class="menuConfig">
@@ -592,7 +592,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
 <script>MenuHelp.install({game:'pacific',seenKey:'tc_howto_seen',graphics:{quality:'graphicsMenu',frame:'frameRateMenu',scenery:'pacificSceneryMenu',perf:'perfMenu'}});   // Build 296: How to Play + Graphics dialogs</script>
 <script src="audio/weapon-sound.js?v=144"></script>
 <script src="audio/flight-atmosphere.js?v=175"></script>
-<script src="sortie-systems.js?v=304"></script>
+<script src="sortie-systems.js?v=305"></script>
 <script src="flight-envelope.js?v=294"></script>
 <script src="flight-dynamics.js?v=294"></script>
 <script src="flight-core.js?v=294"></script>
@@ -610,8 +610,8 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
 <script src="pacific-theater.js?v=248"></script>
 <script src="pby-patrol.js?v=267"></script>
 <script src="carrier-recovery.js?v=198"></script>
-<script src="maritime-weather.js?v=304"></script>
-<script src="storm-fx.js?v=304"></script>
+<script src="maritime-weather.js?v=305"></script>
+<script src="storm-fx.js?v=305"></script>
 <script>
 "use strict";
 /* ============================================================
@@ -698,8 +698,12 @@ Object.assign(FlightOps.weather.typhoon,{swell:.75,turb:.7,gloom:.9});
 // are towers you can see - sunlit tops, dark bases and rain shafts with sun and blue between them - instead of a uniform grey
 // ceiling with 2 km visibility. Under a shower the rain still closes the view in (maritime-weather sample()). A thunderstorm
 // keeps its dark sky but its towers stand out farther. The overall rain between the towers is lighter; the sea stays as high.
-Object.assign(FlightOps.weather.squall,{near:480,far:5200,cover:.8,clouds:24,sun:.55,gloom:.22,rain:.9,swell:.5,color:0x7f8e98});
-Object.assign(FlightOps.weather.storm,{near:360,far:3800,cover:.95,sun:.36,gloom:.55});
+// Build 305 (user: "that was a misunderstanding - heavy rain, I wanted it wilder, more dramatic, not milder. Proper rotten
+// weather"): heavy showers are now a dark downpour - a slate overcast down to 380 m with the towers looming dark out of the
+// murk, heavy rain everywhere below the cloud (and a wall of rain under a tower, ~400 m), 2.3 km visibility, a heavy sea
+// with foam streaks, gusts that shake the aircraft. A thunderstorm is at least as bad, with lightning on top.
+Object.assign(FlightOps.weather.squall,{near:240,far:2300,base:380,cover:1,clouds:40,sun:.24,gloom:.64,rain:1.5,swell:.45,turb:.38,gust:.62,color:0x56636c});
+Object.assign(FlightOps.weather.storm,{near:220,far:2000,cover:1,sun:.22,gloom:.72,turb:.42});
 const WX=Object.fromEntries(Object.entries(FlightOps.weather).map(([k,w])=>[k,{...w,fogNear:w.near,fogFar:w.far}]));
 let dbgOn=(GameRuntime.storage.getItem('dbgOn')==='1');   // off unless switched on in the menu
 let lastGrade='';   // LSO grade of the most recent trap
@@ -5537,13 +5541,14 @@ function buildRain(){
 // Build 304 (user, with a cockpit photo of towering cumulus: "that is not heavy rain ... more dramatic"): the shower and
 // storm towers are lit by the sun of the time of day - bright sunlit tops above the deck, a dark slate underside. The sun on
 // the tops stays strong even in a storm (they stand above the overcast); the gloom darkens what lies in their shadow.
+// Build 305: in heavy showers and a thunderstorm the towers loom dark grey out of the murk (sun on them x.62, clear of the haze to 7 km).
 function cloudLight(w){
   const night=timeMode==='night',low=timeMode==='dusk'||timeMode==='dawn',g=w.gloom||0;
-  const sunC=new THREE.Color(sun?sun.color.getHex():0xfff0d2).multiplyScalar((night?.22:low?.95:1.08)*(.72+.45*Math.max(w.sun,.4))*(1-.18*g)*(g>.7?.6:1));
+  const sunC=new THREE.Color(sun?sun.color.getHex():0xfff0d2).multiplyScalar((night?.22:low?.95:1.08)*(.72+.45*Math.max(w.sun,.4))*(1-.18*g)*(g>.8?.6:g>.5?.62:1));
   const sky=new THREE.Color(skyMat?skyMat.uniforms.top.value.getHex():0x4f86c6).lerp(new THREE.Color(night?0x1a2436:0x9fb2c4),.55);
   const ambHi=sky.clone().multiplyScalar((night?.55:.82)*(1-.3*g)),ambLo=new THREE.Color(night?0x0b111a:low?0x3a3438:0x2e3a44).multiplyScalar(1-.45*g);
   // how far off the high cloud stays clear of the haze: far in showers, closer in a storm, a typhoon is a wall of grey
-  return {sunDir:sunOffset.clone().normalize(),sunColor:sunC,ambHi,ambLo,cloudFar:g>.7?4800:g>.5?15000:22000};
+  return {sunDir:sunOffset.clone().normalize(),sunColor:sunC,ambHi,ambLo,cloudFar:g>.8?4800:g>.5?7000:22000};
 }
 function applyWeather(opts={}){
   if(!opts.fade)wxBlend=null;
@@ -5579,6 +5584,7 @@ function applyWeather(opts={}){
   if(seaUniforms&&w.cover>.5){   // Build 262: grey-green water under cloud instead of the turquoise of a clear day (applyTimeOfDay has just set the day's colours)
     const g=Math.min(1,(w.cover-.5)*1.6);seaUniforms.uDeep.value.lerp(new THREE.Color(0x0c1a20),g*.5);seaUniforms.uShallow.value.lerp(new THREE.Color(0x35484d),g*.7);
     if(w.gloom){seaUniforms.uDeep.value.multiplyScalar(1-.4*w.gloom);seaUniforms.uShallow.value.multiplyScalar(1-.35*w.gloom);}   // Build 302: slate-dark water under a storm
+    if(w.gloom>.5){const k=Math.min(1,(w.gloom-.5)*2.2);seaUniforms.uShallow.value.lerp(new THREE.Color(0x2c363b),k*.75);seaUniforms.uDeep.value.lerp(new THREE.Color(0x0b1114),k*.6);}   // Build 305: lead-grey, not teal, in a downpour
   }
   if(seaUniforms)seaUniforms.uStorm.value=Math.max(0,Math.min(1,(seaState-1.7)/1.4));   // Build 302: wind streaks of foam and spindrift in a heavy sea
   if(seaUniforms)seaUniforms.uFogColor.value.copy(scene.fog.color);
@@ -7172,7 +7178,7 @@ function loadPlaneModel(){
       }
       window.__eyeDbg='EYE '+COCKPIT_EYE.map(v=>v.toFixed(2)).join('/');
       const btEl=document.getElementById('buildTag');
-      if(btEl) btEl.textContent='BUILD 304 · '+window.__eyeDbg;
+      if(btEl) btEl.textContent='BUILD 305 · '+window.__eyeDbg;
       let seat=null;
       model.traverse(function(o){
         if(!o.isMesh||!o.material) return;
@@ -8755,7 +8761,7 @@ function setupUIButtons(){
   if(dbgT2) dbgT2.onclick=()=>{
     dbgOn=!dbgOn; GameRuntime.storage.setItem('dbgOn',dbgOn?'1':'0');
     const db=document.getElementById('dbgBox'); if(db) db.textContent=dbgOn?'✓':'';
-    if(!dbgOn){ const bt=document.getElementById('buildTag'); if(bt) bt.textContent='BUILD 304'; }
+    if(!dbgOn){ const bt=document.getElementById('buildTag'); if(bt) bt.textContent='BUILD 305'; }
   };
   const lu=document.getElementById('lookUp'), ld=document.getElementById('lookDn');
   let _lookT=0;
@@ -8771,7 +8777,7 @@ function setupUIButtons(){
   if(pb) pb.addEventListener('pointerdown',e=>{ e.preventDefault(); togglePause(); });
   const rb=document.getElementById('resumeBtn'); if(rb) rb.onclick=resumeGame;
   const mb=document.getElementById('menuBtn'); if(mb) mb.onclick=exitToMenu;
-  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenu(true);window.location.href='index.html?v=304';};
+  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenu(true);window.location.href='index.html?v=305';};
   document.getElementById('resultBtn').onclick=()=>{
     // the logbook borrows this screen from the menu — send the player straight back
     if(logbookOpen){ logbookOpen=false; showOverlay('menu'); return; }
@@ -9111,7 +9117,7 @@ function animate(){
     notice.style.cssText='position:fixed;inset:0;z-index:999998;background:rgba(15,20,15,.95);color:#e8ddbc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font:16px system-ui';
     const title=document.createElement('h2');title.textContent='Simulation interrupted';
     const detail=document.createElement('p');
-    detail.textContent='BUILD 304 · '+(MISSIONS[mission]?.sub||'Menu')+' · '+error.message;
+    detail.textContent='BUILD 305 · '+(MISSIONS[mission]?.sub||'Menu')+' · '+error.message;
     const reload=document.createElement('button');reload.textContent='Reload game';
     reload.style.cssText='padding:12px 24px;font:inherit';reload.onclick=()=>location.reload();
     notice.appendChild(title);notice.appendChild(detail);notice.appendChild(reload);document.body.appendChild(notice);
