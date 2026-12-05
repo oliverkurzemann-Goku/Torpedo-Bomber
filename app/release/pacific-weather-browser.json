@@ -3,39 +3,39 @@
   "dist": {
    "rookie": {
     "counts": {
-     "haze": 565,
-     "lowcloud": 642,
-     "rain": 355,
-     "scattered": 477,
-     "fog": 354,
-     "broken": 402,
-     "squall": 205
+     "haze": 567,
+     "scattered": 524,
+     "lowcloud": 595,
+     "fog": 395,
+     "squall": 203,
+     "rain": 376,
+     "broken": 340
     },
-    "fair": 0.32
+    "fair": 0.3
    },
    "veteran": {
     "counts": {
-     "fog": 429,
-     "scattered": 509,
-     "broken": 191,
-     "lowcloud": 642,
-     "squall": 269,
-     "rain": 511,
-     "haze": 449
+     "fog": 406,
+     "scattered": 501,
+     "lowcloud": 644,
+     "haze": 429,
+     "broken": 222,
+     "rain": 489,
+     "squall": 309
     },
-    "fair": 0.21
+    "fair": 0.22
    },
    "ace": {
     "counts": {
-     "lowcloud": 653,
-     "rain": 602,
-     "fog": 467,
-     "scattered": 482,
-     "squall": 343,
-     "haze": 316,
-     "broken": 137
+     "squall": 342,
+     "rain": 611,
+     "broken": 151,
+     "fog": 441,
+     "haze": 347,
+     "lowcloud": 662,
+     "scattered": 446
     },
-    "fair": 0.15
+    "fair": 0.17
    }
   },
   "untouched": {
@@ -47,7 +47,7 @@
   "typhoon": {
    "rookie": 0,
    "veteran": 0,
-   "ace": 550
+   "ace": 536
   },
   "rookieStorm": true,
   "sea": {
@@ -108,25 +108,25 @@
     "rain": true
    },
    "squall": {
-    "sea": 2,
-    "shallowG": 0.304,
-    "deepG": 0.109,
-    "fogFar": 5200,
-    "sun": 0.68,
+    "sea": 2.28,
+    "shallowG": 0.236,
+    "deepG": 0.083,
+    "fogFar": 2300,
+    "sun": 0.26,
     "rain": true
    },
    "storm": {
     "sea": 2.31,
-    "shallowG": 0.256,
-    "deepG": 0.091,
-    "fogFar": 3800,
-    "sun": 0.4,
+    "shallowG": 0.226,
+    "deepG": 0.078,
+    "fogFar": 2000,
+    "sun": 0.23,
     "rain": true
    },
    "typhoon": {
     "sea": 3.18,
-    "shallowG": 0.215,
-    "deepG": 0.074,
+    "shallowG": 0.213,
+    "deepG": 0.07,
     "fogFar": 1300,
     "sun": 0.17,
     "rain": true
@@ -136,27 +136,27 @@
    "weather": "squall",
    "planned": "squall",
    "said": [
-    "MET REPORT — HEAVY SHOWERS, VISIBILITY 5.2 KM, HEAVY SEA — EXPECT A LIVELY DECK."
+    "MET REPORT — HEAVY SHOWERS, VISIBILITY 2.3 KM, HEAVY SEA — EXPECT A LIVELY DECK."
    ]
   },
   "freeMet": 0,
   "time": {
    "rookie": {
-    "day": 2190,
-    "dawn": 368,
-    "dusk": 442,
+    "day": 2257,
+    "dawn": 347,
+    "dusk": 396,
     "night": 0
    },
    "veteran": {
-    "day": 1983,
-    "dawn": 459,
-    "dusk": 558,
+    "day": 2017,
+    "dawn": 464,
+    "dusk": 519,
     "night": 0
    },
    "ace": {
-    "day": 1956,
-    "dawn": 421,
-    "dusk": 623,
+    "day": 1949,
+    "dawn": 455,
+    "dusk": 596,
     "night": 0
    }
   },
