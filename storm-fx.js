@@ -118,7 +118,7 @@
      if(a<0.01)discard;
      vec3 col=mix(vec3(0.27,0.31,0.34),vec3(0.46,0.5,0.53),vUv.y*0.35+density*0.25)*uLight*vTint.r+vec3(0.55,0.6,0.7)*uFlash*0.5;
      gl_FragColor=vec4(fogged(col,vDepth,7000.0),a*(1.0-smoothstep(9000.0,12000.0,vDepth)));}`});
-  const CURTAINS=64,curtains=new THREE.InstancedMesh(curtainGeo,curtainMat,CURTAINS);curtains.count=0;curtains.frustumCulled=false;curtains.name='rainCurtains';group.add(curtains);
+  const CURTAINS=64,curtains=new THREE.InstancedMesh(curtainGeo,curtainMat,CURTAINS);curtains.count=0;curtains.frustumCulled=false;curtains.renderOrder=2;curtains.name='rainCurtains';   /* Build 306 (user: "the clouds hide the rain"): drawn after the cloud billows, which do not write depth */group.add(curtains);
   curtains.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(CURTAINS*3),3);
   let curtainList=[];const shear=new THREE.Matrix4().set(1,.28,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1);   // rain falls slanted with the wind
   // ---------- waterspouts ----------

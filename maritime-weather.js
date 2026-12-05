@@ -72,7 +72,7 @@
   rain=Math.max(rain,w.rain*below*front);
   const turb=(w.turb||0)*smooth((w.base+1500-pos.y)/900);   // Build 302: heavy weather is rough below and around the cloud, not only in a cell
   // Build 304: under a shower the rain itself closes the view in (between the showers you see the towers far off)
-  const wet=shower>.25?Math.max(350,2800-shower*1600):Infinity;   // Build 305: a wall of rain under a tower
+  const wet=shower>.25?Math.max(220,2000-shower*1200):Infinity;   // Build 305/306: a wall of rain under a tower (306: down to 220 m)
   return {intensity,fog,rain,warning,turb,far:Math.min(wet,intensity>.02?Math.max(140,1800*(1-intensity)):fog>.02?Math.max(250,3000*(1-fog)):Infinity)};
  }
  // the cloud parts of one cell, relative to it (a front cell moves; its parts move with it)
@@ -173,7 +173,7 @@
   const fadeAttr=new THREE.InstancedBufferAttribute(new Float32Array(capacity).fill(1),1);fadeAttr.setUsage(THREE.DynamicDrawUsage);cloudGeo.setAttribute('aFade',fadeAttr);
   const varAttr=new THREE.InstancedBufferAttribute(new Float32Array(capacity),1);cloudGeo.setAttribute('aVar',varAttr);
   const bulkAttr=new THREE.InstancedBufferAttribute(new Float32Array(capacity*3).fill(0),3);cloudGeo.setAttribute('aBulk',bulkAttr);
-  const layers=new THREE.InstancedMesh(cloudGeo,cloudMat,capacity);layers.frustumCulled=false;layers.count=0;group.add(layers);
+  const layers=new THREE.InstancedMesh(cloudGeo,cloudMat,capacity);layers.frustumCulled=false;layers.count=0;layers.renderOrder=1;group.add(layers);   // Build 306: clouds first, then the rain shafts under them (storm-fx renderOrder 2), then the rain round the camera
   const drops=8000,positions=new Float32Array(drops*3);
   const BX=90,BY=60;   // Build 304: a denser box of drops round the camera (heavy rain read as a few specks)
   for(let i=0;i<drops;i++){positions[i*3]=(hash(i*3)-.5)*BX;positions[i*3+1]=(hash(i*3+1)-.5)*BY;positions[i*3+2]=(hash(i*3+2)-.5)*BX;}
@@ -183,7 +183,7 @@
   const rainMat=new THREE.ShaderMaterial({uniforms,transparent:true,depthWrite:false,
    vertexShader:'uniform float uRatio,uStreak;varying float vDepth;void main(){vec4 p=modelViewMatrix*vec4(position,1.0);vDepth=-p.z;gl_Position=projectionMatrix*p;gl_PointSize=clamp(230.0/max(1.0,-p.z),2.0,26.0)*uRatio*(1.0+uStreak*0.8);}',
    fragmentShader:'uniform float uWet,uNear,uFar,uLean,uStreak;uniform vec3 uFog;varying float vDepth;void main(){vec2 p=gl_PointCoord-0.5;p.x=(p.x-p.y*uLean)*(1.6+3.4*uStreak);float a=(1.0-smoothstep(0.12,0.5,length(p)))*min(0.85,0.32+uWet*0.3);if(a<0.02)discard;float f=smoothstep(uNear,uFar,vDepth);gl_FragColor=vec4(mix(vec3(0.8,0.85,0.88),uFog,f),a*(1.0-f));}'});
-  const rainMesh=new THREE.Points(rainGeo,rainMat);rainMesh.name='fineMaritimeRain';rainMesh.frustumCulled=false;rainMesh.visible=false;scene.add(rainMesh);
+  const rainMesh=new THREE.Points(rainGeo,rainMat);rainMesh.name='fineMaritimeRain';rainMesh.frustumCulled=false;rainMesh.renderOrder=4;rainMesh.visible=false;scene.add(rainMesh);
   const order=[],NUP=[0,.3,0],dummy=new THREE.Object3D(),color=new THREE.Color(),lastCamera=new THREE.Vector3(),drift=new THREE.Vector3();
   let cells=[],banks=[],parts=[],name='clear',time=0,exposure=0,damageTimer=0,lastWet=0,cameraReady=false,mix=null,fadeSecs=0;
   function rebuild(){

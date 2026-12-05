@@ -1,5 +1,24 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**05.12.2026, Build 306: Heavy showers mit 1,3 km Sicht und grau geschlossenem Himmel; die Regensäulen liegen jetzt sichtbar vor den Wolken.**
+Nutzer, mit iPad-Bild Build 305 (Heavy showers, 106 kt, 13 ft): „Bei heavy showers muss die Sicht schlechter sein, der Himmel bewölkt. Und die Wolken verdecken derzeit den Regen, siehe Bild.“
+- **Regen hinter den Wolken (Ursache):** Wolkenballen (`maritime-weather.js` `layers`) und Regenvorhänge (`storm-fx.js` `curtains`) sind beide transparent und liegen beide in Gruppen am Ursprung. three r128 sortiert transparente Objekte nach dem Abstand des Objekts, nicht der Teile. Die Reihenfolge war also zufällig, und die Ballen schrieben über die Regensäulen.
+  - Jetzt fest: Wolken `renderOrder` 1, Regenvorhänge 2, Regen um die Kamera 4.
+  - Der Test prüft die Reihenfolge.
+- **Sicht (`torpedo-carrier.html`):**
+  - Heavy showers 120/1 300 m (vorher 240/2 300 m).
+  - Gewitter 130/1 500 m (vorher 220/2 000 m).
+  - Unter einem Turm schließt der Regen bis 220 m (`2000-shower*1200`, vorher bis 350 m).
+  - Die Türme entgehen dem Dunst bei gloom .5–.8 nur noch bis 3 km (`cloudFar`, vorher 7 km), sie verschwinden dahinter im Grau.
+- **Himmel:** Bei gloom > .5 gehen Himmelskuppel unten/oben in die Nebelfarbe über, die Sonnenscheibe verschwindet. Ein graues, geschlossenes Overcast statt Turmsilhouetten vor hellem Himmel.
+- **Gemessen** (`heavy-showers-browser.cjs`):
+  - Sicht 1 300 m, Bildhelligkeit 71 (Clear 134).
+  - Etwa 13 800 Regenpixel zwischen den Türmen.
+  - Unter dem Turm Sicht 220 m, 8 000 Tropfen.
+  - Neues Bild `test-visuals/build306-tower-shaft.png`: der Turm aus 1,2 km mit seiner Regensäule.
+- Kennungen 306 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, Duell-/Storm-/Heavy-Showers-Test).
+**Offen:** kein iPad-Test. Die Landung im Schauer ist mit 1,3 km Sicht deutlich schwerer.
+
 **05.12.2026, Build 305: Heavy showers sind jetzt richtiges Mistwetter: dunkler Himmel, Regen überall, 2,3 km Sicht, schwere See, Böen, öfter Blitze; unter einem Turm eine Regenwand.**
 Nutzer zu Build 304: „Ok, das war ein Missverständnis. Heavy rain, ich wollte es wilder, dramatischer ... nicht milder. So richtiges Scheißwetter.“ Build 304 hatte „vielleicht nicht ganz so schlimm“ als „milder“ gelesen: helle Türme, blauer Himmel und kleine Cumulus dazwischen, 5,2 km Sicht. Das war falsch.
 - **Pazifik-Werte Heavy showers (`torpedo-carrier.html`):**
@@ -1779,7 +1798,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 305 · Thunderbolt Squadron BUILD 305 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 306 · Thunderbolt Squadron BUILD 306 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

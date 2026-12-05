@@ -24,7 +24,7 @@ const server=http.createServer((req,res)=>{
   const page=await browser.newPage({viewport:{width:1194,height:834},hasTouch:true}),errors=[];page.setDefaultTimeout(300000);
   page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(/Shader Error|VALIDATE_STATUS|not compiled/i.test(m.text())||(m.type()==='error'&&!/404/.test(m.text())))errors.push(m.text());});
   await page.addInitScript(()=>{window.requestAnimationFrame=()=>0;});
-  await page.goto('http://127.0.0.1:'+server.address().port+'/torpedo-carrier.html?v=305&scenery=ultra');
+  await page.goto('http://127.0.0.1:'+server.address().port+'/torpedo-carrier.html?v=306&scenery=ultra');
   await page.waitForFunction(()=>state===ST.MENU,null,{polling:100});
   const shots={};
   const R=await page.evaluate(async()=>{
@@ -47,6 +47,10 @@ const server=http.createServer((req,res)=>{
     out.sorted=d.every((x,i)=>i===0||x<=d[i-1]+40);}
    // 0) the same spot on a clear day, for the brightness of the picture
    await fly('clear',()=>between(spot));out.clearMean=mean(grab());
+   // 1b) a tower 1.2 km off its edge: the rain shaft under it is drawn over the cloud billows, not hidden behind them
+   await fly('squall',c=>{P.pos.set(c.x-c.radius-1200,60,c.z);P.heading=0;});
+   {renderPacific();out.towerShot=renderer.domElement.toDataURL('image/png');}
+   out.order={layers:maritimeWeather.layers.renderOrder,curtains:stormFx.curtains.renderOrder,rain:maritimeWeather.rainMesh.renderOrder};
    // 2) under a tower: a wall of rain
    await fly('squall',c=>{P.pos.set(c.x-c.radius*.3,60,c.z+300);P.heading=.5;});
    const wet=maritimeWeather.conditions(P.pos);
@@ -56,19 +60,20 @@ const server=http.createServer((req,res)=>{
   const shot=await page.evaluate(async()=>{document.getElementById('practiceWx').value='squall';startMission(MISSIONS.findIndex(m=>m.title==='Sortie 3'));launch();state=ST.FLIGHT;
    const k=maritimeWeather.cells[0];P.pos.set(k.x-6500,60,k.z+300);P.heading=Math.atan2(-300,6500);for(let i=0;i<60;i++){skyDome.position.copy(camera.position);updatePlaneMesh(1/30);updateCamera(1/30);updateClouds();updateRain(1/30);}
    skyDome.position.copy(camera.position);renderPacific();return renderer.domElement.toDataURL('image/png');});
-  fs.mkdirSync(path.join(root,'test-visuals'),{recursive:true});fs.writeFileSync(path.join(root,'test-visuals','build305-heavy-showers.png'),Buffer.from(shot.split(',')[1],'base64'));
-  fs.mkdirSync(path.join(root,'test-visuals'),{recursive:true});fs.writeFileSync(path.join(root,'test-visuals','build305-under-tower.png'),Buffer.from(R.underShot.split(',')[1],'base64'));delete R.underShot;
+  fs.mkdirSync(path.join(root,'test-visuals'),{recursive:true});fs.writeFileSync(path.join(root,'test-visuals','build306-heavy-showers.png'),Buffer.from(shot.split(',')[1],'base64'));
+  fs.mkdirSync(path.join(root,'test-visuals'),{recursive:true});fs.writeFileSync(path.join(root,'test-visuals','build306-under-tower.png'),Buffer.from(R.underShot.split(',')[1],'base64'));delete R.underShot;fs.writeFileSync(path.join(root,'test-visuals','build306-tower-shaft.png'),Buffer.from(R.towerShot.split(',')[1],'base64'));delete R.towerShot;
   console.log(JSON.stringify(R));if(process.env.PROBE)process.exit(0);
   assert.deepEqual(errors,[]);
   assert.equal(R.sky.cb,6,'heavy showers: six towers');assert.equal(R.sky.small,0,'no fair-weather cumulus in a downpour');
-  assert(R.sky.far<=2500,'visibility a little over 2 km: '+R.sky.far);
+  assert(R.sky.far<=1500,'visibility about 1.3 km: '+R.sky.far);
   assert(R.sky.mean<R.clearMean*.6,'a dark sky - picture brightness '+R.sky.mean+' against '+R.clearMean+' on a clear day');
   assert(R.sky.rain>.5&&R.sky.streakPixels>1500,'heavy rain between the towers too: '+R.sky.rain+' / '+R.sky.streakPixels);
   assert(R.sky.seaState>=2.2&&R.sky.turb>.3,'a heavy sea and rough air');
   assert(R.sorted,'billows far to near');
+  assert(R.order.layers<R.order.curtains&&R.order.curtains<R.order.rain,'rain shafts drawn over the cloud billows, the rain round the camera last');
   assert(R.shower.rain>1.3&&R.shower.far<600,'under a tower: a wall of rain');
   assert(R.shower.drops>=7000&&R.shower.streakPixels>R.sky.streakPixels*.8,'rain streaks in the picture: '+R.shower.streakPixels);
   fs.mkdirSync(path.join(root,'app/release'),{recursive:true});fs.writeFileSync(path.join(root,'app/release/heavy-showers-browser.json'),JSON.stringify(R,null,1)+'\n');
-  console.log('Heavy showers WebGL: dark downpour, rain everywhere, 2.3 km visibility, heavy sea, a wall of rain under a tower OK');
+  console.log('Heavy showers WebGL: dark downpour, rain everywhere, 1.3 km visibility, overcast sky, rain drawn over the clouds, heavy sea, a wall of rain under a tower OK');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exit(1);});
