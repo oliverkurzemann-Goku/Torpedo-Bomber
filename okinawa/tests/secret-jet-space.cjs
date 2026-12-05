@@ -40,6 +40,7 @@ for(let i=0;i<120;i++)SecretJet.stepFlight(arcade,1/60,{roll:0,pitch:1,wind:0});
 let piston,jet,jetCreates=0;
 Object.assign(context,{actx:{},eng:{master:{},piston:{update(...args){piston=args;}}},state:1,ST:{FLIGHT:1,LAUNCH:2},
  FlightDynamics:{kind:()=> 'avenger'},AircraftEngine:{profiles:{}},secretJetSpace:null,firing:false,
+ WX:{clear:{gust:0}},weather:'clear',lastLocalRain:0,   // Build 302: updateWeatherAudio (wind/rain) sits in the same slice
  JetEngine:{create(){jetCreates++;return {update(...args){jet=args;}};}}});
 vm.runInContext(slice('function updateAudio(dt){','\nfunction sfxBoom('),context);
 context.updateAudio(.016);assert.equal(jetCreates,1);assert.equal(piston[3],false);assert.equal(jet[2],true);

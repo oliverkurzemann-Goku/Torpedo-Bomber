@@ -3,39 +3,39 @@
   "dist": {
    "rookie": {
     "counts": {
-     "scattered": 511,
-     "lowcloud": 573,
-     "rain": 370,
-     "broken": 353,
-     "squall": 207,
-     "fog": 377,
-     "haze": 609
+     "rain": 331,
+     "haze": 596,
+     "fog": 391,
+     "scattered": 499,
+     "broken": 369,
+     "lowcloud": 599,
+     "squall": 215
     },
     "fair": 0.32
    },
    "veteran": {
     "counts": {
-     "haze": 380,
-     "broken": 214,
-     "lowcloud": 652,
-     "rain": 529,
-     "squall": 316,
-     "fog": 453,
-     "scattered": 456
+     "rain": 474,
+     "squall": 307,
+     "fog": 425,
+     "lowcloud": 658,
+     "haze": 422,
+     "scattered": 490,
+     "broken": 224
     },
-    "fair": 0.2
+    "fair": 0.22
    },
    "ace": {
     "counts": {
-     "rain": 616,
-     "fog": 426,
-     "haze": 345,
-     "broken": 155,
-     "lowcloud": 634,
-     "squall": 354,
-     "scattered": 470
+     "scattered": 463,
+     "lowcloud": 642,
+     "fog": 452,
+     "squall": 339,
+     "broken": 129,
+     "rain": 620,
+     "haze": 355
     },
-    "fair": 0.17
+    "fair": 0.16
    }
   },
   "untouched": {
@@ -142,21 +142,21 @@
   "freeMet": 0,
   "time": {
    "rookie": {
-    "day": 2230,
-    "dawn": 386,
-    "dusk": 384,
+    "day": 2235,
+    "dawn": 344,
+    "dusk": 421,
     "night": 0
    },
    "veteran": {
-    "day": 2013,
-    "dawn": 458,
-    "dusk": 529,
+    "day": 1990,
+    "dawn": 450,
+    "dusk": 560,
     "night": 0
    },
    "ace": {
-    "day": 1987,
-    "dawn": 417,
-    "dusk": 596,
+    "day": 1919,
+    "dawn": 447,
+    "dusk": 634,
     "night": 0
    }
   },
@@ -239,7 +239,7 @@
    "rankOk": true,
    "brief": true,
    "final": "rain",
-   "keptLine": 0
+   "keptLine": 10
   },
   "arrive": {
    "line": true,

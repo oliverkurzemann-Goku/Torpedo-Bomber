@@ -40,7 +40,7 @@ const report={};
    out.typhoon={};for(const diff of ['rookie','veteran','ace']){DIFF=diff;out.typhoon[diff]=Array.from({length:600},()=>rollPacificWeather(['storm'],m)).filter(w=>w==='typhoon').length;}
    DIFF='rookie';out.rookieStorm=Array.from({length:60},()=>rollPacificWeather(['storm'],m)).every(w=>w==='storm');
    // the sea and its colours follow the weather
-   DIFF='veteran';out.sea={};for(const w of ['clear','broken','haze','scattered','lowcloud','fog','rain','squall','storm','typhoon']){weather=w;applyWeather();out.sea[w]={sea:+seaState.toFixed(2),shallowG:+seaUniforms.uShallow.value.g.toFixed(3),deepG:+seaUniforms.uDeep.value.g.toFixed(3),fogFar:Math.round(scene.fog.far),sun:+sun.intensity.toFixed(2),rain:rainMesh?rainMesh.visible:false};}
+   DIFF='veteran';timeMode='day';out.sea={};for(const w of ['clear','broken','haze','scattered','lowcloud','fog','rain','squall','storm','typhoon']){weather=w;applyWeather();out.sea[w]={sea:+seaState.toFixed(2),shallowG:+seaUniforms.uShallow.value.g.toFixed(3),deepG:+seaUniforms.uDeep.value.g.toFixed(3),fogFar:Math.round(scene.fog.far),sun:+sun.intensity.toFixed(2),rain:rainMesh?rainMesh.visible:false};}
    // a met report at the start of a sortie, whatever the roll gave (the draw is forced to the worst: Math.random = .95)
    const real=Math.random;Math.random=()=>.95;DIFF='veteran';const pre=choosePacificPlan(idx);Math.random=real;const orig=choosePacificPlan;choosePacificPlan=()=>pre;
    allSaid.length=0;const i2=await begin('Sortie 3','veteran');choosePacificPlan=orig;out.met={weather,planned:pre.weather,said:allSaid.filter(t=>/MET REPORT/.test(t))};
