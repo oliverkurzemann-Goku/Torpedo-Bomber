@@ -27,7 +27,7 @@
    0
   ],
   "touchKept": 0.33,
-  "throttleUp": 0.78,
+  "throttleUp": 0.77,
   "throttleDown": 0,
   "firingHeld": true,
   "firingReleased": false,
@@ -65,6 +65,17 @@
   "hiddenVisible": false,
   "heldNoPause": true,
   "recentNoPause": true,
+  "liveRoll": -1,
+  "frozen": [
+   0,
+   false,
+   true,
+   "CONTROLLER NOT RESPONDING? TAP THE SCREEN"
+  ],
+  "unfrozen": [
+   false,
+   "CONTROLLER BACK"
+  ],
   "keyPause": [
    true,
    "Paused — key Escape."
@@ -109,7 +120,7 @@
    0
   ],
   "touchKept": 0.33,
-  "throttleUp": 0.78,
+  "throttleUp": 0.77,
   "throttleDown": 0,
   "firingHeld": true,
   "firingReleased": false,
@@ -147,6 +158,17 @@
   "hiddenVisible": true,
   "heldNoPause": true,
   "recentNoPause": true,
+  "liveRoll": -1,
+  "frozen": [
+   0,
+   false,
+   true,
+   "CONTROLLER NOT RESPONDING? TAP THE SCREEN"
+  ],
+  "unfrozen": [
+   false,
+   "CONTROLLER BACK"
+  ],
   "keyPause": [
    true,
    "Paused — key p."

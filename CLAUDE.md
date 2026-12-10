@@ -1,5 +1,19 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**10.12.2026, Build 311: Lenkung friert nach dem 2./3. MG-Feuerstoß ein — eingefrorene Controller-Daten werden nicht mehr angewendet, der Pilot wird zum Tippen aufgefordert.**
+Nutzer nach Build 310 (Luna-Controller am iPad): „Tasten funktionieren. Aber es passiert beim 2. oder 3. Feuerstoss vom MG, dass die Steuerung einfriert und man nicht mehr lenken kann....“ Davor hatte er in den iPad-Einstellungen gezeigt, dass der Controller als „Luna Gamepad“ mit allen Tasten auf „Default“ erkannt wird.
+- **Vermutete Ursache, am Gerät nicht belegt:** Das iPad nimmt dem Fenster beim Drücken der vorderen Tasten den Fokus (`blur`). Bis Build 309 hat das pausiert, das war die Pause aus der letzten Meldung. Seit Build 310 wird dieser `blur` ignoriert. Ohne Fokus liefert WebKit offenbar keine neuen Controller-Daten mehr, der letzte Zustand bleibt stehen, und das Flugzeug lässt sich nicht mehr lenken. Das passt zu beiden Meldungen, ist aber eine Annahme.
+- **Änderung (`gamepad-input.js` `blurred()`/`stalled()`/`onStall`):**
+  - Ein ignorierter `blur` merkt sich den aktuellen Controller-Zustand (alle Tasten und Achsen) und versucht `window.focus()`.
+  - Solange sich dieser Zustand nicht ändert, wird er nicht angewendet: Stick mittig, Waffen los.
+  - Nach 0,6 s erscheint „CONTROLLER NOT RESPONDING? TAP THE SCREEN“, alle 6 s wiederholt.
+  - Sobald sich der Controller-Zustand ändert, ein `focus`-Ereignis kommt oder der Bildschirm angetippt wird, arbeitet der Controller wieder normal („CONTROLLER BACK“).
+  - Schwäche: Hält jemand nach einem `blur` alles exakt still, erscheint der Hinweis auch, wenn die Daten gar nicht eingefroren sind. Er verschwindet beim nächsten Tastendruck. Deshalb wird dabei bewusst nicht pausiert.
+- Fehler im Controller-Code erscheinen jetzt einmal als Meldung „CONTROLLER ERROR: …“ statt nur in der Konsole.
+- Tests: `gamepad-browser.cjs` prüft beide Spiele mit eingefrorenem, voll ausgeschlagenem Stick und gehaltenem RT nach einem `blur`: Rollen 0, kein Feuer, Hinweis erscheint. Danach bewegte Daten → „CONTROLLER BACK“. Grün: Syntax, gamepad-input, gamepad-browser, start-menu, campaign, runtime-safety, custom-sortie.
+- Kennungen 311 (`gamepad-input.js?v=311`, Seiten, Board, Hangar, Xcode, `build-app.mjs`, Tests).
+**Offen:** Ob es wirklich der Fokusverlust ist, zeigt erst das iPad. Erscheint beim Einfrieren der Hinweis „TAP THE SCREEN“, ist es der Fokus. Erscheint er nicht, ist es etwas anderes, dann die Live-Zeile unter How to Play prüfen („page events“). Warum das iPad den Fokus nimmt, ist unbekannt.
+
 **10.12.2026, Build 310: Die vorderen Controller-Tasten pausieren nicht mehr; Feindflugzeuge kommen mit ihren echten Modellen.**
 Nutzer nach dem Luna-Test am iPad: „Alle 4 Knöpfe auf der Vorderseite des Kontrollers pausieren das Spiel.... Und die Feindflugzeuge sind derzeit nur die generischen Flugzeuge....“
 - **Pause:** Im Controller-Code pausiert nur Menu (Taste 9). LB/RB/LT/RT konnten also nur über die Seite selbst pausieren: über den Fensterfokus (`blur` → `GameRuntime.attachLifecycle` → „Window inactive“) oder über eine Taste, die das iPad schickt (Escape/P). Welcher der beiden Wege es am Gerät ist, ist **nicht belegt**.
@@ -1863,7 +1877,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 310 · Thunderbolt Squadron BUILD 310 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 311 · Thunderbolt Squadron BUILD 311 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

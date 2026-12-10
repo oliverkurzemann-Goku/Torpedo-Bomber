@@ -45,7 +45,7 @@
   const now=opt.now||(()=>((global.performance&&performance.now())||Date.now())/1000);
   const getPads=opt.getPads||(()=>{try{return Array.from((global.navigator&&navigator.getGamepads&&navigator.getGamepads())||[]);}catch(_){return [];}});
   const prev=[],held={};
-  let lastUse=-1e9,events=[],last=null,ownStick=false,ownFire=false,ownSide=0,focus=null,selectT=null,viewHeld=false,bailArm=null,flapT=null,flapNext=0,flapHeld=false,liveT=0,known=new Set(),idx=-1;
+  let stall=null,lastUse=-1e9,events=[],last=null,ownStick=false,ownFire=false,ownSide=0,focus=null,selectT=null,viewHeld=false,bailArm=null,flapT=null,flapNext=0,flapHeld=false,liveT=0,known=new Set(),idx=-1;
   const api={stick,B,connected:false,name:'',lastPad:null};
   // Build 310: on the iPad every front button of the Luna controller paused the sortie, though only Menu does that here.
   // The pause came from the page (window focus lost, or a key the system sent) - so the game asks these before pausing:
@@ -54,6 +54,16 @@
   api.recent=(sec=3)=>now()-lastUse<sec;
   api.buttonDown=()=>getPads().some(p=>p&&p.buttons&&p.buttons.some(pressed));
   api.note=text=>{events.unshift(text);events.length=Math.min(events.length,3);};
+  // Build 311: after a window blur the iPad may stop sending controller data - the last state then stays frozen
+  // ("the controls freeze after the 2nd or 3rd burst"). The game calls blurred() instead of pausing; until data moves
+  // again (or the window gets its focus back / the screen is tapped) the frozen state is not applied: stick centred,
+  // guns released, and after .6 s onStall(true) tells the pilot to tap the screen.
+  const print=p=>(p.buttons||[]).map(b=>value(b).toFixed(3)).join(',')+'|'+(p.axes||[]).map(a=>(+a||0).toFixed(3)).join(',');
+  api.blurred=()=>{const p=getPads().find(x=>x&&x.index===idx)||getPads().find(Boolean);
+   stall={t:now(),print:p?print(p):'',told:false};api.note('window blur');
+   try{global.focus&&global.focus();}catch(_){}};
+  api.stalled=()=>!!(stall&&stall.told);
+  function unstall(why){if(!stall)return;const told=stall.told;stall=null;api.note('controller back ('+why+')');if(told)opt.onStall&&opt.onStall(false);}
 
   function visible(el){
    if(!el||!el.isConnected&&el.isConnected!==undefined)return false;
@@ -161,6 +171,14 @@
     return pad;
    }
    api.connected=true;
+   if(stall){
+    if(print(pad)!==stall.print)unstall('input');
+    else{
+     releaseFlight();
+     if(t-stall.t>.6&&(!stall.told||t-stall.toldT>6)){if(!stall.told)api.note('controller frozen');stall.told=true;stall.toldT=t;opt.onStall&&opt.onStall(true);}
+     (pad.buttons||[]).forEach((b,i)=>prev[i]=pressed(b));live(pad,t);return pad;
+    }
+   }
    if((pad.buttons||[]).some(pressed)||(pad.axes||[]).some(a=>Math.abs(+a||0)>DEAD))lastUse=t;
    const btn=i=>pad.buttons?pad.buttons[i]:null,down=i=>pressed(btn(i)),edge=i=>down(i)&&!prev[i],up=i=>!down(i)&&prev[i];
    const ax=i=>(pad.axes&&+pad.axes[i])||0;
@@ -260,7 +278,8 @@
    st.textContent='.padFocus{outline:3px solid #ffd76a!important;outline-offset:3px!important;box-shadow:0 0 0 6px rgba(255,215,106,.28)!important;}';
    doc.head.appendChild(st);
   }
-  if(global.addEventListener)global.addEventListener('gamepadconnected',()=>api.poll());
+  if(global.addEventListener){global.addEventListener('gamepadconnected',()=>api.poll());global.addEventListener('focus',()=>unstall('focus'));}
+  if(doc&&doc.addEventListener)doc.addEventListener('pointerdown',e=>{if(e.pointerId!==991)unstall('tap');},true);
   return api;
  }
  // Text for the How to Play dialog.

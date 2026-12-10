@@ -121,6 +121,11 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
     window.dispatchEvent(new KeyboardEvent('keydown',{...key,bubbles:true}));
     res.heldNoPause=state!==ST.PAUSED;set(4,0);gamepadInput.poll();
     window.dispatchEvent(new Event('blur'));res.recentNoPause=state!==ST.PAUSED;
+    // Build 311: after a blur the iPad may freeze the controller data - a frozen deflected stick and held RT must not be applied
+    pad.axes=[1,0,0,0];pad.buttons[7]={pressed:true,value:1};gamepadInput.poll();res.liveRoll=inputRoll;
+    window.dispatchEvent(new Event('blur'));const ts=performance.now();while(performance.now()-ts<800){gamepadInput.poll();await wait(40);}
+    res.frozen=[inputRoll,firing,gamepadInput.stalled(),document.getElementById('flash').textContent];
+    pad.axes=[0,0,0,0];set(7,0);gamepadInput.poll();res.unfrozen=[gamepadInput.stalled(),document.getElementById('flash').textContent];
     // a real key with no controller button held still pauses, and says so
     window.dispatchEvent(new KeyboardEvent('keydown',{...key,bubbles:true}));res.keyPause=[state===ST.PAUSED,document.getElementById('pauseReason').textContent];
     if(state===ST.PAUSED)togglePause();
@@ -159,6 +164,8 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
    assert.ok(r.paused&&r.resumed,g+': Menu pauses and resumes');
    assert.ok(r.heldNoPause,g+': blur / pause key while a controller button is held does not pause');
    assert.ok(r.recentNoPause,g+': blur right after controller use does not pause');
+   assert.ok(r.liveRoll<-.9&&r.frozen[0]===0&&r.frozen[1]===false&&r.frozen[2]&&/TAP THE SCREEN/.test(r.frozen[3]),g+': frozen controller data after a blur is not applied, the pilot is told '+JSON.stringify(r.frozen));
+   assert.ok(!r.unfrozen[0]&&/CONTROLLER BACK/.test(r.unfrozen[1]),g+': moving data brings the controller back '+JSON.stringify(r.unfrozen));
    assert.ok(r.keyPause[0]&&/key/.test(r.keyPause[1]),g+': a keyboard pause key still pauses '+JSON.stringify(r.keyPause));
    assert.ok(/controller Menu/.test(r.menuReason),g+': the pause screen says the Menu button paused ('+r.menuReason+')');
   }
