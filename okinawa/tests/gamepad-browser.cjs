@@ -1,4 +1,5 @@
-/* Build 307: game controller in both campaigns, in the real game.
+/* Build 307/309: game controller in both campaigns, in the real game (Build 309 mapping: right stick throttle,
+ * RT guns, RB drop, LB next target, A flaps tap/hold, B gear, Y bail out twice, D-pad look up/down/left/right).
  * A fake "standard" gamepad replaces navigator.getGamepads; the test drives the buttons and checks:
  *  - menu: the D-pad puts a visible focus ring on the screen's buttons and moves it, A presses, B closes a dialog;
  *    How to Play lists the controller mapping;
@@ -59,7 +60,8 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
     res.reachedHowTo=gamepadInput.focus()===how;
     if(!res.reachedHowTo)how.click();else await tap(0);
     const dlg=document.getElementById('howToPlay');res.howOpen=!dlg.classList.contains('hidden');
-    const rows=[...document.querySelectorAll('#controllerHelp tr')].map(r=>r.textContent);res.helpRows=rows.length;res.helpHasThrottle=rows.some(t=>/Throttle/.test(t));
+    const rows=[...document.querySelectorAll('#controllerHelp tr')].map(r=>r.textContent);res.helpRows=rows.length;res.helpHasThrottle=rows.some(t=>/Right stick.*Throttle/.test(t));
+    await wait(200);gamepadInput.poll();res.live=document.getElementById('padLive')?.textContent||'';
     await tap(13);res.focusInDialog=!!(gamepadInput.focus()&&dlg.contains(gamepadInput.focus()));
     await tap(1);res.howClosed=dlg.classList.contains('hidden');
     // ---- start a sortie
@@ -81,24 +83,38 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
     inputRoll=.33;pad.axes=[-1,0,0,0];gamepadInput.poll();res.touchKept=inputRoll;
     if(pacific)P._stickActive=false;else touchStickHeld=()=>false;
     pad.axes=[0,0,0,0];gamepadInput.poll();inputRoll=0;
-    // throttle on the triggers
+    // throttle on the right stick
     P.throttle=.2;setThrottleUI(.2);gamepadInput.poll();
-    set(7,1);const t0=performance.now();while(performance.now()-t0<800){gamepadInput.poll();await wait(40);}
-    set(7,0);gamepadInput.poll();res.throttleUp=+P.throttle.toFixed(2);
-    set(6,1);const t1=performance.now();while(performance.now()-t1<1600){gamepadInput.poll();await wait(40);}
-    set(6,0);gamepadInput.poll();res.throttleDown=+P.throttle.toFixed(2);
-    // guns
-    set(0,1);gamepadInput.poll();res.firingHeld=firing;set(0,0);gamepadInput.poll();res.firingReleased=firing;
-    // gear, flaps
-    const g0=P.gearTgt;await tap(3);res.gear=[g0,P.gearTgt];
-    const fl0=P.flapTgt;await tap(5);const fl1=P.flapTgt;await tap(4);res.flaps=[fl0,fl1,P.flapTgt];
+    pad.axes=[0,0,0,-1];const t0=performance.now();while(performance.now()-t0<800){gamepadInput.poll();await wait(40);}
+    pad.axes=[0,0,0,0];gamepadInput.poll();res.throttleUp=+P.throttle.toFixed(2);
+    pad.axes=[0,0,0,1];const t1=performance.now();while(performance.now()-t1<1600){gamepadInput.poll();await wait(40);}
+    pad.axes=[0,0,0,0];gamepadInput.poll();res.throttleDown=+P.throttle.toFixed(2);
+    // guns on RT (analogue)
+    pad.buttons[7]={pressed:true,value:.8};gamepadInput.poll();res.firingHeld=firing;set(7,0);gamepadInput.poll();res.firingReleased=firing;
+    // gear on B, flaps on A (tap = down a stage, hold = up a stage)
+    const g0=P.gearTgt;await tap(1);res.gear=[g0,P.gearTgt];
+    const fl0=P.flapTgt;await tap(0);const fl1=P.flapTgt;
+    set(0,1);const t2=performance.now();while(performance.now()-t2<650){gamepadInput.poll();await wait(30);}set(0,0);gamepadInput.poll();
+    res.flaps=[fl0,fl1,P.flapTgt];
+    // LB: next target, the navigation follows
+    const n0=ensureNavigation().mode;await tap(4);res.target=[n0,navigation.mode,navigation.button.textContent];
+    for(let i=0;i<30&&navigation.mode!=='AUTO';i++)await tap(4);res.targetBack=navigation.mode;
+    // D-pad left held: the chase view swings round to the left, released: back behind
+    const ang=()=>{const n=noseDir(),v=P.pos.clone().sub(camera.position);return Math.round(Math.atan2(n.x*v.z-n.z*v.x,n.x*v.x+n.z*v.z)*180/Math.PI);};
+    for(let i=0;i<20;i++)updateCamera(.016);res.lookAhead=ang();
+    set(14,1);gamepadInput.poll();for(let i=0;i<150;i++)updateCamera(.016);res.lookLeft=ang();
+    set(14,0);gamepadInput.poll();for(let i=0;i<150;i++)updateCamera(.016);res.lookBack=ang();
+    // Y once: a warning, no bail-out
+    const st0=state;await tap(3);res.afterOneY=state===st0&&P.alive&&!spy.bailBtn;res.yDiag=[st0,state,P.alive];
     // View tap = REALISTIC
     const a0=aeroMode;await tap(8);res.aero=[a0,aeroMode];await tap(8);res.aeroBack=aeroMode;
     // LOOK (D-pad up)
     res.lookVisible=!!document.getElementById('lookUp').getClientRects().length;await tap(12);
+    // RB: the drop button
+    res.dropVisible=!!document.getElementById('dropBtn').getClientRects().length;await tap(5);
     // hidden button: nothing is pressed
-    const hiddenBtn=pacific?'weaponBtn':'windowBtn';res.hiddenVisible=!!document.getElementById(hiddenBtn).getClientRects().length;
-    await tap(pacific?2:15);
+    const hiddenBtn=pacific?'weaponBtn':'armBtn';res.hiddenVisible=!!document.getElementById(hiddenBtn).getClientRects().length;
+    await tap(2);
     // Menu = pause, Menu again = resume
     await tap(9);res.paused=state===ST.PAUSED;await tap(9);res.resumed=state!==ST.PAUSED;
     res.spy=spy;
@@ -118,18 +134,23 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
    assert.ok(r.halfRoll<-.2&&r.halfRoll>-.5,g+': half stick is softer around the centre ('+r.halfRoll+')');
    assert.deepEqual(r.released,[0,0],g+': releasing the stick centres the controls');
    assert.equal(r.touchKept,.33,g+': a held touch stick keeps its own value');
-   assert.ok(r.throttleUp>=.6&&r.throttleUp<=.95,g+': RT raises the throttle ('+r.throttleUp+')');
-   assert.equal(r.throttleDown,0,g+': LT lowers it to idle');
-   assert.ok(r.firingHeld&&!r.firingReleased,g+': A holds the guns');
-   assert.notEqual(r.gear[0],r.gear[1],g+': Y works the gear');
-   assert.ok(r.flaps[1]>r.flaps[0]&&r.flaps[2]===r.flaps[0],g+': RB/LB walk the flaps '+JSON.stringify(r.flaps));
+   assert.ok(/Test Controller/.test(r.live),g+': How to Play shows what the controller reports ('+r.live+')');
+   assert.ok(r.throttleUp>=.6&&r.throttleUp<=.95,g+': right stick up raises the throttle ('+r.throttleUp+')');
+   assert.equal(r.throttleDown,0,g+': right stick down lowers it to idle');
+   assert.ok(r.firingHeld&&!r.firingReleased,g+': RT holds the guns');
+   assert.notEqual(r.gear[0],r.gear[1],g+': B works the gear');
+   assert.ok(r.flaps[1]>r.flaps[0]&&r.flaps[2]===r.flaps[0],g+': A tap lowers, A hold raises the flaps '+JSON.stringify(r.flaps));
+   assert.ok(r.target[0]==='AUTO'&&r.target[1]!=='AUTO'&&r.targetBack==='AUTO',g+': LB cycles the targets '+JSON.stringify(r.target));
+   assert.ok(Math.abs(r.lookAhead)<8&&Math.abs(r.lookLeft)>60&&Math.abs(r.lookBack)<8,g+': D-pad left swings the view ('+r.lookAhead+'/'+r.lookLeft+'/'+r.lookBack+')');
+   assert.ok(r.afterOneY,g+': one Y press does not bail out');
+   assert.ok(r.dropVisible?r.spy.dropBtn>=1:!r.spy.dropBtn,g+': RB presses DROP when it is shown');
    assert.ok(r.aero[0]!==r.aero[1]&&r.aeroBack===r.aero[0],g+': View toggles REALISTIC');
    assert.ok(r.lookVisible?r.spy.lookUp>=1:!r.spy.lookUp,g+': D-pad up presses LOOK when it is shown');
-   if(!r.hiddenVisible)assert.ok(!r.spy[pacific?'weaponBtn':'windowBtn'],g+': a hidden button is not pressed');
+   if(!r.hiddenVisible)assert.ok(!r.spy[pacific?'weaponBtn':'armBtn'],g+': a hidden button is not pressed');
    assert.ok(r.paused&&r.resumed,g+': Menu pauses and resumes');
   }
   assert.deepEqual(errors,[],'no page errors: '+errors.join(' | '));
   fs.writeFileSync(path.join(root,'app/release/gamepad-browser.json'),JSON.stringify(report,null,1));
-  console.log('Gamepad: menu focus, stick, throttle, guns, gear, flaps, REALISTIC, LOOK and pause in both games');
+  console.log('Gamepad: menu focus, stick, right-stick throttle, RT guns, B gear, A flaps, LB target, look left, Y, REALISTIC, LOOK, RB drop and pause in both games');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exit(1);});

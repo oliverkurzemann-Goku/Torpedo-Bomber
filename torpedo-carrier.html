@@ -306,7 +306,7 @@
   padding:4px 10px;border-radius:8px;background:rgba(10,18,26,.66);color:#e8f0e0;font:600 11px/1.35 ui-monospace,Menlo,monospace;
   white-space:pre;text-align:center;pointer-events:none;z-index:30}
 </style>
-<link rel="stylesheet" href="menu-layout.css?v=308">
+<link rel="stylesheet" href="menu-layout.css?v=309">
 <style>
 #jetCrewControls{position:fixed;z-index:12;top:max(68px,calc(env(safe-area-inset-top) + 68px));left:50%;transform:translateX(-50%);gap:6px;display:flex;align-items:center}
 #jetCrewControls[hidden],#jetReticle[hidden]{display:none}
@@ -382,7 +382,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
   <div id="perfHud" hidden></div>
   <div id="ltn" style="position:fixed;inset:0;background:#e6ecff;opacity:0;pointer-events:none;z-index:40;"></div>
   <div id="radio"></div>
-  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">BUILD 308</div>
+  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">BUILD 309</div>
 
   <!-- Optical landing aid -->
   <div id="lso">
@@ -438,7 +438,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
 
 <!-- Menu -->
 <div class="overlay" id="menu" data-campaign="pacific">
-  <div class="menuTop"><a id="selBtn" href="index.html?v=308">&#9664; Change Game</a><span class="menuMeta">PACIFIC OPERATIONS<br>BUILD 308</span></div>
+  <div class="menuTop"><a id="selBtn" href="index.html?v=309">&#9664; Change Game</a><span class="menuMeta">PACIFIC OPERATIONS<br>BUILD 309</span></div>
   <div class="card menuCard">
     <aside class="menuOverview" aria-label="Campaign and pilot options">
     <div class="campaignArt" aria-hidden="true"></div>
@@ -473,7 +473,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
     </aside>
     <section class="missionPanel" aria-label="Mission selection">
       <div class="secLbl">Choose your sortie · Pacific operations</div>
-      <a class="hangarLink" href="hangar.html?theatre=pacific&amp;v=308">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
+      <a class="hangarLink" href="hangar.html?theatre=pacific&amp;v=309">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
 <div id="missionSel" role="group" aria-label="Pacific missions"></div>
       <div id="missionBlurb" class="missionBlurb" aria-live="polite"></div>
       <div class="menuConfig">
@@ -549,7 +549,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
 <script src="okinawa/world.js?v=290"></script>
 <script src="campaign.js?v=1"></script>
 <script src="game-runtime.js?v=293"></script>
-<script src="gamepad-input.js?v=307"></script>
+<script src="gamepad-input.js?v=309"></script>
 <script src="graphics-quality.js?v=298"></script>
 <script src="graphics-light.js?v=292"></script>
 <script src="graphics-post.js?v=295"></script>
@@ -574,7 +574,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
 <script src="ship-damage.js?v=206"></script>
 <script src="torpedo-attack.js?v=206"></script>
 <script src="ship-contact.js?v=own-fleet-4"></script>
-<script src="flight-support.js?v=238"></script>
+<script src="flight-support.js?v=309"></script>
 <script src="ordnance.js?v=238"></script>
 <script src="crew-visuals.js?v=179"></script>
 <script src="deck-activity.js?v=289"></script>
@@ -591,7 +591,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
 <script src="radio-intercept.js?v=157"></script>
 <script src="surprises.js?v=238"></script>
 <script src="target-intel.js?v=296"></script>
-<script src="menu-help.js?v=307"></script>
+<script src="menu-help.js?v=309"></script>
 <script>MenuHelp.install({game:'pacific',seenKey:'tc_howto_seen',graphics:{quality:'graphicsMenu',frame:'frameRateMenu',scenery:'pacificSceneryMenu',perf:'perfMenu'}});   // Build 296: How to Play + Graphics dialogs</script>
 <script src="audio/weapon-sound.js?v=144"></script>
 <script src="audio/flight-atmosphere.js?v=175"></script>
@@ -3115,6 +3115,8 @@ function setThrottleUI(v){
 // Build 307: game controller (gamepad-input.js). Buttons press the existing on-screen buttons; the stick,
 // the triggers (throttle) and A (guns, held) talk to the flight directly.
 let gamepadInput=null;
+// Build 309: look left/right (controller D-pad held): the chase camera swings round the aircraft by up to LOOK_SIDE.
+let lookYaw=0,lookYawTgt=0;const LOOK_SIDE=1.75;
 function setupGamepad(){
   if(typeof GamepadInput==='undefined')return;
   gamepadInput=GamepadInput.create({
@@ -3127,9 +3129,12 @@ function setupGamepad(){
     stick:(roll,pitch)=>{inputRoll=roll;inputPitch=pitch;},
     throttle:d=>{P.throttle=Math.max(0,Math.min(1,P.throttle+d));setThrottleUI(P.throttle);},
     fire:on=>{firing=on;},
-    onConnect:()=>flash('CONTROLLER CONNECTED — RT/LT THROTTLE · A GUNS · B DROP',2200),
-    map:{drop:'dropBtn',weapon:'weaponBtn',gear:'gearBtn',flapUp:'flapUpBtn',flapDown:'flapBtn',l3:'diveBtn',r3:'hookBtn',
-      left:'flareBtn',right:null,lookUp:'lookUp',lookDn:'lookDn',aero:'aeroBtn',bail:'bailBtn',pause:'pauseBtn'}
+    lookSide:s=>{lookYawTgt=s*LOOK_SIDE;},
+    target:()=>{const c=ensureNavigation().cycle(1);flash('TARGET: '+(c?c.label:'AUTO — MISSION'),1400);},
+    warn:t=>flash(t,1800),
+    onConnect:()=>flash('CONTROLLER CONNECTED — RIGHT STICK THROTTLE · RT GUNS · RB DROP',2400),
+    map:{drop:'dropBtn',weapon:'weaponBtn',gear:'gearBtn',flapUp:'flapUpBtn',flapDown:'flapBtn',lt:'diveBtn',l3:'flareBtn',r3:'hookBtn',
+      viewHold:null,lookUp:'lookUp',lookDn:'lookDn',aero:'aeroBtn',bail:'bailBtn',pause:'pauseBtn'}
   });
 }
 function setupKeyboard(){
@@ -7207,7 +7212,7 @@ function loadPlaneModel(){
       }
       window.__eyeDbg='EYE '+COCKPIT_EYE.map(v=>v.toFixed(2)).join('/');
       const btEl=document.getElementById('buildTag');
-      if(btEl) btEl.textContent='BUILD 308 · '+window.__eyeDbg;
+      if(btEl) btEl.textContent='BUILD 309 · '+window.__eyeDbg;
       let seat=null;
       model.traverse(function(o){
         if(!o.isMesh||!o.material) return;
@@ -8309,18 +8314,21 @@ function updateCamera(dt){
     track=rig.dir;camUp=rig.up;
   }else rig.dir=null;
   if(camUp)camera.up.copy(camUp);else camera.up.set(0,1,0);
+  // Build 309: look left/right (controller D-pad): the chase position and the view swing round the aircraft
+  const yaw=typeof lookYaw==='number'?(lookYaw=Math.abs(lookYawTgt-(lookYaw+=(lookYawTgt-lookYaw)*(1-Math.exp(-5*dt))))<1e-3?lookYawTgt:lookYaw):0;
+  const view=yaw?track.clone().applyAxisAngle(camUp||new THREE.Vector3(0,1,0),yaw):track;
   // Build 229: the follow easing trails the aircraft by speed/rate metres. REALISTIC eases faster (10/s, so the camera
   // keeps up through loops) and would sit closer than ARCADE (5/s) - the aircraft looked zoomed in. The difference is
   // added to the distance, so the picture is the same in both modes while REALISTIC still follows quicker.
-  const want=P.pos.clone().addScaledVector(track,-(((typeof isPby==='function'&&isPby())?46:24)+(aeroMode?P.spd*(1/5-1/10):0)));
+  const want=P.pos.clone().addScaledVector(view,-(((typeof isPby==='function'&&isPby())?46:24)+(aeroMode?P.spd*(1/5-1/10):0)));
   // Build 259: the Catalina's extra 5 m of chase height applied to ARCADE only, so REALISTIC showed her from lower down (user photos): one height for both
   const lift=chaseH+((typeof isPby==='function'&&isPby())?5:0);   // chase height (LOOK buttons)
   if(camUp)want.addScaledVector(camUp,lift);else want.y+=lift;
   camera.position.lerp(want, Math.min(1,(aeroMode?10:5)*dt));
   // Remove the sideways lag of the follow easing (crosswind); near the vertical the heading frame is undefined.
-  if(camUp)FlightSupport.centerChaseLag(camera,want,track);       // REALISTIC: smooth, keeps the bank offset (Build 229)
-  else if(Math.hypot(track.x,track.z)>.6)FlightSupport.centerChase(camera,P.pos,track);
-  camera.lookAt(P.pos.clone().addScaledVector(track,30));
+  if(camUp)FlightSupport.centerChaseLag(camera,want,view);       // REALISTIC: smooth, keeps the bank offset (Build 229)
+  else if(Math.hypot(view.x,view.z)>.6)FlightSupport.centerChase(camera,P.pos,view);
+  camera.lookAt(P.pos.clone().addScaledVector(view,30));
   applyShake();
   // gunsight in chase view: shows exactly where the MGs will hit
   const cret=document.querySelector('.pitReticle');
@@ -8790,7 +8798,7 @@ function setupUIButtons(){
   if(dbgT2) dbgT2.onclick=()=>{
     dbgOn=!dbgOn; GameRuntime.storage.setItem('dbgOn',dbgOn?'1':'0');
     const db=document.getElementById('dbgBox'); if(db) db.textContent=dbgOn?'✓':'';
-    if(!dbgOn){ const bt=document.getElementById('buildTag'); if(bt) bt.textContent='BUILD 308'; }
+    if(!dbgOn){ const bt=document.getElementById('buildTag'); if(bt) bt.textContent='BUILD 309'; }
   };
   const lu=document.getElementById('lookUp'), ld=document.getElementById('lookDn');
   let _lookT=0;
@@ -8806,7 +8814,7 @@ function setupUIButtons(){
   if(pb) pb.addEventListener('pointerdown',e=>{ e.preventDefault(); togglePause(); });
   const rb=document.getElementById('resumeBtn'); if(rb) rb.onclick=resumeGame;
   const mb=document.getElementById('menuBtn'); if(mb) mb.onclick=exitToMenu;
-  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenu(true);window.location.href='index.html?v=308';};
+  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenu(true);window.location.href='index.html?v=309';};
   document.getElementById('resultBtn').onclick=()=>{
     // the logbook borrows this screen from the menu — send the player straight back
     if(logbookOpen){ logbookOpen=false; showOverlay('menu'); return; }
@@ -9147,7 +9155,7 @@ function animate(){
     notice.style.cssText='position:fixed;inset:0;z-index:999998;background:rgba(15,20,15,.95);color:#e8ddbc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font:16px system-ui';
     const title=document.createElement('h2');title.textContent='Simulation interrupted';
     const detail=document.createElement('p');
-    detail.textContent='BUILD 308 · '+(MISSIONS[mission]?.sub||'Menu')+' · '+error.message;
+    detail.textContent='BUILD 309 · '+(MISSIONS[mission]?.sub||'Menu')+' · '+error.message;
     const reload=document.createElement('button');reload.textContent='Reload game';
     reload.style.cssText='padding:12px 24px;font:inherit';reload.onclick=()=>location.reload();
     notice.appendChild(title);notice.appendChild(detail);notice.appendChild(reload);document.body.appendChild(notice);

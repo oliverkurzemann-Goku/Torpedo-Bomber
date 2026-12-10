@@ -1,5 +1,21 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**10.12.2026, Build 309: Neue Controller-Belegung nach dem ersten Test mit einem Amazon-Luna-Controller am iPad.**
+Nutzer: „Es fehlt das gas! … Linker joystick bewegt das flugzeug, rechter joystick für gas. Kleiner 4 wege controller (pfeiltasten) für perspektive. Flaps, gear, arm bombs/rockets, bail out (mit warnung, also 2xdrücken) a b x y … Guns rechts vorne unten, raketen rechts vorne oben … Links vorne zielauswahl.“
+- **Belegung im Flug (`gamepad-input.js`):**
+  - Linker Stick: Nicken/Rollen (unverändert). Rechter Stick hoch/runter: Gas, proportional (voll = 0,75 je Sekunde, weich um die Mitte, Totzone .16).
+  - RT (rechts vorne unten, analog über 30 %): Bordwaffen, solange gezogen. RB (rechts vorne oben): Bombe/Torpedo/Raketen (`dropBtn`). LB (links vorne): nächstes Ziel. LT: Sturzflugbremsen.
+  - A: Klappen; tippen = eine Stufe runter, halten = eine Stufe hoch (alle 0,45 s weiter). B: Fahrwerk. X: Bomben/Raketen wählen bzw. scharf machen (`weaponBtn`/`armBtn`). Y: Fallschirm nur beim zweiten Druck innerhalb 2,5 s; der erste zeigt „BAIL OUT? PRESS Y AGAIN“, ohne sichtbaren Fallschirmknopf „BAIL OUT NOT POSSIBLE NOW“.
+  - Steuerkreuz hoch/runter: LOOK (wiederholt). Links/rechts gehalten: Blick zur Seite; die Verfolgerkamera schwenkt um bis 100° um das Flugzeug (`lookYaw`/`LOOK_SIDE` 1,75 rad, beide `updateCamera`), beim Loslassen zurück.
+  - L3: Leuchtkugel. R3: Fanghaken (Pazifik) bzw. Zusatztank (Rhein). View tippen: REALISTIC; View halten (Rhein): Rotten-Befehl/Window. Menu: Pause.
+  - Menüs unverändert (Steuerkreuz/Stick bewegen den Fokus, A wählt, B zurück).
+- **Zielauswahl:** neu `FlightSupport.Navigation.cycle()`: AUTO → jeder Radarkontakt → AUTO, mit Meldung „TARGET: …“ (`flight-support.js?v=309`).
+- **Live-Anzeige in „How to Play → Game controller“ (`#padLive`):** Name, Mapping, gedrückte Tasten mit Analogwert, Stick-Achsen. Damit lässt sich am iPad prüfen, was der Controller wirklich meldet.
+- **„Es fehlt das Gas“ (Build 307: Gas auf RT/LT):** Ursache nicht am Gerät geklärt. Entweder meldete der Luna-Controller die Trigger nicht als analoge Tasten, oder die Belegung war unbekannt. Gas liegt jetzt auf dem rechten Stick; die Live-Zeile zeigt, ob RT (Bordwaffen) ankommt.
+- **Tests:** `gamepad-input.cjs` neu (alle Tasten, A tippen/halten, Y zweimal, Steuerkreuz seitlich, Gas am Stick, Live-Zeile). `gamepad-browser.cjs` (echtes Spiel, beide Kampagnen) auf die neue Belegung umgestellt, plus Zielwechsel per LB und Blick links (Kamera 100° seitlich, danach wieder hinter dem Flugzeug).
+- Kennungen 309 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, `menu-layout.css`, Duell-/Storm-/Heavy-Showers-Test; `gamepad-input.js`/`menu-help.js`/`flight-support.js?v=309`).
+**Offen:** kein Test am iPad mit dem Luna-Controller. Ob RT dort analog ankommt, zeigt die Live-Zeile. Keine Vibration, keine eigene Belegung.
+
 **10.12.2026, Build 308: eigenes App-Icon und Startbild statt der Capacitor-Platzhalter.**
 Nutzer: „ok, mach einfach, danke“ (auf den Vorschlag, Icon und Startbild zu bauen, während er am iPad testet).
 - **Neu `scripts/build-app-art.cjs`:** zeichnet beides als SVG, rendert mit Playwright-Chromium, schreibt mit ffmpeg opakes RGB-PNG ohne Metadaten (App-Store-Icons dürfen keinen Alphakanal haben). Zwei Läufe ergeben dieselben Bytes.
@@ -1830,7 +1846,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 308 · Thunderbolt Squadron BUILD 308 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 309 · Thunderbolt Squadron BUILD 309 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

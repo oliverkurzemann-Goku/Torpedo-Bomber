@@ -7,8 +7,9 @@
   "focusMoves": 5,
   "reachedHowTo": true,
   "howOpen": true,
-  "helpRows": 15,
+  "helpRows": 17,
   "helpHasThrottle": true,
+  "live": "Test Controller (STANDARD GAMEPAD) · mapping standard · pressed: - · sticks: 0.00 0.00 0.00 0.00",
   "focusInDialog": true,
   "howClosed": true,
   "state": 2,
@@ -39,12 +40,28 @@
    0.5,
    0
   ],
+  "target": [
+   "AUTO",
+   "SELECT",
+   "SHIP SELECTED"
+  ],
+  "targetBack": "AUTO",
+  "lookAhead": 0,
+  "lookLeft": -100,
+  "lookBack": 0,
+  "afterOneY": true,
+  "yDiag": [
+   2,
+   2,
+   true
+  ],
   "aero": [
    false,
    true
   ],
   "aeroBack": false,
   "lookVisible": false,
+  "dropVisible": true,
   "hiddenVisible": false,
   "paused": true,
   "resumed": true,
@@ -53,6 +70,7 @@
    "flapBtn": 1,
    "flapUpBtn": 1,
    "aeroBtn": 2,
+   "dropBtn": 1,
    "pauseBtn": 1
   }
  },
@@ -64,8 +82,9 @@
   "focusMoves": 5,
   "reachedHowTo": true,
   "howOpen": true,
-  "helpRows": 16,
+  "helpRows": 18,
   "helpHasThrottle": true,
+  "live": "Test Controller (STANDARD GAMEPAD) · mapping standard · pressed: - · sticks: 0.00 0.00 0.00 0.00",
   "focusInDialog": true,
   "howClosed": true,
   "state": 3,
@@ -83,7 +102,7 @@
    0
   ],
   "touchKept": 0.33,
-  "throttleUp": 0.78,
+  "throttleUp": 0.77,
   "throttleDown": 0,
   "firingHeld": true,
   "firingReleased": false,
@@ -96,13 +115,29 @@
    0.5,
    0
   ],
+  "target": [
+   "AUTO",
+   "SELECT",
+   "TRUCK SELECTED"
+  ],
+  "targetBack": "AUTO",
+  "lookAhead": 0,
+  "lookLeft": -100,
+  "lookBack": 0,
+  "afterOneY": true,
+  "yDiag": [
+   3,
+   3,
+   true
+  ],
   "aero": [
    false,
    true
   ],
   "aeroBack": false,
   "lookVisible": true,
-  "hiddenVisible": false,
+  "dropVisible": true,
+  "hiddenVisible": true,
   "paused": true,
   "resumed": true,
   "spy": {
@@ -111,6 +146,8 @@
    "flapUpBtn": 1,
    "aeroBtn": 2,
    "lookUp": 1,
+   "dropBtn": 1,
+   "armBtn": 1,
    "pauseBtn": 1
   }
  }

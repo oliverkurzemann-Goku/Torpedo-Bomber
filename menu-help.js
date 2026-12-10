@@ -57,7 +57,8 @@
    pad.append(el('h3',null,'Game controller'),el('p',null,'Xbox, PlayStation or MFi controller: connect it in the iPad settings (Bluetooth), then press any button.'));
    const tbl=el('table','helpPad');
    for(const [k,v] of padHelp){const tr=el('tr');tr.append(el('th',null,k),el('td',null,v));tbl.append(tr);}
-   pad.append(tbl);how.body.append(pad);
+   const liveLine=el('p','helpPadLive','No controller seen yet - press any button on it.');liveLine.id='padLive';   // Build 309: live check of what the iPad reports
+   pad.append(tbl,liveLine);how.body.append(pad);
   }
   const hud=el('section','helpSection');hud.append(el('h3',null,'The display'),el('p',null,HUD));how.body.append(hud);
   const go=el('button','btn helpGo','Got it');go.type='button';go.onclick=()=>how.close();how.foot.append(go);

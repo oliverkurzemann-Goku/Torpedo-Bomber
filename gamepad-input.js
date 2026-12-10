@@ -1,11 +1,14 @@
 /* Build 307: game controller support for both campaigns (Xbox, PlayStation, MFi controllers on the iPad,
  * any "standard" gamepad in a desktop browser). Uses the browser's Gamepad API, so it works in Safari and in
  * the WKWebView of the iPad app without native code.
+ * Build 309: flight mapping rebuilt after the first test with an Amazon Luna controller on the iPad (user's wish):
+ * right stick = throttle, D-pad = view (look up/down, look left/right while held), A flaps, B gear, X arm
+ * bombs/rockets, Y bail out (press twice), RT (hold) guns, RB bombs/rockets/torpedo, LB next target.
  *
  * Design: the controller never gets its own copy of the game rules. A button press is sent to the existing
  * on-screen button as a pointerdown (gear, flaps, hook, REALISTIC, pause, ...), so it does exactly what a tap
  * would do now - including the checks, labels and sounds - and nothing when that button is hidden.
- * Only the analogue parts (stick, throttle, holding the guns) talk to the game through small hooks.
+ * Only the analogue parts (stick, throttle, holding the guns, looking sideways) talk to the game through hooks.
  *
  * Outside the flight (menu, briefing, pause, result, help dialogs) the D-pad / left stick move a visible focus
  * ring over the buttons of the top-most screen, A presses the focused one, B closes / goes back.
@@ -16,9 +19,13 @@
  'use strict';
  const B={A:0,B:1,X:2,Y:3,LB:4,RB:5,LT:6,RT:7,SELECT:8,START:9,L3:10,R3:11,UP:12,DOWN:13,LEFT:14,RIGHT:15};
  const DEAD=.16;              // stick drift of worn controllers stays silent
- const THROTTLE_RATE=.75;      // full trigger: idle to full power in ~1.3 s
+ const THROTTLE_RATE=.75;      // right stick fully up: idle to full power in ~1.3 s
  const REPEAT=.18,REPEAT_FIRST=.38; // held D-pad / stick in the menus and for LOOK
- const BAIL_HOLD=1.4,AERO_TAP=.6;   // View button: tap = REALISTIC, hold = bail out
+ const VIEW_HOLD=.8,AERO_TAP=.6;    // View button: tap = REALISTIC, hold = wingman order / Window (Rhine)
+ const BAIL_WINDOW=2.5;            // Y: first press warns, a second press within 2.5 s bails out
+ const FLAP_HOLD=.45;              // A: tap = flaps one stage down, hold = one stage up (repeats while held)
+ const TRIGGER=.3;                 // RT counts as pulled above 30 %
+ const NAMES=['A','B','X','Y','LB','RB','LT','RT','View','Menu','L3','R3','Up','Down','Left','Right','Home'];
 
  // Same response as the touch stick (GameRuntime.stickInput): radial dead zone, softer around the centre.
  function stick(x,y,invert){
@@ -38,7 +45,7 @@
   const now=opt.now||(()=>((global.performance&&performance.now())||Date.now())/1000);
   const getPads=opt.getPads||(()=>{try{return Array.from((global.navigator&&navigator.getGamepads&&navigator.getGamepads())||[]);}catch(_){return [];}});
   const prev=[],held={};
-  let last=null,ownStick=false,ownFire=false,focus=null,selectT=null,bailed=false,known=new Set(),idx=-1;
+  let last=null,ownStick=false,ownFire=false,ownSide=0,focus=null,selectT=null,viewHeld=false,bailArm=null,flapT=null,flapNext=0,flapHeld=false,liveT=0,known=new Set(),idx=-1;
   const api={stick,B,connected:false,name:'',lastPad:null};
 
   function visible(el){
@@ -135,6 +142,7 @@
    const pad=pickPad();
    if(!pad){
     if(api.connected){api.connected=false;releaseFlight();setFocus(null);}
+    live(null,t);
     return null;
    }
    api.lastPad=pad;
@@ -169,31 +177,42 @@
 
    if(flying){
     setFocus(null);
-    // throttle on the triggers (analogue), proportional
-    const d=value(btn(B.RT))-value(btn(B.LT));
-    if(Math.abs(d)>.06&&dt>0)opt.throttle&&opt.throttle(d*THROTTLE_RATE*dt);
-    // guns while A is held
-    if(edge(B.A)){opt.fire&&opt.fire(true);ownFire=true;}
-    if(ownFire&&!down(B.A)){opt.fire&&opt.fire(false);ownFire=false;}
-    if(edge(B.B))press(map.drop);
+    // throttle on the right stick: up = more power, proportional to the deflection and the frame time
+    const ry=ax(3),ar=Math.abs(ry);
+    if(ar>DEAD&&dt>0){const k=(Math.min(1,ar)-DEAD)/(1-DEAD);opt.throttle&&opt.throttle(-Math.sign(ry)*k*(.35+.65*k)*THROTTLE_RATE*dt);}
+    // guns while RT (right front, lower) is pulled
+    const rt=btn(B.RT),gun=pressed(rt)||value(rt)>TRIGGER;
+    if(gun&&!ownFire){opt.fire&&opt.fire(true);ownFire=true;}
+    if(ownFire&&!gun){opt.fire&&opt.fire(false);ownFire=false;}
+    if(edge(B.RB))press(map.drop);          // right front, upper: bomb / rockets / torpedo
+    if(edge(B.LB))opt.target&&opt.target(); // left front: next target
+    if(edge(B.LT))press(map.lt);
     if(edge(B.X))press(map.weapon);
-    if(edge(B.Y))press(map.gear);
-    if(edge(B.LB))press(map.flapUp);
-    if(edge(B.RB))press(map.flapDown);
+    if(edge(B.B))press(map.gear);
     if(edge(B.L3))press(map.l3);
     if(edge(B.R3))press(map.r3);
-    if(edge(B.LEFT))press(map.left);
-    if(edge(B.RIGHT))press(map.right);
-    // LOOK: D-pad up/down or the right stick, repeating while held
-    const ry=ax(3);
-    repeat('lookUp',down(B.UP)||ry<-.55,t,()=>press(map.lookUp));
-    repeat('lookDn',down(B.DOWN)||ry>.55,t,()=>press(map.lookDn));
-    // View/Select: tap = REALISTIC, hold = bail out
-    if(edge(B.SELECT)){selectT=t;bailed=false;}
-    if(selectT!=null&&down(B.SELECT)&&!bailed&&t-selectT>=BAIL_HOLD){bailed=true;press(map.bail);}
-    if(up(B.SELECT)&&selectT!=null){if(!bailed&&t-selectT<=AERO_TAP)press(map.aero);selectT=null;}
+    // A: tap = flaps one stage down, hold = one stage up (and on, while held)
+    if(edge(B.A)){flapT=t;flapHeld=false;flapNext=t+FLAP_HOLD;}
+    if(flapT!=null&&down(B.A)&&t>=flapNext){press(map.flapUp);flapHeld=true;flapNext=t+FLAP_HOLD;}
+    if(flapT!=null&&!down(B.A)){if(!flapHeld)press(map.flapDown);flapT=null;}
+    // Y: bail out only on a second press within BAIL_WINDOW seconds (first press warns)
+    if(bailArm!=null&&t-bailArm>BAIL_WINDOW)bailArm=null;
+    if(edge(B.Y)){
+     if(bailArm!=null){bailArm=null;press(map.bail);}
+     else if(firstVisible(map.bail)){bailArm=t;opt.warn&&opt.warn('BAIL OUT? PRESS Y AGAIN');}
+     else opt.warn&&opt.warn('BAIL OUT NOT POSSIBLE NOW');
+    }
+    // D-pad: LOOK up/down (repeating while held), look left/right while held
+    repeat('lookUp',down(B.UP),t,()=>press(map.lookUp));
+    repeat('lookDn',down(B.DOWN),t,()=>press(map.lookDn));
+    const side=(down(B.LEFT)?1:0)-(down(B.RIGHT)?1:0);
+    if(side!==ownSide){ownSide=side;opt.lookSide&&opt.lookSide(side);}
+    // View/Select: tap = REALISTIC, hold = wingman order / Window (Rhine)
+    if(edge(B.SELECT)){selectT=t;viewHeld=false;}
+    if(selectT!=null&&down(B.SELECT)&&!viewHeld&&t-selectT>=VIEW_HOLD){viewHeld=true;press(map.viewHold);}
+    if(up(B.SELECT)&&selectT!=null){if(!viewHeld&&t-selectT<=AERO_TAP)press(map.aero);selectT=null;}
    }else{
-    releaseFlight();selectT=null;
+    releaseFlight();selectT=null;bailArm=null;flapT=null;
     // menus: D-pad / left stick move the focus, A presses, B goes back
     const lx=ax(0),ly=ax(1);
     repeat('mU',down(B.UP)||ly<-.6,t,()=>move(0,-1));
@@ -205,11 +224,23 @@
     if(focus&&!candidates(screenRoot()).includes(focus))setFocus(null);
    }
    (pad.buttons||[]).forEach((b,i)=>prev[i]=pressed(b));
+   live(pad,t);
    return pad;
   };
+  // Build 309: live readout in How to Play (what the iPad reports), so a controller can be checked button by button
+  function live(pad,t){
+   if(!doc||t-liveT<.15)return;liveT=t;
+   const el=doc.getElementById('padLive');if(!el||!visible(el))return;
+   if(!pad){el.textContent='No controller seen yet - press any button on it.';return;}
+   const on=(pad.buttons||[]).map((b,i)=>{const v=value(b);return pressed(b)||v>.05?(NAMES[i]||'#'+i)+(v>0&&v<.99?' '+v.toFixed(2):''):null;}).filter(Boolean);
+   const axes=(pad.axes||[]).map(a=>(+a||0).toFixed(2)).join(' ');
+   el.textContent=(pad.id||'Controller')+' · mapping '+(pad.mapping||'none')+' · pressed: '+(on.join(', ')||'-')+' · sticks: '+axes;
+  }
+  function firstVisible(ids){for(const id of [].concat(ids||[])){const el=doc&&doc.getElementById(id);if(el&&visible(el))return el;}return null;}
   function releaseFlight(){
    if(ownFire){opt.fire&&opt.fire(false);ownFire=false;}
    if(ownStick){opt.stick&&opt.stick(0,0);ownStick=false;}
+   if(ownSide){opt.lookSide&&opt.lookSide(0);ownSide=0;}
    for(const k of ['lookUp','lookDn'])delete held[k];
   }
   api.release=releaseFlight;
@@ -223,9 +254,10 @@
   return api;
  }
  // Text for the How to Play dialog.
+ const COMMON=[['Left stick','Pitch and roll (also steers the parachute)'],['Right stick up / down','Throttle up / down'],['RT (hold)','Guns'],['RB','Drop bomb / torpedo, fire rockets'],['LB','Next target (navigation arrow)'],['A','Flaps down one stage (hold: up one stage)'],['B','Gear'],['X','Arm / select bombs or rockets'],['Y (twice)','Bail out - the first press warns'],['D-pad up / down','Look up / down'],['D-pad left / right (hold)','Look left / right'],['LT','Dive brakes']];
  const HELP={
-  pacific:[['Left stick','Pitch and roll (also steers the parachute)'],['RT / LT','Throttle up / down'],['A (hold)','Guns'],['B','Drop torpedo or bomb'],['X','Bombs / rockets (Corsair)'],['Y','Gear'],['RB / LB','Flaps down / up'],['L3','Dive brakes'],['R3','Arrestor hook'],['D-pad up / down, right stick','Look up / down'],['D-pad left','Flare (night)'],['View (tap)','REALISTIC on / off'],['View (hold)','Bail out'],['Menu','Pause / resume'],['In menus','D-pad moves, A selects, B back']],
-  europe:[['Left stick','Pitch and roll (also steers the parachute)'],['RT / LT','Throttle up / down'],['A (hold)','Guns'],['B','Drop bomb'],['X','Bombs / rockets'],['Y','Gear'],['RB / LB','Flaps down / up'],['L3','Dive brakes'],['R3','Drop tank'],['D-pad up / down, right stick','Look up / down'],['D-pad left','Flare (night)'],['D-pad right','Wingman order / Window'],['View (tap)','REALISTIC on / off'],['View (hold)','Bail out'],['Menu','Pause / resume'],['In menus','D-pad moves, A selects, B back']]
+  pacific:[...COMMON,['L3','Flare (night)'],['R3','Arrestor hook'],['View (tap)','REALISTIC on / off'],['Menu','Pause / resume'],['In menus','D-pad moves, A selects, B back']],
+  europe:[...COMMON,['L3','Flare (night)'],['R3','Drop tank'],['View (tap)','REALISTIC on / off'],['View (hold)','Wingman order / Window'],['Menu','Pause / resume'],['In menus','D-pad moves, A selects, B back']]
  };
  global.GamepadInput={create,stick,B,HELP,DEAD};
 })(typeof window!=='undefined'?window:globalThis);

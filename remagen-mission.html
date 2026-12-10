@@ -292,7 +292,7 @@
 .nhMark svg{display:block;width:20px;height:20px;margin:0 auto;fill:rgba(255,122,82,.5);stroke:#ff7a52;stroke-width:1.5;stroke-linejoin:round;opacity:.85;filter:drop-shadow(0 0 2px #000);}
 .nhMark[hidden]{display:none;}
 </style>
-<link rel="stylesheet" href="menu-layout.css?v=308">
+<link rel="stylesheet" href="menu-layout.css?v=309">
 <link rel="stylesheet" href="duel.css?v=267">
 </head>
 <body>
@@ -315,7 +315,7 @@
   <div style="width:100%;height:4px;background:repeating-linear-gradient(45deg,#ffd400,#ffd400 8px,#111 8px,#111 16px);"></div>
   <span id="testVersionBannerText" style="background:#111;color:#ffd400;font-family:monospace;font-weight:800;font-size:11px;letter-spacing:.5px;padding:3px 10px;border:1px solid #ffd400;border-top:none;border-radius:0 0 6px 6px;"></span>
 </div>
-<script>document.getElementById('testVersionBannerText').textContent='TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 308';</script>
+<script>document.getElementById('testVersionBannerText').textContent='TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 309';</script>
 <!-- ===== END TEMP TEST-ONLY VERSION BANNER ===== -->
 <div id="app"></div>
 <style>
@@ -357,7 +357,7 @@
   <div id="gunsight"></div>
   <div id="radio"></div>
   <div id="rhinePerfHud" hidden></div>
-  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">THUNDERBOLT BUILD 308 · REAL RHINE</div>
+  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">THUNDERBOLT BUILD 309 · REAL RHINE</div>
 
   <div id="apr">
     <div id="aprCall"></div>
@@ -412,7 +412,7 @@
 </div>
 
 <div class="overlay hidden" id="menu" data-campaign="europe">
-  <div class="menuTop"><a id="selBtn" href="index.html?v=308">&#9664; Change Game</a><span class="menuMeta">RHINE OPERATIONS<br>BUILD 308</span></div>
+  <div class="menuTop"><a id="selBtn" href="index.html?v=309">&#9664; Change Game</a><span class="menuMeta">RHINE OPERATIONS<br>BUILD 309</span></div>
   <div class="card menuCard">
     <aside class="menuOverview" aria-label="Campaign and pilot options">
     <div class="campaignArt" aria-hidden="true"></div>
@@ -449,7 +449,7 @@
     </aside>
     <section class="missionPanel" aria-label="Mission selection">
       <div class="secLbl">Choose your sortie · missions, bonus sorties &amp; training</div>
-      <a class="hangarLink" href="hangar.html?theatre=europe&amp;v=308">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
+      <a class="hangarLink" href="hangar.html?theatre=europe&amp;v=309">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
 <div id="missionSel" role="group" aria-label="European missions"></div>
       <div id="missionBlurb" class="missionBlurb" aria-live="polite"></div>
       <div class="menuConfig">
@@ -604,7 +604,7 @@
 <script src="terrain-system/LivingWorld.js?v=268"></script>
 <script src="campaign.js?v=1"></script>
 <script src="game-runtime.js?v=293"></script>
-<script src="gamepad-input.js?v=307"></script>
+<script src="gamepad-input.js?v=309"></script>
 <script src="graphics-quality.js?v=298"></script>
 <script src="graphics-light.js?v=292"></script>
 <script src="graphics-post.js?v=295"></script>
@@ -620,7 +620,7 @@
 <script src="combat-fx.js?v=297"></script>
 <script src="aircraft-smoke.js?v=176"></script>
 <script src="aircraft-damage.js?v=177"></script>
-<script src="flight-support.js?v=238"></script>
+<script src="flight-support.js?v=309"></script>
 <script src="ordnance.js?v=157"></script>
 <script src="crew-visuals.js?v=179"></script>
 <script src="aircraft-finish.js?v=277"></script>
@@ -637,7 +637,7 @@
 <script src="target-intel.js?v=296"></script>
 <script src="season.js?v=301"></script>
 <script src="ground-tracks.js?v=301"></script>
-<script src="menu-help.js?v=307"></script>
+<script src="menu-help.js?v=309"></script>
 <script>MenuHelp.install({game:'europe',seenKey:'re_howto_seen',graphics:{quality:'graphicsMenu',frame:'frameRateMenu',scenery:'rhineSceneryMenu',perf:'rhinePerfMenu'}});   // Build 296: How to Play + Graphics dialogs</script>
 <script src="audio/weapon-sound.js?v=144"></script>
 <script src="audio/throttle-response.js?v=218"></script><script src="audio/jet-engine.js?v=218"></script>
@@ -1055,7 +1055,7 @@ async function loadRealWorld(){
 
   if(OSMManager.BUILD!==23||HistoricalObjectManager.BUILD!==21||LivingWorld.BUILD!==22||WorldVehicles.BUILD!==24) throw new Error('Terrain version mismatch. Reload Remagen.');
   document.getElementById('testVersionBannerText').textContent=
-    'TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 308 · MODULE 23';
+    'TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 309 · MODULE 23';
   heightProvider=new DEMHeightProvider(RTILE,'terrain-system/real/data/dem/');
   terrain=new TerrainManager(scene,RTILE,heightProvider);
   osmMgr=new OSMManager(scene,RTILE,terrain,'terrain-system/real/data/osm/');
@@ -8111,7 +8111,10 @@ function updateCamera(dt){
   // Build 229: the follow easing trails the aircraft by speed/rate metres. REALISTIC eases faster (10/s, so the camera
   // keeps up through loops) and would sit closer than ARCADE (7/s) - the aircraft looked zoomed in. The difference is
   // added to the distance, so the picture is the same in both modes while REALISTIC still follows quicker.
-  const back=track.clone().multiplyScalar(-(28+fast*5+(aeroMode?P.spd*(1/7-1/10):0)));
+  // Build 309: look left/right (controller D-pad): the chase position and the view swing round the aircraft
+  const yaw=typeof lookYaw==='number'?(lookYaw=Math.abs(lookYawTgt-(lookYaw+=(lookYawTgt-lookYaw)*(1-Math.exp(-5*dt))))<1e-3?lookYawTgt:lookYaw):0;
+  const view=yaw?track.clone().applyAxisAngle(camUp||new THREE.Vector3(0,1,0),yaw):track;
+  const back=view.clone().multiplyScalar(-(28+fast*5+(aeroMode?P.spd*(1/7-1/10):0)));
   const lift=8.5+chaseUp*8+fast*1.5;
   const want=P.pos.clone().add(back);
   if(camUp)want.addScaledVector(camUp,lift);else want.y+=lift;
@@ -8134,12 +8137,12 @@ function updateCamera(dt){
   follow.offset.lerp(target,1-Math.exp(-rate*dt));
   camera.position.copy(P.pos).add(follow.offset);
   // Remove the sideways lag of the follow easing (crosswind); near the vertical the heading frame is undefined.
-  if(camUp)FlightSupport.centerChaseLag(camera,want,track);       // REALISTIC: smooth, keeps the bank offset (Build 229)
-  else if(Math.hypot(track.x,track.z)>.6)FlightSupport.centerChase(camera,P.pos,track);
+  if(camUp)FlightSupport.centerChaseLag(camera,want,view);       // REALISTIC: smooth, keeps the bank offset (Build 229)
+  else if(Math.hypot(view.x,view.z)>.6)FlightSupport.centerChase(camera,P.pos,view);
   follow.offset.copy(camera.position).sub(P.pos);follow.prev.copy(P.pos);
   if(camUp)camera.up.copy(camUp);
-  else camera.up.set(0,1,0).applyAxisAngle(track,-P.roll*.55);
-  const aim=P.pos.clone().addScaledVector(track,50);
+  else camera.up.set(0,1,0).applyAxisAngle(view,-P.roll*.55*Math.cos(yaw));
+  const aim=P.pos.clone().addScaledVector(view,50);
   if(camUp)aim.addScaledVector(camUp,2);else aim.y+=2;
   camera.lookAt(aim);
   if(shakeT>0){
@@ -9229,6 +9232,8 @@ function toggleAero(){
 // Build 307: game controller (gamepad-input.js). Buttons press the existing on-screen buttons; the stick,
 // the triggers (throttle) and A (guns, held) talk to the flight directly.
 let gamepadInput=null,touchStickHeld=()=>false;
+// Build 309: look left/right (controller D-pad held): the chase camera swings round the aircraft by up to LOOK_SIDE.
+let lookYaw=0,lookYawTgt=0;const LOOK_SIDE=1.75;
 function setupGamepad(){
   if(typeof GamepadInput==='undefined')return;
   gamepadInput=GamepadInput.create({
@@ -9241,9 +9246,12 @@ function setupGamepad(){
     stick:(roll,pitch)=>{inputRoll=roll;inputPitch=pitch;},
     throttle:d=>setThrottleUI(P.throttle+d),
     fire:on=>{firing=on;},
-    onConnect:()=>flash('CONTROLLER CONNECTED — RT/LT THROTTLE · A GUNS · B BOMB',2200),
-    map:{drop:'dropBtn',weapon:'armBtn',gear:'gearBtn',flapUp:'flapUpBtn',flapDown:'flapBtn',l3:'diveBrakeBtn',r3:'tankBtn',
-      left:'flareBtn',right:['wingBtn','windowBtn'],lookUp:'lookUp',lookDn:'lookDn',aero:'aeroBtn',bail:'bailBtn',pause:'pauseBtn'}
+    lookSide:s=>{lookYawTgt=s*LOOK_SIDE;},
+    target:()=>{const c=ensureNavigation().cycle(1);flash('TARGET: '+(c?c.label:'AUTO — MISSION'),1400);},
+    warn:t=>flash(t,1800),
+    onConnect:()=>flash('CONTROLLER CONNECTED — RIGHT STICK THROTTLE · RT GUNS · RB BOMB',2400),
+    map:{drop:'dropBtn',weapon:'armBtn',gear:'gearBtn',flapUp:'flapUpBtn',flapDown:'flapBtn',lt:'diveBrakeBtn',l3:'flareBtn',r3:'tankBtn',
+      viewHold:['wingBtn','windowBtn'],lookUp:'lookUp',lookDn:'lookDn',aero:'aeroBtn',bail:'bailBtn',pause:'pauseBtn'}
   });
 }
 function bindInput(){
@@ -9731,7 +9739,7 @@ function init(){
   // menu wiring
   document.getElementById('startBtn').onclick=()=>showBrief(selectedMission);
   duelInit();
-  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenuFromPause(true);window.location.href='index.html?v=308';};
+  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenuFromPause(true);window.location.href='index.html?v=309';};
   document.getElementById('logBtn').onclick=()=>{ show('menu',false); showLogbook(); };
   document.getElementById('skipLaunchPreview').onclick=()=>finishLaunchIntro();
   document.getElementById('brBack').onclick=()=>{ show('brief',false); show('menu',true);if(navigation){navigation.reset();navigation.button.style.display='none';} state=ST.MENU; };

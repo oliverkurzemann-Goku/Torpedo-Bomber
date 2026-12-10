@@ -199,6 +199,13 @@ class Navigation{
  }
  reset(){this.selected=null;this.mode='AUTO';this.panel.hidden=true;this.button.textContent='TARGET / RTB';this.button.title='Choose a radar contact or return to base';}
  choose(c){this.selected=c?.ref||null;this.mode=c?.kind==='BASE'?'BASE':c?'SELECT':'AUTO';this.button.textContent=c?.kind==='BASE'?'RTB':c?c.kind+' SELECTED':'TARGET / RTB';this.button.title=c?.label||'Choose a radar contact or return to base';this.panel.hidden=true;this.changed();}
+ // Build 309: next contact in turn (game controller LB): AUTO -> each radar contact -> AUTO. Returns the chosen contact or null (AUTO).
+ cycle(dir=1){
+  const list=[null,...this.contacts()];
+  const cur=this.mode==='AUTO'?0:list.findIndex(c=>c&&(this.mode==='BASE'?c.kind==='BASE':c.ref===this.selected));
+  const next=list[((cur<0?0:cur)+dir+list.length)%list.length];
+  this.choose(next);return next;
+ }
  open(choices=null){
   this.panel.replaceChildren();
   const items=[{label:'AUTO — MISSION',auto:true},...choices||this.contacts()];
