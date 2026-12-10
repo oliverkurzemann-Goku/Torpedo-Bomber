@@ -115,8 +115,17 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
     // hidden button: nothing is pressed
     const hiddenBtn=pacific?'weaponBtn':'armBtn';res.hiddenVisible=!!document.getElementById(hiddenBtn).getClientRects().length;
     await tap(2);
+    // Build 310: a window blur or a pause key the iPad sends while the controller is in use must not pause
+    set(4,1);gamepadInput.poll();window.dispatchEvent(new Event('blur'));
+    const key=pacific?{code:'Escape',key:'Escape'}:{code:'KeyP',key:'p'};
+    window.dispatchEvent(new KeyboardEvent('keydown',{...key,bubbles:true}));
+    res.heldNoPause=state!==ST.PAUSED;set(4,0);gamepadInput.poll();
+    window.dispatchEvent(new Event('blur'));res.recentNoPause=state!==ST.PAUSED;
+    // a real key with no controller button held still pauses, and says so
+    window.dispatchEvent(new KeyboardEvent('keydown',{...key,bubbles:true}));res.keyPause=[state===ST.PAUSED,document.getElementById('pauseReason').textContent];
+    if(state===ST.PAUSED)togglePause();
     // Menu = pause, Menu again = resume
-    await tap(9);res.paused=state===ST.PAUSED;await tap(9);res.resumed=state!==ST.PAUSED;
+    await tap(9);res.paused=state===ST.PAUSED;res.menuReason=document.getElementById('pauseReason').textContent;await tap(9);res.resumed=state!==ST.PAUSED;
     res.spy=spy;
     return res;
    },pacific);
@@ -148,6 +157,10 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
    assert.ok(r.lookVisible?r.spy.lookUp>=1:!r.spy.lookUp,g+': D-pad up presses LOOK when it is shown');
    if(!r.hiddenVisible)assert.ok(!r.spy[pacific?'weaponBtn':'armBtn'],g+': a hidden button is not pressed');
    assert.ok(r.paused&&r.resumed,g+': Menu pauses and resumes');
+   assert.ok(r.heldNoPause,g+': blur / pause key while a controller button is held does not pause');
+   assert.ok(r.recentNoPause,g+': blur right after controller use does not pause');
+   assert.ok(r.keyPause[0]&&/key/.test(r.keyPause[1]),g+': a keyboard pause key still pauses '+JSON.stringify(r.keyPause));
+   assert.ok(/controller Menu/.test(r.menuReason),g+': the pause screen says the Menu button paused ('+r.menuReason+')');
   }
   assert.deepEqual(errors,[],'no page errors: '+errors.join(' | '));
   fs.writeFileSync(path.join(root,'app/release/gamepad-browser.json'),JSON.stringify(report,null,1));

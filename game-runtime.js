@@ -249,11 +249,14 @@
    }
   }
  }
- function attachLifecycle({canvas,pause,resetControls,onRestore}){
+ function attachLifecycle({canvas,pause,resetControls,onRestore,holdBlur}){
   const session={graphicsLost:false};
   const doc=global.document;
   const interrupt=reason=>{resetControls();pause(reason);};
-  global.addEventListener('blur',()=>interrupt('Window inactive — tap Resume when ready.'));
+  // Build 310: with a game controller on the iPad the window can lose focus while the page stays on screen (every front
+  // button of a Luna controller paused the sortie). holdBlur() says "a controller is in use": then only a page that really
+  // goes away (visibilitychange / pagehide below) pauses.
+  global.addEventListener('blur',()=>{if(holdBlur&&holdBlur())return;interrupt('Window inactive — tap Resume when ready.');});
   global.addEventListener('pagehide',()=>interrupt('Game left in background — sortie paused.'));
   global.addEventListener('squadronbackground',()=>interrupt('App left in background — sortie paused.'));
   doc.addEventListener('visibilitychange',()=>{

@@ -19,8 +19,9 @@ assert(start>0&&end>start,'bounded aircraft preparation is present');
  const mission={id:'komet',ac:'me163',bombers:{n:2,type:'b17'}};
  const begun=Date.now(),pending=await ctx.waitForMissionModels(mission,8);
  assert(Date.now()-begun<500,'Komet start cannot hang behind an unresponsive B-17 loader');
- assert.deepEqual(Array.from(pending),['b17']);
- assert.deepEqual(requested,['me163','b17']);
+ // Build 310: the P-47 pursuer of a Komet sortie is loaded up front too (it never loaded before and flew as a stand-in)
+ assert.deepEqual(Array.from(pending),['b17','p47']);
+ assert.deepEqual(requested,['me163','b17','p47']);
  assert(html.includes('show(\'loading\',false);startMission(idx);'),
   'sortie starts after the bounded wait even if a bomber is pending');
  console.log('Komet mission starts when B-17 loading stalls; late aircraft can be swapped in');

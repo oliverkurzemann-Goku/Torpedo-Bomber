@@ -27,7 +27,7 @@
    0
   ],
   "touchKept": 0.33,
-  "throttleUp": 0.77,
+  "throttleUp": 0.78,
   "throttleDown": 0,
   "firingHeld": true,
   "firingReleased": false,
@@ -63,7 +63,14 @@
   "lookVisible": false,
   "dropVisible": true,
   "hiddenVisible": false,
+  "heldNoPause": true,
+  "recentNoPause": true,
+  "keyPause": [
+   true,
+   "Paused — key Escape."
+  ],
   "paused": true,
+  "menuReason": "Paused — controller Menu button.",
   "resumed": true,
   "spy": {
    "gearBtn": 1,
@@ -102,7 +109,7 @@
    0
   ],
   "touchKept": 0.33,
-  "throttleUp": 0.77,
+  "throttleUp": 0.78,
   "throttleDown": 0,
   "firingHeld": true,
   "firingReleased": false,
@@ -138,7 +145,14 @@
   "lookVisible": true,
   "dropVisible": true,
   "hiddenVisible": true,
+  "heldNoPause": true,
+  "recentNoPause": true,
+  "keyPause": [
+   true,
+   "Paused — key p."
+  ],
   "paused": true,
+  "menuReason": "Paused — controller Menu button.",
   "resumed": true,
   "spy": {
    "gearBtn": 1,

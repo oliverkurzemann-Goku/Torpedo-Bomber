@@ -1,5 +1,22 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**10.12.2026, Build 310: Die vorderen Controller-Tasten pausieren nicht mehr; Feindflugzeuge kommen mit ihren echten Modellen.**
+Nutzer nach dem Luna-Test am iPad: „Alle 4 Knöpfe auf der Vorderseite des Kontrollers pausieren das Spiel.... Und die Feindflugzeuge sind derzeit nur die generischen Flugzeuge....“
+- **Pause:** Im Controller-Code pausiert nur Menu (Taste 9). LB/RB/LT/RT konnten also nur über die Seite selbst pausieren: über den Fensterfokus (`blur` → `GameRuntime.attachLifecycle` → „Window inactive“) oder über eine Taste, die das iPad schickt (Escape/P). Welcher der beiden Wege es am Gerät ist, ist **nicht belegt**.
+  - Beide sind jetzt abgefangen. `attachLifecycle` hat eine neue Option `holdBlur`: Ein `blur` wird ignoriert, solange die Seite sichtbar ist und der Controller in den letzten 3 s benutzt wurde oder eine Taste gedrückt ist (`GamepadInput.recent`/`buttonDown`). `visibilitychange`/`pagehide` pausieren weiter.
+  - Escape (Pazifik) bzw. P (Rhein) wird ignoriert, solange eine Controller-Taste gedrückt ist.
+  - Ein Menü-Knopf, den der Controller fokussiert hat, verliert beim Flugbeginn den Tastaturfokus.
+  - Die Pause zeigt jetzt den Auslöser: „Paused — controller Menu button.“, „Paused — key Escape.“, sonst wie bisher „Window inactive …“.
+  - Ignorierte Ereignisse stehen in der Live-Zeile unter How to Play („page events: window blur ignored / key Escape ignored“).
+- **Feindflugzeuge (Rhein, echter Fehler):** `initialMissionModelKinds` lud nur Typen aus `m.enemyAir`/`m.bombers`. Jäger aus Plan-Ereignissen (Konvoi, Flak, Fabrik, Brücke, Rotte, Komet-Verfolger …), Überraschungen und Patrouillen-Alarmen wurden nie geladen und flogen den ganzen Einsatz als prozedurale Ersatzmodelle.
+  - Jetzt lädt jeder Kampfeinsatz den gegnerischen Jägertyp (P-47/Catalina → Bf 109, sonst P-47) und die Bombertypen der Plan-Ereignisse vorab.
+  - Zusätzlich startet `buildAircraft` das Laden jedes noch fehlenden Typs, und `refreshModels()` tauscht das echte Modell ein, sobald es da ist.
+  - Gemessen im echten Spiel: Konvoi-Jäger sind `bf109:0` (echtes Modell). Eine Fw 190 ohne vorgeladenes Modell erscheint zuerst als Ersatz und wird nach dem Laden getauscht. Ein Fensterfokusverlust ohne Controller pausiert weiterhin.
+  - Pazifik nicht betroffen: Zeros/Betty werden vor dem Start sicher geladen.
+- Tests: `gamepad-browser.cjs` prüft `blur` und Pausetaste bei gehaltener Taste und kurz nach Controller-Benutzung (keine Pause), eine echte Pausetaste (Pause mit Grund) und den Menu-Grund. `mission-model-start.js` erwartet den P-47-Verfolger der Komet-Einsätze. Grün: Syntax, Terrain (nach Anpassung), gamepad-input, start-menu, campaign, runtime-safety, custom-sortie, navigation, operations, game-integration, vier Kameratests, komet-recovery, gamepad-browser.
+- Kennungen 310 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, Duell-/Storm-/Heavy-Showers-Test; `game-runtime.js?v=310`, `gamepad-input.js?v=310`).
+**Offen:** Kein Test am iPad mit dem Luna-Controller. Pausiert es weiter, bitte die Pause-Zeile vorlesen oder fotografieren; die Live-Zeile unter How to Play zeigt, ob das iPad einen Fokusverlust oder eine Taste meldet.
+
 **10.12.2026, Build 309: Neue Controller-Belegung nach dem ersten Test mit einem Amazon-Luna-Controller am iPad.**
 Nutzer: „Es fehlt das gas! … Linker joystick bewegt das flugzeug, rechter joystick für gas. Kleiner 4 wege controller (pfeiltasten) für perspektive. Flaps, gear, arm bombs/rockets, bail out (mit warnung, also 2xdrücken) a b x y … Guns rechts vorne unten, raketen rechts vorne oben … Links vorne zielauswahl.“
 - **Belegung im Flug (`gamepad-input.js`):**
@@ -1846,7 +1863,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 309 · Thunderbolt Squadron BUILD 309 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 310 · Thunderbolt Squadron BUILD 310 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

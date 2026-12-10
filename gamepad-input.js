@@ -45,8 +45,15 @@
   const now=opt.now||(()=>((global.performance&&performance.now())||Date.now())/1000);
   const getPads=opt.getPads||(()=>{try{return Array.from((global.navigator&&navigator.getGamepads&&navigator.getGamepads())||[]);}catch(_){return [];}});
   const prev=[],held={};
-  let last=null,ownStick=false,ownFire=false,ownSide=0,focus=null,selectT=null,viewHeld=false,bailArm=null,flapT=null,flapNext=0,flapHeld=false,liveT=0,known=new Set(),idx=-1;
+  let lastUse=-1e9,events=[],last=null,ownStick=false,ownFire=false,ownSide=0,focus=null,selectT=null,viewHeld=false,bailArm=null,flapT=null,flapNext=0,flapHeld=false,liveT=0,known=new Set(),idx=-1;
   const api={stick,B,connected:false,name:'',lastPad:null};
+  // Build 310: on the iPad every front button of the Luna controller paused the sortie, though only Menu does that here.
+  // The pause came from the page (window focus lost, or a key the system sent) - so the game asks these before pausing:
+  // was the controller in use just now / is a controller button held right now? note() keeps the last such events for
+  // the live line in How to Play, so a device can show what really happened.
+  api.recent=(sec=3)=>now()-lastUse<sec;
+  api.buttonDown=()=>getPads().some(p=>p&&p.buttons&&p.buttons.some(pressed));
+  api.note=text=>{events.unshift(text);events.length=Math.min(events.length,3);};
 
   function visible(el){
    if(!el||!el.isConnected&&el.isConnected!==undefined)return false;
@@ -154,6 +161,7 @@
     return pad;
    }
    api.connected=true;
+   if((pad.buttons||[]).some(pressed)||(pad.axes||[]).some(a=>Math.abs(+a||0)>DEAD))lastUse=t;
    const btn=i=>pad.buttons?pad.buttons[i]:null,down=i=>pressed(btn(i)),edge=i=>down(i)&&!prev[i],up=i=>!down(i)&&prev[i];
    const ax=i=>(pad.axes&&+pad.axes[i])||0;
    const flying=!!(opt.flying&&opt.flying()),steering=flying||!!(opt.steering&&opt.steering());
@@ -177,6 +185,8 @@
 
    if(flying){
     setFocus(null);
+    // a menu button the controller focused must not keep the keyboard focus into the flight
+    const ae=doc&&doc.activeElement;if(ae&&ae!==doc.body&&ae.blur&&/^(BUTTON|A|SELECT|SUMMARY)$/.test(ae.tagName||''))ae.blur();
     // throttle on the right stick: up = more power, proportional to the deflection and the frame time
     const ry=ax(3),ar=Math.abs(ry);
     if(ar>DEAD&&dt>0){const k=(Math.min(1,ar)-DEAD)/(1-DEAD);opt.throttle&&opt.throttle(-Math.sign(ry)*k*(.35+.65*k)*THROTTLE_RATE*dt);}
@@ -231,10 +241,10 @@
   function live(pad,t){
    if(!doc||t-liveT<.15)return;liveT=t;
    const el=doc.getElementById('padLive');if(!el||!visible(el))return;
-   if(!pad){el.textContent='No controller seen yet - press any button on it.';return;}
+   if(!pad){el.textContent='No controller seen yet - press any button on it.'+(events.length?' · page events: '+events.join(' / '):'');return;}
    const on=(pad.buttons||[]).map((b,i)=>{const v=value(b);return pressed(b)||v>.05?(NAMES[i]||'#'+i)+(v>0&&v<.99?' '+v.toFixed(2):''):null;}).filter(Boolean);
    const axes=(pad.axes||[]).map(a=>(+a||0).toFixed(2)).join(' ');
-   el.textContent=(pad.id||'Controller')+' · mapping '+(pad.mapping||'none')+' · pressed: '+(on.join(', ')||'-')+' · sticks: '+axes;
+   el.textContent=(pad.id||'Controller')+' · mapping '+(pad.mapping||'none')+' · pressed: '+(on.join(', ')||'-')+' · sticks: '+axes+(events.length?' · page events: '+events.join(' / '):'');
   }
   function firstVisible(ids){for(const id of [].concat(ids||[])){const el=doc&&doc.getElementById(id);if(el&&visible(el))return el;}return null;}
   function releaseFlight(){

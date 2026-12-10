@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 309,
+  "build": 310,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 167796873,
+    "bytes": 167800230,
     "fileCount": 413,
     "modelCount": 65,
-    "manifestSha256": "51942fb57fc65431a64c39a4536aed1edfec7aacc6420ffb481c49977c383cc9"
+    "manifestSha256": "af0ab17f84623214c7c100fee294f73062f1d132953b3d1f9df87d579222d6b9"
   },
   "files": [
     {
@@ -858,14 +858,14 @@
     },
     {
       "path": "game-runtime.js",
-      "bytes": 19615,
-      "sha256": "cd97e9a75ba44a353f6daeeacdb6bbe930c0f26a28dfc333b8c8a79d3b9d177a",
+      "bytes": 19962,
+      "sha256": "91049c7792bf313973f9dbc6db5e6ea2a11f805545fb8784ce3b0c2edf9bfa54",
       "kind": "code-or-notice"
     },
     {
       "path": "gamepad-input.js",
-      "bytes": 14853,
-      "sha256": "1efd2a02c4ac7771e5bd0953f4955df874136e82aec3b6a3b94f7d62d11b4f99",
+      "bytes": 15951,
+      "sha256": "0964cbe74a193bab07606c3b586bf83d385d941f2a05cb8a9c6d3038a980b3f8",
       "kind": "code-or-notice"
     },
     {
@@ -925,7 +925,7 @@
     {
       "path": "hangar.html",
       "bytes": 4919,
-      "sha256": "fe9a684d6835d23cab5dbafa987ced458736baa2bcae73153d1725a63a6863f9",
+      "sha256": "3c1dcacd36ec21f84f815e8d7a8df58bd3bc50e6802b664b2650cd0d964f2bc1",
       "kind": "code-or-notice"
     },
     {
@@ -937,7 +937,7 @@
     {
       "path": "index.html",
       "bytes": 8033,
-      "sha256": "19a2392e7ac53d3fc9df2cd385187bed72ab5a749395701e7de2a39464efe349",
+      "sha256": "04b26de60eeabc2a14563b94516bfddfd64c730f031310b074d06702d3920b8c",
       "kind": "code-or-notice"
     },
     {
@@ -1116,8 +1116,8 @@
     },
     {
       "path": "remagen-mission.html",
-      "bytes": 667561,
-      "sha256": "5823a7eeb2a1124f90b1043ec90200c21cbd5744d930b7849bfb8c8061868fc9",
+      "bytes": 668939,
+      "sha256": "66185c910fb8f8d2e2e1f9c37972ed1b6a401fbcc07b83400e088457dcaaf4a4",
       "kind": "code-or-notice"
     },
     {
@@ -2406,8 +2406,8 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 616427,
-      "sha256": "b167b3401acf7ee9c04d0b1946343276dc051a4880751e40561f637980f974bd",
+      "bytes": 616961,
+      "sha256": "e9a620ae271e56c42f2be04d51dd64c311b2edf4d77fbde5cdc785c0336b09ca",
       "kind": "code-or-notice"
     },
     {
