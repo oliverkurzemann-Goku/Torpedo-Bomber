@@ -1,5 +1,16 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**10.12.2026, Build 308: eigenes App-Icon und Startbild statt der Capacitor-Platzhalter.**
+Nutzer: „ok, mach einfach, danke“ (auf den Vorschlag, Icon und Startbild zu bauen, während er am iPad testet).
+- **Neu `scripts/build-app-art.cjs`:** zeichnet beides als SVG, rendert mit Playwright-Chromium, schreibt mit ffmpeg opakes RGB-PNG ohne Metadaten (App-Store-Icons dürfen keinen Alphakanal haben). Zwei Läufe ergeben dieselben Bytes.
+  - Icon 1024² (`ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png`): ein allgemeiner Jäger von oben (kein bestimmter Typ, keine Hoheitszeichen) über Meer mit Sonnenglitzern und Schatten auf dem Wasser.
+  - Startbild 2732² (alle drei `Splash.imageset`-Dateien gleich): dunkles Feld in der App-Hintergrundfarbe #101510, helle Flugzeugsilhouette, „SQUADRON“, „PACIFIC 1945 · RHINE 1945“. Der Inhalt liegt in der Mitte, damit `scaleAspectFill` ihn auf jedem iPad ganz zeigt.
+  - `assets/app-icon-180.png` als Home-Bildschirm-Icon für Safari („Zum Home-Bildschirm“): `apple-touch-icon` und `apple-mobile-web-app-title` „Squadron“ in `index.html`, `torpedo-carrier.html`, `remagen-mission.html`.
+- `LaunchScreen.storyboard`: Hintergrund #101510 statt `systemBackgroundColor` (sonst weißer Rand bzw. weißer Blitz beim Start im hellen Modus).
+- Nur Bild und Kennungen geändert, kein Spielcode. Geprüft: Syntax, `start-menu`, `campaign`, `app-payload`, `custom-sortie`; alle drei Seiten laden im Browser, das Icon liefert 200. Register per `npm run app:assets` (413 Dateien).
+- Kennungen 308 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, `menu-layout.css`, Duell-/Storm-/Heavy-Showers-Test). Unveränderte Module behalten `?v=307`.
+**Offen:** Icon und Startbild nicht auf dem iPad gesehen. Kein Xcode-Build in dieser Sitzung (die CI baut ihn beim Push). Der Controller-Test am Gerät (Build 307) steht weiter aus.
+
 **10.12.2026, Build 307: Gamecontroller in beiden Spielen (Xbox, PlayStation, MFi am iPad; jeder „standard“-Controller im Browser).**
 Nutzer, vor dem ersten App-Build am Mac: „was ist noch offen, game controler zum beispiel“ → „ja bitte“.
 - **Neu `gamepad-input.js` (`GamepadInput`), über die Gamepad-Schnittstelle des Browsers.** Läuft in Safari und im WKWebView der App ohne Swift-Code. Abgefragt in jedem Bild aus `animate()`, auch in der Pause; ein Fehler darin wird nur protokolliert und hält das Spiel nicht an.
@@ -1819,7 +1830,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 307 · Thunderbolt Squadron BUILD 307 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 308 · Thunderbolt Squadron BUILD 308 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

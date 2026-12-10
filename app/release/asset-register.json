@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 307,
+  "build": 308,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 167748149,
-    "fileCount": 412,
+    "bytes": 167792035,
+    "fileCount": 413,
     "modelCount": 65,
-    "manifestSha256": "3b2d2079ac7a95a7aa0e415b4174bb5049539482994c548c17179ad32255cee3"
+    "manifestSha256": "e49c8c27b6086d5b6526b6d061b372af994c9c4d1a5077c1144e0f0275b0606f"
   },
   "files": [
     {
@@ -231,6 +231,12 @@
       "bytes": 7229376,
       "sha256": "80b06926d6c4d3168e9a52a61379b1a00a1841a8130afcca71f842870d8336e1",
       "kind": "model"
+    },
+    {
+      "path": "assets/app-icon-180.png",
+      "bytes": 43523,
+      "sha256": "676a2e20ebc87650927b2f96b26b680039c440eaa1b7b3faf4b521fbdd15a0b5",
+      "kind": "image"
     },
     {
       "path": "assets/buildings/bunker.glb",
@@ -919,7 +925,7 @@
     {
       "path": "hangar.html",
       "bytes": 4919,
-      "sha256": "7b0afe66a344a1eecf2ad51ef9a97c87c51b92ce4b2622ef06b301adcb7bd614",
+      "sha256": "e543f11dd1a0b9e5fa572018b2ab491d5cccf18e9c1d99314fbe0ee1c0e498a0",
       "kind": "code-or-notice"
     },
     {
@@ -930,8 +936,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 7912,
-      "sha256": "14a6dee35dba518105b58d0a739cc5236cb3566fcaa5c8a6939fc89cfdaf97af",
+      "bytes": 8033,
+      "sha256": "4275878ea98a53e295a85c7af3628de2a40e34b22cd4307d30c2d33b1d2f17b3",
       "kind": "code-or-notice"
     },
     {
@@ -1110,8 +1116,8 @@
     },
     {
       "path": "remagen-mission.html",
-      "bytes": 666731,
-      "sha256": "7b3bf566acf7f4b64fb29cf13659e4133dd34c3da99d8fdb02def359a1e94fb6",
+      "bytes": 666852,
+      "sha256": "1865e3ddf61338edc7a7c7bd332276d55994ab9896e53852703fb176500f06c0",
       "kind": "code-or-notice"
     },
     {
@@ -2400,8 +2406,8 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 615610,
-      "sha256": "73861eb8830478a5e1111dd3f08cc7b12c1b114e30120125ec6dbf460da872dc",
+      "bytes": 615731,
+      "sha256": "6947027c74ba72d13074f64696c6e61ff4507d16fe0ee3a8839cbf1c5e9095e9",
       "kind": "code-or-notice"
     },
     {

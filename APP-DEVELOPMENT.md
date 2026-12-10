@@ -82,7 +82,7 @@ npm run app:open
 
 Select the App scheme and development team in Xcode, then run on the connected iPad.
 The generated payload and native copied `public/` are ignored; rebuild/sync after changes.
-Default Capacitor icon/splash are prototype placeholders, not final store artwork.
+Icon and launch image are project-drawn (Build 308, `scripts/build-app-art.cjs`): a generic aircraft silhouette, no third-party artwork. Not yet reviewed as final store artwork.
 `PrivacyInfo.xcprivacy` is explicitly part of the Xcode Resources build phase.
 Choose an Xcode/macOS combination that supports the actual connected iPadOS; the previously
 verified Xcode 26.3 simulator compile is not a promise of compatibility with later device OSs.
@@ -128,7 +128,7 @@ no signing, physical-device or native gameplay test is claimed from this Linux h
 ## Gates before TestFlight/publication
 
 1. Asset provenance/rights clearance — see [APP-ASSET-AUDIT.md](APP-ASSET-AUDIT.md).
-2. Compile/sign on Mac, confirm bundle ID/team, replace prototype icon/splash.
+2. Compile/sign on Mac, confirm bundle ID/team, review icon/splash on the device.
 3. Cold launch in airplane mode; both campaigns/models/terrain/audio without internet.
 4. Background/control-centre interruption, app termination/relaunch and memory/context loss.
 5. 30-minute sorties on the chosen oldest supported and a current iPad, with wind/weather,
