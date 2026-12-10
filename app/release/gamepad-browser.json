@@ -27,7 +27,7 @@
    0
   ],
   "touchKept": 0.33,
-  "throttleUp": 0.77,
+  "throttleUp": 0.78,
   "throttleDown": 0,
   "firingHeld": true,
   "firingReleased": false,
@@ -85,6 +85,10 @@
    "Luna Gamepad (native)"
   ],
   "nativeGone": false,
+  "appNote": [
+   "Luna Gamepad (native, GC only)",
+   "app: inactive"
+  ],
   "keyPause": [
    true,
    "Paused — key Escape."
@@ -187,6 +191,10 @@
    "Luna Gamepad (native)"
   ],
   "nativeGone": false,
+  "appNote": [
+   "Luna Gamepad (native, GC only)",
+   "app: inactive"
+  ],
   "keyPause": [
    true,
    "Paused — key p."

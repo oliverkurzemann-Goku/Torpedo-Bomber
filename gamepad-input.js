@@ -49,10 +49,14 @@
  global.__nativePad=function(s){
   if(!s){NATIVE=null;return;}
   const v=s.v||[],p=s.p||[];
-  NATIVE={id:String(s.id||'Controller')+' (native)',index:90,mapping:'standard',connected:true,
+  NATIVE={id:String(s.id||'Controller')+(s.g?' (native, GC only)':' (native)'),index:90,mapping:'standard',connected:true,
    buttons:v.map((x,i)=>({value:+x||0,pressed:!!p[i]})),axes:(s.a||[]).map(x=>+x||0),t:perfNow()};
  };
  const nativeFresh=()=>!!(NATIVE&&perfNow()-NATIVE.t<.5);
+ // Build 313: the app reports what iOS does around a freeze (app inactive/active, controller lost/found) into the
+ // live line of How to Play ("page events"), so one look at the iPad shows whether the whole app lost the focus.
+ const NOTE_SINKS=[];
+ global.__nativeNote=function(text){for(const f of NOTE_SINKS)try{f('app: '+String(text));}catch(_){}};
 
  function create(opt){
   const doc=opt.document||global.document;
@@ -67,7 +71,9 @@
   // the live line in How to Play, so a device can show what really happened.
   api.recent=(sec=3)=>now()-lastUse<sec;
   api.buttonDown=()=>getPads().some(p=>p&&p.buttons&&p.buttons.some(pressed));
-  api.note=text=>{events.unshift(text);events.length=Math.min(events.length,3);};
+  api.note=text=>{events.unshift(text);events.length=Math.min(events.length,4);};
+  NOTE_SINKS.push(api.note);
+  api.events=()=>events.slice();
   // Build 311: after a window blur the iPad may stop sending controller data - the last state then stays frozen
   // ("the controls freeze after the 2nd or 3rd burst"). The game calls blurred() instead of pausing; until data moves
   // again (or the window gets its focus back / the screen is tapped) the frozen state is not applied: stick centred,

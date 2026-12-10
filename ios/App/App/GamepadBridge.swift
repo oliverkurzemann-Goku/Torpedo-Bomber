@@ -18,15 +18,57 @@ final class GamepadBridge: NSObject {
     private var lastState = ""
     private var lastSent: CFTimeInterval = 0
     private var hadPad = false
+    private var exclusive = false
+    private var observers: [NSObjectProtocol] = []
 
     init(webView: WKWebView) {
         self.webView = webView
         super.init()
         if #available(iOS 14.5, *) { GCController.shouldMonitorBackgroundEvents = true }
+        // Build 313: still frozen in the app, and only while RT (guns) is held; A, B, View can be pressed any number of
+        // times. Newer iPadOS can also turn game controller input into UIKit events for the views (Apple documents this
+        // for visionOS: controller actions become pinch events sent up the responder chain; iPadOS 26 added the same
+        // switch, GCEventInteraction.receivesEventsInView). Suspected, not proven on the device: a held trigger reaches
+        // the web view as a held press and takes the page's focus. GCEventInteraction with handledEventTypes .gamepad
+        // says: this view handles the controller itself - deliver it only through the GameController framework
+        // (receivesEventsInView stays at its default NO = exclusive). WebKit's own gamepad support and this bridge both
+        // read the GameController framework, so the game keeps every input.
+        if #available(iOS 18.0, *) {
+            // on the web view and on its container (the view controller's root view), one interaction each
+            for view in [webView, webView.superview].compactMap({ $0 }) {
+                let interaction = GCEventInteraction()
+                interaction.handledEventTypes = .gamepad
+                view.addInteraction(interaction)
+            }
+            exclusive = true
+        }
+        // What iOS does around a freeze goes into the live line of How to Play ("page events").
+        let center = NotificationCenter.default
+        let watch: [(Notification.Name, String)] = [
+            (UIApplication.willResignActiveNotification, "inactive"),
+            (UIApplication.didBecomeActiveNotification, "active"),
+            (UIApplication.didEnterBackgroundNotification, "background"),
+            (.GCControllerDidDisconnect, "controller lost"),
+            (.GCControllerDidConnect, "controller found")
+        ]
+        for (name, text) in watch {
+            observers.append(center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                self?.note(text)
+            })
+        }
+        if #available(iOS 14.0, *) {
+            observers.append(center.addObserver(forName: .GCControllerDidStopBeingCurrent, object: nil, queue: .main) { [weak self] _ in
+                self?.note("controller not current")
+            })
+        }
         // The display link holds this object for the life of the app (the bridge lives as long as the scene).
         let link = CADisplayLink(target: self, selector: #selector(tick(_:)))
         link.add(to: .main, forMode: .common)
         self.link = link
+    }
+
+    private func note(_ text: String) {
+        webView?.evaluateJavaScript("window.__nativeNote&&window.__nativeNote(\"\(text)\")", completionHandler: nil)
     }
 
     @objc private func tick(_ link: CADisplayLink) {
@@ -61,7 +103,7 @@ final class GamepadBridge: NSObject {
         let name = String(rawName.unicodeScalars.filter {
             CharacterSet.alphanumerics.contains($0) || $0 == " " || $0 == "-"
         })
-        let js = "window.__nativePad&&window.__nativePad({id:\"\(name)\",v:[\(values)],p:[\(pressed)],a:[\(axes)]})"
+        let js = "window.__nativePad&&window.__nativePad({id:\"\(name)\",g:\(exclusive ? 1 : 0),v:[\(values)],p:[\(pressed)],a:[\(axes)]})"
         webView.evaluateJavaScript(js, completionHandler: nil)
     }
 }

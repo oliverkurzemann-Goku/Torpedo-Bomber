@@ -1,5 +1,15 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**10.12.2026, Build 313: Die App gibt Controller-Eingaben nur noch an das Spiel (GameController exklusiv) und meldet iOS-Ereignisse in die Live-Zeile.**
+Nutzer nach Build 312: „friert immer noch ein, aber nur bei den MGs. Gear, Flaps, Arcade kann man beliebig oft ohne Probleme drücken.“ Ob er in der App mit „(native)“ getestet hat, ist nicht bestätigt.
+- **Vermutung, nicht am Gerät belegt:** Neuere iPadOS-Versionen wandeln Controller-Eingaben zusätzlich in UIKit-Ereignisse für die Views um (Apple dokumentiert das für visionOS; iPadOS 26 bringt dafür `GCEventInteraction.receivesEventsInView`). Ein gehaltener Trigger (RT, Bordwaffen) könnte so als gehaltener Druck beim Webview ankommen und der Seite den Fokus nehmen. Kurze Tastendrücke (A, B, View) tun das laut Nutzer nicht.
+- **`GamepadBridge.swift`:** `GCEventInteraction` mit `handledEventTypes = .gamepad` (ab iOS 18) auf Webview und Container. `receivesEventsInView` bleibt beim Standard NO, also gehen Controller-Ereignisse nur noch über das GameController-Framework. WebKits Gamepad-Unterstützung und die Brücke lesen beide dieses Framework. Unter iOS 18 bleibt es bei Build 312.
+- **Diagnose:** Die App meldet `inactive`/`active`/`background`, `controller lost`/`found` und `controller not current` als „app: …“ in die „page events“ der Live-Zeile (`window.__nativeNote`, bis 4 Einträge). Mit Interaktion zeigt der Name „(native, GC only)“. Neu `api.events()`.
+- CSS: `-webkit-touch-callout:none` auf `html,body` beider Spiele (keine Langdruck-Bedienung des Webviews).
+- Test `gamepad-browser.cjs`: Notiz und Name „(native, GC only)“ geprüft. Grün: Syntax, gamepad-input, gamepad-browser (beide Spiele), start-menu, campaign, runtime-safety, custom-sortie.
+- Kennungen 313 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, Duell-/Storm-/Heavy-Showers-Test, iPad-Anleitung).
+**Offen:** Nicht am iPad getestet; der Swift-Teil ist nur vom Mac-Build der CI kompiliert. Ob die UIKit-Umwandlung die Ursache ist, ist unbewiesen. Friert es weiter ein, zeigt die Live-Zeile, ob die App inaktiv wird („app: inactive“) oder nur die Seite den Fokus verliert („window blur“).
+
 **10.12.2026, Build 312: In der App liest das Spiel den Controller jetzt nativ (Apples GameController), unabhängig vom Fensterfokus.**
 Nutzer nach Build 311: „Es kommt die controller not responding, tap the screen message." Damit ist belegt: Beim Einfrieren verliert die Seite den Fensterfokus (`blur`), und WebKit schickt danach keine Controller-Daten mehr. Warum das iPad den Fokus nimmt, ist weiter unbekannt.
 - **Neu `ios/App/App/GamepadBridge.swift`** (in `SceneDelegate` gestartet, im Xcode-Projekt eingetragen):
@@ -1889,7 +1899,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 312 · Thunderbolt Squadron BUILD 312 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 313 · Thunderbolt Squadron BUILD 313 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

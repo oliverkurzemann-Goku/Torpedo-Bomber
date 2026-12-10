@@ -134,6 +134,9 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
     const tn=performance.now();while(performance.now()-tn<800){nat(1,1);gamepadInput.poll();await wait(40);}
     res.native=[gamepadInput.native(),gamepadInput.stalled(),inputRoll,firing,state!==ST.PAUSED,document.getElementById('padLive')?gamepadInput.lastPad.id:''];
     nat(0,0);gamepadInput.poll();window.__nativePad(null);gamepadInput.poll();res.nativeGone=gamepadInput.native();
+    // Build 313: the app reports what iOS does (inactive/active, controller lost) and whether the pad is GameController-only
+    window.__nativeNote('inactive');window.__nativePad({id:'Luna Gamepad',g:1,v:[],p:[],a:[0,0,0,0]});gamepadInput.poll();
+    res.appNote=[gamepadInput.lastPad.id,gamepadInput.events()[0]];window.__nativePad(null);gamepadInput.poll();
     // a real key with no controller button held still pauses, and says so
     window.dispatchEvent(new KeyboardEvent('keydown',{...key,bubbles:true}));res.keyPause=[state===ST.PAUSED,document.getElementById('pauseReason').textContent];
     if(state===ST.PAUSED)togglePause();
@@ -144,6 +147,7 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
    },pacific);
    console.log(g,JSON.stringify(report[g]));
    const r=report[g];
+   assert.deepEqual(r.appNote,['Luna Gamepad (native, GC only)','app: inactive'],g+': the app reports iOS events and GameController-only input');
    assert.ok(r.connected,g+': controller detected');
    assert.ok(r.ring&&r.focus0,g+': the D-pad shows a focus ring in the menu');
    assert.ok(r.focusMoves>=3,g+': the D-pad moves the focus ('+r.focusMoves+')');
