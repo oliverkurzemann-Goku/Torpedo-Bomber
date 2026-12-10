@@ -40,10 +40,24 @@
  function value(b){if(!b)return 0;return typeof b==='object'?(b.value||(b.pressed?1:0)):(b?1:0);}
  function pressed(b){if(!b)return false;return typeof b==='object'?(!!b.pressed||(b.value||0)>.5):!!b;}
 
+ // Build 312: in the iPad app the controller is also read natively (ios/App/App/GamepadBridge.swift, Apple's GameController
+ // framework) and pushed in here at up to 60 Hz. WebKit stops sending gamepad data once the page loses the window focus
+ // ("CONTROLLER NOT RESPONDING? TAP THE SCREEN" appeared on the iPad, Build 311); the native data does not depend on that
+ // focus. While native data is fresh (< .5 s) it replaces navigator.getGamepads(); in Safari nothing calls this.
+ let NATIVE=null;
+ const perfNow=()=>((global.performance&&performance.now())||Date.now())/1000;
+ global.__nativePad=function(s){
+  if(!s){NATIVE=null;return;}
+  const v=s.v||[],p=s.p||[];
+  NATIVE={id:String(s.id||'Controller')+' (native)',index:90,mapping:'standard',connected:true,
+   buttons:v.map((x,i)=>({value:+x||0,pressed:!!p[i]})),axes:(s.a||[]).map(x=>+x||0),t:perfNow()};
+ };
+ const nativeFresh=()=>!!(NATIVE&&perfNow()-NATIVE.t<.5);
+
  function create(opt){
   const doc=opt.document||global.document;
   const now=opt.now||(()=>((global.performance&&performance.now())||Date.now())/1000);
-  const getPads=opt.getPads||(()=>{try{return Array.from((global.navigator&&navigator.getGamepads&&navigator.getGamepads())||[]);}catch(_){return [];}});
+  const getPads=opt.getPads||(()=>{if(nativeFresh())return [NATIVE];try{return Array.from((global.navigator&&navigator.getGamepads&&navigator.getGamepads())||[]);}catch(_){return [];}});
   const prev=[],held={};
   let stall=null,lastUse=-1e9,events=[],last=null,ownStick=false,ownFire=false,ownSide=0,focus=null,selectT=null,viewHeld=false,bailArm=null,flapT=null,flapNext=0,flapHeld=false,liveT=0,known=new Set(),idx=-1;
   const api={stick,B,connected:false,name:'',lastPad:null};
@@ -59,7 +73,9 @@
   // again (or the window gets its focus back / the screen is tapped) the frozen state is not applied: stick centred,
   // guns released, and after .6 s onStall(true) tells the pilot to tap the screen.
   const print=p=>(p.buttons||[]).map(b=>value(b).toFixed(3)).join(',')+'|'+(p.axes||[]).map(a=>(+a||0).toFixed(3)).join(',');
-  api.blurred=()=>{const p=getPads().find(x=>x&&x.index===idx)||getPads().find(Boolean);
+  api.native=()=>!opt.getPads&&nativeFresh();
+  api.blurred=()=>{if(api.native()){api.note('window blur (native controller keeps working)');return;}
+   const p=getPads().find(x=>x&&x.index===idx)||getPads().find(Boolean);
    stall={t:now(),print:p?print(p):'',told:false};api.note('window blur');
    try{global.focus&&global.focus();}catch(_){}};
   api.stalled=()=>!!(stall&&stall.told);

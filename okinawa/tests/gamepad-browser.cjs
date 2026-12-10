@@ -126,6 +126,14 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
     window.dispatchEvent(new Event('blur'));const ts=performance.now();while(performance.now()-ts<800){gamepadInput.poll();await wait(40);}
     res.frozen=[inputRoll,firing,gamepadInput.stalled(),document.getElementById('flash').textContent];
     pad.axes=[0,0,0,0];set(7,0);gamepadInput.poll();res.unfrozen=[gamepadInput.stalled(),document.getElementById('flash').textContent];
+    // Build 312: the app pushes the controller natively (window.__nativePad); that data keeps coming after a blur,
+    // so a blur must not freeze it, and a deflected native stick keeps steering
+    const nat=(x,rt)=>window.__nativePad({id:'Luna Gamepad',v:Array.from({length:17},(_,i)=>i===7?rt:0),p:Array.from({length:17},(_,i)=>i===7&&rt>.5?1:0),a:[x,0,0,0]});
+    nat(0,0);gamepadInput.poll();nat(0,0);gamepadInput.poll();
+    window.dispatchEvent(new Event('blur'));
+    const tn=performance.now();while(performance.now()-tn<800){nat(1,1);gamepadInput.poll();await wait(40);}
+    res.native=[gamepadInput.native(),gamepadInput.stalled(),inputRoll,firing,state!==ST.PAUSED,document.getElementById('padLive')?gamepadInput.lastPad.id:''];
+    nat(0,0);gamepadInput.poll();window.__nativePad(null);gamepadInput.poll();res.nativeGone=gamepadInput.native();
     // a real key with no controller button held still pauses, and says so
     window.dispatchEvent(new KeyboardEvent('keydown',{...key,bubbles:true}));res.keyPause=[state===ST.PAUSED,document.getElementById('pauseReason').textContent];
     if(state===ST.PAUSED)togglePause();
@@ -166,6 +174,7 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
    assert.ok(r.recentNoPause,g+': blur right after controller use does not pause');
    assert.ok(r.liveRoll<-.9&&r.frozen[0]===0&&r.frozen[1]===false&&r.frozen[2]&&/TAP THE SCREEN/.test(r.frozen[3]),g+': frozen controller data after a blur is not applied, the pilot is told '+JSON.stringify(r.frozen));
    assert.ok(!r.unfrozen[0]&&/CONTROLLER BACK/.test(r.unfrozen[1]),g+': moving data brings the controller back '+JSON.stringify(r.unfrozen));
+   assert.ok(r.native[0]&&!r.native[1]&&r.native[2]<-.9&&r.native[3]&&r.native[4]&&/native/.test(r.native[5])&&!r.nativeGone,g+': native controller data (app) keeps steering and firing after a blur '+JSON.stringify(r.native));
    assert.ok(r.keyPause[0]&&/key/.test(r.keyPause[1]),g+': a keyboard pause key still pauses '+JSON.stringify(r.keyPause));
    assert.ok(/controller Menu/.test(r.menuReason),g+': the pause screen says the Menu button paused ('+r.menuReason+')');
   }

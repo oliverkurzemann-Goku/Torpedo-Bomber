@@ -1,5 +1,17 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**10.12.2026, Build 312: In der App liest das Spiel den Controller jetzt nativ (Apples GameController), unabhängig vom Fensterfokus.**
+Nutzer nach Build 311: „Es kommt die controller not responding, tap the screen message." Damit ist belegt: Beim Einfrieren verliert die Seite den Fensterfokus (`blur`), und WebKit schickt danach keine Controller-Daten mehr. Warum das iPad den Fokus nimmt, ist weiter unbekannt.
+- **Neu `ios/App/App/GamepadBridge.swift`** (in `SceneDelegate` gestartet, im Xcode-Projekt eingetragen):
+  - liest den ersten `GCController` mit `extendedGamepad` per `CADisplayLink`;
+  - gibt Tasten (Web-„standard"-Reihenfolge 0–16, Wert und gedrückt) und Achsen (y nach unten positiv) an `window.__nativePad` weiter;
+  - sendet bei jeder Änderung, sonst 10× je Sekunde als Lebenszeichen;
+  - `GCController.shouldMonitorBackgroundEvents = true` (ab iOS 14.5).
+- **`gamepad-input.js`:** Sind native Daten frisch (< 0,5 s), ersetzen sie `navigator.getGamepads()`. Ein `blur` friert dann nichts ein (`api.native()`, Ereignis „window blur (native controller keeps working)"). Ohne native Daten (Safari) gilt Build 311 unverändert. Die Live-Zeile zeigt den Namen mit „(native)".
+- Test `gamepad-browser.cjs`: native Daten mit ausgeschlagenem Stick und RT nach einem `blur` → keine Sperre, Rollen −1, Feuer an, keine Pause, Name „(native)"; danach `__nativePad(null)` → zurück zu WebKit. Grün: Syntax, gamepad-input, gamepad-browser (beide Spiele), start-menu, campaign, runtime-safety, custom-sortie.
+- Kennungen 312 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, Duell-/Storm-/Heavy-Showers-Test, iPad-Anleitung).
+**Offen:** Der Swift-Teil ist nur vom Mac-Build der CI kompiliert, nicht am iPad gelaufen. Hilft nur in der App; in Safari bleibt der Hinweis „TAP THE SCREEN". Ob GameController weiterliefert, wenn das iPad die ganze App inaktiv macht (statt nur der Seite den Fokus zu nehmen), ist offen.
+
 **10.12.2026, Build 311: Lenkung friert nach dem 2./3. MG-Feuerstoß ein — eingefrorene Controller-Daten werden nicht mehr angewendet, der Pilot wird zum Tippen aufgefordert.**
 Nutzer nach Build 310 (Luna-Controller am iPad): „Tasten funktionieren. Aber es passiert beim 2. oder 3. Feuerstoss vom MG, dass die Steuerung einfriert und man nicht mehr lenken kann....“ Davor hatte er in den iPad-Einstellungen gezeigt, dass der Controller als „Luna Gamepad“ mit allen Tasten auf „Default“ erkannt wird.
 - **Vermutete Ursache, am Gerät nicht belegt:** Das iPad nimmt dem Fenster beim Drücken der vorderen Tasten den Fokus (`blur`). Bis Build 309 hat das pausiert, das war die Pause aus der letzten Meldung. Seit Build 310 wird dieser `blur` ignoriert. Ohne Fokus liefert WebKit offenbar keine neuen Controller-Daten mehr, der letzte Zustand bleibt stehen, und das Flugzeug lässt sich nicht mehr lenken. Das passt zu beiden Meldungen, ist aber eine Annahme.
@@ -1877,7 +1889,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 311 · Thunderbolt Squadron BUILD 311 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 312 · Thunderbolt Squadron BUILD 312 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

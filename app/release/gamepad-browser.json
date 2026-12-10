@@ -76,6 +76,15 @@
    false,
    "CONTROLLER BACK"
   ],
+  "native": [
+   true,
+   false,
+   -1,
+   true,
+   true,
+   "Luna Gamepad (native)"
+  ],
+  "nativeGone": false,
   "keyPause": [
    true,
    "Paused — key Escape."
@@ -169,6 +178,15 @@
    false,
    "CONTROLLER BACK"
   ],
+  "native": [
+   true,
+   false,
+   -1,
+   true,
+   true,
+   "Luna Gamepad (native)"
+  ],
+  "nativeGone": false,
   "keyPause": [
    true,
    "Paused — key p."

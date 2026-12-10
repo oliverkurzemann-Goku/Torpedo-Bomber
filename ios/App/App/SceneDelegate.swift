@@ -4,6 +4,7 @@ import Capacitor
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
     private var graphicsHealth: GraphicsHealth?
+    private var gamepadBridge: GamepadBridge?
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = scene as? UIWindowScene else { return }
@@ -16,6 +17,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         bridge.loadViewIfNeeded()
         if let webView = bridge.webView {
             graphicsHealth = GraphicsHealth(webView: webView)
+            // Build 312: controller read natively, so it keeps working when the page loses the window focus.
+            gamepadBridge = GamepadBridge(webView: webView)
         }
 
         SceneDelegateProxy.shared.scene(scene, willConnectTo: session, options: connectionOptions)
