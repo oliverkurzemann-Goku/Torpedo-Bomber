@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 304,
+  "build": 307,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 167730033,
-    "fileCount": 411,
+    "bytes": 167748149,
+    "fileCount": 412,
     "modelCount": 65,
-    "manifestSha256": "a05d5931f2ab7f1dfba79671307fc3a54490ea21c4bf602651afa7e148add253"
+    "manifestSha256": "3b2d2079ac7a95a7aa0e415b4174bb5049539482994c548c17179ad32255cee3"
   },
   "files": [
     {
@@ -857,6 +857,12 @@
       "kind": "code-or-notice"
     },
     {
+      "path": "gamepad-input.js",
+      "bytes": 12166,
+      "sha256": "b534cf672bffec4c25296335cd270c26a031ad6ca5cf96128d423bf62cd68975",
+      "kind": "code-or-notice"
+    },
+    {
       "path": "graphics-extras.js",
       "bytes": 16461,
       "sha256": "7fdb290c0472a68c67911b517a6db76f94e5b6a34fb2feab335db19701ff7dfa",
@@ -913,7 +919,7 @@
     {
       "path": "hangar.html",
       "bytes": 4919,
-      "sha256": "a113cd3b16153748865c3d797c1cdfd7015f238ce6c9b0ef9ef86ecb43f0fe68",
+      "sha256": "7b0afe66a344a1eecf2ad51ef9a97c87c51b92ce4b2622ef06b301adcb7bd614",
       "kind": "code-or-notice"
     },
     {
@@ -925,7 +931,7 @@
     {
       "path": "index.html",
       "bytes": 7912,
-      "sha256": "a334b3ad666482f11994fe6e79659624b0570d461d6742203bc23e9f9fb1b046",
+      "sha256": "14a6dee35dba518105b58d0a739cc5236cb3566fcaa5c8a6939fc89cfdaf97af",
       "kind": "code-or-notice"
     },
     {
@@ -936,8 +942,8 @@
     },
     {
       "path": "maritime-weather.js",
-      "bytes": 25299,
-      "sha256": "b8e2bd9433f0d6759058f267eddd9fce8791572e6f9b09162c295264e73ff7ca",
+      "bytes": 26164,
+      "sha256": "b0150a4c9d097db437627b31d33ed2581b80b1060ed7daab953fd1c3b8da2d2a",
       "kind": "code-or-notice"
     },
     {
@@ -960,14 +966,14 @@
     },
     {
       "path": "menu-help.js",
-      "bytes": 9565,
-      "sha256": "0dabf4f37d2f4dc271de2c7c00043a07250b3ac29e02aa198c05c8109dc83eb5",
+      "bytes": 10131,
+      "sha256": "5ae702848cda24e7ae2ebb54259f5b636e7fce6e05d29cd2c1aec49d2e696ddb",
       "kind": "code-or-notice"
     },
     {
       "path": "menu-layout.css",
-      "bytes": 19427,
-      "sha256": "09676133587c3f302390535d432ecea5e3b8aa1214ae866e5d149d98aedc15db",
+      "bytes": 19688,
+      "sha256": "fd42852105eb9ddaab9fac3b6299092e7c298c89b790159c067be223f393d2f8",
       "kind": "code-or-notice"
     },
     {
@@ -1104,8 +1110,8 @@
     },
     {
       "path": "remagen-mission.html",
-      "bytes": 665488,
-      "sha256": "7a30c60c8780f1144531488619b13536408f5d14c2ae21415f99d25edd7313f2",
+      "bytes": 666731,
+      "sha256": "7b3bf566acf7f4b64fb29cf13659e4133dd34c3da99d8fdb02def359a1e94fb6",
       "kind": "code-or-notice"
     },
     {
@@ -1230,8 +1236,8 @@
     },
     {
       "path": "storm-fx.js",
-      "bytes": 21488,
-      "sha256": "93a91a14495ca96d317852d7098688e707f05ee5906730e064e03986afd2e84d",
+      "bytes": 21669,
+      "sha256": "0e6e440a20e412a4e488991503168ddf3de81d07b9e760699e26bbf2d91747e2",
       "kind": "code-or-notice"
     },
     {
@@ -2394,8 +2400,8 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 612776,
-      "sha256": "1e0b2d1749476917fc3b6ec038c559adfce07679aaf01a3d352a6f095cb70042",
+      "bytes": 615610,
+      "sha256": "73861eb8830478a5e1111dd3f08cc7b12c1b114e30120125ec6dbf460da872dc",
       "kind": "code-or-notice"
     },
     {

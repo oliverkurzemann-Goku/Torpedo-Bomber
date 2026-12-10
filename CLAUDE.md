@@ -1,5 +1,26 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**10.12.2026, Build 307: Gamecontroller in beiden Spielen (Xbox, PlayStation, MFi am iPad; jeder „standard“-Controller im Browser).**
+Nutzer, vor dem ersten App-Build am Mac: „was ist noch offen, game controler zum beispiel“ → „ja bitte“.
+- **Neu `gamepad-input.js` (`GamepadInput`), über die Gamepad-Schnittstelle des Browsers.** Läuft in Safari und im WKWebView der App ohne Swift-Code. Abgefragt in jedem Bild aus `animate()`, auch in der Pause; ein Fehler darin wird nur protokolliert und hält das Spiel nicht an.
+- **Grundsatz:** Tasten drücken die vorhandenen Bildschirmknöpfe (`pointerdown`, `pointerId` 991). Damit gelten deren Prüfungen, Beschriftungen und Töne; ein ausgeblendeter Knopf wird nicht gedrückt. Nur Stick, Gas und Dauerfeuer laufen über Hooks (`setupGamepad()` in beiden Seiten).
+- **Belegung im Flug:**
+  - Linker Stick: Nicken/Rollen, auch am Fallschirm; gleiche Kennlinie wie der Touch-Stick, „Invert“ gilt, Totzone .16. Ein gehaltener Touch-Stick hat Vorrang.
+  - RT/LT: Gas analog, 0,75 je Sekunde bei vollem Druck.
+  - A gehalten: Bordwaffen. B: Bombe/Torpedo. X: Waffenwahl (Corsair `weaponBtn`, Rhein `armBtn`).
+  - Y: Fahrwerk. RB/LB: Klappen eine Stufe aus/ein. L3: Sturzflugbremsen.
+  - R3: Fanghaken (Pazifik) bzw. Zusatztank abwerfen (Rhein).
+  - Steuerkreuz: hoch/runter und rechter Stick = LOOK (wiederholt beim Halten); links = Leuchtkugel; rechts = Rotten-Befehl/Window (Rhein).
+  - View kurz: REALISTIC; View 1,4 s halten: Fallschirm. Menu: Pause/Weiter.
+- **Außerhalb des Flugs** (Menü, Briefing, Pause, Ergebnis, Hilfe-Dialoge): Steuerkreuz/linker Stick bewegen einen gelben Fokusring (`.padFocus`) über die Knöpfe des obersten Bildschirms, A drückt, B schließt/zurück (`.helpClose`, `#briefBack`, `#brBack`), Menu drückt den fokussierten Knopf bzw. setzt die Pause fort.
+- „How to Play“ hat einen Abschnitt „Game controller“ mit der Belegung (`#controllerHelp`, `menu-help.js?v=307`).
+- **Tests:**
+  - Neu `okinawa/tests/gamepad-input.cjs` (Unit): Kennlinie, Tastenflanken, beim Verbinden gedrückte Tasten zählen nicht, ausgeblendete Knöpfe, View kurz/lang, Gas proportional zur Bildzeit, Waffen und Stick werden beim Ende des Flugs und beim Abziehen losgelassen.
+  - Neu `okinawa/tests/gamepad-browser.cjs` (echtes Spiel, falscher Controller statt `navigator.getGamepads`, beide Spiele → `app/release/gamepad-browser.json`). Geprüft: Fokusring im Menü und dessen Bewegung, How-to über den Controller geöffnet und mit B geschlossen, Stick = Touch-Werte, Invert, Totzone, halber Ausschlag weicher (−0,30), gehaltener Touch-Stick bleibt, RT 0,2 → 0,78 in 0,8 s, LT bis Leerlauf, A-Feuer, Y-Fahrwerk, RB/LB-Klappen, View-REALISTIC, LOOK, Pause/Weiter.
+- Beim Test gefunden und behoben: Endete der Flug, während der Controller den Stick hielt, blieb der letzte Ausschlag stehen.
+- Kennungen 307 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, `menu-layout.css`, Duell-/Storm-/Heavy-Showers-Test).
+**Offen:** kein Test mit einem echten Controller auf dem iPad. Ob WKWebView den Controller wie Safari meldet, zeigt erst das Gerät; iPadOS meldet ihn erst nach dem ersten Tastendruck. Keine Vibration, keine eigene Tastenbelegung, kein Controller im Hangar und auf der Startseite.
+
 **05.12.2026, Build 306: Heavy showers mit 1,3 km Sicht und grau geschlossenem Himmel; die Regensäulen liegen jetzt sichtbar vor den Wolken.**
 Nutzer, mit iPad-Bild Build 305 (Heavy showers, 106 kt, 13 ft): „Bei heavy showers muss die Sicht schlechter sein, der Himmel bewölkt. Und die Wolken verdecken derzeit den Regen, siehe Bild.“
 - **Regen hinter den Wolken (Ursache):** Wolkenballen (`maritime-weather.js` `layers`) und Regenvorhänge (`storm-fx.js` `curtains`) sind beide transparent und liegen beide in Gruppen am Ursprung. three r128 sortiert transparente Objekte nach dem Abstand des Objekts, nicht der Teile. Die Reihenfolge war also zufällig, und die Ballen schrieben über die Regensäulen.
@@ -1798,7 +1819,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 306 · Thunderbolt Squadron BUILD 306 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 307 · Thunderbolt Squadron BUILD 307 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

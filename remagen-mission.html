@@ -290,7 +290,7 @@
 .nhMark svg{display:block;width:20px;height:20px;margin:0 auto;fill:rgba(255,122,82,.5);stroke:#ff7a52;stroke-width:1.5;stroke-linejoin:round;opacity:.85;filter:drop-shadow(0 0 2px #000);}
 .nhMark[hidden]{display:none;}
 </style>
-<link rel="stylesheet" href="menu-layout.css?v=306">
+<link rel="stylesheet" href="menu-layout.css?v=307">
 <link rel="stylesheet" href="duel.css?v=267">
 </head>
 <body>
@@ -313,7 +313,7 @@
   <div style="width:100%;height:4px;background:repeating-linear-gradient(45deg,#ffd400,#ffd400 8px,#111 8px,#111 16px);"></div>
   <span id="testVersionBannerText" style="background:#111;color:#ffd400;font-family:monospace;font-weight:800;font-size:11px;letter-spacing:.5px;padding:3px 10px;border:1px solid #ffd400;border-top:none;border-radius:0 0 6px 6px;"></span>
 </div>
-<script>document.getElementById('testVersionBannerText').textContent='TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 306';</script>
+<script>document.getElementById('testVersionBannerText').textContent='TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 307';</script>
 <!-- ===== END TEMP TEST-ONLY VERSION BANNER ===== -->
 <div id="app"></div>
 <style>
@@ -355,7 +355,7 @@
   <div id="gunsight"></div>
   <div id="radio"></div>
   <div id="rhinePerfHud" hidden></div>
-  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">THUNDERBOLT BUILD 306 · REAL RHINE</div>
+  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">THUNDERBOLT BUILD 307 · REAL RHINE</div>
 
   <div id="apr">
     <div id="aprCall"></div>
@@ -410,7 +410,7 @@
 </div>
 
 <div class="overlay hidden" id="menu" data-campaign="europe">
-  <div class="menuTop"><a id="selBtn" href="index.html?v=306">&#9664; Change Game</a><span class="menuMeta">RHINE OPERATIONS<br>BUILD 306</span></div>
+  <div class="menuTop"><a id="selBtn" href="index.html?v=307">&#9664; Change Game</a><span class="menuMeta">RHINE OPERATIONS<br>BUILD 307</span></div>
   <div class="card menuCard">
     <aside class="menuOverview" aria-label="Campaign and pilot options">
     <div class="campaignArt" aria-hidden="true"></div>
@@ -447,7 +447,7 @@
     </aside>
     <section class="missionPanel" aria-label="Mission selection">
       <div class="secLbl">Choose your sortie · missions, bonus sorties &amp; training</div>
-      <a class="hangarLink" href="hangar.html?theatre=europe&amp;v=306">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
+      <a class="hangarLink" href="hangar.html?theatre=europe&amp;v=307">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
 <div id="missionSel" role="group" aria-label="European missions"></div>
       <div id="missionBlurb" class="missionBlurb" aria-live="polite"></div>
       <div class="menuConfig">
@@ -602,6 +602,7 @@
 <script src="terrain-system/LivingWorld.js?v=268"></script>
 <script src="campaign.js?v=1"></script>
 <script src="game-runtime.js?v=293"></script>
+<script src="gamepad-input.js?v=307"></script>
 <script src="graphics-quality.js?v=298"></script>
 <script src="graphics-light.js?v=292"></script>
 <script src="graphics-post.js?v=295"></script>
@@ -634,12 +635,12 @@
 <script src="target-intel.js?v=296"></script>
 <script src="season.js?v=301"></script>
 <script src="ground-tracks.js?v=301"></script>
-<script src="menu-help.js?v=296"></script>
+<script src="menu-help.js?v=307"></script>
 <script>MenuHelp.install({game:'europe',seenKey:'re_howto_seen',graphics:{quality:'graphicsMenu',frame:'frameRateMenu',scenery:'rhineSceneryMenu',perf:'rhinePerfMenu'}});   // Build 296: How to Play + Graphics dialogs</script>
 <script src="audio/weapon-sound.js?v=144"></script>
 <script src="audio/throttle-response.js?v=218"></script><script src="audio/jet-engine.js?v=218"></script>
 <script src="audio/flight-atmosphere.js?v=175"></script>
-<script src="sortie-systems.js?v=306"></script>
+<script src="sortie-systems.js?v=307"></script>
 <script src="me262-performance.js?v=238"></script>
 <script src="flight-envelope.js?v=294"></script>
 <script src="flight-dynamics.js?v=294"></script>
@@ -1052,7 +1053,7 @@ async function loadRealWorld(){
 
   if(OSMManager.BUILD!==23||HistoricalObjectManager.BUILD!==21||LivingWorld.BUILD!==22||WorldVehicles.BUILD!==24) throw new Error('Terrain version mismatch. Reload Remagen.');
   document.getElementById('testVersionBannerText').textContent=
-    'TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 306 · MODULE 23';
+    'TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 307 · MODULE 23';
   heightProvider=new DEMHeightProvider(RTILE,'terrain-system/real/data/dem/');
   terrain=new TerrainManager(scene,RTILE,heightProvider);
   osmMgr=new OSMManager(scene,RTILE,terrain,'terrain-system/real/data/osm/');
@@ -9223,10 +9224,31 @@ function toggleAero(){
   }
   flash(aeroMode?'REALISTIC FLIGHT — STICK = LOAD · SMOOTH PULL'+(!P.onGround&&P.spd<gate?' · LOOP NEEDS '+need+' MPH':''):'ARCADE FLIGHT',1400);
 }
+// Build 307: game controller (gamepad-input.js). Buttons press the existing on-screen buttons; the stick,
+// the triggers (throttle) and A (guns, held) talk to the flight directly.
+let gamepadInput=null,touchStickHeld=()=>false;
+function setupGamepad(){
+  if(typeof GamepadInput==='undefined')return;
+  gamepadInput=GamepadInput.create({
+    flying:()=>state===ST.FLIGHT,
+    steering:()=>steeringParachute(),
+    paused:()=>state===ST.PAUSED,
+    resume:()=>{if(state===ST.PAUSED)togglePause();},
+    touchStick:()=>touchStickHeld(),
+    invert:()=>invertPitch,
+    stick:(roll,pitch)=>{inputRoll=roll;inputPitch=pitch;},
+    throttle:d=>setThrottleUI(P.throttle+d),
+    fire:on=>{firing=on;},
+    onConnect:()=>flash('CONTROLLER CONNECTED — RT/LT THROTTLE · A GUNS · B BOMB',2200),
+    map:{drop:'dropBtn',weapon:'armBtn',gear:'gearBtn',flapUp:'flapUpBtn',flapDown:'flapBtn',l3:'diveBrakeBtn',r3:'tankBtn',
+      left:'flareBtn',right:['wingBtn','windowBtn'],lookUp:'lookUp',lookDn:'lookDn',aero:'aeroBtn',bail:'bailBtn',pause:'pauseBtn'}
+  });
+}
 function bindInput(){
   // ---- stick ----
   const stick=document.getElementById('stick'), knob=document.getElementById('stickKnob');
   let sid=null;
+  touchStickHeld=()=>sid!==null;
   const setStick=e=>{
     const command=GameRuntime.stickInput(stick.getBoundingClientRect(),e.clientX,e.clientY,invertPitch);
     inputRoll=command.roll;inputPitch=command.pitch;
@@ -9674,6 +9696,7 @@ function init(){
     const iv=localStorage.getItem('re_inv'); if(iv!==null) invertPitch=(iv==='1');
   }catch(e){}
   bindInput();
+  setupGamepad();
   for(const id of ['rhineSceneryMenu','rhineSceneryPause']){
     document.getElementById(id).onchange=e=>configureRhineScenery(e.target.value,true);
   }
@@ -9706,7 +9729,7 @@ function init(){
   // menu wiring
   document.getElementById('startBtn').onclick=()=>showBrief(selectedMission);
   duelInit();
-  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenuFromPause(true);window.location.href='index.html?v=306';};
+  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenuFromPause(true);window.location.href='index.html?v=307';};
   document.getElementById('logBtn').onclick=()=>{ show('menu',false); showLogbook(); };
   document.getElementById('skipLaunchPreview').onclick=()=>finishLaunchIntro();
   document.getElementById('brBack').onclick=()=>{ show('brief',false); show('menu',true);if(navigation){navigation.reset();navigation.button.style.display='none';} state=ST.MENU; };
@@ -9795,6 +9818,7 @@ let hudT=0, mmT=0, contentVisT=0, treeLodT=0;
 function animate(){
   requestAnimationFrame(animate);
   if(!renderer) return;
+  if(gamepadInput){try{gamepadInput.poll();}catch(error){console.error('gamepad',error);}}
   if(state===ST.PAUSED||document.hidden||runtimeSession?.graphicsLost||renderer.getContext().isContextLost())return;
   if(!graphicsQuality.frameDue(performance.now()))return; // Build 280: steady 30 FPS
   if(graphicsApplyPending){graphicsApplyPending=false;applyGraphics();} // Build 299: before this frame is drawn

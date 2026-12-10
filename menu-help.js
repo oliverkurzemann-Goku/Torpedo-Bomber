@@ -50,6 +50,15 @@
   const guide=menu.querySelector('.quickGuide');
   if(guide){const div=guide.querySelector('div');if(div)controls.append(div);guide.remove();}   // the old guide text (with the live landing speed) moves in here
   how.body.append(controls);
+  // Build 307: game controller
+  const padHelp=typeof GamepadInput!=='undefined'&&GamepadInput.HELP&&GamepadInput.HELP[game];
+  if(padHelp){
+   const pad=el('section','helpSection');pad.id='controllerHelp';
+   pad.append(el('h3',null,'Game controller'),el('p',null,'Xbox, PlayStation or MFi controller: connect it in the iPad settings (Bluetooth), then press any button.'));
+   const tbl=el('table','helpPad');
+   for(const [k,v] of padHelp){const tr=el('tr');tr.append(el('th',null,k),el('td',null,v));tbl.append(tr);}
+   pad.append(tbl);how.body.append(pad);
+  }
   const hud=el('section','helpSection');hud.append(el('h3',null,'The display'),el('p',null,HUD));how.body.append(hud);
   const go=el('button','btn helpGo','Got it');go.type='button';go.onclick=()=>how.close();how.foot.append(go);
   how.onClose=()=>store.setItem(opt.seenKey,'1');

@@ -220,6 +220,9 @@
 .helpSteps p,.helpSection p,.helpSetting p{margin:2px 0 0;}
 .helpSection,.helpSetting{margin:10px 0 0;padding:9px 0 0;border-top:1px solid #33392f;}
 .helpSection h3,.helpSetting h3{margin:0 0 4px;font:700 13px/1.2 system-ui,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#cfc6ad;}
+.helpPad{border-collapse:collapse;width:100%;margin-top:6px;font:13px/1.35 system-ui,sans-serif;}
+.helpPad th{text-align:left;white-space:nowrap;padding:2px 12px 2px 0;color:#e6d9a8;font-weight:700;vertical-align:top;}
+.helpPad td{padding:2px 0;color:#cfc6ad;}
 .helpSetting label{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:4px 0;font-size:0;}
 .helpSetting label select,.helpSetting label input{font-size:14px;min-height:40px;}
 .helpSetting label select{flex:1;max-width:340px;}

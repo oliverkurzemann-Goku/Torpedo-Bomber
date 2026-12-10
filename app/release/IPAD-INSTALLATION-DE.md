@@ -1,6 +1,6 @@
 # Squadron auf deinem iPad installieren
 
-Stand: 14.10.2026 · Spiel Build 196 · Mac vorhanden, keine bezahlte Apple-Mitgliedschaft.
+Stand: 10.12.2026 · Spiel Build 307 · Mac vorhanden, keine bezahlte Apple-Mitgliedschaft.
 
 ## Was du brauchst
 
@@ -49,6 +49,13 @@ neueres Xcode/macOS erfordern. [Apple: aktuelle Systemanforderungen](https://dev
 
 Bei späteren Spieländerungen vor dem erneuten Run im Projektordner `npm run app:sync` ausführen.
 Der Xcode-Build allein kopiert geänderte HTML-/Modelldateien nicht neu.
+
+## Gamecontroller (ab Build 307)
+
+Xbox-, PlayStation- oder MFi-Controller am iPad unter **Einstellungen → Bluetooth** koppeln, dann im
+Spiel eine beliebige Taste drücken (iPadOS meldet den Controller erst danach). Die Belegung steht
+im Spiel unter **How to Play → Game controller**. Kurz: linker Stick fliegt, RT/LT Gas, A Waffen,
+B Bombe/Torpedo, Y Fahrwerk, RB/LB Klappen, Menu Pause; in den Menüs Steuerkreuz + A.
 
 ## Wenn es hakt
 
