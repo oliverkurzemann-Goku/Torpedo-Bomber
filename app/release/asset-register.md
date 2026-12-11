@@ -1,6 +1,6 @@
-# Offline app asset register — Build 316
+# Offline app asset register — Build 317
 
-Checked 2026-10-23. 414 payload files, 65 model files, 160.1 MiB.
+Checked 2026-10-23. 413 payload files, 63 model files, 147.0 MiB.
 
 Generated from the actual dist-app payload by npm run app:assets. Hashes cover embedded textures too. This is an evidence inventory; no row is automatically approved for distribution. Acquisition dates remain unknown where not recorded.
 
@@ -67,9 +67,7 @@ Generated from the actual dist-app payload by npm run app:assets. Hashes cover e
 | assets/ships/samidare.glb | [Torpedo-Bomber project](https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-86000/NH-86302.html) | project-own (original mesh and paint) | own-build-reference-review-open | f4139be945e374e658acbfca868e23570e41ea0222b8334c27bb377f04ba12de |
 | assets/ships/yamato-1945-own.glb | [Torpedo-Bomber project](https://www.fischer-tropsch.org/primary_documents/gvt_reports/USNAVY/USNTMJ%20Reports/USNTMJ-200H-0745-0786%20Report%20S-06-2.pdf) | project-own (original mesh and paint) | own-build-reference-review-open | e4fd0ba9040cbccf258eacf023734de253101b482771a8f8f97ba7f628c826cb |
 | b24.glb | [CreadorDeMu (https://sketchfab.com/creadordemu)](https://sketchfab.com/3d-models/b-24-liberator-c64e58edfacb4c519b5602278a7e51aa) | CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | uploader-license-review-open | 5366c1b690c559d1e25291cd16191886de8c5864266528d5acc28510c4adc761 |
-| bf109new.glb | [KojfDiscord (https://sketchfab.com/KojfDiscord)](https://sketchfab.com/3d-models/bf-109-f-1-war-thunder-0fec6a4fbae549e1929bd5978e89c4f4) | CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | original-game-rights-open | bd6c828563ad0aa0a0c2f89067f68491afedb5df8eb3504900c31b4f0aaed6bf |
 | grumman tbm avenger.glb | [helijah (https://sketchfab.com/helijah)](https://sketchfab.com/3d-models/grumman-tbm-avenger-4db814ed356a498cabe4badafd06ff6c) | CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | uploader-license-review-open | 9065b7e65419b2efd4618bcb138ce199d16ac3151801d2d90afb7ae92ebb10a6 |
-| treepack.glb | [99.Miles (https://sketchfab.com/99.Miles)](https://sketchfab.com/3d-models/low-poly-forest-tree-pack-5ff5a51e74324845a4e4905f182dfb2b) | CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | uploader-license-review-open | a7aabc44265f961037684ae9a47c93396167a6d35f15cb743cfedd3bb08df411 |
 | zero.glb | [Waroxed (https://sketchfab.com/Waroxed)](https://sketchfab.com/3d-models/a6m-zero-low-poly-38311e82157449448f703b53648614a5) | CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | uploader-license-review-open | 289d8e1db2385fea38b7cf2e9160d3e5f0f553328d8d12d466b28886254c4f43 |
 
 The machine-readable asset-register.json contains every payload file, exact binary hashes, API-check status, embedded image counts, changes and next actions. model-source-evidence.json stores dated public metadata observations; model-provenance.json records supplemental attribution where needed.

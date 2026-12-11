@@ -21,11 +21,17 @@ for(const entry of ['index.html','torpedo-carrier.html','remagen-mission.html','
 for(const required of ['audio/engines/approved/r2800-idle.wav','audio/engines/approved/bmw801-idle.wav','audio/engines/approved/db601-idle.wav',...['p47-a','avenger-c','sbd-b','fw190','zero','bf109'].map(n=>'audio/engines/approved/'+n+'-power.wav'),'audio/engines/approved/provenance.json','audio/engines/CREDITS.md','audio/throttle-response.js'])assert(fs.existsSync(path.join(out,required)),'Missing approved engine '+required);
 for(const retired of ['r2600-idle.wav','r2600-power.wav','r1820-idle.wav','r1820-power.wav','r2800-loaded-power.wav','radial14-loaded-power.wav'])assert(!fs.existsSync(path.join(out,'audio/engines',retired)),'Retired drone omitted');
 assert(!fs.existsSync(path.join(out,'audio/engines/source')),'Development recordings excluded');
-for(const unwanted of ['.git','node_modules','CLAUDE.md','thunderbolt-europe.html','torpedo-carrier-open-sea.html','model-check.html','p47d_alt.glb','f4u-1c_corsair_war_thunder.glb','b17.glb','sbd dauntless.glb','fw190.glb','me163.glb'])assert(!fs.existsSync(path.join(out,unwanted)));
+for(const unwanted of ['.git','node_modules','CLAUDE.md','thunderbolt-europe.html','torpedo-carrier-open-sea.html','model-check.html','p47d_alt.glb','f4u-1c_corsair_war_thunder.glb','b17.glb','sbd dauntless.glb','fw190.glb','me163.glb','bf109new.glb','me262.glb','p47new.glb','ju87.glb'])assert(!fs.existsSync(path.join(out,unwanted)));
 for(const required of ['space-coop-flight.js','space-coop-view.js','sortie-preview.js','hangar.js','hangar.css','custom-sortie.js','zero-canopy.js','avenger-bay.js','assets/aircraft/fw190a8-own.glb','assets/aircraft/me163b-own.glb','me163-native.js'])assert(fs.existsSync(path.join(out,required)),'Missing new original aircraft '+required);
 for(const required of ['assets/aircraft/b17-helijah.glb','assets/aircraft/B17-CREDITS.txt','b17-native.js','corsair-native.js','assets/aircraft/corsair-f4u1d-own.glb','sbd-native.js','assets/aircraft/sbd-dauntless.glb','assets/aircraft/SBD-CREDITS.txt','assets/aircraft/bf109f2-own.glb','aircraft-contract.js'])assert(fs.existsSync(path.join(out,required)),'Missing native aircraft payload '+required);
 assert(fs.readFileSync(path.join(out,'remagen-mission.html'),'utf8').includes("b17:   ['assets/aircraft/b17-helijah.glb']"));
-assert(fs.readFileSync(path.join(out,'remagen-mission.html'),'utf8').includes("['assets/aircraft/bf109f2-own.glb','bf109new.glb',"),'own Bf 109 F-2 is the first Rhine Bf 109 model');
+assert(fs.readFileSync(path.join(out,'remagen-mission.html'),'utf8').includes("bf109: ['assets/aircraft/bf109f2-own.glb']"),'own Bf 109 F-2 is the only Rhine Bf 109 model');
+assert(!fs.existsSync(path.join(out,'bf109new.glb')),'Build 317: the War Thunder Bf 109 is not shipped');
+assert(!fs.existsSync(path.join(out,'treepack.glb')),'Build 317: unused tree pack is not shipped');
+{const credits=fs.readFileSync(path.join(out,'credits.html'),'utf8');
+ for(const name of ['helijah','HappySunpore','Waroxed','CreadorDeMu','Fight2FlyPhoto','Copernicus','OpenStreetMap','three.js'])assert(credits.includes(name),'credits page names '+name);
+ assert(/<script[^>]+app-native\.js/.test(credits),'credits page is an app entry');
+ for(const page of ['index.html','torpedo-carrier.html','remagen-mission.html'])assert(fs.readFileSync(path.join(out,page),'utf8').includes('credits.html?v=317'),page+' links the credits page');}
 for(const name of ['tiger-i','tiger-i-field-grey','jagdpanther','sherman-m4a1','m16-mgmc','flak37-halftrack','ford-v8','ford-v8-cream','drb-01-10']){
  assert(fs.existsSync(path.join(out,'assets/ground-vehicles',name+'.glb')),'Missing new ground vehicle '+name);
 }

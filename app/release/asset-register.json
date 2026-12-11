@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 316,
+  "build": 317,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 167826181,
-    "fileCount": 414,
-    "modelCount": 65,
-    "manifestSha256": "8f053961db6dc313a33e6d9986424b6127c643763dfe26a966d38b8cd274cb49"
+    "bytes": 154111570,
+    "fileCount": 413,
+    "modelCount": 63,
+    "manifestSha256": "89eee8d17fd9fbc0c5180da106cf5ff1e57cb71a57a5696cd5b17ae38f756ef4"
   },
   "files": [
     {
@@ -701,12 +701,6 @@
       "kind": "model"
     },
     {
-      "path": "bf109new.glb",
-      "bytes": 3461468,
-      "sha256": "bd6c828563ad0aa0a0c2f89067f68491afedb5df8eb3504900c31b4f0aaed6bf",
-      "kind": "model"
-    },
-    {
       "path": "campaign.js",
       "bytes": 731,
       "sha256": "36a9a811cc1687a5515a637689111315bf027af20a692b0161e2ac522c094aad",
@@ -758,6 +752,12 @@
       "path": "corsair-native.js",
       "bytes": 4135,
       "sha256": "28810556478509bb10a1ec11e09ba12e415e96c858367408ce384ecf07e38dd4",
+      "kind": "code-or-notice"
+    },
+    {
+      "path": "credits.html",
+      "bytes": 6563,
+      "sha256": "f4f536bf9fb8293cea246daf979c854ca26d67a4fedd66d9ddf8529da467361d",
       "kind": "code-or-notice"
     },
     {
@@ -931,7 +931,7 @@
     {
       "path": "hangar.html",
       "bytes": 5054,
-      "sha256": "d344320994b050b180e962e04563042ab8072e6bafc22c3bb1de6f8a9dd5ecaa",
+      "sha256": "9c2af4fd04a6d189df962fc8223d15385b28f4f039538dcc173aaaea7bc500f8",
       "kind": "code-or-notice"
     },
     {
@@ -942,8 +942,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 8033,
-      "sha256": "59dc7ddfbab1e894fd717c0a3271f38af31a9c1c6a79a59a1a6ec939bfebeb8f",
+      "bytes": 8114,
+      "sha256": "238e587eaffa9d781000a8ab56ddb93fc340e7b0238f147113ae4f3eb8b131a6",
       "kind": "code-or-notice"
     },
     {
@@ -1122,8 +1122,8 @@
     },
     {
       "path": "remagen-mission.html",
-      "bytes": 669587,
-      "sha256": "35a872afa121bb01e2458859be00e81d191b0f1a2cae87284589215c92410fd7",
+      "bytes": 667821,
+      "sha256": "3c8f41b1069f0eb0830c4a6bfd3578a4429f1a3539274a0fa9ae84395223c37d",
       "kind": "code-or-notice"
     },
     {
@@ -2412,15 +2412,9 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 617654,
-      "sha256": "d80d9f051bea73a13accbe87b0bfc9a37a04d2a7bd3d590f71b468dc367f8f03",
+      "bytes": 617769,
+      "sha256": "e31b7c2fdb800888cbd98347f86a28d33b659ca727b5f0530563c7b1d677862c",
       "kind": "code-or-notice"
-    },
-    {
-      "path": "treepack.glb",
-      "bytes": 10258136,
-      "sha256": "a7aabc44265f961037684ae9a47c93396167a6d35f15cb743cfedd3bb08df411",
-      "kind": "model"
     },
     {
       "path": "vendor/CAPACITOR-LICENSE.txt",
@@ -3979,36 +3973,6 @@
       "nextAction": "Retain license/attribution/change notices, validate mesh/texture provenance and app-store redistribution conditions."
     },
     {
-      "path": "bf109new.glb",
-      "bytes": 3461468,
-      "sha256": "bd6c828563ad0aa0a0c2f89067f68491afedb5df8eb3504900c31b4f0aaed6bf",
-      "title": "Bf 109 F-1 (War Thunder)",
-      "uploader": "KojfDiscord (https://sketchfab.com/KojfDiscord)",
-      "originalRightsholder": null,
-      "sourceUrl": "https://sketchfab.com/3d-models/bf-109-f-1-war-thunder-0fec6a4fbae549e1929bd5978e89c4f4",
-      "acquiredOn": null,
-      "declaredLicense": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
-      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
-      "licenseEvidence": "Exact runtime GLB asset.extras",
-      "sourceCheck": {
-        "status": "verified-public-api",
-        "checkedOn": "2026-10-14",
-        "apiUrl": "https://api.sketchfab.com/v3/models/0fec6a4fbae549e1929bd5978e89c4f4",
-        "licenseMatch": true,
-        "descriptionSignals": []
-      },
-      "embeddedImageCount": 22,
-      "externalImages": [],
-      "originalFile": null,
-      "originalSha256": null,
-      "changes": "Original runtime binary preserved; runtime scaling, materials, rigging and placement are described in ASSET-CREDITS.md / CLAUDE.md.",
-      "issue": "original-game-rights-open",
-      "commercialPermissionDocument": null,
-      "bundleRedistributionGrant": null,
-      "releaseApproved": false,
-      "nextAction": "Establish original mesh/texture ownership; obtain an app redistribution grant or independently authored replacement."
-    },
-    {
       "path": "grumman tbm avenger.glb",
       "bytes": 15080808,
       "sha256": "9065b7e65419b2efd4618bcb138ce199d16ac3151801d2d90afb7ae92ebb10a6",
@@ -4028,36 +3992,6 @@
         "descriptionSignals": []
       },
       "embeddedImageCount": 27,
-      "externalImages": [],
-      "originalFile": null,
-      "originalSha256": null,
-      "changes": "Original runtime binary preserved; runtime scaling, materials, rigging and placement are described in ASSET-CREDITS.md / CLAUDE.md.",
-      "issue": "uploader-license-review-open",
-      "commercialPermissionDocument": null,
-      "bundleRedistributionGrant": null,
-      "releaseApproved": false,
-      "nextAction": "Retain license/attribution/change notices, validate mesh/texture provenance and app-store redistribution conditions."
-    },
-    {
-      "path": "treepack.glb",
-      "bytes": 10258136,
-      "sha256": "a7aabc44265f961037684ae9a47c93396167a6d35f15cb743cfedd3bb08df411",
-      "title": "Low Poly Forest Tree Pack",
-      "uploader": "99.Miles (https://sketchfab.com/99.Miles)",
-      "originalRightsholder": null,
-      "sourceUrl": "https://sketchfab.com/3d-models/low-poly-forest-tree-pack-5ff5a51e74324845a4e4905f182dfb2b",
-      "acquiredOn": null,
-      "declaredLicense": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
-      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
-      "licenseEvidence": "Exact runtime GLB asset.extras",
-      "sourceCheck": {
-        "status": "verified-public-api",
-        "checkedOn": "2026-10-14",
-        "apiUrl": "https://api.sketchfab.com/v3/models/5ff5a51e74324845a4e4905f182dfb2b",
-        "licenseMatch": true,
-        "descriptionSignals": []
-      },
-      "embeddedImageCount": 17,
       "externalImages": [],
       "originalFile": null,
       "originalSha256": null,

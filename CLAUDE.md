@@ -1,5 +1,15 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**11.12.2026, Build 317: Altes War-Thunder-Modell der Bf 109 und ungenutztes Baumpaket aus Spiel und App entfernt; Credits-Seite mit allen Pflicht-Namensnennungen; Freigabe-Checkliste `RELEASE-RIGHTS.md`.**
+Nutzer: „Ich möchte, dass wir das Spiel veröffentlichen und eventuell verkaufen können" (mit ChatGPTs Liste: Bf 109 alt entfernen, Me 262/Corsair klären, CC-BY-Modelle ersetzen, Geheimer Jet dokumentieren, Lizenzprüfung).
+- `remagen-mission.html`: Bf 109 lädt nur noch `assets/aircraft/bf109f2-own.glb` (fehlt es, startet der Einsatz nicht, wie bei der P-47). `MODEL_FIX` nennt nur noch ladbare Dateien. `bf109new.glb` und `treepack.glb` sind nicht mehr im App-Paket (147 statt 160 MiB). Die Dateien bleiben im Repo für alte Tests und das Classic-Spiel.
+- Neu `credits.html` (App-Eintrag, verlinkt aus Startseite und beiden Menüs): Avenger/B-17 helijah, Dauntless HappySunpore, Zero Waroxed, B-24 CreadorDeMu (CC BY 4.0), CC0-Basen, Töne (Fight2FlyPhoto CC BY 3.0, craigsmith CC0, SONNISS), Copernicus, OpenStreetMap/Overture (ODbL), three.js/fflate/Capacitor (MIT). **Befund:** Die CC-BY-Namensnennung stand vorher im Spiel nur teilweise und war falsch (Pazifik nannte „A6M3 Zero by Mamoru_Morimoto", Rhein nannte die längst ersetzten Fahrzeuge „KojfDiscord / adrielcz"). Beide Menüzeilen korrigiert.
+- `RELEASE-RIGHTS.md`: Ampel je Modell, Ton, Bild, Daten, Software. Blockiert: B-24 (Sketchfab-Seite 404, Lizenz nicht nachprüfbar). Offen: Herkunft Corsair, Geheimer Jet, Me-262-Basis-URL; Herstellernamen; öffentliches Repo mit alten Fremddateien. **Korrektur zu ChatGPT:** CC BY 4.0 erlaubt Verkauf mit Namensnennung; Ersetzen ist nur für volle Unabhängigkeit nötig.
+- GitHub-Suche (alle 90 Branches, PRs, Releases): kein Branch neuer als 18.11. (außer main/claude), keine Eigenbauten von Avenger, Zero, Dauntless, B-17 oder B-24 in irgendeinem Branch.
+- Geprüft: Syntax, app-payload (neue Prüfungen: kein bf109new/treepack, Credits-Seite mit allen Namen und Links), start-menu, campaign, runtime-safety, custom-sortie, gamepad-input, pacific-model-details, own-bf109-browser, duel-browser; echtes Rhein-Spiel: Jägereinsatz mit gegnerischen Bf 109 lädt nur das eigene Modell, keine Anfrage an alte Dateien, keine Fehler.
+- Kennungen 317 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, Duell-/Storm-/Heavy-Showers-Test, iPad-Anleitung).
+**Offen:** B-24 ersetzen; Nachweise des Nutzers (Corsair, Geheimer Jet, Me-262-Quelle); rechtliche Prüfung der Typnamen; Repo privat oder Fremddateien entfernen.
+
 **11.12.2026, Build 316: Piloten in allen Spielerflugzeugen – mit Fliegerhaube, Brille, Sauerstoffmaske und Schal; die alten Puppen in den Modellen sind ersetzt.**
 Nutzer: „Es gibt in manchen Flugzeugen keine Piloten, was natürlich komisch aussieht, wenn man die Kamera schwenkt...“, nach dem ersten Entwurf: „Die Piloten sehen scheisse aus.... die sollten cooler sein. Brillen, Masken etc....“
 - **Neu `cockpit-crew.js` (`CockpitCrew`):**
@@ -1942,7 +1952,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 316 · Thunderbolt Squadron BUILD 316 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 317 · Thunderbolt Squadron BUILD 317 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des
