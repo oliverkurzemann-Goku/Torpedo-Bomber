@@ -27,7 +27,7 @@
    0
   ],
   "touchKept": 0.33,
-  "throttleUp": 0.78,
+  "throttleUp": 0.79,
   "throttleDown": 0,
   "firingHeld": true,
   "firingReleased": false,
@@ -102,6 +102,11 @@
    "SELECT|RECON SELECTED",
    true
   ],
+  "safariFlap": [
+   0.5,
+   1
+  ],
+  "safariStickTarget": true,
   "safariDrop": [
    true,
    1
@@ -117,7 +122,7 @@
   "resumed": true,
   "spy": {
    "gearBtn": 1,
-   "flapBtn": 1,
+   "flapBtn": 3,
    "flapUpBtn": 1,
    "aeroBtn": 2,
    "dropBtn": 2,
@@ -227,6 +232,11 @@
    "SELECT|TRUCK SELECTED",
    true
   ],
+  "safariFlap": [
+   0.5,
+   1
+  ],
+  "safariStickTarget": true,
   "safariDrop": [
    true,
    1
@@ -242,7 +252,7 @@
   "resumed": true,
   "spy": {
    "gearBtn": 1,
-   "flapBtn": 1,
+   "flapBtn": 3,
    "flapUpBtn": 1,
    "aeroBtn": 2,
    "lookUp": 1,

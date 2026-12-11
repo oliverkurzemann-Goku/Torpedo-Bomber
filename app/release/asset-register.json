@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 314,
+  "build": 315,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 167811258,
+    "bytes": 167811789,
     "fileCount": 413,
     "modelCount": 65,
-    "manifestSha256": "2c27b4b634f0b99badd2a8a6ed02b1ca5b83c9a396f1158a3dedacbce74f698d"
+    "manifestSha256": "c9c9f5b808d8aa6a5f2aa4832e4cb14d4b883efa057ec9fa6b9e488af0516fc3"
   },
   "files": [
     {
@@ -864,8 +864,8 @@
     },
     {
       "path": "gamepad-input.js",
-      "bytes": 24281,
-      "sha256": "c995bb25d8ba7f003e2ae03753a7b4cb48ce357d7baf99025d2702ba025b6b45",
+      "bytes": 24812,
+      "sha256": "e7a569f2352e616377837b6ed23316afcd5912b1f39f4c653dadf99ba65980c7",
       "kind": "code-or-notice"
     },
     {
@@ -925,7 +925,7 @@
     {
       "path": "hangar.html",
       "bytes": 4919,
-      "sha256": "46a66b1ec21f87b315e860221cec91cd4dbb9e2ff9485667f16e81bcb8236f66",
+      "sha256": "f4497fedc8de30991c2b32010479c86a75d7dd1526c8919e5e53bbfb11174ca0",
       "kind": "code-or-notice"
     },
     {
@@ -937,7 +937,7 @@
     {
       "path": "index.html",
       "bytes": 8033,
-      "sha256": "452afed328b0b40fef4e7284d4880fd878e63f5362db55746f49d68f2b3c8253",
+      "sha256": "d7dc5e33708daa410e06bcf0aa139013e8f9275d71071a865e3990210aa12c2f",
       "kind": "code-or-notice"
     },
     {
@@ -1117,7 +1117,7 @@
     {
       "path": "remagen-mission.html",
       "bytes": 669541,
-      "sha256": "dfe9abbf1f3e369b5fd852ee17cab82370898cf1dc4e76666bec62ffef6178f7",
+      "sha256": "afc0fbf7ad1ea0e8e35f33a8318afa273c61aa527a21bdfe99ef48e96c269b6f",
       "kind": "code-or-notice"
     },
     {
@@ -2407,7 +2407,7 @@
     {
       "path": "torpedo-carrier.html",
       "bytes": 617563,
-      "sha256": "6b3581ca8c6f1f3adb8bd5c2f57d56a72743a0240f628c29143a9d616a403f84",
+      "sha256": "55a64bb741776cca7e9291e5ffb94edf7d2631c9c1fca28db57c28e3d4559957",
       "kind": "code-or-notice"
     },
     {

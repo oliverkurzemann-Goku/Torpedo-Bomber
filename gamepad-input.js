@@ -16,7 +16,8 @@
  * Build 314: on an iPad in Safari every front button (LB, RB, LT, RT) takes the page's focus, even a short press, and
  * the browser then stops sending controller data (user test). The app avoids that natively (Build 312/313); Safari cannot.
  * So in Safari on an iPad the game uses the "safari" layout, which never needs a front button:
- * A (hold) guns, B bomb/rockets/torpedo, X arm, Y tap gear / hold 1.5 s bail out, right stick left/right flaps up/down,
+ * A (hold) guns, B bomb/rockets/torpedo, X flaps (tap down / hold up), Y tap gear / hold 1.5 s bail out,
+ * right stick flick left = arm bombs/rockets, flick right = next target (Build 315),
  * L3 dive brakes or flare, R3 hook or drop tank (hold: wingman order / Window), View tap next target / hold REALISTIC.
  * Chosen automatically (iPad/iPhone browser without native data), or by hand in How to Play (stored as padLayout).
  *
@@ -85,7 +86,7 @@
   const now=opt.now||(()=>((global.performance&&performance.now())||Date.now())/1000);
   const getPads=opt.getPads||(()=>{if(nativeFresh())return [NATIVE];try{return Array.from((global.navigator&&navigator.getGamepads&&navigator.getGamepads())||[]);}catch(_){return [];}});
   const prev=[],held={};
-  let stall=null,lastUse=-1e9,events=[],last=null,ownStick=false,ownFire=false,ownSide=0,focus=null,selectT=null,viewHeld=false,bailArm=null,flapT=null,flapNext=0,flapHeld=false,yT=null,yWarned=false,r3T=null,viewT=null,liveT=0,known=new Set(),idx=-1;
+  let stall=null,lastUse=-1e9,events=[],last=null,ownStick=false,ownFire=false,ownSide=0,focus=null,selectT=null,viewHeld=false,bailArm=null,flapT=null,flapNext=0,flapHeld=false,yT=null,yWarned=false,r3T=null,viewT=null,flick=0,liveT=0,known=new Set(),idx=-1;
   const api={stick,B,connected:false,name:'',lastPad:null};
   api.layout=()=>opt.layout?(typeof opt.layout==='function'?opt.layout():opt.layout):layout();
   // Build 310: on the iPad every front button of the Luna controller paused the sortie, though only Menu does that here.
@@ -283,7 +284,10 @@
      if(gun&&!ownFire){opt.fire&&opt.fire(true);ownFire=true;}
      if(ownFire&&!gun){opt.fire&&opt.fire(false);ownFire=false;}
      if(edge(B.B))press(map.drop);
-     if(edge(B.X))press(map.weapon);
+     // Build 315: X = flaps (tap = one stage down, hold = one stage up, repeating while held) - like A in the standard layout
+     if(edge(B.X)){flapT=t;flapHeld=false;flapNext=t+FLAP_HOLD;}
+     if(flapT!=null&&down(B.X)&&t>=flapNext){press(map.flapUp);flapHeld=true;flapNext=t+FLAP_HOLD;}
+     if(flapT!=null&&!down(B.X)){if(!flapHeld)press(map.flapDown);flapT=null;}
      if(edge(B.L3))press([].concat(map.lt||[],map.l3||[]));   // dive brakes, else flare - whichever is on screen
      // Y: tap = gear, held 1.5 s = bail out (warns after .4 s, letting go then cancels)
      if(edge(B.Y)){yT=t;yWarned=false;}
@@ -292,11 +296,11 @@
       if(t-yT>=BAIL_HOLD){yT=null;if(firstVisible(map.bail))press(map.bail);}
      }
      if(yT!=null&&!down(B.Y)){if(t-yT<Y_TAP)press(map.gear);yT=null;}
-     // right stick left / right: flaps up / down one stage (repeats while held); the throttle only follows a stick
-     // that is pushed more up/down than sideways, so a flap flick does not change the power
+     // Build 315: right stick flicked left = arm / select bombs or rockets, flicked right = next target. One action per
+     // flick (back near the centre re-arms it); the throttle only follows a stick pushed more up/down than sideways.
      const rx=ax(2);
-     repeat('flapDn',rx>.6&&Math.abs(rx)>ar,t,()=>press(map.flapDown),FLAP_HOLD);
-     repeat('flapUp',rx<-.6&&Math.abs(rx)>ar,t,()=>press(map.flapUp),FLAP_HOLD);
+     if(flick===0&&Math.abs(rx)>.6&&Math.abs(rx)>ar){flick=rx>0?1:-1;if(flick<0)press(map.weapon);else opt.target&&opt.target();}
+     else if(flick!==0&&Math.abs(rx)<.35)flick=0;
      // R3: hook (Pacific) / drop tank (Rhine); where a wingman order / Window button shows, tap = that, hold = order
      if(edge(B.R3)){if(firstVisible(map.viewHold))r3T=t;else press(map.r3);}
      if(r3T!=null&&down(B.R3)&&t-r3T>=VIEW_HOLD){r3T=null;press(map.viewHold);}
@@ -316,7 +320,7 @@
     if(!safari&&selectT!=null&&down(B.SELECT)&&!viewHeld&&t-selectT>=VIEW_HOLD){viewHeld=true;press(map.viewHold);}
     if(!safari&&up(B.SELECT)&&selectT!=null){if(!viewHeld&&t-selectT<=AERO_TAP)press(map.aero);selectT=null;}
    }else{
-    releaseFlight();selectT=null;bailArm=null;flapT=null;yT=null;r3T=null;viewT=null;
+    releaseFlight();selectT=null;bailArm=null;flapT=null;yT=null;r3T=null;viewT=null;flick=0;
     // menus: D-pad / left stick move the focus, A presses, B goes back
     const lx=ax(0),ly=ax(1);
     repeat('mU',down(B.UP)||ly<-.6,t,()=>move(0,-1));
@@ -365,7 +369,7 @@
   europe:[...COMMON,['L3','Flare (night)'],['R3','Drop tank'],['View (tap)','REALISTIC on / off'],['View (hold)','Wingman order / Window'],['Menu','Pause / resume'],['In menus','D-pad moves, A selects, B back']]
  };
  // Build 314: the safari layout (iPad in Safari: the front buttons take the page's focus)
- const SAFARI_COMMON=[['Left stick','Pitch and roll (also steers the parachute)'],['Right stick up / down','Throttle up / down'],['Right stick left / right','Flaps up / down one stage'],['A (hold)','Guns'],['B','Drop bomb / torpedo, fire rockets'],['X','Arm / select bombs or rockets'],['Y','Gear (hold 1.5 s: bail out)'],['View (tap)','Next target (navigation arrow)'],['View (hold)','REALISTIC on / off'],['D-pad up / down','Look up / down'],['D-pad left / right (hold)','Look left / right'],['L3','Dive brakes, at night flare']];
+ const SAFARI_COMMON=[['Left stick','Pitch and roll (also steers the parachute)'],['Right stick up / down','Throttle up / down'],['Right stick left','Arm / select bombs or rockets'],['Right stick right','Next target (navigation arrow)'],['A (hold)','Guns'],['B','Drop bomb / torpedo, fire rockets'],['X','Flaps down one stage (hold: up one stage)'],['Y','Gear (hold 1.5 s: bail out)'],['View (tap)','Next target (navigation arrow)'],['View (hold)','REALISTIC on / off'],['D-pad up / down','Look up / down'],['D-pad left / right (hold)','Look left / right'],['L3','Dive brakes, at night flare']];
  const HELP_SAFARI={
   pacific:[...SAFARI_COMMON,['R3','Arrestor hook'],['Menu','Pause / resume'],['LB, RB, LT, RT','Not used - in Safari they freeze the controller'],['In menus','D-pad moves, A selects, B back']],
   europe:[...SAFARI_COMMON,['R3','Drop tank (hold: wingman order / Window)'],['Menu','Pause / resume'],['LB, RB, LT, RT','Not used - in Safari they freeze the controller'],['In menus','D-pad moves, A selects, B back']]

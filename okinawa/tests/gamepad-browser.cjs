@@ -145,6 +145,10 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
     pad.buttons[7]={pressed:true,value:1};gamepadInput.poll();res.safariRT=firing;set(7,0);gamepadInput.poll();
     const sp0={...spy};await tap(5);await tap(4);res.safariFront=JSON.stringify(spy)===JSON.stringify(sp0);
     const nv=()=>navigation.mode+'|'+navigation.button.textContent;const m0=nv(),sel0=navigation.selected;await tap(8);res.safariView=[m0,nv(),navigation.selected!==sel0||nv()!==m0];for(let i=0;i<30&&navigation.mode!=='AUTO';i++)await tap(8);
+    // Build 315: X = flaps (tap = one stage down), right stick flicked right = next target
+    const sf0=P.flapTgt;await tap(2);res.safariFlap=[sf0,P.flapTgt];await tap(2);
+    {const m1=nv(),s1=navigation.selected;pad.axes=[0,0,1,0];gamepadInput.poll();await wait(40);pad.axes=[0,0,0,0];gamepadInput.poll();res.safariStickTarget=navigation.selected!==s1||nv()!==m1;
+     for(let i=0;i<30&&navigation.mode!=='AUTO';i++)await tap(8);}
     const d0=spy.dropBtn||0;await tap(1);res.safariDrop=[res.dropVisible,(spy.dropBtn||0)-d0];
     const sel=document.getElementById('padLayout');sel.value='safari';sel.dispatchEvent(new Event('change'));
     res.safariHelp=[...document.querySelectorAll('#controllerHelp tr')].map(r=>r.textContent).filter(t=>/A \(hold\)Guns|LB, RB/.test(t)).length;
@@ -165,6 +169,8 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
    assert.ok(r.safariA===true&&r.safariARel===false&&r.safariRT===false,g+': safari layout: A holds the guns, RT does nothing');
    assert.ok(r.safariFront,g+': safari layout: RB / LB press nothing');
    assert.ok(r.safariView[2],g+': safari layout: View tap = next target '+JSON.stringify(r.safariView));
+   assert.ok(r.safariFlap[1]!==r.safariFlap[0],g+': safari layout: X tap moves the flaps '+JSON.stringify(r.safariFlap));
+   assert.ok(r.safariStickTarget,g+': safari layout: right stick right = next target');
    assert.ok(r.safariDrop[0]?r.safariDrop[1]===1:r.safariDrop[1]===0,g+': safari layout: B drops when DROP is shown');
    assert.equal(r.safariHelp,2,g+': How to Play shows the safari table');
    assert.equal(r.layoutBack,'standard',g+': Auto again = standard here');

@@ -75,9 +75,9 @@ assert.ok(G.HELP.pacific.some(r=>/Right stick/.test(r[0]))&&G.HELP.europe.some(r
  els.flareBtn=el('flareBtn',false);els.tankBtn=el('tankBtn');els.wingBtn=el('wingBtn',false);
  const a2=G.create({document:doc,now:()=>t,getPads:()=>[p2],flying:()=>true,layout:()=>lay,stick:()=>{},fire:on=>f2=on,throttle:d=>th+=d,
   target:()=>tg++,warn:w=>warned.push(w),lookSide:()=>{},
-  map:{gear:'gearBtn',weapon:'hidden',drop:'dropBtn',flapDown:'flapBtn',flapUp:'flapUpBtn',lt:'diveBtn',l3:'flareBtn',r3:'tankBtn',lookUp:'lookUp',lookDn:'lookDn',
+  map:{gear:'gearBtn',weapon:'armBtn',drop:'dropBtn',flapDown:'flapBtn',flapUp:'flapUpBtn',lt:'diveBtn',l3:'flareBtn',r3:'tankBtn',lookUp:'lookUp',lookDn:'lookDn',
    aero:'aeroBtn',bail:'bailBtn',pause:'pauseBtn',viewHold:'wingBtn'}});
- a2.poll();st();
+ els.armBtn=el('armBtn');a2.poll();st();
  assert.equal(a2.layout(),'safari');
  // front buttons do nothing
  pressed.length=0;tg=0;p2.buttons[7]={pressed:true,value:1};st();assert.notEqual(f2,true,'RT does not fire');p2.buttons[7]={pressed:false,value:0};st();
@@ -91,9 +91,12 @@ assert.ok(G.HELP.pacific.some(r=>/Right stick/.test(r[0]))&&G.HELP.europe.some(r
  pressed.length=0;tp(3);assert.deepEqual(pressed,['gearBtn'],'Y tap = gear');
  pressed.length=0;warned.length=0;s2(3,1);st(40,.02);s2(3,0);st();assert.deepEqual(pressed,[],'Y .8 s then released: no gear, no bail');assert.match(warned[0],/KEEP HOLDING/);
  s2(3,1);st(80,.02);s2(3,0);st();assert.deepEqual(pressed,['bailBtn'],'Y held 1.6 s = bail out once');
- // right stick sideways = flaps, throttle unchanged
- pressed.length=0;th=0;p2.axes=[0,0,1,.3];st();p2.axes=[0,0,0,0];st();assert.deepEqual(pressed,['flapBtn'],'right stick right = flaps down');assert.equal(th,0,'a sideways flick leaves the throttle');
- pressed.length=0;p2.axes=[0,0,-1,0];st(50,.02);p2.axes=[0,0,0,0];st();assert.deepEqual(pressed,['flapUpBtn','flapUpBtn','flapUpBtn'],'right stick left held 1 s = flaps up, one stage per .45 s');
+ // Build 315: X = flaps (tap down, hold up repeating)
+ pressed.length=0;tp(2);assert.deepEqual(pressed,['flapBtn'],'X tap = flaps down');
+ pressed.length=0;s2(2,1);st(50,.02);s2(2,0);st();assert.deepEqual(pressed,['flapUpBtn','flapUpBtn'],'X held 1 s = flaps up, one stage per .45 s');
+ // Build 315: right stick flick left = arm bombs, right = next target; one action per flick, throttle unchanged
+ pressed.length=0;th=0;tg=0;p2.axes=[0,0,-1,.3];st(50,.02);p2.axes=[0,0,0,0];st();assert.deepEqual(pressed,['armBtn'],'right stick left (held 1 s) = arm once');assert.equal(th,0,'a sideways flick leaves the throttle');assert.equal(tg,0);
+ p2.axes=[0,0,1,0];st(50,.02);p2.axes=[0,0,0,0];st();p2.axes=[0,0,.9,0];st();p2.axes=[0,0,0,0];st();assert.equal(tg,2,'right stick right = next target, once per flick');assert.deepEqual(pressed,['armBtn']);
  th=0;p2.axes=[0,0,.2,-1];st(50,.02);p2.axes=[0,0,0,0];st();assert.ok(th>.6,'right stick up still = throttle ('+th.toFixed(2)+')');
  // View tap = target, hold = REALISTIC
  pressed.length=0;tg=0;tp(8);assert.equal(tg,1,'View tap = next target');assert.deepEqual(pressed,[]);

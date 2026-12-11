@@ -24,7 +24,7 @@ const server=http.createServer((req,res)=>{
   const page=await browser.newPage({viewport:{width:1194,height:834},hasTouch:true}),errors=[];page.setDefaultTimeout(300000);
   page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(/Shader Error|VALIDATE_STATUS|not compiled/i.test(m.text())||(m.type()==='error'&&!/404/.test(m.text())))errors.push(m.text());});
   await page.addInitScript(()=>{window.requestAnimationFrame=()=>0;});
-  await page.goto('http://127.0.0.1:'+server.address().port+'/torpedo-carrier.html?v=314&scenery=ultra');
+  await page.goto('http://127.0.0.1:'+server.address().port+'/torpedo-carrier.html?v=315&scenery=ultra');
   await page.waitForFunction(()=>state===ST.MENU,null,{polling:100});
   const shots={};
   const R=await page.evaluate(async()=>{

@@ -1,5 +1,14 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**11.12.2026, Build 315: Safari-Belegung umgestellt – X = Klappen, rechter Stick links = Bomben/Raketen scharf, rechts = nächstes Ziel.**
+Nutzer nach Build 314: „Kannst du es ändern, dass x für die flaps ist und left/right beim 2. stick die bombs/Target selection ist?“
+- `gamepad-input.js`, nur Belegung „safari“: X tippen = Klappen eine Stufe runter, X halten = eine Stufe hoch (alle 0,45 s weiter), wie A in der Standard-Belegung.
+- Rechter Stick nach links gekippt = scharf machen/wählen (`weaponBtn`/`armBtn`), nach rechts = nächstes Ziel. Eine Aktion je Kippen; erst zurück unter 35 % schaltet es wieder frei. Seitlich gekippt ändert das Gas nicht.
+- View tippen = nächstes Ziel und View halten = REALISTIC bleiben. Übrige Tasten wie Build 314. Tabelle in How to Play angepasst.
+- Tests: `gamepad-input.cjs` (X tippen/halten, Stick links einmal scharf auch bei 1 s Halten, Stick rechts je Kippen ein Ziel, Gas unverändert), `gamepad-browser.cjs` (beide Spiele: X bewegt die Klappen, Stick rechts wechselt das Ziel). Grün: Syntax, gamepad-input, gamepad-browser, start-menu, campaign, runtime-safety, custom-sortie.
+- Kennungen 315 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, Duell-/Storm-/Heavy-Showers-Test, iPad-Anleitung).
+**Offen:** Nicht am iPad getestet; gehaltenes A in Safari weiter ungeprüft.
+
 **11.12.2026, Build 314: Safari-Belegung für den Controller am iPad – keine der vier vorderen Tasten wird gebraucht.**
 Nutzer nach Build 313: „kriegen wir das hin, dass das Spiel mit Controller auch am iPad in Safari läuft?“, nach dem vorgeschlagenen Test: „Controller not responding kommt bei allen vorderen Knöpfen … (iPad, Safari), auch wenn ich die Knöpfe nur ganz kurz drücke.“
 - **Befund (vom Nutzer am Gerät):** In Safari nimmt jede der vier vorderen Tasten (LB, RB, LT, RT) der Seite den Fokus, auch ein kurzer Druck. A, B, X, Y und View nicht. Eine Webseite kann das nicht abschalten; die App umgeht es nativ (Build 312/313).
@@ -1915,7 +1924,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 314 · Thunderbolt Squadron BUILD 314 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 315 · Thunderbolt Squadron BUILD 315 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des
