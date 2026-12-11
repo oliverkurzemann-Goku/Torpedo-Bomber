@@ -1,5 +1,21 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**11.12.2026, Build 314: Safari-Belegung für den Controller am iPad – keine der vier vorderen Tasten wird gebraucht.**
+Nutzer nach Build 313: „kriegen wir das hin, dass das Spiel mit Controller auch am iPad in Safari läuft?“, nach dem vorgeschlagenen Test: „Controller not responding kommt bei allen vorderen Knöpfen … (iPad, Safari), auch wenn ich die Knöpfe nur ganz kurz drücke.“
+- **Befund (vom Nutzer am Gerät):** In Safari nimmt jede der vier vorderen Tasten (LB, RB, LT, RT) der Seite den Fokus, auch ein kurzer Druck. A, B, X, Y und View nicht. Eine Webseite kann das nicht abschalten; die App umgeht es nativ (Build 312/313).
+- **Neu `gamepad-input.js`, Belegung „safari“:**
+  - A gehalten: Bordwaffen. B: Bombe/Torpedo/Raketen. X: scharf machen/wählen.
+  - Y tippen: Fahrwerk. Y 1,5 s halten: Fallschirm (Warnung nach 0,4 s „KEEP HOLDING Y TO BAIL OUT“; früher loslassen bricht ab).
+  - Rechter Stick hoch/runter: Gas (wie bisher). Rechter Stick rechts/links: Klappen eine Stufe runter/hoch (alle 0,45 s weiter). Ein seitlich gedrückter Stick ändert das Gas nicht.
+  - View tippen: nächstes Ziel. View halten: REALISTIC.
+  - L3: Sturzflugbremsen, sonst Leuchtkugel (der Knopf, der gerade zu sehen ist). R3: Fanghaken bzw. Zusatztank; wo ein Rotten-/Window-Knopf zu sehen ist, R3 halten = dieser.
+  - Steuerkreuz, linker Stick, Menu und die Menübedienung wie bisher. Die vorderen Tasten tun nichts.
+- **Auswahl:** `GamepadInput.layout()`: „auto“ = safari in einem Browser auf iPad/iPhone (iPadOS-Safari meldet `platform` MacIntel mit Touch), solange keine nativen App-Daten kommen; sonst standard. Von Hand unter How to Play → Game controller → „Button layout“ (Auto / Standard / Safari), gespeichert als `padLayout`, oder `?padlayout=`. Die Tabelle dort zeigt die gerade gültige Belegung.
+- Verbindungs- und Einfrier-Meldung nennen die Safari-Belegung („FRONT BUTTONS FREEZE IT IN SAFARI · TAP THE SCREEN“). Die Live-Zeile zeigt „layout safari/standard“.
+- Tests: `gamepad-input.cjs` (Safari-Belegung komplett, automatische Wahl iPad/Desktop, manuelle Wahl), `gamepad-browser.cjs` (beide Spiele: A feuert, RT/RB/LB tun nichts, View wechselt das Ziel, B wirft, How-to-Tabelle). Grün: Syntax, gamepad-input, gamepad-browser, start-menu, campaign, runtime-safety, custom-sortie.
+- Kennungen 314 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, Duell-/Storm-/Heavy-Showers-Test, iPad-Anleitung).
+**Offen:** Nicht am iPad getestet. Ob ein **gehaltenes** A in Safari den Fokus behält, ist nicht geprüft (der Nutzer hat nur kurze Drücke auf A/B/X/Y gemeldet). Die automatische Erkennung hängt an `navigator.platform` MacIntel + Touch; sonst von Hand wählen.
+
 **10.12.2026, Build 313: Die App gibt Controller-Eingaben nur noch an das Spiel (GameController exklusiv) und meldet iOS-Ereignisse in die Live-Zeile.**
 Nutzer nach Build 312: „friert immer noch ein, aber nur bei den MGs. Gear, Flaps, Arcade kann man beliebig oft ohne Probleme drücken.“ Ob er in der App mit „(native)“ getestet hat, ist nicht bestätigt.
 - **Vermutung, nicht am Gerät belegt:** Neuere iPadOS-Versionen wandeln Controller-Eingaben zusätzlich in UIKit-Ereignisse für die Views um (Apple dokumentiert das für visionOS; iPadOS 26 bringt dafür `GCEventInteraction.receivesEventsInView`). Ein gehaltener Trigger (RT, Bordwaffen) könnte so als gehaltener Druck beim Webview ankommen und der Seite den Fokus nehmen. Kurze Tastendrücke (A, B, View) tun das laut Nutzer nicht.
@@ -1899,7 +1915,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 313 · Thunderbolt Squadron BUILD 313 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 314 · Thunderbolt Squadron BUILD 314 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

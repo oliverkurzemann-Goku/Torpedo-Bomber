@@ -35,7 +35,7 @@
   const body=el('div','helpBody');const foot=el('div','helpFoot');
   card.append(head,body,foot);wrap.append(card);document.body.append(wrap);
   wrap.addEventListener('pointerdown',e=>{if(e.target===wrap)api.close();});
-  const api={wrap,body,foot,open(){wrap.classList.remove('hidden');},close(){wrap.classList.add('hidden');api.onClose?.();},get isOpen(){return !wrap.classList.contains('hidden');}};
+  const api={wrap,body,foot,open(){wrap.classList.remove('hidden');api.onOpen?.();},close(){wrap.classList.add('hidden');api.onClose?.();},get isOpen(){return !wrap.classList.contains('hidden');}};
   close.onclick=()=>api.close();return api;
  }
  function install(opt){
@@ -55,10 +55,23 @@
   if(padHelp){
    const pad=el('section','helpSection');pad.id='controllerHelp';
    pad.append(el('h3',null,'Game controller'),el('p',null,'Xbox, PlayStation or MFi controller: connect it in the iPad settings (Bluetooth), then press any button.'));
+   // Build 314: two layouts - standard, and "safari" without the front buttons (on an iPad in Safari they freeze the
+   // controller). Auto picks safari in a browser on an iPad; the choice is stored (padLayout).
    const tbl=el('table','helpPad');
-   for(const [k,v] of padHelp){const tr=el('tr');tr.append(el('th',null,k),el('td',null,v));tbl.append(tr);}
+   const pick=el('label','helpPadLayout');pick.append('Button layout ');
+   const sel=document.createElement('select');sel.id='padLayout';
+   for(const [v,t] of [['auto','Auto'],['standard','Standard (uses LB/RB/LT/RT)'],['safari','Safari on iPad (no front buttons)']]){const o=document.createElement('option');o.value=v;o.textContent=t;sel.append(o);}
+   sel.value=GamepadInput.choice?GamepadInput.choice():'auto';
+   const note=el('p','helpPadNote');
+   const fill=()=>{const safari=GamepadInput.layout&&GamepadInput.layout()==='safari';
+    const rows=safari&&GamepadInput.HELP_SAFARI?GamepadInput.HELP_SAFARI[game]:padHelp;
+    tbl.textContent='';for(const [k,v] of rows){const tr=el('tr');tr.append(el('th',null,k),el('td',null,v));tbl.append(tr);}
+    note.textContent=safari?'Safari layout: in Safari on an iPad, the four front buttons freeze the controller, so nothing uses them. The iPad app can use the standard layout.':'';};
+   sel.onchange=()=>{GamepadInput.setLayout&&GamepadInput.setLayout(sel.value);fill();};
+   pick.append(sel);fill();
    const liveLine=el('p','helpPadLive','No controller seen yet - press any button on it.');liveLine.id='padLive';   // Build 309: live check of what the iPad reports
-   pad.append(tbl,liveLine);how.body.append(pad);
+   pad.append(pick,note,tbl,liveLine);how.body.append(pad);
+   how.onOpen=fill;
   }
   const hud=el('section','helpSection');hud.append(el('h3',null,'The display'),el('p',null,HUD));how.body.append(hud);
   const go=el('button','btn helpGo','Got it');go.type='button';go.onclick=()=>how.close();how.foot.append(go);

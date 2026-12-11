@@ -13,6 +13,13 @@
  * Outside the flight (menu, briefing, pause, result, help dialogs) the D-pad / left stick move a visible focus
  * ring over the buttons of the top-most screen, A presses the focused one, B closes / goes back.
  *
+ * Build 314: on an iPad in Safari every front button (LB, RB, LT, RT) takes the page's focus, even a short press, and
+ * the browser then stops sending controller data (user test). The app avoids that natively (Build 312/313); Safari cannot.
+ * So in Safari on an iPad the game uses the "safari" layout, which never needs a front button:
+ * A (hold) guns, B bomb/rockets/torpedo, X arm, Y tap gear / hold 1.5 s bail out, right stick left/right flaps up/down,
+ * L3 dive brakes or flare, R3 hook or drop tank (hold: wingman order / Window), View tap next target / hold REALISTIC.
+ * Chosen automatically (iPad/iPhone browser without native data), or by hand in How to Play (stored as padLayout).
+ *
  * Standard mapping (W3C): 0 A, 1 B, 2 X, 3 Y, 4 LB, 5 RB, 6 LT, 7 RT, 8 View/Select, 9 Menu/Start, 10 L3, 11 R3,
  * 12-15 D-pad up/down/left/right; axes 0/1 left stick, 2/3 right stick. */
 (function(global){
@@ -25,6 +32,8 @@
  const BAIL_WINDOW=2.5;            // Y: first press warns, a second press within 2.5 s bails out
  const FLAP_HOLD=.45;              // A: tap = flaps one stage down, hold = one stage up (repeats while held)
  const TRIGGER=.3;                 // RT counts as pulled above 30 %
+ const BAIL_HOLD=1.5,Y_TAP=.4;        // safari layout: Y tap = gear, Y held 1.5 s = bail out (warns after .4 s)
+ const LAYOUTS=['auto','standard','safari'];
  const NAMES=['A','B','X','Y','LB','RB','LT','RT','View','Menu','L3','R3','Up','Down','Left','Right','Home'];
 
  // Same response as the touch stick (GameRuntime.stickInput): radial dead zone, softer around the centre.
@@ -55,6 +64,19 @@
  const nativeFresh=()=>!!(NATIVE&&perfNow()-NATIVE.t<.5);
  // Build 313: the app reports what iOS does around a freeze (app inactive/active, controller lost/found) into the
  // live line of How to Play ("page events"), so one look at the iPad shows whether the whole app lost the focus.
+ // Build 314: which button layout applies. Manual choice (padLayout: standard / safari) wins; 'auto' = safari in a
+ // browser on an iPad or iPhone, unless the app's native GameController data is arriving (then the front buttons work).
+ function isIOS(){const n=global.navigator;if(!n)return false;
+  return /iPad|iPhone|iPod/.test(n.userAgent||'')||(n.platform==='MacIntel'&&(n.maxTouchPoints||0)>1);}
+ let chosen=null;
+ function choice(){
+  if(chosen==null){chosen='auto';
+   try{const q=global.location&&new URLSearchParams(global.location.search).get('padlayout');
+    const v=q||(global.localStorage&&localStorage.getItem('padLayout'));if(LAYOUTS.includes(v))chosen=v;}catch(_){}}
+  return chosen;
+ }
+ function setLayout(v){chosen=LAYOUTS.includes(v)?v:'auto';try{global.localStorage&&localStorage.setItem('padLayout',chosen);}catch(_){}return chosen;}
+ function layout(){const c=choice();if(c!=='auto')return c;return !nativeFresh()&&isIOS()?'safari':'standard';}
  const NOTE_SINKS=[];
  global.__nativeNote=function(text){for(const f of NOTE_SINKS)try{f('app: '+String(text));}catch(_){}};
 
@@ -63,8 +85,9 @@
   const now=opt.now||(()=>((global.performance&&performance.now())||Date.now())/1000);
   const getPads=opt.getPads||(()=>{if(nativeFresh())return [NATIVE];try{return Array.from((global.navigator&&navigator.getGamepads&&navigator.getGamepads())||[]);}catch(_){return [];}});
   const prev=[],held={};
-  let stall=null,lastUse=-1e9,events=[],last=null,ownStick=false,ownFire=false,ownSide=0,focus=null,selectT=null,viewHeld=false,bailArm=null,flapT=null,flapNext=0,flapHeld=false,liveT=0,known=new Set(),idx=-1;
+  let stall=null,lastUse=-1e9,events=[],last=null,ownStick=false,ownFire=false,ownSide=0,focus=null,selectT=null,viewHeld=false,bailArm=null,flapT=null,flapNext=0,flapHeld=false,yT=null,yWarned=false,r3T=null,viewT=null,liveT=0,known=new Set(),idx=-1;
   const api={stick,B,connected:false,name:'',lastPad:null};
+  api.layout=()=>opt.layout?(typeof opt.layout==='function'?opt.layout():opt.layout):layout();
   // Build 310: on the iPad every front button of the Luna controller paused the sortie, though only Menu does that here.
   // The pause came from the page (window focus lost, or a key the system sent) - so the game asks these before pausing:
   // was the controller in use just now / is a controller button held right now? note() keeps the last such events for
@@ -161,11 +184,11 @@
   api.focus=()=>focus;api.move=move;api.activate=activate;
 
   // ---- per-frame poll ----
-  function repeat(key,on,t,fn){
+  function repeat(key,on,t,fn,every){
    if(!on){delete held[key];return;}
    const h=held[key];
-   if(!h){held[key]={next:t+REPEAT_FIRST};fn();return;}
-   if(t>=h.next){h.next=t+REPEAT;fn();}
+   if(!h){held[key]={next:t+(every||REPEAT_FIRST)};fn();return;}
+   if(t>=h.next){h.next=t+(every||REPEAT);fn();}
   }
   function pickPad(){
    const pads=getPads().filter(p=>p&&p.connected!==false);
@@ -187,7 +210,7 @@
    api.lastPad=pad;
    if(!known.has(pad.id+'#'+pad.index)){
     known.add(pad.id+'#'+pad.index);api.connected=true;api.name=pad.id||'Controller';
-    opt.onConnect&&opt.onConnect(api.name);
+    opt.onConnect&&opt.onConnect(api.name,api.layout());
     // a pad that connects with buttons already down must not fire them as fresh presses
     (pad.buttons||[]).forEach((b,i)=>prev[i]=pressed(b));
     return pad;
@@ -197,7 +220,7 @@
     if(print(pad)!==stall.print)unstall('input');
     else{
      releaseFlight();
-     if(t-stall.t>.6&&(!stall.told||t-stall.toldT>6)){if(!stall.told)api.note('controller frozen');stall.told=true;stall.toldT=t;opt.onStall&&opt.onStall(true);}
+     if(t-stall.t>.6&&(!stall.told||t-stall.toldT>6)){if(!stall.told)api.note('controller frozen');stall.told=true;stall.toldT=t;opt.onStall&&opt.onStall(true,api.layout());}
      (pad.buttons||[]).forEach((b,i)=>prev[i]=pressed(b));live(pad,t);return pad;
     }
    }
@@ -229,40 +252,71 @@
     const ae=doc&&doc.activeElement;if(ae&&ae!==doc.body&&ae.blur&&/^(BUTTON|A|SELECT|SUMMARY)$/.test(ae.tagName||''))ae.blur();
     // throttle on the right stick: up = more power, proportional to the deflection and the frame time
     const ry=ax(3),ar=Math.abs(ry);
-    if(ar>DEAD&&dt>0){const k=(Math.min(1,ar)-DEAD)/(1-DEAD);opt.throttle&&opt.throttle(-Math.sign(ry)*k*(.35+.65*k)*THROTTLE_RATE*dt);}
-    // guns while RT (right front, lower) is pulled
-    const rt=btn(B.RT),gun=pressed(rt)||value(rt)>TRIGGER;
-    if(gun&&!ownFire){opt.fire&&opt.fire(true);ownFire=true;}
-    if(ownFire&&!gun){opt.fire&&opt.fire(false);ownFire=false;}
-    if(edge(B.RB))press(map.drop);          // right front, upper: bomb / rockets / torpedo
-    if(edge(B.LB))opt.target&&opt.target(); // left front: next target
-    if(edge(B.LT))press(map.lt);
-    if(edge(B.X))press(map.weapon);
-    if(edge(B.B))press(map.gear);
-    if(edge(B.L3))press(map.l3);
-    if(edge(B.R3))press(map.r3);
-    // A: tap = flaps one stage down, hold = one stage up (and on, while held)
-    if(edge(B.A)){flapT=t;flapHeld=false;flapNext=t+FLAP_HOLD;}
-    if(flapT!=null&&down(B.A)&&t>=flapNext){press(map.flapUp);flapHeld=true;flapNext=t+FLAP_HOLD;}
-    if(flapT!=null&&!down(B.A)){if(!flapHeld)press(map.flapDown);flapT=null;}
-    // Y: bail out only on a second press within BAIL_WINDOW seconds (first press warns)
-    if(bailArm!=null&&t-bailArm>BAIL_WINDOW)bailArm=null;
-    if(edge(B.Y)){
-     if(bailArm!=null){bailArm=null;press(map.bail);}
-     else if(firstVisible(map.bail)){bailArm=t;opt.warn&&opt.warn('BAIL OUT? PRESS Y AGAIN');}
-     else opt.warn&&opt.warn('BAIL OUT NOT POSSIBLE NOW');
+    if(ar>DEAD&&dt>0&&!(api.layout()==='safari'&&Math.abs(ax(2))>ar)){const k=(Math.min(1,ar)-DEAD)/(1-DEAD);opt.throttle&&opt.throttle(-Math.sign(ry)*k*(.35+.65*k)*THROTTLE_RATE*dt);}
+    const safari=api.layout()==='safari';
+    if(!safari){
+      // guns while RT (right front, lower) is pulled
+      const rt=btn(B.RT),gun=pressed(rt)||value(rt)>TRIGGER;
+      if(gun&&!ownFire){opt.fire&&opt.fire(true);ownFire=true;}
+      if(ownFire&&!gun){opt.fire&&opt.fire(false);ownFire=false;}
+      if(edge(B.RB))press(map.drop);          // right front, upper: bomb / rockets / torpedo
+      if(edge(B.LB))opt.target&&opt.target(); // left front: next target
+      if(edge(B.LT))press(map.lt);
+      if(edge(B.X))press(map.weapon);
+      if(edge(B.B))press(map.gear);
+      if(edge(B.L3))press(map.l3);
+      if(edge(B.R3))press(map.r3);
+      // A: tap = flaps one stage down, hold = one stage up (and on, while held)
+      if(edge(B.A)){flapT=t;flapHeld=false;flapNext=t+FLAP_HOLD;}
+      if(flapT!=null&&down(B.A)&&t>=flapNext){press(map.flapUp);flapHeld=true;flapNext=t+FLAP_HOLD;}
+      if(flapT!=null&&!down(B.A)){if(!flapHeld)press(map.flapDown);flapT=null;}
+      // Y: bail out only on a second press within BAIL_WINDOW seconds (first press warns)
+      if(bailArm!=null&&t-bailArm>BAIL_WINDOW)bailArm=null;
+      if(edge(B.Y)){
+       if(bailArm!=null){bailArm=null;press(map.bail);}
+       else if(firstVisible(map.bail)){bailArm=t;opt.warn&&opt.warn('BAIL OUT? PRESS Y AGAIN');}
+       else opt.warn&&opt.warn('BAIL OUT NOT POSSIBLE NOW');
+      }
+    }else{
+     // Build 314 safari layout: no front button is needed (each one takes the page's focus on an iPad in Safari)
+     const gun=down(B.A);
+     if(gun&&!ownFire){opt.fire&&opt.fire(true);ownFire=true;}
+     if(ownFire&&!gun){opt.fire&&opt.fire(false);ownFire=false;}
+     if(edge(B.B))press(map.drop);
+     if(edge(B.X))press(map.weapon);
+     if(edge(B.L3))press([].concat(map.lt||[],map.l3||[]));   // dive brakes, else flare - whichever is on screen
+     // Y: tap = gear, held 1.5 s = bail out (warns after .4 s, letting go then cancels)
+     if(edge(B.Y)){yT=t;yWarned=false;}
+     if(yT!=null&&down(B.Y)){
+      if(!yWarned&&t-yT>=Y_TAP){yWarned=true;opt.warn&&opt.warn(firstVisible(map.bail)?'KEEP HOLDING Y TO BAIL OUT':'BAIL OUT NOT POSSIBLE NOW');}
+      if(t-yT>=BAIL_HOLD){yT=null;if(firstVisible(map.bail))press(map.bail);}
+     }
+     if(yT!=null&&!down(B.Y)){if(t-yT<Y_TAP)press(map.gear);yT=null;}
+     // right stick left / right: flaps up / down one stage (repeats while held); the throttle only follows a stick
+     // that is pushed more up/down than sideways, so a flap flick does not change the power
+     const rx=ax(2);
+     repeat('flapDn',rx>.6&&Math.abs(rx)>ar,t,()=>press(map.flapDown),FLAP_HOLD);
+     repeat('flapUp',rx<-.6&&Math.abs(rx)>ar,t,()=>press(map.flapUp),FLAP_HOLD);
+     // R3: hook (Pacific) / drop tank (Rhine); where a wingman order / Window button shows, tap = that, hold = order
+     if(edge(B.R3)){if(firstVisible(map.viewHold))r3T=t;else press(map.r3);}
+     if(r3T!=null&&down(B.R3)&&t-r3T>=VIEW_HOLD){r3T=null;press(map.viewHold);}
+     if(r3T!=null&&!down(B.R3)){press(map.r3);r3T=null;}
+     // View: tap = next target, hold = REALISTIC
+     if(edge(B.SELECT))viewT=t;
+     if(viewT!=null&&down(B.SELECT)&&t-viewT>=VIEW_HOLD){viewT=null;press(map.aero);}
+     if(viewT!=null&&!down(B.SELECT)){viewT=null;opt.target&&opt.target();}
     }
     // D-pad: LOOK up/down (repeating while held), look left/right while held
     repeat('lookUp',down(B.UP),t,()=>press(map.lookUp));
     repeat('lookDn',down(B.DOWN),t,()=>press(map.lookDn));
     const side=(down(B.LEFT)?1:0)-(down(B.RIGHT)?1:0);
     if(side!==ownSide){ownSide=side;opt.lookSide&&opt.lookSide(side);}
-    // View/Select: tap = REALISTIC, hold = wingman order / Window (Rhine)
-    if(edge(B.SELECT)){selectT=t;viewHeld=false;}
-    if(selectT!=null&&down(B.SELECT)&&!viewHeld&&t-selectT>=VIEW_HOLD){viewHeld=true;press(map.viewHold);}
-    if(up(B.SELECT)&&selectT!=null){if(!viewHeld&&t-selectT<=AERO_TAP)press(map.aero);selectT=null;}
+    // View/Select: tap = REALISTIC, hold = wingman order / Window (Rhine) - standard layout only
+    if(!safari&&edge(B.SELECT)){selectT=t;viewHeld=false;}
+    if(!safari&&selectT!=null&&down(B.SELECT)&&!viewHeld&&t-selectT>=VIEW_HOLD){viewHeld=true;press(map.viewHold);}
+    if(!safari&&up(B.SELECT)&&selectT!=null){if(!viewHeld&&t-selectT<=AERO_TAP)press(map.aero);selectT=null;}
    }else{
-    releaseFlight();selectT=null;bailArm=null;flapT=null;
+    releaseFlight();selectT=null;bailArm=null;flapT=null;yT=null;r3T=null;viewT=null;
     // menus: D-pad / left stick move the focus, A presses, B goes back
     const lx=ax(0),ly=ax(1);
     repeat('mU',down(B.UP)||ly<-.6,t,()=>move(0,-1));
@@ -284,14 +338,14 @@
    if(!pad){el.textContent='No controller seen yet - press any button on it.'+(events.length?' · page events: '+events.join(' / '):'');return;}
    const on=(pad.buttons||[]).map((b,i)=>{const v=value(b);return pressed(b)||v>.05?(NAMES[i]||'#'+i)+(v>0&&v<.99?' '+v.toFixed(2):''):null;}).filter(Boolean);
    const axes=(pad.axes||[]).map(a=>(+a||0).toFixed(2)).join(' ');
-   el.textContent=(pad.id||'Controller')+' · mapping '+(pad.mapping||'none')+' · pressed: '+(on.join(', ')||'-')+' · sticks: '+axes+(events.length?' · page events: '+events.join(' / '):'');
+   el.textContent=(pad.id||'Controller')+' · mapping '+(pad.mapping||'none')+' · layout '+api.layout()+' · pressed: '+(on.join(', ')||'-')+' · sticks: '+axes+(events.length?' · page events: '+events.join(' / '):'');
   }
   function firstVisible(ids){for(const id of [].concat(ids||[])){const el=doc&&doc.getElementById(id);if(el&&visible(el))return el;}return null;}
   function releaseFlight(){
    if(ownFire){opt.fire&&opt.fire(false);ownFire=false;}
    if(ownStick){opt.stick&&opt.stick(0,0);ownStick=false;}
    if(ownSide){opt.lookSide&&opt.lookSide(0);ownSide=0;}
-   for(const k of ['lookUp','lookDn'])delete held[k];
+   for(const k of ['lookUp','lookDn','flapDn','flapUp'])delete held[k];
   }
   api.release=releaseFlight;
 
@@ -310,5 +364,11 @@
   pacific:[...COMMON,['L3','Flare (night)'],['R3','Arrestor hook'],['View (tap)','REALISTIC on / off'],['Menu','Pause / resume'],['In menus','D-pad moves, A selects, B back']],
   europe:[...COMMON,['L3','Flare (night)'],['R3','Drop tank'],['View (tap)','REALISTIC on / off'],['View (hold)','Wingman order / Window'],['Menu','Pause / resume'],['In menus','D-pad moves, A selects, B back']]
  };
- global.GamepadInput={create,stick,B,HELP,DEAD};
+ // Build 314: the safari layout (iPad in Safari: the front buttons take the page's focus)
+ const SAFARI_COMMON=[['Left stick','Pitch and roll (also steers the parachute)'],['Right stick up / down','Throttle up / down'],['Right stick left / right','Flaps up / down one stage'],['A (hold)','Guns'],['B','Drop bomb / torpedo, fire rockets'],['X','Arm / select bombs or rockets'],['Y','Gear (hold 1.5 s: bail out)'],['View (tap)','Next target (navigation arrow)'],['View (hold)','REALISTIC on / off'],['D-pad up / down','Look up / down'],['D-pad left / right (hold)','Look left / right'],['L3','Dive brakes, at night flare']];
+ const HELP_SAFARI={
+  pacific:[...SAFARI_COMMON,['R3','Arrestor hook'],['Menu','Pause / resume'],['LB, RB, LT, RT','Not used - in Safari they freeze the controller'],['In menus','D-pad moves, A selects, B back']],
+  europe:[...SAFARI_COMMON,['R3','Drop tank (hold: wingman order / Window)'],['Menu','Pause / resume'],['LB, RB, LT, RT','Not used - in Safari they freeze the controller'],['In menus','D-pad moves, A selects, B back']]
+ };
+ global.GamepadInput={create,stick,B,HELP,HELP_SAFARI,DEAD,layout,setLayout,choice};
 })(typeof window!=='undefined'?window:globalThis);

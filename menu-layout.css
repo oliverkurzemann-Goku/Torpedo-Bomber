@@ -230,3 +230,8 @@
 .helpCost{color:#a9b39a;font-size:12.5px;}
 .helpRec{margin:0 0 4px;padding:8px 10px;border:1px solid #6d7a4e;border-radius:6px;background:rgba(110,130,70,.15);}
 @media (max-height:520px){.helpCard{font-size:13px}.helpHead{padding:6px 12px 4px}.helpFoot{padding:6px 12px 8px}}
+/* Build 314: controller layout choice in How to Play */
+.helpPadLayout{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px;}
+.helpPadLayout select{min-height:36px;font:inherit;}
+.helpPadNote:empty{display:none;}
+.helpPadNote{margin:4px 0 6px;font-size:12px;color:#e8c37a;}

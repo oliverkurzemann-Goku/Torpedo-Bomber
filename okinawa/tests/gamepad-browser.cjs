@@ -137,6 +137,18 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
     // Build 313: the app reports what iOS does (inactive/active, controller lost) and whether the pad is GameController-only
     window.__nativeNote('inactive');window.__nativePad({id:'Luna Gamepad',g:1,v:[],p:[],a:[0,0,0,0]});gamepadInput.poll();
     res.appNote=[gamepadInput.lastPad.id,gamepadInput.events()[0]];window.__nativePad(null);gamepadInput.poll();
+    // Build 314: safari layout (iPad in Safari) - A holds the guns, front buttons do nothing, View tap = next target,
+    // B drops, the How to Play table and the selector switch with it
+    res.layoutAuto=[GamepadInput.layout(),document.getElementById('padLayout')&&document.getElementById('padLayout').value];
+    GamepadInput.setLayout('safari');
+    set(0,1);gamepadInput.poll();res.safariA=firing;set(0,0);gamepadInput.poll();res.safariARel=firing;
+    pad.buttons[7]={pressed:true,value:1};gamepadInput.poll();res.safariRT=firing;set(7,0);gamepadInput.poll();
+    const sp0={...spy};await tap(5);await tap(4);res.safariFront=JSON.stringify(spy)===JSON.stringify(sp0);
+    const nv=()=>navigation.mode+'|'+navigation.button.textContent;const m0=nv(),sel0=navigation.selected;await tap(8);res.safariView=[m0,nv(),navigation.selected!==sel0||nv()!==m0];for(let i=0;i<30&&navigation.mode!=='AUTO';i++)await tap(8);
+    const d0=spy.dropBtn||0;await tap(1);res.safariDrop=[res.dropVisible,(spy.dropBtn||0)-d0];
+    const sel=document.getElementById('padLayout');sel.value='safari';sel.dispatchEvent(new Event('change'));
+    res.safariHelp=[...document.querySelectorAll('#controllerHelp tr')].map(r=>r.textContent).filter(t=>/A \(hold\)Guns|LB, RB/.test(t)).length;
+    sel.value='auto';sel.dispatchEvent(new Event('change'));res.layoutBack=GamepadInput.layout();
     // a real key with no controller button held still pauses, and says so
     window.dispatchEvent(new KeyboardEvent('keydown',{...key,bubbles:true}));res.keyPause=[state===ST.PAUSED,document.getElementById('pauseReason').textContent];
     if(state===ST.PAUSED)togglePause();
@@ -149,6 +161,13 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
    const r=report[g];
    assert.deepEqual(r.appNote,['Luna Gamepad (native, GC only)','app: inactive'],g+': the app reports iOS events and GameController-only input');
    assert.ok(r.connected,g+': controller detected');
+   assert.deepEqual(r.layoutAuto,['standard','auto'],g+': a desktop browser uses the standard layout, selector on Auto');
+   assert.ok(r.safariA===true&&r.safariARel===false&&r.safariRT===false,g+': safari layout: A holds the guns, RT does nothing');
+   assert.ok(r.safariFront,g+': safari layout: RB / LB press nothing');
+   assert.ok(r.safariView[2],g+': safari layout: View tap = next target '+JSON.stringify(r.safariView));
+   assert.ok(r.safariDrop[0]?r.safariDrop[1]===1:r.safariDrop[1]===0,g+': safari layout: B drops when DROP is shown');
+   assert.equal(r.safariHelp,2,g+': How to Play shows the safari table');
+   assert.equal(r.layoutBack,'standard',g+': Auto again = standard here');
    assert.ok(r.ring&&r.focus0,g+': the D-pad shows a focus ring in the menu');
    assert.ok(r.focusMoves>=3,g+': the D-pad moves the focus ('+r.focusMoves+')');
    assert.ok(r.howOpen&&r.helpRows>=12&&r.helpHasThrottle,g+': How to Play lists the controller');

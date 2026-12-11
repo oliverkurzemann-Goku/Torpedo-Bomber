@@ -9,7 +9,7 @@
   "howOpen": true,
   "helpRows": 17,
   "helpHasThrottle": true,
-  "live": "Test Controller (STANDARD GAMEPAD) · mapping standard · pressed: - · sticks: 0.00 0.00 0.00 0.00",
+  "live": "Test Controller (STANDARD GAMEPAD) · mapping standard · layout standard · pressed: - · sticks: 0.00 0.00 0.00 0.00",
   "focusInDialog": true,
   "howClosed": true,
   "state": 2,
@@ -89,6 +89,25 @@
    "Luna Gamepad (native, GC only)",
    "app: inactive"
   ],
+  "layoutAuto": [
+   "standard",
+   "auto"
+  ],
+  "safariA": true,
+  "safariARel": false,
+  "safariRT": false,
+  "safariFront": true,
+  "safariView": [
+   "SELECT|SHIP SELECTED",
+   "SELECT|RECON SELECTED",
+   true
+  ],
+  "safariDrop": [
+   true,
+   1
+  ],
+  "safariHelp": 2,
+  "layoutBack": "standard",
   "keyPause": [
    true,
    "Paused — key Escape."
@@ -101,7 +120,7 @@
    "flapBtn": 1,
    "flapUpBtn": 1,
    "aeroBtn": 2,
-   "dropBtn": 1,
+   "dropBtn": 2,
    "pauseBtn": 1
   }
  },
@@ -115,7 +134,7 @@
   "howOpen": true,
   "helpRows": 18,
   "helpHasThrottle": true,
-  "live": "Test Controller (STANDARD GAMEPAD) · mapping standard · pressed: - · sticks: 0.00 0.00 0.00 0.00",
+  "live": "Test Controller (STANDARD GAMEPAD) · mapping standard · layout standard · pressed: - · sticks: 0.00 0.00 0.00 0.00",
   "focusInDialog": true,
   "howClosed": true,
   "state": 3,
@@ -133,7 +152,7 @@
    0
   ],
   "touchKept": 0.33,
-  "throttleUp": 0.77,
+  "throttleUp": 0.78,
   "throttleDown": 0,
   "firingHeld": true,
   "firingReleased": false,
@@ -195,6 +214,25 @@
    "Luna Gamepad (native, GC only)",
    "app: inactive"
   ],
+  "layoutAuto": [
+   "standard",
+   "auto"
+  ],
+  "safariA": true,
+  "safariARel": false,
+  "safariRT": false,
+  "safariFront": true,
+  "safariView": [
+   "SELECT|TRUCK SELECTED",
+   "SELECT|TRUCK SELECTED",
+   true
+  ],
+  "safariDrop": [
+   true,
+   1
+  ],
+  "safariHelp": 2,
+  "layoutBack": "standard",
   "keyPause": [
    true,
    "Paused — key p."
@@ -208,7 +246,7 @@
    "flapUpBtn": 1,
    "aeroBtn": 2,
    "lookUp": 1,
-   "dropBtn": 1,
+   "dropBtn": 2,
    "armBtn": 1,
    "pauseBtn": 1
   }

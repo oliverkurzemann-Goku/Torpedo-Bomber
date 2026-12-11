@@ -67,4 +67,53 @@ set(0,1);pad.buttons[7]={pressed:false,value:.5};step(20,.02);assert.match(els.p
 flying=true;pad.buttons[7]={pressed:true,value:1};step();
 pad.connected=false;api.poll();assert.equal(api.connected,false);assert.equal(fire,false,'unplugging stops the guns');
 assert.ok(G.HELP.pacific.some(r=>/Right stick/.test(r[0]))&&G.HELP.europe.some(r=>/Y \(twice\)/.test(r[0])),'help lists the new mapping');
+// Build 314: safari layout (iPad in Safari) - no front button is used
+{
+ let lay='safari';const p2=JSON.parse(JSON.stringify(pad));p2.connected=true;p2.axes=[0,0,0,0];p2.buttons.forEach((b,i)=>p2.buttons[i]={pressed:false,value:0});
+ const s2=(i,on)=>p2.buttons[i]={pressed:!!on,value:on?1:0};
+ let f2=null,tg=0,th=0;const st=(n=1,d=.016)=>{for(let i=0;i<n;i++){t+=d;a2.poll();}};const tp=i=>{s2(i,1);st();s2(i,0);st();};
+ els.flareBtn=el('flareBtn',false);els.tankBtn=el('tankBtn');els.wingBtn=el('wingBtn',false);
+ const a2=G.create({document:doc,now:()=>t,getPads:()=>[p2],flying:()=>true,layout:()=>lay,stick:()=>{},fire:on=>f2=on,throttle:d=>th+=d,
+  target:()=>tg++,warn:w=>warned.push(w),lookSide:()=>{},
+  map:{gear:'gearBtn',weapon:'hidden',drop:'dropBtn',flapDown:'flapBtn',flapUp:'flapUpBtn',lt:'diveBtn',l3:'flareBtn',r3:'tankBtn',lookUp:'lookUp',lookDn:'lookDn',
+   aero:'aeroBtn',bail:'bailBtn',pause:'pauseBtn',viewHold:'wingBtn'}});
+ a2.poll();st();
+ assert.equal(a2.layout(),'safari');
+ // front buttons do nothing
+ pressed.length=0;tg=0;p2.buttons[7]={pressed:true,value:1};st();assert.notEqual(f2,true,'RT does not fire');p2.buttons[7]={pressed:false,value:0};st();
+ tp(4);tp(5);tp(6);assert.deepEqual(pressed,[],'LB/RB/LT press nothing');assert.equal(tg,0,'LB is not the target any more');
+ // A held = guns
+ s2(0,1);st();assert.equal(f2,true,'A held = guns');s2(0,0);st();assert.equal(f2,false,'A released = guns stop');
+ pressed.length=0;tp(1);assert.deepEqual(pressed,['dropBtn'],'B = drop');
+ pressed.length=0;tp(10);assert.deepEqual(pressed,['diveBtn'],'L3 = dive brakes (flare hidden)');
+ els.diveBtn.shown=false;els.flareBtn.shown=true;pressed.length=0;tp(10);assert.deepEqual(pressed,['flareBtn'],'L3 = flare when no dive brakes');els.diveBtn.shown=true;els.flareBtn.shown=false;
+ // Y tap = gear, hold 1.5 s = bail out (warning first), hold .8 s and let go = nothing
+ pressed.length=0;tp(3);assert.deepEqual(pressed,['gearBtn'],'Y tap = gear');
+ pressed.length=0;warned.length=0;s2(3,1);st(40,.02);s2(3,0);st();assert.deepEqual(pressed,[],'Y .8 s then released: no gear, no bail');assert.match(warned[0],/KEEP HOLDING/);
+ s2(3,1);st(80,.02);s2(3,0);st();assert.deepEqual(pressed,['bailBtn'],'Y held 1.6 s = bail out once');
+ // right stick sideways = flaps, throttle unchanged
+ pressed.length=0;th=0;p2.axes=[0,0,1,.3];st();p2.axes=[0,0,0,0];st();assert.deepEqual(pressed,['flapBtn'],'right stick right = flaps down');assert.equal(th,0,'a sideways flick leaves the throttle');
+ pressed.length=0;p2.axes=[0,0,-1,0];st(50,.02);p2.axes=[0,0,0,0];st();assert.deepEqual(pressed,['flapUpBtn','flapUpBtn','flapUpBtn'],'right stick left held 1 s = flaps up, one stage per .45 s');
+ th=0;p2.axes=[0,0,.2,-1];st(50,.02);p2.axes=[0,0,0,0];st();assert.ok(th>.6,'right stick up still = throttle ('+th.toFixed(2)+')');
+ // View tap = target, hold = REALISTIC
+ pressed.length=0;tg=0;tp(8);assert.equal(tg,1,'View tap = next target');assert.deepEqual(pressed,[]);
+ s2(8,1);st(50,.02);s2(8,0);st();assert.deepEqual(pressed,['aeroBtn'],'View hold = REALISTIC');assert.equal(tg,1);
+ // R3: drop tank; with a wingman button showing tap = tank, hold = order
+ pressed.length=0;tp(11);assert.deepEqual(pressed,['tankBtn'],'R3 = drop tank');
+ els.wingBtn.shown=true;pressed.length=0;tp(11);s2(11,1);st(50,.02);s2(11,0);st();assert.deepEqual(pressed,['tankBtn','wingBtn'],'R3 tap = tank, hold = wingman order');
+ // live line and switching back
+ els.padLive.textContent='';st(20,.02);assert.match(els.padLive.textContent,/layout safari/);
+ lay='standard';pressed.length=0;tp(5);assert.deepEqual(pressed,['dropBtn'],'standard layout: RB drops again');
+ assert.ok(G.HELP_SAFARI.europe.some(r=>/A \(hold\)/.test(r[0]))&&G.HELP_SAFARI.pacific.some(r=>/LB, RB/.test(r[0])),'safari help table');
+}
+// auto layout: an iPad browser picks safari, a desktop browser standard
+{
+ const nav=Object.getOwnPropertyDescriptor(globalThis,'navigator');
+ Object.defineProperty(globalThis,'navigator',{value:{userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari',platform:'MacIntel',maxTouchPoints:5},configurable:true});
+ assert.equal(G.layout(),'safari','iPadOS Safari (desktop user agent, touch) = safari');
+ Object.defineProperty(globalThis,'navigator',{value:{userAgent:'Mozilla/5.0 (X11; Linux x86_64) Chrome',platform:'Linux x86_64',maxTouchPoints:0},configurable:true});
+ assert.equal(G.layout(),'standard','desktop = standard');
+ G.setLayout('safari');assert.equal(G.layout(),'safari','manual choice wins');G.setLayout('auto');
+ if(nav)Object.defineProperty(globalThis,'navigator',nav);else delete globalThis.navigator;
+}
 console.log('gamepad-input: right-stick throttle, RT guns, RB drop, LB target, A flaps, B gear, Y bail twice, D-pad look, View tap/hold, release, live line');
