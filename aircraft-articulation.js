@@ -172,7 +172,9 @@
   }
   frame.add(flaps);return flaps;
  }
- function install(frame,kind,{gearName='gear',skin=frame,gear=true,flaps=true}={}){
+ // Build 316: every rig also seats the cockpit crew of models that ship an empty cockpit (cockpit-crew.js).
+ function install(frame,kind,options={}){const result=installRig(frame,kind,options);global.CockpitCrew?.install(frame,kind,options.skin);return result;}
+ function installRig(frame,kind,{gearName='gear',skin=frame,gear=true,flaps=true}={}){
   // Rig-contract models hinge their own parts: no skin probes, generated wheels or flap skins.
   if(global.AircraftContract?.install(frame)){frame.userData.articulation={kind,gearName:'gear',nativeContract:true};return frame;}
   if(!profiles[kind])return;

@@ -32,6 +32,15 @@
   for(const leg of pilot.userData.legs)leg.rotation.x=-1.35;
   for(const arm of pilot.userData.arms)arm.rotation.x=-.85;
   pilot.userData={service:'ijn'};cockpit.add(pilot);
+  // Build 316: the detailed aviator (helmet, goggles over the eyes, scarf) replaces the old figure at the same size and seat.
+  if(root.CrewFigures){
+   // The low-poly canopy leaves only ~.52 m above the seat, so a full-size aviator sits lower: legs under
+   // the cockpit floor, the seat pan hidden, the seat back behind his shoulders, helmet ~5 cm under the glass.
+   const s=.85,aviator=root.CrewFigures.create(T,{service:'ijn',role:'pilot',variant:1,srgbOutput:true,cockpit:true});
+   root.CrewFigures.pose(aviator,'seat');aviator.name='zeroSeatedPilot';aviator.scale.multiplyScalar(s);aviator.position.set(0,.28-.87*s,.84);
+   cockpit.remove(pilot);root.CrewFigures.dispose(pilot);cockpit.add(aviator);const seat=cockpit.getObjectByName('zeroSeat');if(seat)cockpit.remove(seat);   // removed, not hidden: mission start switches every Zero node back on
+  }
+
   model.userData.zeroCanopy={triangles:56,glassOpacity:.18};
  }
  root.ZeroCanopy={apply};if(typeof module==='object'&&module.exports)module.exports=root.ZeroCanopy;

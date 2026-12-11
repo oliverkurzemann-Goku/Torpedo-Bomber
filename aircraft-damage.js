@@ -29,7 +29,7 @@
    const inverse=model.matrixWorld.clone().invert(),parts=[],box=new THREE.Box3(),overlay=new THREE.Group();overlay.name='aircraftBattleDamage';
    model.traverse(o=>{
     if(!o.isMesh||!o.geometry||o.userData.roundKind||[].concat(o.material||[]).every(m=>m.transparent&&m.opacity<.8))return;
-    for(let p=o;p&&p!==model;p=p.parent)if(!p.visible||/prop|rotor|gear|wheel|jetHeat|BattleDamage/i.test(p.name))return;
+    for(let p=o;p&&p!==model;p=p.parent)if(!p.visible||/prop|rotor|gear|wheel|jetHeat|BattleDamage|cockpitCrew/i.test(p.name))return;
     const transform=new THREE.Matrix4().multiplyMatrices(inverse,o.matrixWorld),g=decoded(o.geometry);
     const proxy=new THREE.Mesh(g,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));proxy.matrixWorld.copy(transform);
     const bounds=g.boundingBox.clone().applyMatrix4(transform);box.union(bounds);

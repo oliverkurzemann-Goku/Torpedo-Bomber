@@ -1,5 +1,23 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**11.12.2026, Build 316: Piloten in allen Spielerflugzeugen – mit Fliegerhaube, Brille, Sauerstoffmaske und Schal; die alten Puppen in den Modellen sind ersetzt.**
+Nutzer: „Es gibt in manchen Flugzeugen keine Piloten, was natürlich komisch aussieht, wenn man die Kamera schwenkt...“, nach dem ersten Entwurf: „Die Piloten sehen scheisse aus.... die sollten cooler sein. Brillen, Masken etc....“
+- **Neu `cockpit-crew.js` (`CockpitCrew`):**
+  - Tabelle `SEATS` je Flugzeugtyp: Ankerknoten im Modell, Teilstreitkraft, auszublendende alte Puppen, Sitzplätze (Hüfthöhe, Blickrichtung, Pose).
+  - Abgedeckt: P-47, Bf 109, Fw 190, Me 262, Me 163, Ju 87 (Pilot + Heckschütze), Ar 234, Storch (2, offene Kabine), Catalina (Pilot, Kopilot, Bugschütze kniend), Avenger (3), SBD (2), Corsair.
+  - Eingebaut über `AircraftArticulation.install`, also für Spieler, Rottenflieger und Vorlagen gleich. Jede Besatzung wird zu höchstens 3 Meshes zusammengelegt (matt / Leder-Gummi / Glas), gemessen ~9 300 Dreiecke je Pilot.
+  - Die alten Puppen (Bf 109, Fw 190, Me 163, Ju 87, SBD) werden **aus dem Modell entfernt**, nicht nur ausgeblendet: Das Pazifikspiel schaltet beim Missionsstart alle Knoten eines Klons wieder sichtbar, so kamen sie bei der SBD zurück (im echten Spiel gefunden).
+- **`crew-figures.js`, Pilotenkopf neu (Option `cockpit`):**
+  - Lederhaube mit Naht, Ohrmuscheln, Kinnriemen, Fliegerbrille mit Gummirahmen und Glas.
+  - Unter der Kanzel: Brille unten, Sauerstoffmaske mit geripptem Schlauch (nicht bei der IJN). Offen (Storch, Catalina-Kopilot): Brille auf die Stirn geschoben.
+  - Seidenschal (außer US Navy), USAAF mit Lammfellkragen. Farben je Teilstreitkraft.
+  - Neue Posen `seat`, `seatGun`, `turret`. Andere Rollen (Bodenpersonal, Fallschirm, Rettung) behalten das alte Gesicht.
+- **Zero (`zero-canopy.js`):** der alte `CrewVisuals`-Pilot ist durch einen IJN-Flieger ersetzt (Maßstab .85, tiefer gesetzt, weil die Kanzel nur ~.52 m über dem Sitz hat); das Sitzkissen ist entfernt.
+- `aircraft-damage.js` nimmt `cockpitCrew` von den Schadensteilen aus.
+- **Geprüft im echten Spiel:** Rhein alle neun Typen (Besatzung vorhanden, alte Puppen weg, keine Fehler), Pazifik Avenger/SBD/Zero/Corsair/Catalina über den echten Startpfad. Grün: Syntax, Terrain 41/41, `pacific-model-details`, `start-menu`, `campaign`, `runtime-safety`, `custom-sortie`, `gamepad-input`, `app-payload`, `crew-smoke-browser`, `gamepad-browser`, `carrier-start-browser`.
+- Kennungen 316 (Seiten, Board, Hangar, Xcode, `build-app.mjs`, Duell-/Storm-/Heavy-Showers-Test, iPad-Anleitung; `crew-figures.js`/`cockpit-crew.js`/`aircraft-articulation.js`/`aircraft-damage.js`/`zero-canopy.js?v=316`).
+**Offen:** Nicht am iPad gesehen. KI-Bomber (B-17, B-24, Betty, Bf 110) und Gegnerjäger aus eigenen Klonpfaden haben keine neuen Besatzungen. ~9 300 Dreiecke je Figur auf dem M1 ungemessen.
+
 **11.12.2026, Build 315: Safari-Belegung umgestellt – X = Klappen, rechter Stick links = Bomben/Raketen scharf, rechts = nächstes Ziel.**
 Nutzer nach Build 314: „Kannst du es ändern, dass x für die flaps ist und left/right beim 2. stick die bombs/Target selection ist?“
 - `gamepad-input.js`, nur Belegung „safari“: X tippen = Klappen eine Stufe runter, X halten = eine Stufe hoch (alle 0,45 s weiter), wie A in der Standard-Belegung.
@@ -1924,7 +1942,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 315 · Thunderbolt Squadron BUILD 315 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 316 · Thunderbolt Squadron BUILD 316 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des
