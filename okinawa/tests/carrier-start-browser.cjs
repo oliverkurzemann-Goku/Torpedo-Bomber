@@ -43,7 +43,7 @@ const server=http.createServer((req,res)=>{
     window.checkDeckContact=()=>{
      const model=isDefend()?playerZero:isSBD()?playerSBD:planeGroup;
      const supports=AircraftGround.supports(model,'carrier');if(supports.length!==3)throw Error('Missing deck wheels');
-     const gear=isDefend()?playerZero.getObjectByName('zeroGear'):isSBD()?playerSBD.getObjectByName('sbdGear'):gltfRoot.getObjectByName('avengerArticulation').getObjectByName('gear');
+     const gear=isDefend()?playerZero.getObjectByName('zeroGear'):isSBD()?playerSBD.getObjectByName('sbdGear'):(gltfRoot.getObjectByName('avengerArticulation').getObjectByName('gear')||gltfRoot.getObjectByName('MainGear_L'));   // Build 319: the V4 hinges its own gear
      if(!gear?.visible)throw Error('Undercarriage hidden in intro');
      for(const [index,vertices] of supports.entries()){const p=new THREE.Vector3(),low=new THREE.Vector3(0,Infinity,0);
       for(let i=0;i<vertices.length;i+=3){p.fromArray(vertices,i).applyQuaternion(planeGroup.quaternion);if(p.y<low.y)low.copy(p);}
@@ -116,7 +116,7 @@ const server=http.createServer((req,res)=>{
     return P.ammo<ammo&&!runtimeFault;
    });assert(fired,'actual aircraft continues flying and firing after intro');
    await page.evaluate(()=>{P.gear=0;P.gearTgt=0;updatePlaneMesh(0);});
-   assert(await page.evaluate(()=>isDefend()?!playerZero.getObjectByName('zeroGear').visible:isSBD()?(SBDRig.isNative(playerSBD)?['GearLeft','GearRight'].every(n=>Math.abs(playerSBD.getObjectByName(n).rotation.z)<1e-6):!playerSBD.getObjectByName('sbdGear').visible):!gltfRoot.getObjectByName('avengerArticulation').getObjectByName('gear').visible),'all wheels retract normally');
+   assert(await page.evaluate(()=>isDefend()?!playerZero.getObjectByName('zeroGear').visible:isSBD()?(SBDRig.isNative(playerSBD)?['GearLeft','GearRight'].every(n=>Math.abs(playerSBD.getObjectByName(n).rotation.z)<1e-6):!playerSBD.getObjectByName('sbdGear').visible):AvengerRig.isNative(gltfRoot)?Math.abs(gltfRoot.getObjectByName('MainGear_L').rotation.z+Math.PI/2)<1e-6&&gltfRoot.getObjectByName('Main_tyre_L').morphTargetInfluences[0]===1:!gltfRoot.getObjectByName('avengerArticulation').getObjectByName('gear').visible),'all wheels retract normally');
    await page.evaluate(()=>launch());
    assert(await page.locator('#skipCarrierPreview').isEnabled());await page.locator('#skipCarrierPreview').click();
    assert(await page.evaluate(()=>!carrierIntro&&state===ST.LAUNCH),'real Skip starts the rolling departure');

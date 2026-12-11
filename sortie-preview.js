@@ -3,12 +3,13 @@
 (function(root){
  'use strict';
  const T=root.THREE;
- const assets={secretjet:'assets/aircraft/geheimer-jet.glb?v=1',p47:'assets/aircraft/p47-independent.glb?v=276',bf109:'assets/aircraft/bf109f2-own.glb',fw190:'assets/aircraft/fw190a8-own.glb',ju87:'assets/aircraft/ju87b2-own.glb',me262:'assets/aircraft/me262-noel.glb',me163:'assets/aircraft/me163b-own.glb',fi156:'assets/aircraft/fi156c2-player.glb',pby:'assets/aircraft/pby5a-own.glb?v=256',ar234:'assets/aircraft/ar234b2-own.glb',avenger:'grumman tbm avenger.glb',sbd:'assets/aircraft/sbd-dauntless.glb',corsair:'assets/aircraft/corsair-f4u1d-own.glb?v=234.1',zero:'zero.glb'};
+ const assets={secretjet:'assets/aircraft/geheimer-jet.glb?v=1',p47:'assets/aircraft/p47-independent.glb?v=276',bf109:'assets/aircraft/bf109f2-own.glb',fw190:'assets/aircraft/fw190a8-own.glb',ju87:'assets/aircraft/ju87b2-own.glb',me262:'assets/aircraft/me262-noel.glb',me163:'assets/aircraft/me163b-own.glb',fi156:'assets/aircraft/fi156c2-player.glb',pby:'assets/aircraft/pby5a-own.glb?v=256',ar234:'assets/aircraft/ar234b2-own.glb',avenger:'assets/aircraft/avenger-v4.glb?v=319',sbd:'assets/aircraft/sbd-dauntless.glb',corsair:'assets/aircraft/corsair-f4u1d-own.glb?v=234.1',zero:'zero.glb'};
  function dispose(model){const geo=new Set(),mat=new Set(),textures=new Set();model?.traverse(o=>{if(o.geometry)geo.add(o.geometry);for(const m of [].concat(o.material||[])){mat.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v);}});geo.forEach(g=>g.dispose());mat.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}
  function prepare(model,ac){
   const frame=new T.Group();frame.name='previewAircraft';
   // The two legacy Pacific imports retain the game's exact alignment/scale.
-  if(ac==='avenger'||ac==='zero'){
+  // Build 319: the Avenger V4 is a native rig like the others; only the old helijah import keeps the legacy path.
+  if(ac==='zero'||(ac==='avenger'&&!root.AvengerRig?.isNative(model))){
    if(ac==='zero')root.ZeroCanopy.apply(model);
    const b=new T.Box3().setFromObject(model),size=b.getSize(new T.Vector3());
    model.position.sub(b.getCenter(new T.Vector3()));model.scale.setScalar((ac==='avenger'?14:11)/Math.max(size.x,size.y,size.z));
@@ -16,6 +17,7 @@
    if(ac==='avenger'){holder.rotation.y=-Math.PI/2;frame.updateMatrixWorld(true);root.AvengerBay.install(holder,frame);frame.rotation.y=Math.PI;frame.userData.bay=holder;}
   }else{
    frame.add(model);if(ac!=='secretjet')root.AircraftArticulation.install(frame,ac);
+   if(ac==='avenger'){root.AvengerBay.install(frame,frame);frame.userData.bay=frame;}
   }
   frame.traverse(o=>{if(!o.isMesh)return;
    const materials=[].concat(o.material).map(m=>{
@@ -108,7 +110,8 @@
    if(s.bombs){
     const rack=new T.Group();rack.name='previewInternalBombs';bay.add(rack);
     // The TBM bay is 0.96 m wide, so these are compact, paired internal bombs.
-    for(const x of [-.225,.225]){const bomb=store('bomb',x,-.66,-.78,.52,rack);bomb.rotation.y=Math.PI;}
+    const v4=bay.userData.avengerBay?.native;   // V4 bay: scene frame, nose +Z, centre z 1.66
+    for(const x of [-.225,.225]){const bomb=store('bomb',x,v4?-.80:-.66,v4?1.66:-.78,.52,rack);bomb.rotation.y=v4?0:Math.PI;}
    }
    // Open only in the selection viewer to inspect the internal payload.
    // In flight, AvengerBay controls the doors and normally keeps them closed.

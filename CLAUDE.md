@@ -1,5 +1,32 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**11.12.2026, Build 319: Avenger V4 ersetzt die helijah-Avenger im Pazifikspiel – eigenes Gelenk-Rig, drei Mann Besatzung, Torpedo im echten Schacht, Heck-MG aus dem eigenen Drehturm.**
+Nutzer: lud `Avenger-V4.glb` hoch (von ChatGPT gebaut, Form nach helijah), auf meine Frage „Soll ich mit dem Einbau der Avenger V4 jetzt anfangen, während ChatGPT den Schacht korrigiert?“: „Ja“.
+- **Modell:** `assets/aircraft/avenger-v4.glb` (SHA-256 e7421ea6…3b7b, 64 576 Dreiecke, 16,51 × 12,47 m, Nase +Z). Alle Gelenke sitzen am Scharnier mit Ruhelage Null; die Clips der Datei werden nicht abgespielt, das Spiel dreht die Knoten selbst.
+- **Neu `avenger-native.js` (`AvengerRig`):**
+  - Gelenktabelle `HINGE` = Endwinkel der GLB-Clips (Hauptfahrwerk z ∓90°, Spornrad x −100°, Klappen x −38°, Schachtklappen z ∓82°, Haken x −49°). Die Rad-Morphs (Reifen falten sich in den Schacht) laufen erst ab 68,3 % des Einfahrens, mit Smoothstep.
+  - Drei Reifen tragen `groundWheel` (Deckkontakt über `AircraftGround`), Propeller dreht um z.
+  - Querruder/Höhenruder/Seitenruder folgen dem Knüppel, Haken folgt `P.hook`.
+  - Drehturm: `rear`/`aimRear`/`reset` (Turret_Yaw um y, TurretGun_Pitch um x, Ruhelage nach hinten), Mündung `Muzzle_Turret`.
+  - Eingebaut über `AircraftArticulation` (`nativeAvenger`). Knotennamen sind die der Lieferung: eine korrigierte Datei von ChatGPT mit gleichen Namen kann einfach ersetzt werden.
+- **Besatzung (`cockpit-crew.js`, `SEATS.avenger.native`):** Pilot, Funker (mittlere Kanzel statt Bauch, der Bauchplatz liegt im Bombenschacht) und Turmschütze, Maßstab .9. Gemessen: Helme 1,12 m (Glas 1,15) bzw. 0,85 m (Turmkuppel 0,96).
+- **Schacht (`avenger-bay.js` `installNative`, `nativeBay`):** dunkle Decke, Wände, Schotten; Torpedo im Schacht (Maßstab .82, um 45° gerollt: als + reichten die Flossen ±0,46 m und stachen durch die geschlossenen Klappen, als X ±0,33 m). Die Schachtklappen sind die der V4.
+- **`torpedo-carrier.html`:**
+  - `PLANE_MODEL_URL` = V4; `setupNativeAvenger` ersetzt für die V4 die alten Propeller-, Fahrwerks-, Klappen- und Hakenteile.
+  - Rottenflieger und Angreifer drehen den eigenen V4-Propeller des Klons. Bordwaffen aus `Muzzle_Forward_L/R` (±3,05 m).
+  - Das Behelfs-Heck-MG aus Build 175 ist für die V4 ausgeblendet: es war auf die Rumpfhöhe der alten Avenger gemessen und schwebte über der V4 (im Bild gefunden). Heckfeuer jetzt aus dem Drehturm, Mündungsfeuer am Turm.
+  - `updatePlaneMesh(dt=1/60)`: Aufrufe ohne Bildzeit (Tests) drehten den V4-Propeller auf NaN, er verschwand. Das Spiel selbst ruft immer mit Bildzeit.
+  - Menüzeile nennt „Avenger V4 built for this game with ChatGPT after … helijah“.
+- **App/Rechte:** `grumman tbm avenger.glb` und die Build-199-Lackierung (`avenger-1942-*`) sind nicht mehr im App-Paket (Dateien bleiben im Repo für alte Tests). `model-provenance.json`, `credits.html`, `ASSET-CREDITS.md`, `RELEASE-RIGHTS.md` (Avenger 🟢). Register neu: 411 Dateien, 129,3 MiB.
+- **Tests:**
+  - Neu `okinawa/tests/avenger-v4.cjs` (Gelenktabelle gegen die Clips, Morph-Beginn, Reifen, unabhängige Klone, geschlossener Schacht mit Torpedo innerhalb der Klappen, Helme unter dem Glas, Turm zielt).
+  - `avenger-livery-browser.cjs` → `avenger-v4-browser.cjs` (Touch-Gerät: natives Rig, Besatzung, Schacht zu, Fahrwerk oben, V4-Textur 2048 px bei 512-px-Deckel für den Rest, Klone teilen Texturen, blaugrau ohne rote Streifen; Bild `test-visuals/build319-avenger-v4.png`).
+  - Angepasst: `carrier-start-browser` (V4-Fahrwerk), `feedback-browser` (Drehturm statt Behelfs-MG), `app-payload`.
+  - Grün: Syntax, avenger-v4, avenger-v4-browser, carrier-start (avenger/convoy/submarine: Deckabstand −0,028 m, Start, Steigen, Feuer, Einfahren), carrier-recovery (Landung), torpedo-attack (Treffer bei 20/60/120 FPS), feedback, crew-smoke, water-ditching, ditch-formation, carrier-weather-gear, mission-regressions, duel, app-payload, campaign, start-menu, runtime-safety, custom-sortie, pacific-model-details, game-integration, projectile-visuals, ordnance.
+  - Rot, nicht von diesem Build: `terrain-system/tests/aircraft-gear.js` erwartet in `remagen-mission.html` einen `'me163.glb': {yaw:0}`-Eintrag, den es seit dem eigenen Komet (Build 209/210) nicht mehr gibt (auf HEAD vor diesem Build ebenso).
+- Kennungen 319 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, Duell-/Storm-/Heavy-Showers-Test, iPad-Anleitung; `avenger-native.js`/`avenger-bay.js`/`cockpit-crew.js`/`aircraft-articulation.js`/`sortie-preview.js?v=319`).
+**Offen:** Nicht am iPad gesehen. ChatGPT korrigiert den Schacht der V4 (Schlitz bei geschlossenen Klappen, kastenförmige Klappen, offener Schacht ohne Decke, helle Flecken unter den Flügeln); die Datei wird dann gleichnamig getauscht. Der Turmschütze dreht sich nicht mit dem Turm. Hangar-Vorschau mit der V4 geladen, aber `sortie-preview-browser` bleibt am bekannten Tippflächen-Fehler (seit Build 276) rot.
+
 **11.12.2026, Build 318: Die B-24 ist aus dem Spiel; ihre drei Rhein-Einsätze fliegen mit der B-17.**
 Nutzer: „B24 auf b17 bitte“ (Lizenz der B-24 nicht mehr nachprüfbar, Sketchfab-Seite 404, laut ChatGPT nie neu gebaut).
 - `remagen-mission.html`: `libs` (4 B-17, Untertitel jetzt „Fortresses at Noon“), `jetboxes` (3), `jetambush` (2) mit `type:'b17'`; Texte angepasst. `spawnBombers` macht aus jeder `b24`-Anforderung eine B-17 (auch alte Planereignisse/Checkpoints). Menü-Creditzeile ohne CreadorDeMu.
@@ -1967,7 +1994,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 318 · Thunderbolt Squadron BUILD 318 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 319 · Thunderbolt Squadron BUILD 319 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

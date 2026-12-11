@@ -84,16 +84,22 @@ const server=http.createServer((req,res)=>{
   await page.evaluate(()=>{startMission(0);carrierIntro=null;state=ST.FLIGHT;hideOverlays();P.pos.set(-1000,320,0);P.spd=100;P.gear=0;P.gearTgt=0;P.hook=0;updatePlaneMesh(0);updateHUD();});
   await proof('avenger-gun',()=>{camera.fov=45;camera.updateProjectionMatrix();camera.position.copy(P.pos).add(new THREE.Vector3(-8,4,7));camera.lookAt(P.pos.clone().add(new THREE.Vector3(-1,1,0)));});
   const avenger=await page.evaluate(()=>{
-   if(P.hookTgt!==0||!rearArmament?.visible||rearArmament.userData.ports.length!==1)throw Error('Avenger hook/gun setup');
+   // Build 319: the Avenger V4 fires from its own dorsal turret; the old add-on mount stays hidden.
+   const nativeRear=nativeAvenger()?AvengerRig.rear(gltfRoot):null;
+   if(P.hookTgt!==0)throw Error('Avenger hook setup');
+   if(nativeRear){if(rearArmament?.visible||nativeRear.ports.length!==1)throw Error('Avenger turret setup');}
+   else if(!rearArmament?.visible||rearArmament.userData.ports.length!==1)throw Error('Avenger hook/gun setup');
    const nd=noseDir(),tgt=P.pos.clone().addScaledVector(nd,-200).add(new THREE.Vector3(0,10,0));zeros.push({alive:true,pos:tgt,heading:0,pitch:0,spd:0});P.tailCool=0;updateTailGun(.1);zeros.pop();
-   const round=bullets.at(-1);const muzzle=rearArmament.userData.pivot.localToWorld(rearArmament.userData.ports[0].clone());if(round.mesh.position.distanceTo(muzzle)>.0001||!round.tail)throw Error('Rear rounds leave cockpit');
+   const gunPivot=nativeRear?nativeRear.pivot:rearArmament.userData.pivot,gunPort=nativeRear?nativeRear.ports[0]:rearArmament.userData.ports[0];
+   const round=bullets.at(-1);const muzzle=gunPivot.localToWorld(gunPort.clone());if(round.mesh.position.distanceTo(muzzle)>.0001||!round.tail)throw Error('Rear rounds leave cockpit');
+   if(nativeRear&&muzzle.distanceTo(P.pos)>4)throw Error('Turret muzzle away from the Avenger '+muzzle.distanceTo(P.pos));
    // Existing responsiveness at the declared neutral loading; separate loading
    // tests exercise the full-fuel/stores climb penalty in the actual game.
    P.fuel=50;P.torps=0;
    const y=P.pos.y;inputPitch=.5;for(let i=0;i<60;i++)updateFlight(1/60);const climb={gain:P.pos.y-y,pitch:P.pitch,vsi:P.vSpeed};if(climb.gain<12||climb.pitch<.27)throw Error('Avenger climb response remains sluggish '+JSON.stringify(climb));inputPitch=0;
    beginBailout();for(let i=0;i<60;i++)advanceBailout(1/60);
    if(aircraftCrewCount()!==3||crewBailouts.length!==2||!bailout.deployed||crewBailouts.some(c=>!c.chute.deployed))throw Error('Avenger crew missing');
-   return {climb,crew:3,mount:rearArmament.position.toArray(),muzzle:muzzle.toArray()};
+   return {climb,crew:3,mount:(nativeRear?nativeRear.pivot:rearArmament).getWorldPosition(new THREE.Vector3()).sub(P.pos).toArray(),muzzle:muzzle.toArray()};
   });console.log('Avenger:',avenger);
   await proof('avenger-crew',()=>{const p=bailout.position;camera.position.copy(p).add(new THREE.Vector3(23,10,25));camera.lookAt(p.clone().add(new THREE.Vector3(0,3,0)));});
   await page.evaluate(()=>{startMission(MISSIONS.findIndex(m=>m.sbd&&!m.corsair));carrierIntro=null;state=ST.FLIGHT;hideOverlays();P.pos.set(-1000,320,0);P.spd=100;P.gear=0;P.gearTgt=0;updatePlaneMesh(0);});

@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 318,
+  "build": 319,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 148172709,
-    "fileCount": 412,
+    "bytes": 135591699,
+    "fileCount": 411,
     "modelCount": 62,
-    "manifestSha256": "b55a7399077941179a3b6309977b68261c68c86b0658a86b47dcf1f128c880d4"
+    "manifestSha256": "26fc79f7a94161427b62bbe69dda662cb1f029c921ec47116ce3c8f2d5b5af5f"
   },
   "files": [
     {
@@ -24,8 +24,8 @@
     },
     {
       "path": "aircraft-articulation.js",
-      "bytes": 18494,
-      "sha256": "691cc0ad289a6bc0ad59928d1fc2a7209d818460d54a665ae1bc6b1e2848106f",
+      "bytes": 18885,
+      "sha256": "99078a217d50895dd63d7c2c02de16279c65acb108c45f0a23c0ed752820eb2d",
       "kind": "code-or-notice"
     },
     {
@@ -101,16 +101,10 @@
       "kind": "model"
     },
     {
-      "path": "assets/aircraft/avenger-1942-livery.webp",
-      "bytes": 364834,
-      "sha256": "793f0d566aaaa509a62a093f86dbd34b73e2bdfb5cf039bd501b9f1220121d97",
-      "kind": "image"
-    },
-    {
-      "path": "assets/aircraft/avenger-1942-normal.png",
-      "bytes": 819803,
-      "sha256": "f9baa5de859bf29607c7981036b1842b5eb263b0ac2586b6d5c9aae23afcdf08",
-      "kind": "image"
+      "path": "assets/aircraft/avenger-v4.glb",
+      "bytes": 3673216,
+      "sha256": "e7421ea64c9e286b4a98973774ec307bdc59ed44e65be993da4cbf068f383b7b",
+      "kind": "model"
     },
     {
       "path": "assets/aircraft/b17-helijah-provenance.json",
@@ -678,14 +672,20 @@
     },
     {
       "path": "avenger-bay.js",
-      "bytes": 6474,
-      "sha256": "005ffd66e9dc928c186c87639d23bec1daa6c33b32f79e7e75309aeadfa221e7",
+      "bytes": 8331,
+      "sha256": "ff300346659bc6ec214579e7a6bdafd38ccca6b4597646c916fba40f1c12d1f5",
       "kind": "code-or-notice"
     },
     {
       "path": "avenger-finish.js",
       "bytes": 2927,
       "sha256": "5f9861e48895cd12577416f76807f38404c2a65df4e66bcdfcb83e4dbcb066fa",
+      "kind": "code-or-notice"
+    },
+    {
+      "path": "avenger-native.js",
+      "bytes": 4848,
+      "sha256": "c4205322f3b9046798d893b63a12c9a406acd5f0100de22057d83a85394eb751",
       "kind": "code-or-notice"
     },
     {
@@ -732,8 +732,8 @@
     },
     {
       "path": "cockpit-crew.js",
-      "bytes": 6309,
-      "sha256": "56c7ff5496819a9f46d76936626e95fd82e64cf615e304486c304995a1a7b8f9",
+      "bytes": 7073,
+      "sha256": "10aa49cac3c523de84f0df3ff838cb97bf0763f6d66c140f79e80d7c71f577bd",
       "kind": "code-or-notice"
     },
     {
@@ -750,8 +750,8 @@
     },
     {
       "path": "credits.html",
-      "bytes": 6391,
-      "sha256": "e9b7dd33ece57c414557e76dfebdc98dec792b6ca9b92ed4db1401283001508e",
+      "bytes": 6453,
+      "sha256": "37a545b2d3403a6e072357b6b5ef1c9093ee47720f5bae2f9e3d89e00f947b62",
       "kind": "code-or-notice"
     },
     {
@@ -911,12 +911,6 @@
       "kind": "code-or-notice"
     },
     {
-      "path": "grumman tbm avenger.glb",
-      "bytes": 15080808,
-      "sha256": "9065b7e65419b2efd4618bcb138ce199d16ac3151801d2d90afb7ae92ebb10a6",
-      "kind": "model"
-    },
-    {
       "path": "hangar.css",
       "bytes": 6595,
       "sha256": "f3f2ea873507097914450224a71b372576c5f7b823f49a9400de792d8b31d5be",
@@ -924,8 +918,8 @@
     },
     {
       "path": "hangar.html",
-      "bytes": 5054,
-      "sha256": "9e724214c7f2da76aad7f2d3918d3dee0fa1abc32aa5a9394092a18519006ebe",
+      "bytes": 5101,
+      "sha256": "399017d25ff56cd135ae72ce5a9f866a60a3b38adab183f626ba415979b560e8",
       "kind": "code-or-notice"
     },
     {
@@ -937,7 +931,7 @@
     {
       "path": "index.html",
       "bytes": 8114,
-      "sha256": "855155641701c61ab37fe3d570bdb27dd6ca43d46a914fae6f12b902f531f9cb",
+      "sha256": "1e297f5db540b717c05b17eb45d0f2d4c7e2d8c51b46a988a80b0ff86aa29527",
       "kind": "code-or-notice"
     },
     {
@@ -1117,7 +1111,7 @@
     {
       "path": "remagen-mission.html",
       "bytes": 668027,
-      "sha256": "168843405e5d1ec8e7ad727814f75525b7b36da893430626f9dda1367f082814",
+      "sha256": "195e56f07d31a25892f3a2376ddbdcd5f1c6ecd4cb5487067a2cf46f94639486",
       "kind": "code-or-notice"
     },
     {
@@ -1188,8 +1182,8 @@
     },
     {
       "path": "sortie-preview.js",
-      "bytes": 14330,
-      "sha256": "3ebfe23b480afbf57eeeb99845a9e68d7ae8075dc9ae8ffed7566370b1b8b990",
+      "bytes": 14697,
+      "sha256": "3daa827b3d10ee03e44da94634d438c06a691e7e2c8ce08d60d00497d59b83b7",
       "kind": "code-or-notice"
     },
     {
@@ -2406,8 +2400,8 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 617769,
-      "sha256": "e6a88a0cb87a2ab164b306b79ba8ab217b110894aadb40f114c145128e25fb7f",
+      "bytes": 620652,
+      "sha256": "9eda89334e1f71d50c77a2c2b2290cc4eb0be54a99306668770c8640324582d6",
       "kind": "code-or-notice"
     },
     {
@@ -2507,6 +2501,36 @@
       "bundleRedistributionGrant": null,
       "releaseApproved": false,
       "nextAction": "Own mesh and paint; review the recorded reference source and any applicable attribution/share-alike obligations; credits kept in ASSET-CREDITS.md."
+    },
+    {
+      "path": "assets/aircraft/avenger-v4.glb",
+      "bytes": 3673216,
+      "sha256": "e7421ea64c9e286b4a98973774ec307bdc59ed44e65be993da4cbf068f383b7b",
+      "title": "TBM Avenger (V4) — commissioned model after helijah's shape",
+      "uploader": "Built for the project owner Oliver Kurzemann with ChatGPT (2026-12-11); shape reference: \"Grumman Tbm Avenger\" by helijah",
+      "originalRightsholder": null,
+      "sourceUrl": "https://sketchfab.com/3d-models/grumman-tbm-avenger-4db814ed356a498cabe4badafd06ff6c",
+      "acquiredOn": null,
+      "declaredLicense": "commissioned by project owner (ChatGPT build); shape reference CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution to helijah on the credits page",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseEvidence": "The file's asset.copyright and root-node extras: 'Shape reference: Grumman Tbm Avenger by helijah, CC BY 4.0. Contour-fitted new topology and blue-white paint for Oliver Kurzemann.' The scene extras list the rebuild method per part (QuadriFlow + measured surface fit, new contour grids). Supplier's statement, not verified here.",
+      "sourceCheck": {
+        "status": "verified-public-api",
+        "checkedOn": "2026-10-14",
+        "apiUrl": "https://api.sketchfab.com/v3/models/4db814ed356a498cabe4badafd06ff6c",
+        "licenseMatch": true,
+        "descriptionSignals": []
+      },
+      "embeddedImageCount": 1,
+      "externalImages": [],
+      "originalFile": null,
+      "originalSha256": null,
+      "changes": "None to the file. avenger-native.js drives its own hinged parts; avenger-bay.js adds a closed bay interior and the torpedo; cockpit-crew.js seats three crew.",
+      "issue": "owner-commissioned-build",
+      "commercialPermissionDocument": null,
+      "bundleRedistributionGrant": null,
+      "releaseApproved": false,
+      "nextAction": "Commissioned for the owner (ChatGPT build); keep the owner statement and the original file; check that no third-party mesh or texture went into it."
     },
     {
       "path": "assets/aircraft/b17-helijah.glb",
@@ -3935,36 +3959,6 @@
       "bundleRedistributionGrant": null,
       "releaseApproved": false,
       "nextAction": "Own mesh and paint; review the recorded reference source and any applicable attribution/share-alike obligations; credits kept in ASSET-CREDITS.md."
-    },
-    {
-      "path": "grumman tbm avenger.glb",
-      "bytes": 15080808,
-      "sha256": "9065b7e65419b2efd4618bcb138ce199d16ac3151801d2d90afb7ae92ebb10a6",
-      "title": "Grumman Tbm Avenger",
-      "uploader": "helijah (https://sketchfab.com/helijah)",
-      "originalRightsholder": null,
-      "sourceUrl": "https://sketchfab.com/3d-models/grumman-tbm-avenger-4db814ed356a498cabe4badafd06ff6c",
-      "acquiredOn": null,
-      "declaredLicense": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
-      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
-      "licenseEvidence": "Exact runtime GLB asset.extras",
-      "sourceCheck": {
-        "status": "verified-public-api",
-        "checkedOn": "2026-10-14",
-        "apiUrl": "https://api.sketchfab.com/v3/models/4db814ed356a498cabe4badafd06ff6c",
-        "licenseMatch": true,
-        "descriptionSignals": []
-      },
-      "embeddedImageCount": 27,
-      "externalImages": [],
-      "originalFile": null,
-      "originalSha256": null,
-      "changes": "Original runtime binary preserved; runtime scaling, materials, rigging and placement are described in ASSET-CREDITS.md / CLAUDE.md.",
-      "issue": "uploader-license-review-open",
-      "commercialPermissionDocument": null,
-      "bundleRedistributionGrant": null,
-      "releaseApproved": false,
-      "nextAction": "Retain license/attribution/change notices, validate mesh/texture provenance and app-store redistribution conditions."
     },
     {
       "path": "zero.glb",

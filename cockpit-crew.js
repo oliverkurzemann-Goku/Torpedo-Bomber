@@ -23,7 +23,13 @@
   avenger:{anchor:'Sketchfab_model',service:'usnavy',crew:[
    {x:-2.42,y:.42,z:0,yaw:H},                                   // pilot under the forward canopy
    {x:-1.20,y:.24,z:0,yaw:H,scale:.95,pose:'seatGun'},          // radio-gunner on the mid seat
-   {x:.50,y:.16,z:0,yaw:H,scale:.9,pose:'seatGun'}]},           // turret gunner in the ball turret
+   {x:.50,y:.16,z:0,yaw:H,scale:.9,pose:'seatGun'}],             // turret gunner in the ball turret
+   // Build 319, Avenger V4 (glTF scene frame, nose +Z). The canopy is low over the seats (greenhouse top 1.15 m,
+   // turret dome 0.96 m): figures sit deep enough that every helmet stays under the glass; legs go below the floor plate.
+   native:{anchor:'Avenger_Contour_Rebuild',crew:[
+    {x:0,y:.36,z:2.18,scale:.9},                                 // pilot on the measured seat (cushion z 2.0-2.4)
+    {x:0,y:.36,z:.95,scale:.9,yaw:AFT,pose:'seatGun'},           // radioman in the middle canopy, facing aft
+    {x:0,y:.18,z:-.56,scale:.9,yaw:AFT,pose:'seatGun'}]}},       // turret gunner under the dome, facing the gun
   ar234:{anchor:'ar234b2-own',service:'luftwaffe',crew:[{x:0,y:.09,z:3.55,scale:.92}]},
   // Storch: low and slow, no oxygen - goggles pushed up, faces visible
   fi156:{anchor:'Storch',service:'luftwaffe',crew:[{x:0,y:.32,z:.60,scale:.8,open:true},{x:0,y:.32,z:-.08,scale:.8,open:true}]},
@@ -64,7 +70,8 @@
  }
  const api={SEATS,srgbOutput:false,
   install(frame,kind,skin){
-   const spec=SEATS[kind];if(!spec||!frame||!root.CrewFigures||!root.THREE)return null;
+   let spec=SEATS[kind];if(!spec||!frame||!root.CrewFigures||!root.THREE)return null;
+   if(spec.native&&(frame.getObjectByName(spec.native.anchor)||skin?.getObjectByName?.(spec.native.anchor)))spec={...spec,...spec.native};
    const anchor=frame.getObjectByName(spec.anchor)||(skin&&skin.getObjectByName?.(spec.anchor));
    const host=anchor&&anchor.parent;if(!host)return null;
    const existing=host.getObjectByName('cockpitCrew');if(existing)return existing;

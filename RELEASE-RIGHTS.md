@@ -15,7 +15,7 @@ Legende: 🟢 erledigt bzw. unkritisch · 🟡 Nachweis oder Entscheidung fehlt 
 | 🟢 | Baumpaket (`treepack.glb`) | Build 317: aus der App entfernt (nur das alte Classic-Spiel nutzte es) | — |
 | 🟢 | P-47D | Basis CC0 (mgg8 / Aviation Gazetteer), eigene Lackierung | — |
 | 🟢 | Me 262 „Noel", Corsair F4U-1D, Geheimer Jet | laut Nutzer (11.12.2026) von ChatGPT für ihn gebaut; Me-262-Paket nennt zusätzlich eine CC0-Basis (mgg8 / Aviation Gazetteer) | Originaldateien liegen im Repo. Rest-Risiko siehe „KI-gebaute Modelle" unten |
-| 🟡 | Avenger (helijah), B-17 (helijah), Dauntless (HappySunpore), Zero (Waroxed) | CC BY 4.0 | CC BY erlaubt Verkauf mit Namensnennung (seit Build 317 auf der Credits-Seite). Rest-Risiko: ob der Hochlader die Rechte hatte. Ersetzen nur nötig für volle Unabhängigkeit |
+| 🟡 | B-17 (helijah), Dauntless (HappySunpore), Zero (Waroxed) | CC BY 4.0 | CC BY erlaubt Verkauf mit Namensnennung (seit Build 317 auf der Credits-Seite). Rest-Risiko: ob der Hochlader die Rechte hatte. Ersetzen nur nötig für volle Unabhängigkeit |
 | 🟢 | B-24 (CreadorDeMu) | Lizenz nicht mehr nachprüfbar (Sketchfab 404) | **Build 318: aus dem Spiel genommen.** Alle früheren B-24-Einsätze fliegen die B-17 (helijah, CC BY 4.0); `b24.glb` ist nicht im App-Paket, liegt nur noch im Repo für alte Tests und das Classic-Spiel |
 
 **KI-gebaute Modelle (Me 262, Corsair, Geheimer Jet):** Die Nutzungsbedingungen von OpenAI übertragen
@@ -44,7 +44,7 @@ Für einen Verkauf sollten diese Dateien aus dem öffentlichen Repository versch
 | --- | --- | --- |
 | 🟢 | App-Icon, Startbild | im Projekt gezeichnet (`scripts/build-app-art.cjs`) |
 | 🟡 | Kampagnenbilder | KI-generiert. Nutzungsbedingungen des verwendeten Bildwerkzeugs für kommerzielle Nutzung bestätigen |
-| 🟢 | Avenger-Lackierung | Bearbeitung der CC-BY-Textur, Namensnennung vorhanden |
+| 🟢 | Avenger V4 (`assets/aircraft/avenger-v4.glb`, ab Build 319) | Im Auftrag des Projekteigentümers mit ChatGPT gebaut, Form nach helijahs Avenger (CC BY 4.0, Namensnennung auf der Credits-Seite). Neue Topologie und Lackierung. Das alte helijah-GLB und die Build-199-Lackierung sind nicht mehr im App-Paket |
 | 🟢 | Alle anderen Texturen | in den eigenen Modellen erzeugt |
 | 🟢 | Schriften | nur Systemschriften, keine Schriftdateien im Paket |
 
@@ -85,4 +85,4 @@ Für einen Verkauf sollten diese Dateien aus dem öffentlichen Repository versch
 2. ~~Herkunft Corsair, Geheimer Jet und Me 262 festhalten~~ — erledigt 11.12.2026 (ChatGPT-Bau für den Nutzer).
 3. Repository privat machen oder alte Fremddateien entfernen.
 4. Typnamen/Herstellerlizenzen und den Rest dieser Liste rechtlich prüfen lassen.
-5. Optional: Avenger, B-17, Dauntless, Zero durch eigene Modelle ersetzen (volle Unabhängigkeit).
+5. Optional: B-17, Dauntless, Zero durch eigene Modelle ersetzen (volle Unabhängigkeit; die Avenger ist seit Build 319 ersetzt).

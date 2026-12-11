@@ -29,10 +29,13 @@ assert(fs.readFileSync(path.join(out,'remagen-mission.html'),'utf8').includes("b
 assert(!fs.existsSync(path.join(out,'bf109new.glb')),'Build 317: the War Thunder Bf 109 is not shipped');
 assert(!fs.existsSync(path.join(out,'treepack.glb')),'Build 317: unused tree pack is not shipped');
 assert(!fs.existsSync(path.join(out,'b24.glb')),'Build 318: the B-24 (licence no longer verifiable) is not shipped');
+assert(fs.existsSync(path.join(out,'assets/aircraft/avenger-v4.glb'))&&fs.existsSync(path.join(out,'avenger-native.js')),'Build 319: the Avenger V4 and its rig ship');
+assert(!fs.existsSync(path.join(out,'grumman tbm avenger.glb'))&&!fs.existsSync(path.join(out,'assets/aircraft/avenger-1942-livery.webp')),'Build 319: the old helijah import and its repaint are no longer shipped');
+assert(fs.readFileSync(path.join(out,'torpedo-carrier.html'),'utf8').includes("PLANE_MODEL_URL = 'assets/aircraft/avenger-v4.glb"),'the carrier game flies the V4');
 {const credits=fs.readFileSync(path.join(out,'credits.html'),'utf8');
  for(const name of ['helijah','HappySunpore','Waroxed','Fight2FlyPhoto','Copernicus','OpenStreetMap','three.js'])assert(credits.includes(name),'credits page names '+name);
  assert(/<script[^>]+app-native\.js/.test(credits),'credits page is an app entry');
- for(const page of ['index.html','torpedo-carrier.html','remagen-mission.html'])assert(fs.readFileSync(path.join(out,page),'utf8').includes('credits.html?v=318'),page+' links the credits page');}
+ for(const page of ['index.html','torpedo-carrier.html','remagen-mission.html'])assert(fs.readFileSync(path.join(out,page),'utf8').includes('credits.html?v=319'),page+' links the credits page');}
 for(const name of ['tiger-i','tiger-i-field-grey','jagdpanther','sherman-m4a1','m16-mgmc','flak37-halftrack','ford-v8','ford-v8-cream','drb-01-10']){
  assert(fs.existsSync(path.join(out,'assets/ground-vehicles',name+'.glb')),'Missing new ground vehicle '+name);
 }

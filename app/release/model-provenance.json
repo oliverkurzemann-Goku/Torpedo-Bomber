@@ -53,6 +53,14 @@
       "source": "owner statement 2026-12-11",
       "evidence": "Blender export with German node and material names, no embedded images; owner statement 2026-12-11 that ChatGPT built it for him.",
       "changes": "None in this repository beyond loading and rigging in the game."
+    },
+    "assets/aircraft/avenger-v4.glb": {
+      "title": "TBM Avenger (V4) — commissioned model after helijah's shape",
+      "author": "Built for the project owner Oliver Kurzemann with ChatGPT (2026-12-11); shape reference: \"Grumman Tbm Avenger\" by helijah",
+      "license": "commissioned by project owner (ChatGPT build); shape reference CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution to helijah on the credits page",
+      "source": "https://sketchfab.com/3d-models/grumman-tbm-avenger-4db814ed356a498cabe4badafd06ff6c",
+      "evidence": "The file's asset.copyright and root-node extras: 'Shape reference: Grumman Tbm Avenger by helijah, CC BY 4.0. Contour-fitted new topology and blue-white paint for Oliver Kurzemann.' The scene extras list the rebuild method per part (QuadriFlow + measured surface fit, new contour grids). Supplier's statement, not verified here.",
+      "changes": "None to the file. avenger-native.js drives its own hinged parts; avenger-bay.js adds a closed bay interior and the torpedo; cockpit-crew.js seats three crew."
     }
   }
 }

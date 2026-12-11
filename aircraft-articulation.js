@@ -39,6 +39,7 @@
   if(frame?.userData.nativeCorsair&&global.CorsairRig){global.CorsairRig.controls(frame,roll,pitch);return;}
   if(frame?.userData.nativeSBD&&global.SBDRig){global.SBDRig.controls(frame,roll,pitch);return;}
   if(frame?.userData.nativeB17&&global.B17Rig){global.B17Rig.controls(frame,roll,pitch);return;}
+  if(frame?.userData.nativeAvenger&&global.AvengerRig){global.AvengerRig.controls(frame,roll,pitch);return;}
   if(!frame?.userData.nativeP47)return;
   const r=Math.max(-1,Math.min(1,roll||0)),p=Math.max(-1,Math.min(1,pitch||0));
   frame.getObjectByName('AileronLeft').rotation.x=.22*r;frame.getObjectByName('AileronRight').rotation.x=-.22*r;
@@ -183,6 +184,7 @@
   if(kind==='me163'&&global.Me163Rig?.install(frame)){frame.userData.articulation={kind,gearName:'gear',nativeMe163:true};pose(frame,1);return frame;}
   if(kind==='corsair'&&global.CorsairRig?.install(frame)){frame.userData.articulation={kind,gearName:'sbdGear',nativeCorsair:true};pose(frame,1,{left:0,right:0});return frame;}
   if(kind==='sbd'&&global.SBDRig?.install(frame)){frame.userData.articulation={kind,gearName:'sbdGear',nativeSBD:true};pose(frame,1,{left:0,right:0});return frame;}
+  if(kind==='avenger'&&global.AvengerRig?.install(frame)){frame.userData.articulation={kind,gearName:'gear',nativeAvenger:true};pose(frame,1,{left:0,right:0});return frame;}   // Build 319: Avenger V4
   if(kind==='b17'&&global.B17Rig?.install(frame)){frame.userData.articulation={kind,gearName:'gear',nativeB17:true};pose(frame,1,{left:0,right:0});return frame;}
   if(kind==='p47'&&nativeP47(frame)){frame.userData.articulation={kind,gearName:'gear',native:true};pose(frame,1,{left:0,right:0});return frame;}
   const list=meshes(skin,frame);
@@ -200,6 +202,7 @@
   if(info.nativeCorsair){global.CorsairRig.pose(frame,deployment,flaps);return;}
   if(info.nativeSBD){global.SBDRig.pose(frame,deployment,flaps);return;}
   if(info.nativeB17){global.B17Rig.pose(frame,deployment,flaps);return;}
+  if(info.nativeAvenger){global.AvengerRig.pose(frame,deployment,flaps);return;}
   if(info.native){nativePose(frame,deployment,flaps);return;}
   const p=profiles[info.kind],gear=frame.getObjectByName(info.gearName),g=clamp(deployment);
   if(gear&&info.kind!=='p47'&&!p.fixed){

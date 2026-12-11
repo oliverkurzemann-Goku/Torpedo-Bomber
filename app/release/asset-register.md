@@ -1,12 +1,13 @@
-# Offline app asset register — Build 318
+# Offline app asset register — Build 319
 
-Checked 2026-10-23. 412 payload files, 62 model files, 141.3 MiB.
+Checked 2026-10-23. 411 payload files, 62 model files, 129.3 MiB.
 
 Generated from the actual dist-app payload by npm run app:assets. Hashes cover embedded textures too. This is an evidence inventory; no row is automatically approved for distribution. Acquisition dates remain unknown where not recorded.
 
 | Runtime file | Source / uploader | Declared license | Open issue | SHA-256 |
 | --- | --- | --- | --- | --- |
 | assets/aircraft/ar234b2-own.glb | [Torpedo-Bomber project](https://www.si.edu/object/nasm_A19600312000) | project-own (original mesh and paint) | own-build-reference-review-open | 036416e761f59888d48e95c4c78461d4ca9170d99e4d06e513830b4d5ccc54fb |
+| assets/aircraft/avenger-v4.glb | [Built for the project owner Oliver Kurzemann with ChatGPT (2026-12-11); shape reference: "Grumman Tbm Avenger" by helijah](https://sketchfab.com/3d-models/grumman-tbm-avenger-4db814ed356a498cabe4badafd06ff6c) | commissioned by project owner (ChatGPT build); shape reference CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution to helijah on the credits page | owner-commissioned-build | e7421ea64c9e286b4a98973774ec307bdc59ed44e65be993da4cbf068f383b7b |
 | assets/aircraft/b17-helijah.glb | [helijah](https://sketchfab.com/3d-models/boeing-b-17-flying-fortress-927f07f6ddcf470ab0387ce5829024d5) | CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/) | uploader-license-review-open | bcdf03e6bed86bd8b246a24cf1b8f86a259debe426dbbdd42986d8c278b778db |
 | assets/aircraft/bf109f2-own.glb | [Torpedo-Bomber project (code-built, scripts/build-own-bf109.cjs)](scripts/build-own-bf109.cjs) | project-own; geometry measured on a CC BY-SA 2.0 three-view (B. Huber), finish measured on a CC BY-SA 2.5 profile (H. Ringlstetter) | own-build-reference-review-open | efb76f22bf5057a1f24feab3f450787f1bc5decad8a76f79cbbac16698981f1f |
 | assets/aircraft/bf110g4-own.glb | [Torpedo-Bomber project](https://www.awm.gov.au/visit/exhibitions/striking/planes/german/bf110) | project-own (original mesh and paint) | own-build-reference-review-open | 0f1edf91ded8a11b8a95925285cd5f3967b12a71ebb3448813217b4337202396 |
@@ -66,7 +67,6 @@ Generated from the actual dist-app payload by npm run app:assets. Hashes cover e
 | assets/ships/liberty.glb | [Torpedo-Bomber project](https://www.nps.gov/places/ss-jeremiah-o-brien.htm) | project-own (original mesh and paint) | own-build-reference-review-open | 9d574210eb77226764edb48b452cf0fc6f28ccad0ad1d3571e7c13f859bafe06 |
 | assets/ships/samidare.glb | [Torpedo-Bomber project](https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-86000/NH-86302.html) | project-own (original mesh and paint) | own-build-reference-review-open | f4139be945e374e658acbfca868e23570e41ea0222b8334c27bb377f04ba12de |
 | assets/ships/yamato-1945-own.glb | [Torpedo-Bomber project](https://www.fischer-tropsch.org/primary_documents/gvt_reports/USNAVY/USNTMJ%20Reports/USNTMJ-200H-0745-0786%20Report%20S-06-2.pdf) | project-own (original mesh and paint) | own-build-reference-review-open | e4fd0ba9040cbccf258eacf023734de253101b482771a8f8f97ba7f628c826cb |
-| grumman tbm avenger.glb | [helijah (https://sketchfab.com/helijah)](https://sketchfab.com/3d-models/grumman-tbm-avenger-4db814ed356a498cabe4badafd06ff6c) | CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | uploader-license-review-open | 9065b7e65419b2efd4618bcb138ce199d16ac3151801d2d90afb7ae92ebb10a6 |
 | zero.glb | [Waroxed (https://sketchfab.com/Waroxed)](https://sketchfab.com/3d-models/a6m-zero-low-poly-38311e82157449448f703b53648614a5) | CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | uploader-license-review-open | 289d8e1db2385fea38b7cf2e9160d3e5f0f553328d8d12d466b28886254c4f43 |
 
 The machine-readable asset-register.json contains every payload file, exact binary hashes, API-check status, embedded image counts, changes and next actions. model-source-evidence.json stores dated public metadata observations; model-provenance.json records supplemental attribution where needed.
