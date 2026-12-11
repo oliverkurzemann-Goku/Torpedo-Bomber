@@ -1,5 +1,16 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**11.12.2026, Build 318: Die B-24 ist aus dem Spiel; ihre drei Rhein-Einsätze fliegen mit der B-17.**
+Nutzer: „B24 auf b17 bitte“ (Lizenz der B-24 nicht mehr nachprüfbar, Sketchfab-Seite 404, laut ChatGPT nie neu gebaut).
+- `remagen-mission.html`: `libs` (4 B-17, Untertitel jetzt „Fortresses at Noon“), `jetboxes` (3), `jetambush` (2) mit `type:'b17'`; Texte angepasst. `spawnBombers` macht aus jeder `b24`-Anforderung eine B-17 (auch alte Planereignisse/Checkpoints). Menü-Creditzeile ohne CreadorDeMu.
+- `operation-plans.js` (`?v=318`): beide Bomberwellen-Ereignisse `type:'b17'`, Texte „Fortresses“.
+- `checkpoint-rhine.js` (`?v=318`): ein gespeicherter Bomber `kind:'b24'` wird beim Laden zur B-17.
+- App-Paket: `b24.glb` nicht mehr enthalten (`build-app.mjs`; Register neu, 412 Dateien, 141,3 MiB). `credits.html` ohne B-24. `RELEASE-RIGHTS.md`: B-24 🟢 (entfernt). Die Datei bleibt im Repo für alte Tests und das Classic-Spiel (`thunderbolt-europe.html` unverändert).
+- Gemessen im echten Spiel: alle drei Einsätze nur B-17 (je 30 hp, 4 Originalrotoren, 6 Schützenstände), `spawnBombers(2,'b24')` → 2 B-17, keine Anfrage an eine B-24-Datei, keine Seitenfehler. Grün: Syntax, app-payload (neu: kein `b24.glb`, keine CreadorDeMu-Nennung nötig), campaign, start-menu, runtime-safety, custom-sortie (Checkpoint-Kennung 318), escort-browser.
+- Kennungen 318 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, Duell-/Storm-/Heavy-Showers-Test, iPad-Anleitung).
+- Nebenbei angesehen (nicht eingebaut): `Avenger-V3.glb` von ChatGPT (Formvorlage helijah CC BY 4.0, 61 922 Dreiecke, 16,51 × 12,47 m, benannte bewegliche Teile + 7 Clips, Crew-/Kontakt-/Mündungsmarker). Gefunden: schwarzes Brett vorne in der Kanzel, Flügelunterseite blaugrau statt hell, eingefahrene Fahrwerksbeine ragen unter dem Flügel heraus und helle Flecken um die Radschächte, Schachtklappen als dicke Platten, Sterne auf beiden Flügeloberseiten. Vorschlag an den Nutzer: Punkte 2–4 von ChatGPT korrigieren lassen, dann als eigenes Spielermodell mit Piloten einbauen.
+**Offen:** Repo privat oder Fremddateien entfernen; rechtliche Prüfung der Typnamen; Avenger V3 (Entscheidung des Nutzers).
+
 **11.12.2026, Nachtrag Build 317 (nur Rechteliste, kein Spielcode):** Nutzer: „Geheimer Jet, von ChatGPT für mich gebaut, ebenso Me 262. Corsair ebenfalls." ChatGPT bestätigt per Screenshot, dass die B-24 nie neu gebaut wurde (bleibt 🔴).
 - `model-provenance.json`: Corsair, Me 262, Geheimer Jet als „commissioned by project owner (ChatGPT build)"; neuer Register-Status `owner-commissioned-build` (`scripts/audit-app-assets.mjs`), Register neu (413 Dateien).
 - `RELEASE-RIGHTS.md`: alle drei 🟢, Hinweis zu KI-gebauten Modellen (Schutzfähigkeit, interne Vorlagen nicht prüfbar). `credits.html` nennt sie unter „Built for this game". `app-payload.cjs` grün.
@@ -1956,7 +1967,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 317 · Thunderbolt Squadron BUILD 317 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 318 · Thunderbolt Squadron BUILD 318 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

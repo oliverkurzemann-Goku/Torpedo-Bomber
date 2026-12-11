@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 317,
+  "build": 318,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 154111570,
-    "fileCount": 413,
-    "modelCount": 63,
-    "manifestSha256": "89eee8d17fd9fbc0c5180da106cf5ff1e57cb71a57a5696cd5b17ae38f756ef4"
+    "bytes": 148172709,
+    "fileCount": 412,
+    "modelCount": 62,
+    "manifestSha256": "b55a7399077941179a3b6309977b68261c68c86b0658a86b47dcf1f128c880d4"
   },
   "files": [
     {
@@ -695,12 +695,6 @@
       "kind": "code-or-notice"
     },
     {
-      "path": "b24.glb",
-      "bytes": 5939004,
-      "sha256": "5366c1b690c559d1e25291cd16191886de8c5864266528d5acc28510c4adc761",
-      "kind": "model"
-    },
-    {
       "path": "campaign.js",
       "bytes": 731,
       "sha256": "36a9a811cc1687a5515a637689111315bf027af20a692b0161e2ac522c094aad",
@@ -732,8 +726,8 @@
     },
     {
       "path": "checkpoint-rhine.js",
-      "bytes": 7036,
-      "sha256": "a229febc2739495fe3b9b309876cdc6df74b7f1d4d1c7e1d6904110600e37b93",
+      "bytes": 7146,
+      "sha256": "8a68c62914712a1996e4bde2d1780bb919d8d4404c21f65eb591ebf14e514cd5",
       "kind": "code-or-notice"
     },
     {
@@ -756,8 +750,8 @@
     },
     {
       "path": "credits.html",
-      "bytes": 6563,
-      "sha256": "f4f536bf9fb8293cea246daf979c854ca26d67a4fedd66d9ddf8529da467361d",
+      "bytes": 6391,
+      "sha256": "e9b7dd33ece57c414557e76dfebdc98dec792b6ca9b92ed4db1401283001508e",
       "kind": "code-or-notice"
     },
     {
@@ -931,7 +925,7 @@
     {
       "path": "hangar.html",
       "bytes": 5054,
-      "sha256": "9c2af4fd04a6d189df962fc8223d15385b28f4f039538dcc173aaaea7bc500f8",
+      "sha256": "9e724214c7f2da76aad7f2d3918d3dee0fa1abc32aa5a9394092a18519006ebe",
       "kind": "code-or-notice"
     },
     {
@@ -943,7 +937,7 @@
     {
       "path": "index.html",
       "bytes": 8114,
-      "sha256": "238e587eaffa9d781000a8ab56ddb93fc340e7b0238f147113ae4f3eb8b131a6",
+      "sha256": "855155641701c61ab37fe3d570bdb27dd6ca43d46a914fae6f12b902f531f9cb",
       "kind": "code-or-notice"
     },
     {
@@ -1044,8 +1038,8 @@
     },
     {
       "path": "operation-plans.js",
-      "bytes": 13168,
-      "sha256": "921728167ec26f005b5f26442f5ad208869f1474ae4fb929bb026e4978b09e7d",
+      "bytes": 13167,
+      "sha256": "933f80ceffd4a7bbca5cb06d04e04a83c1f85948bceba3a5fb933a9a013bfda9",
       "kind": "code-or-notice"
     },
     {
@@ -1122,8 +1116,8 @@
     },
     {
       "path": "remagen-mission.html",
-      "bytes": 667821,
-      "sha256": "3c8f41b1069f0eb0830c4a6bfd3578a4429f1a3539274a0fa9ae84395223c37d",
+      "bytes": 668027,
+      "sha256": "168843405e5d1ec8e7ad727814f75525b7b36da893430626f9dda1367f082814",
       "kind": "code-or-notice"
     },
     {
@@ -2413,7 +2407,7 @@
     {
       "path": "torpedo-carrier.html",
       "bytes": 617769,
-      "sha256": "e31b7c2fdb800888cbd98347f86a28d33b659ca727b5f0530563c7b1d677862c",
+      "sha256": "e6a88a0cb87a2ab164b306b79ba8ab217b110894aadb40f114c145128e25fb7f",
       "kind": "code-or-notice"
     },
     {
@@ -3941,36 +3935,6 @@
       "bundleRedistributionGrant": null,
       "releaseApproved": false,
       "nextAction": "Own mesh and paint; review the recorded reference source and any applicable attribution/share-alike obligations; credits kept in ASSET-CREDITS.md."
-    },
-    {
-      "path": "b24.glb",
-      "bytes": 5939004,
-      "sha256": "5366c1b690c559d1e25291cd16191886de8c5864266528d5acc28510c4adc761",
-      "title": "B-24 Liberator",
-      "uploader": "CreadorDeMu (https://sketchfab.com/creadordemu)",
-      "originalRightsholder": null,
-      "sourceUrl": "https://sketchfab.com/3d-models/b-24-liberator-c64e58edfacb4c519b5602278a7e51aa",
-      "acquiredOn": null,
-      "declaredLicense": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
-      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
-      "licenseEvidence": "Exact runtime GLB asset.extras",
-      "sourceCheck": {
-        "status": "not-verified",
-        "checkedOn": "2026-10-14",
-        "apiUrl": "https://api.sketchfab.com/v3/models/c64e58edfacb4c519b5602278a7e51aa",
-        "licenseMatch": false,
-        "descriptionSignals": []
-      },
-      "embeddedImageCount": 18,
-      "externalImages": [],
-      "originalFile": null,
-      "originalSha256": null,
-      "changes": "Original runtime binary preserved; runtime scaling, materials, rigging and placement are described in ASSET-CREDITS.md / CLAUDE.md.",
-      "issue": "uploader-license-review-open",
-      "commercialPermissionDocument": null,
-      "bundleRedistributionGrant": null,
-      "releaseApproved": false,
-      "nextAction": "Retain license/attribution/change notices, validate mesh/texture provenance and app-store redistribution conditions."
     },
     {
       "path": "grumman tbm avenger.glb",

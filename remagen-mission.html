@@ -292,7 +292,7 @@
 .nhMark svg{display:block;width:20px;height:20px;margin:0 auto;fill:rgba(255,122,82,.5);stroke:#ff7a52;stroke-width:1.5;stroke-linejoin:round;opacity:.85;filter:drop-shadow(0 0 2px #000);}
 .nhMark[hidden]{display:none;}
 </style>
-<link rel="stylesheet" href="menu-layout.css?v=317">
+<link rel="stylesheet" href="menu-layout.css?v=318">
 <link rel="stylesheet" href="duel.css?v=267">
 </head>
 <body>
@@ -315,7 +315,7 @@
   <div style="width:100%;height:4px;background:repeating-linear-gradient(45deg,#ffd400,#ffd400 8px,#111 8px,#111 16px);"></div>
   <span id="testVersionBannerText" style="background:#111;color:#ffd400;font-family:monospace;font-weight:800;font-size:11px;letter-spacing:.5px;padding:3px 10px;border:1px solid #ffd400;border-top:none;border-radius:0 0 6px 6px;"></span>
 </div>
-<script>document.getElementById('testVersionBannerText').textContent='TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 317';</script>
+<script>document.getElementById('testVersionBannerText').textContent='TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 318';</script>
 <!-- ===== END TEMP TEST-ONLY VERSION BANNER ===== -->
 <div id="app"></div>
 <style>
@@ -357,7 +357,7 @@
   <div id="gunsight"></div>
   <div id="radio"></div>
   <div id="rhinePerfHud" hidden></div>
-  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">THUNDERBOLT BUILD 317 · REAL RHINE</div>
+  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">THUNDERBOLT BUILD 318 · REAL RHINE</div>
 
   <div id="apr">
     <div id="aprCall"></div>
@@ -412,7 +412,7 @@
 </div>
 
 <div class="overlay hidden" id="menu" data-campaign="europe">
-  <div class="menuTop"><a id="selBtn" href="index.html?v=317">&#9664; Change Game</a><span class="menuMeta">RHINE OPERATIONS<br>BUILD 317</span></div>
+  <div class="menuTop"><a id="selBtn" href="index.html?v=318">&#9664; Change Game</a><span class="menuMeta">RHINE OPERATIONS<br>BUILD 318</span></div>
   <div class="card menuCard">
     <aside class="menuOverview" aria-label="Campaign and pilot options">
     <div class="campaignArt" aria-hidden="true"></div>
@@ -442,14 +442,14 @@
       The real Rhine gorge around Remagen — Copernicus elevation data and Overture Maps roads,
       rivers, forests and buildings, not an invented valley.<br>
       Fifteen sorties, three bonus missions and training with the P-47D, Bf 109, Fw 190, Me 262, Me 163 and Ju 87.
-      <br>Bombers: B-17 by helijah, B-24 by CreadorDeMu (sketchfab.com), CC BY 4.0 ·
-      <a href="credits.html?v=317" style="color:inherit">All credits &amp; licences</a>
+      <br>Bomber: B-17 by helijah (sketchfab.com), CC BY 4.0 ·
+      <a href="credits.html?v=318" style="color:inherit">All credits &amp; licences</a>
     </div>
     </div></details>
     </aside>
     <section class="missionPanel" aria-label="Mission selection">
       <div class="secLbl">Choose your sortie · missions, bonus sorties &amp; training</div>
-      <a class="hangarLink" href="hangar.html?theatre=europe&amp;v=317">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
+      <a class="hangarLink" href="hangar.html?theatre=europe&amp;v=318">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
 <div id="missionSel" role="group" aria-label="European missions"></div>
       <div id="missionBlurb" class="missionBlurb" aria-live="polite"></div>
       <div class="menuConfig">
@@ -661,7 +661,7 @@
 <script src="ground-dust.js?v=181"></script>
 <script src="flight-indicators.js?v=198"></script>
 <script src="sortie-fuel.js?v=294"></script>
-<script src="operation-plans.js?v=297"></script>
+<script src="operation-plans.js?v=318"></script>
 <script src="custom-sortie.js?v=294"></script>
 <script>
 // ============================================================
@@ -1056,7 +1056,7 @@ async function loadRealWorld(){
 
   if(OSMManager.BUILD!==23||HistoricalObjectManager.BUILD!==21||LivingWorld.BUILD!==22||WorldVehicles.BUILD!==24) throw new Error('Terrain version mismatch. Reload Remagen.');
   document.getElementById('testVersionBannerText').textContent=
-    'TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 317 · MODULE 23';
+    'TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 318 · MODULE 23';
   heightProvider=new DEMHeightProvider(RTILE,'terrain-system/real/data/dem/');
   terrain=new TerrainManager(scene,RTILE,heightProvider);
   osmMgr=new OSMManager(scene,RTILE,terrain,'terrain-system/real/data/osm/');
@@ -3244,8 +3244,8 @@ const MISSIONS=[
   { id:'boxes', title:'Sortie 8', sub:'The Bomber Stream', ac:'bf109', squad:{n:1,roles:['hunter']}, bombers:{n:3,type:'b17'},
     weather:'clear', text:"A Fortress box is crossing the real Rhine gorge. Break up the formation, "
         +"avoid sitting behind the tail guns and watch the high ground on your escape." },
-  { id:'libs', title:'Sortie 9', sub:'Liberators at Noon', ac:'bf109', squad:{n:2,roles:['hunter','cover']}, bombers:{n:4,type:'b24'},
-    enemyAir:2, weather:'haze', text:"Six Liberators with a Thunderbolt escort. Work above the "
+  { id:'libs', title:'Sortie 9', sub:'Fortresses at Noon', ac:'bf109', squad:{n:2,roles:['hunter','cover']}, bombers:{n:4,type:'b17'},
+    enemyAir:2, weather:'haze', text:"Six Fortresses with a Thunderbolt escort. Work above the "
         +"Rhineland hills, clear the escorts and make clean crossing passes on the bombers." },
   { id:'jabo', title:'Sortie 10', sub:'Jabo Raid', ac:'fw190', squad:{n:1,roles:['strike']}, traffic:'convoy',
     kills:{truck:4}, enemyAir:2, weather:'haze',
@@ -3265,8 +3265,8 @@ const MISSIONS=[
     text:"The Me 262 returns for a fast strike on the Allied-held crossing. Bomb the bridge and evade "
         +"the fighters over the valley. Save speed for the approach to Beaufort." },
   { id:'jetboxes', title:'Sortie 14', sub:'Two Bomber Waves', ac:'me262', squad:{n:1,roles:['hunter']}, weather:'lowcloud',
-    bombers:{n:3,type:'b24'}, enemyAir:1,
-    text:"Climb through the cloud gaps to break up a Liberator formation. A second group follows "
+    bombers:{n:3,type:'b17'}, enemyAir:1,
+    text:"Climb through the cloud gaps to break up a Fortress formation. A second group follows "
         +"after the lead aircraft go down; fast crossing passes conserve your cannon rounds." },
   { id:'komet', title:'Sortie 15', sub:'Komet Intercept', ac:'me163', weather:'clear',
     bombers:{n:2,type:'b17'},
@@ -3283,8 +3283,8 @@ const MISSIONS=[
         +"retract them for the climb and return to the forward strip. This is an alternate "
         +"scenario over the Rhine terrain, not a documented Remagen sortie." },
   {id:'jetambush',title:'Bonus Jet',sub:'Low-Level Ambush',ac:'me262',bonus:true,
-    bombers:{n:2,type:'b24'},enemyAir:1,weather:'broken',secondary:true,
-    text:'Fictional special operation. Choose the ridge gap or the southern valley, then climb into a two-aircraft Liberator section. Use crossing attacks, not a slow tail chase. An Allied M16 near the mapped road is an OPTIONAL secondary gun target. Preserve fuel for the forward strip.'},
+    bombers:{n:2,type:'b17'},enemyAir:1,weather:'broken',secondary:true,
+    text:'Fictional special operation. Choose the ridge gap or the southern valley, then climb into a two-aircraft Fortress section. Use crossing attacks, not a slow tail chase. An Allied M16 near the mapped road is an OPTIONAL secondary gun target. Preserve fuel for the forward strip.'},
   {id:'kometdash',title:'Bonus Komet',sub:'Rocket Dash & Glide',ac:'me163',bonus:true,
     bombers:{n:1,type:'b17'},weather:'broken',
     text:'Fictional rocket dash from the forward strip. One Fortress, a short rocket burn and no go-around after cutoff. Reach the approach gate above 4,900 ft MSL for an OPTIONAL high-entry bonus. After the bomber falls, automatic rocket cutoff begins the recovery. Evade the pursuer and glide back with the landing skid extended; landing ends the sortie.'},
@@ -4337,7 +4337,9 @@ function bomberGunStations(group){
   ];
 }
 function spawnBombers(n,kind){
-  const type=kind||'b17';
+  // Build 318: the B-24 model's licence can no longer be verified (its Sketchfab page is gone), so every
+  // former Liberator flight - including one restored from an old checkpoint - flies the B-17 instead.
+  const type=(kind==='b24'?'b17':kind)||'b17';
   const hdg=Math.random()*Math.PI*2;
   const fwd=new THREE.Vector3(Math.sin(hdg),0,Math.cos(hdg));
   const lat=new THREE.Vector3(-Math.sin(hdg+Math.PI/2),0,Math.cos(hdg+Math.PI/2));
@@ -9721,7 +9723,7 @@ function init(){
   // menu wiring
   document.getElementById('startBtn').onclick=()=>showBrief(selectedMission);
   duelInit();
-  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenuFromPause(true);window.location.href='index.html?v=317';};
+  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenuFromPause(true);window.location.href='index.html?v=318';};
   document.getElementById('logBtn').onclick=()=>{ show('menu',false); showLogbook(); };
   document.getElementById('skipLaunchPreview').onclick=()=>finishLaunchIntro();
   document.getElementById('brBack').onclick=()=>{ show('brief',false); show('menu',true);if(navigation){navigation.reset();navigation.button.style.display='none';} state=ST.MENU; };
@@ -10001,6 +10003,6 @@ function reportStartupError(err){
 const hangarRequest=CustomSortie.install('europe',MISSIONS,FlightPlans.europe,window.location.search);
 window.addEventListener('load',()=>{try{init();}catch(err){reportStartupError(err);}});
 </script>
-<script src="checkpoint-rhine.js?v=301"></script>
+<script src="checkpoint-rhine.js?v=318"></script>
 </body>
 </html>

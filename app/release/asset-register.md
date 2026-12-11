@@ -1,6 +1,6 @@
-# Offline app asset register — Build 317
+# Offline app asset register — Build 318
 
-Checked 2026-10-23. 413 payload files, 63 model files, 147.0 MiB.
+Checked 2026-10-23. 412 payload files, 62 model files, 141.3 MiB.
 
 Generated from the actual dist-app payload by npm run app:assets. Hashes cover embedded textures too. This is an evidence inventory; no row is automatically approved for distribution. Acquisition dates remain unknown where not recorded.
 
@@ -66,7 +66,6 @@ Generated from the actual dist-app payload by npm run app:assets. Hashes cover e
 | assets/ships/liberty.glb | [Torpedo-Bomber project](https://www.nps.gov/places/ss-jeremiah-o-brien.htm) | project-own (original mesh and paint) | own-build-reference-review-open | 9d574210eb77226764edb48b452cf0fc6f28ccad0ad1d3571e7c13f859bafe06 |
 | assets/ships/samidare.glb | [Torpedo-Bomber project](https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-86000/NH-86302.html) | project-own (original mesh and paint) | own-build-reference-review-open | f4139be945e374e658acbfca868e23570e41ea0222b8334c27bb377f04ba12de |
 | assets/ships/yamato-1945-own.glb | [Torpedo-Bomber project](https://www.fischer-tropsch.org/primary_documents/gvt_reports/USNAVY/USNTMJ%20Reports/USNTMJ-200H-0745-0786%20Report%20S-06-2.pdf) | project-own (original mesh and paint) | own-build-reference-review-open | e4fd0ba9040cbccf258eacf023734de253101b482771a8f8f97ba7f628c826cb |
-| b24.glb | [CreadorDeMu (https://sketchfab.com/creadordemu)](https://sketchfab.com/3d-models/b-24-liberator-c64e58edfacb4c519b5602278a7e51aa) | CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | uploader-license-review-open | 5366c1b690c559d1e25291cd16191886de8c5864266528d5acc28510c4adc761 |
 | grumman tbm avenger.glb | [helijah (https://sketchfab.com/helijah)](https://sketchfab.com/3d-models/grumman-tbm-avenger-4db814ed356a498cabe4badafd06ff6c) | CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | uploader-license-review-open | 9065b7e65419b2efd4618bcb138ce199d16ac3151801d2d90afb7ae92ebb10a6 |
 | zero.glb | [Waroxed (https://sketchfab.com/Waroxed)](https://sketchfab.com/3d-models/a6m-zero-low-poly-38311e82157449448f703b53648614a5) | CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | uploader-license-review-open | 289d8e1db2385fea38b7cf2e9160d3e5f0f553328d8d12d466b28886254c4f43 |
 

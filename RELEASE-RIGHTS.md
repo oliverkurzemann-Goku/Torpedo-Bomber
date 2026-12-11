@@ -16,7 +16,7 @@ Legende: 🟢 erledigt bzw. unkritisch · 🟡 Nachweis oder Entscheidung fehlt 
 | 🟢 | P-47D | Basis CC0 (mgg8 / Aviation Gazetteer), eigene Lackierung | — |
 | 🟢 | Me 262 „Noel", Corsair F4U-1D, Geheimer Jet | laut Nutzer (11.12.2026) von ChatGPT für ihn gebaut; Me-262-Paket nennt zusätzlich eine CC0-Basis (mgg8 / Aviation Gazetteer) | Originaldateien liegen im Repo. Rest-Risiko siehe „KI-gebaute Modelle" unten |
 | 🟡 | Avenger (helijah), B-17 (helijah), Dauntless (HappySunpore), Zero (Waroxed) | CC BY 4.0 | CC BY erlaubt Verkauf mit Namensnennung (seit Build 317 auf der Credits-Seite). Rest-Risiko: ob der Hochlader die Rechte hatte. Ersetzen nur nötig für volle Unabhängigkeit |
-| 🔴 | B-24 (CreadorDeMu) | CC BY 4.0 laut Datei, **Sketchfab-Seite nicht mehr erreichbar** (404 am 14.10.2026); laut ChatGPT (11.12.2026) nie neu gebaut | Lizenz nicht mehr nachprüfbar: durch eigenes Modell ersetzen oder B-24-Einsätze mit der B-17 fliegen |
+| 🟢 | B-24 (CreadorDeMu) | Lizenz nicht mehr nachprüfbar (Sketchfab 404) | **Build 318: aus dem Spiel genommen.** Alle früheren B-24-Einsätze fliegen die B-17 (helijah, CC BY 4.0); `b24.glb` ist nicht im App-Paket, liegt nur noch im Repo für alte Tests und das Classic-Spiel |
 
 **KI-gebaute Modelle (Me 262, Corsair, Geheimer Jet):** Die Nutzungsbedingungen von OpenAI übertragen
 die Rechte an den Ausgaben auf den Nutzer. Offen bleibt zweierlei: Rein maschinell erzeugte Werke sind
@@ -81,7 +81,7 @@ Für einen Verkauf sollten diese Dateien aus dem öffentlichen Repository versch
 
 ## Reihenfolge bis zum Verkauf
 
-1. B-24 ersetzen (blockiert).
+1. ~~B-24 ersetzen~~ – erledigt in Build 318 (B-17 fliegt diese Einsätze).
 2. ~~Herkunft Corsair, Geheimer Jet und Me 262 festhalten~~ — erledigt 11.12.2026 (ChatGPT-Bau für den Nutzer).
 3. Repository privat machen oder alte Fremddateien entfernen.
 4. Typnamen/Herstellerlizenzen und den Rest dieser Liste rechtlich prüfen lassen.

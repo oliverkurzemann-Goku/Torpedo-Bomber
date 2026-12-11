@@ -13,6 +13,7 @@
  async function load(saved){
   CustomSortie.restoreSaved('europe',saved,MISSIONS,FlightPlans.europe);selectedMission=saved.mission;
   if(!saved.operation?.config)throw Error('Missing operation in checkpoint');
+  for(const s of saved.air)if(s.state.kind==='b24')s.state.kind='b17';   // Build 318: the B-24 left the game
   const kinds=new Set([MISSIONS[saved.mission].ac,...saved.air.map(e=>e.state.kind),...saved.wingmen.map(e=>e.state.kind)]);
   for(const kind of kinds)await ensureModel(kind);
   if(livingWorld&&(livingWorld.entities.length!==saved.traffic.length))throw Error('Traffic layout changed');
