@@ -37,6 +37,7 @@ for(const entry of manifest.files){
  let issue='uploader-license-review-open';
  if(/by-nc/i.test(license||''))issue='noncommercial-release-open';
  else if(/war thunder|call of duty|战舰世界|world of warships/i.test(title))issue='original-game-rights-open';
+ else if(/^commissioned/i.test(license||''))issue='owner-commissioned-build';
  else if(!license||!meta.source)issue='source-or-license-missing';
  else if(/fps creator/i.test(title))issue='upstream-game-rights-open';
  else if(/CC0/i.test(license))issue='cc0-source-recorded';
@@ -54,7 +55,7 @@ for(const entry of manifest.files){
   originalFile:extra.originalFile||null,originalSha256:extra.originalSha256||null,
   changes:meta.changes||embedded.processing||'Original runtime binary preserved; runtime scaling, materials, rigging and placement are described in ASSET-CREDITS.md / CLAUDE.md.',
   issue,commercialPermissionDocument:null,bundleRedistributionGrant:null,releaseApproved:false,
-  nextAction:issue==='noncommercial-release-open'?'Obtain a grant covering the intended app/business model from all relevant creators, or replace the model.':issue==='original-game-rights-open'||issue==='upstream-game-rights-open'?'Establish original mesh/texture ownership; obtain an app redistribution grant or independently authored replacement.':issue==='source-or-license-missing'?'Identify the exact author/source/version and license before distribution.':issue==='own-build-reference-review-open'?'Own mesh and paint; review the recorded reference source and any applicable attribution/share-alike obligations; credits kept in ASSET-CREDITS.md.':'Retain license/attribution/change notices, validate mesh/texture provenance and app-store redistribution conditions.'});
+  nextAction:issue==='noncommercial-release-open'?'Obtain a grant covering the intended app/business model from all relevant creators, or replace the model.':issue==='original-game-rights-open'||issue==='upstream-game-rights-open'?'Establish original mesh/texture ownership; obtain an app redistribution grant or independently authored replacement.':issue==='source-or-license-missing'?'Identify the exact author/source/version and license before distribution.':issue==='owner-commissioned-build'?'Commissioned for the owner (ChatGPT build); keep the owner statement and the original file; check that no third-party mesh or texture went into it.':issue==='own-build-reference-review-open'?'Own mesh and paint; review the recorded reference source and any applicable attribution/share-alike obligations; credits kept in ASSET-CREDITS.md.':'Retain license/attribution/change notices, validate mesh/texture provenance and app-store redistribution conditions.'});
 }
 const register={schema:1,reviewedOn:evidence.checkedOn,build:manifest.build,
  status:'OPEN — source declarations checked; no external rights authorization obtained',

@@ -10,7 +10,7 @@
       "changes": "Runtime normalization and skeleton-safe clones; supplied Walk animation."
     },
     "assets/aircraft/p47-independent.glb": {
-      "title": "P-47D bubbletop \u2014 independent source, game livery and service wear v2",
+      "title": "P-47D bubbletop — independent source, game livery and service wear v2",
       "author": "mgg8 / Aviation Gazetteer; original adaptation Oliver Kurzemann",
       "source": "https://sketchfab.com/3d-models/republic-p-47d-thunderbolt-raf-scheme-e831a70ab29c42d3a1dbd352d8bd4684",
       "license": "Base model CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). New project work: Oliver Kurzemann, all reserved rights.",
@@ -22,13 +22,14 @@
     },
     "assets/aircraft/me262-noel.glb": {
       "title": "Me 262 Noel, independent CC0 base and original livery",
-      "author": "mgg8 / Aviation Gazetteer; Oliver Kurzemann adaptation",
-      "license": "Base CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); original livery and detailing Oliver Kurzemann",
-      "evidence": "Supplied Me262-Noel model package; original archived, nativeAircraft metadata and ME262-SOURCE.json",
-      "changes": "Two Noel names replaced by 0.62 metre black Z003 Medium Italic outlines; original geometry, PBR and native surfaces retained."
+      "author": "Built for the project owner Oliver Kurzemann with ChatGPT; package names a CC0 base by mgg8 / Aviation Gazetteer",
+      "license": "commissioned by project owner (ChatGPT build); package declares a CC0-1.0 base (https://creativecommons.org/publicdomain/zero/1.0/)",
+      "evidence": "Supplied Me262-Noel model package; original archived, nativeAircraft metadata and ME262-SOURCE.json; owner statement 2026-12-11 that ChatGPT built it for him",
+      "changes": "Two Noel names replaced by 0.62 metre black Z003 Medium Italic outlines; original geometry, PBR and native surfaces retained.",
+      "source": "assets/aircraft/ME262-SOURCE.json"
     },
     "assets/aircraft/ju87b2-own.glb": {
-      "title": "Ju 87 B-2 \u2014 original game airframe",
+      "title": "Ju 87 B-2 — original game airframe",
       "author": "Oliver Kurzemann / Torpedo-Bomber",
       "license": "project-own; supplied historical manual used as dimensional reference",
       "source": "scripts/own-aircraft/ju87b2/shape.json",
@@ -36,14 +37,22 @@
       "changes": "Independent visual reconstruction of the exterior; separate VS5 rotor, six flaps, ailerons, elevators, rudder and dive brakes; fixed gear. No geometry or texture from the uploaded War Thunder model."
     },
     "assets/aircraft/corsair-f4u1d-own.glb": {
-      "title": "F4U-1D Corsair (v3) \u2014 supplied review model",
-      "author": "unknown \u2014 supplied by the project owner (produced in a separate ChatGPT session; generator not in this repository)",
-      "license": "supplied by project owner; authorship and rights not independently verified (rights review stays open)",
+      "title": "F4U-1D Corsair (v3) — commissioned model",
+      "author": "Built for the project owner Oliver Kurzemann with ChatGPT (separate session, 2026-10-30); generator not in this repository",
+      "license": "commissioned by project owner (ChatGPT build); owner states it is a new build for this project (statement 2026-12-11)",
       "source": "assets/aircraft/source/corsair-f4u1d-v3/Corsair_F4U1D_Review.glb",
       "originalFile": "assets/aircraft/source/corsair-f4u1d-v3/Corsair_F4U1D_Review.glb",
       "originalSha256": "105feec11948106d1bf49e273b3b91bf0f0bbe929de69f4ce7e4c77e458ee4bc",
       "evidence": "Unmodified supplied file kept in assets/aircraft/source/corsair-f4u1d-v3/. The file's own root-node extras claim 'new mathematical surfaces and original hand-drawn textures, 2026-10-30'; this is the supplier's statement, not verified here. No third-party mesh or texture is declared. Replaces the generated Build 208 model (scripts/build-own-corsair.cjs, kept as history).",
       "changes": "scripts/finalize-corsair-v3.cjs only adds TEXCOORD_0 to three textured primitives that had none (glTF validator errors), tags the three tyre meshes userData.groundWheel and renumbers Rocket0..7 so they alternate port/starboard. Geometry, textures, materials and the nine clips are untouched."
+    },
+    "assets/aircraft/geheimer-jet.glb": {
+      "title": "Secret jet — commissioned fantasy aircraft",
+      "author": "Built for the project owner Oliver Kurzemann with ChatGPT",
+      "license": "commissioned by project owner (ChatGPT build); fictional design, no textures",
+      "source": "owner statement 2026-12-11",
+      "evidence": "Blender export with German node and material names, no embedded images; owner statement 2026-12-11 that ChatGPT built it for him.",
+      "changes": "None in this repository beyond loading and rigging in the game."
     }
   }
 }

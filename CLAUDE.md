@@ -1,5 +1,9 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**11.12.2026, Nachtrag Build 317 (nur Rechteliste, kein Spielcode):** Nutzer: „Geheimer Jet, von ChatGPT für mich gebaut, ebenso Me 262. Corsair ebenfalls." ChatGPT bestätigt per Screenshot, dass die B-24 nie neu gebaut wurde (bleibt 🔴).
+- `model-provenance.json`: Corsair, Me 262, Geheimer Jet als „commissioned by project owner (ChatGPT build)"; neuer Register-Status `owner-commissioned-build` (`scripts/audit-app-assets.mjs`), Register neu (413 Dateien).
+- `RELEASE-RIGHTS.md`: alle drei 🟢, Hinweis zu KI-gebauten Modellen (Schutzfähigkeit, interne Vorlagen nicht prüfbar). `credits.html` nennt sie unter „Built for this game". `app-payload.cjs` grün.
+
 **11.12.2026, Build 317: Altes War-Thunder-Modell der Bf 109 und ungenutztes Baumpaket aus Spiel und App entfernt; Credits-Seite mit allen Pflicht-Namensnennungen; Freigabe-Checkliste `RELEASE-RIGHTS.md`.**
 Nutzer: „Ich möchte, dass wir das Spiel veröffentlichen und eventuell verkaufen können" (mit ChatGPTs Liste: Bf 109 alt entfernen, Me 262/Corsair klären, CC-BY-Modelle ersetzen, Geheimer Jet dokumentieren, Lizenzprüfung).
 - `remagen-mission.html`: Bf 109 lädt nur noch `assets/aircraft/bf109f2-own.glb` (fehlt es, startet der Einsatz nicht, wie bei der P-47). `MODEL_FIX` nennt nur noch ladbare Dateien. `bf109new.glb` und `treepack.glb` sind nicht mehr im App-Paket (147 statt 160 MiB). Die Dateien bleiben im Repo für alte Tests und das Classic-Spiel.

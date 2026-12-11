@@ -14,11 +14,16 @@ Legende: 🟢 erledigt bzw. unkritisch · 🟡 Nachweis oder Entscheidung fehlt 
 | 🟢 | Alte War-Thunder-Bf-109 (`bf109new.glb`) | **Build 317: aus Spiel und App entfernt** | — |
 | 🟢 | Baumpaket (`treepack.glb`) | Build 317: aus der App entfernt (nur das alte Classic-Spiel nutzte es) | — |
 | 🟢 | P-47D | Basis CC0 (mgg8 / Aviation Gazetteer), eigene Lackierung | — |
-| 🟡 | Me 262 „Noel" | Basis laut Paket CC0 (mgg8 / Aviation Gazetteer), eigene Lackierung | genaue Sketchfab-Adresse des Basismodells fehlt |
-| 🟡 | Corsair F4U-1D | von ChatGPT für den Nutzer gebaut, Generator nicht im Repo | schriftliche Bestätigung des Nutzers, dass es eine Neuschöpfung ist (Datei, Datum, Werkzeug) |
-| 🟡 | Geheimer Jet | Blender-Export, eigene Fantasieform, keine Texturen | Herkunft dokumentieren (wer, wann, womit gebaut) |
+| 🟢 | Me 262 „Noel", Corsair F4U-1D, Geheimer Jet | laut Nutzer (11.12.2026) von ChatGPT für ihn gebaut; Me-262-Paket nennt zusätzlich eine CC0-Basis (mgg8 / Aviation Gazetteer) | Originaldateien liegen im Repo. Rest-Risiko siehe „KI-gebaute Modelle" unten |
 | 🟡 | Avenger (helijah), B-17 (helijah), Dauntless (HappySunpore), Zero (Waroxed) | CC BY 4.0 | CC BY erlaubt Verkauf mit Namensnennung (seit Build 317 auf der Credits-Seite). Rest-Risiko: ob der Hochlader die Rechte hatte. Ersetzen nur nötig für volle Unabhängigkeit |
-| 🔴 | B-24 (CreadorDeMu) | CC BY 4.0 laut Datei, **Sketchfab-Seite nicht mehr erreichbar** (404 am 14.10.2026) | Lizenz nicht mehr nachprüfbar: durch eigenes Modell ersetzen oder B-24-Einsätze mit der B-17 fliegen |
+| 🔴 | B-24 (CreadorDeMu) | CC BY 4.0 laut Datei, **Sketchfab-Seite nicht mehr erreichbar** (404 am 14.10.2026); laut ChatGPT (11.12.2026) nie neu gebaut | Lizenz nicht mehr nachprüfbar: durch eigenes Modell ersetzen oder B-24-Einsätze mit der B-17 fliegen |
+
+**KI-gebaute Modelle (Me 262, Corsair, Geheimer Jet):** Die Nutzungsbedingungen von OpenAI übertragen
+die Rechte an den Ausgaben auf den Nutzer. Offen bleibt zweierlei: Rein maschinell erzeugte Werke sind
+in vielen Ländern (z. B. USA, EU) urheberrechtlich nur geschützt, soweit ein Mensch sie gestaltet hat;
+andere dürfen sie dann eventuell nachbauen. Und ob ChatGPT intern fremde Vorlagen benutzt hat, lässt
+sich aus den Dateien nicht prüfen (die Corsair-Datei selbst schreibt „new mathematical surfaces and
+original hand-drawn textures"). Für den Verkauf ist das kein Hindernis, gehört aber in die rechtliche Prüfung.
 
 Nicht im App-Paket, aber öffentlich im GitHub-Repository (GitHub Pages): alte War-Thunder-Dateien,
 `b17.glb` (CC BY-**NC**, kein Verkauf), Call-of-Duty-/World-of-Warships-Schiffe, `thunderbolt-europe.html`.
@@ -77,7 +82,7 @@ Für einen Verkauf sollten diese Dateien aus dem öffentlichen Repository versch
 ## Reihenfolge bis zum Verkauf
 
 1. B-24 ersetzen (blockiert).
-2. Herkunft Corsair, Geheimer Jet und Me-262-Basis schriftlich festhalten (Nutzer).
+2. ~~Herkunft Corsair, Geheimer Jet und Me 262 festhalten~~ — erledigt 11.12.2026 (ChatGPT-Bau für den Nutzer).
 3. Repository privat machen oder alte Fremddateien entfernen.
 4. Typnamen/Herstellerlizenzen und den Rest dieser Liste rechtlich prüfen lassen.
 5. Optional: Avenger, B-17, Dauntless, Zero durch eigene Modelle ersetzen (volle Unabhängigkeit).
