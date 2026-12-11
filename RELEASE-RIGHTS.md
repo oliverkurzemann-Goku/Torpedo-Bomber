@@ -44,7 +44,7 @@ Für einen Verkauf sollten diese Dateien aus dem öffentlichen Repository versch
 | --- | --- | --- |
 | 🟢 | App-Icon, Startbild | im Projekt gezeichnet (`scripts/build-app-art.cjs`) |
 | 🟡 | Kampagnenbilder | KI-generiert. Nutzungsbedingungen des verwendeten Bildwerkzeugs für kommerzielle Nutzung bestätigen |
-| 🟢 | Avenger V4 (`assets/aircraft/avenger-v4.glb`, ab Build 319) | Im Auftrag des Projekteigentümers mit ChatGPT gebaut, Form nach helijahs Avenger (CC BY 4.0, Namensnennung auf der Credits-Seite). Neue Topologie und Lackierung. Das alte helijah-GLB und die Build-199-Lackierung sind nicht mehr im App-Paket |
+| 🟢 | Avenger V5 (`assets/aircraft/avenger-v5.glb`, ab Build 320; V4 in Build 319) | Im Auftrag des Projekteigentümers mit ChatGPT gebaut, Form nach helijahs Avenger (CC BY 4.0, Namensnennung auf der Credits-Seite). Neue Topologie und Lackierung. Das alte helijah-GLB und die Build-199-Lackierung sind nicht mehr im App-Paket |
 | 🟢 | Alle anderen Texturen | in den eigenen Modellen erzeugt |
 | 🟢 | Schriften | nur Systemschriften, keine Schriftdateien im Paket |
 

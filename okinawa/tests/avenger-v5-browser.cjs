@@ -1,4 +1,4 @@
-/* Build 319 (was the Build 199 livery check): real game, touch device, Avenger V4. The native rig,
+/* Build 319 (was the Build 199 livery check): real game, touch device, Avenger V4, since Build 320 V5. The native rig,
  * three crew and the closed bay are installed, its paint keeps up to 2048 px on touch while the
  * rest of the Pacific stays capped at 512 px, clones share the decoded textures, and the rendered
  * chase view is blue-gray with no 1941 rudder stripes.
@@ -7,7 +7,7 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require('playwright'),root=path.resolve(__dirname,'../..');
 const executable=[process.env.GAME_TEST_CHROME,'/usr/bin/google-chrome','/usr/bin/chromium'].find(p=>p&&fs.existsSync(p));
-if(!executable){if(process.env.CI)throw Error('Chrome required');console.log('Avenger V4 WebGL: skipped locally (no Chrome).');process.exit(0);}
+if(!executable){if(process.env.CI)throw Error('Chrome required');console.log('Avenger V5 WebGL: skipped locally (no Chrome).');process.exit(0);}
 const deps=path.join(root,'node_modules'),cdn={'three.min.js':'three/build/three.min.js','FBXLoader.js':'three/examples/js/loaders/FBXLoader.js','SkeletonUtils.js':'three/examples/js/utils/SkeletonUtils.js','index.js':'fflate/umd/index.js'};
 const server=http.createServer((req,res)=>{
  const url=new URL(req.url,'http://localhost');
@@ -26,7 +26,7 @@ const server=http.createServer((req,res)=>{
   page.setDefaultTimeout(180000);page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(/Shader Error|VALIDATE_STATUS|not compiled|model failed|undefined is not/i.test(m.text()))errors.push(m.text());});
   await page.addInitScript(()=>{window.requestAnimationFrame=()=>0;});
-  await page.goto('http://127.0.0.1:'+server.address().port+'/torpedo-carrier.html?v=319');
+  await page.goto('http://127.0.0.1:'+server.address().port+'/torpedo-carrier.html?v=320');
   await page.waitForFunction(()=>state===ST.MENU,null,{polling:100});
   const result=await page.evaluate(async()=>{
    renderer.setPixelRatio(1);
@@ -57,9 +57,9 @@ const server=http.createServer((req,res)=>{
     cap:PacificAssets.maxTextureSize,maxMap:Math.max(...sizes),maps:maps.size,cloneMaps,rect,plane,red,blueGray,canvas:renderer.domElement.toDataURL('image/png')};
   });
   const out=path.join(root,'test-visuals');fs.mkdirSync(out,{recursive:true});
-  fs.writeFileSync(path.join(out,'build319-avenger-v4.png'),Buffer.from(result.canvas.split(',')[1],'base64'));delete result.canvas;
+  fs.writeFileSync(path.join(out,'build320-avenger-v5.png'),Buffer.from(result.canvas.split(',')[1],'base64'));delete result.canvas;
   assert.deepEqual(errors,[],'no page or shader errors');
-  assert(result.native&&result.articulation&&result.articulation.nativeAvenger,'Avenger V4 with its native rig');
+  assert(result.native&&result.articulation&&result.articulation.nativeAvenger,'Avenger V5 with its native rig');
   assert(result.crew>=1,'cockpit crew installed');
   assert(result.bay&&!result.bayOpen,'internal bay installed and closed in cruise');
   assert(result.gearUp,'gear retracted in cruise');
@@ -69,6 +69,6 @@ const server=http.createServer((req,res)=>{
   assert(result.plane>3000,'the Avenger fills the chase view: '+result.plane);
   assert(result.red<result.plane*.002,'no red/white 1941 rudder stripes in the rendered frame: '+result.red);
   assert(result.blueGray>result.plane*.25,'blue-gray paint dominates the airframe: '+result.blueGray+'/'+result.plane);
-  console.log('Avenger V4 WebGL: '+JSON.stringify(result));
+  console.log('Avenger V5 WebGL: '+JSON.stringify(result));
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close();});

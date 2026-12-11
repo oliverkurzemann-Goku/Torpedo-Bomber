@@ -469,14 +469,14 @@ Original runtime model binaries remain unchanged by this preparation.
 | `uss_midway.glb` | uss_midway.glb — unknown | unknown | not established |
 | `zero.glb` | A6M Zero Low Poly — Waroxed (https://sketchfab.com/Waroxed) | CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | https://sketchfab.com/3d-models/a6m-zero-low-poly-38311e82157449448f703b53648614a5 |
 
-### Avenger V4 (Build 319)
+### Avenger V5 (Build 320; V4 in Build 319)
 
-`assets/aircraft/avenger-v4.glb` (SHA-256 e7421ea64c9e286b4a98973774ec307bdc59ed44e65be993da4cbf068f383b7b,
-64,576 triangles) was commissioned by the project owner and built with ChatGPT. Its outline follows
+`assets/aircraft/avenger-v5.glb` (SHA-256 33c471a19848d2cd0ebbad3151f6fa7db9b7ba007c141fbda789b8ad02f027e2;
+the Build 319 V4 was e7421ea6…3b7b) was commissioned by the project owner and built with ChatGPT. Its outline follows
 "Grumman Tbm Avenger" by helijah (Emmanuel Baranger), CC BY 4.0,
 https://sketchfab.com/3d-models/grumman-tbm-avenger-4db814ed356a498cabe4badafd06ff6c — credited on
 the game's credits page. Topology, paint, moving parts and markers are new. Since Build 319 the game
-loads only this file for the Avenger; the helijah GLB and the Build 199 livery below stay in the
+loads only this model for the Avenger (V5 from Build 320: closed bay liner, flush curved doors); the helijah GLB and the Build 199 livery below stay in the
 repository for older tests and are not part of the app.
 
 ### Avenger 1942 livery (Build 199, retired in Build 319)

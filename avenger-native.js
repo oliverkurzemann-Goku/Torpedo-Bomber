@@ -1,4 +1,4 @@
-/* Build 319: native rig for assets/aircraft/avenger-v4.glb ("Avenger V4", contour rebuild after helijah's
+/* Build 319: native rig for assets/aircraft/avenger-v5.glb ("Avenger V5" since Build 320, same node names as V4; contour rebuild after helijah's
  * Grumman TBM Avenger, CC BY 4.0, built for this game with ChatGPT). Frame: the glTF scene node, span X,
  * up Y, nose +Z, metres - the same frame every other native rig uses. Every moving part is a named node with
  * its pivot at the hinge and an identity rest pose; the clips in the GLB rotate one local axis each, linearly.
@@ -19,7 +19,7 @@
  function frameOf(o){return source(o)?.parent||null;}
  function data(o){
   const frame=frameOf(o);if(!frame||!isNative(o))return null;if(cache.has(frame))return cache.get(frame);
-  const parts={};for(const name of PARTS){parts[name]=frame.getObjectByName(name);if(!parts[name])throw Error('Incomplete Avenger V4: '+name);}
+  const parts={};for(const name of PARTS){parts[name]=frame.getObjectByName(name);if(!parts[name])throw Error('Incomplete Avenger model: '+name);}
   const morphs=[];for(const side of ['MainGear_L','MainGear_R'])parts[side].traverse(m=>{if(m.isMesh&&m.morphTargetInfluences?.length)morphs.push(m);});
   const d={frame,parts,morphs,gear:-1,flaps:'',bay:-1};cache.set(frame,d);return d;
  }

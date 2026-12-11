@@ -1,5 +1,18 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**11.12.2026, Build 320: Avenger V5 ersetzt die V4 – Schacht geschlossen bündig, offen mit eigenem grünem Schachtfutter.**
+Nutzer: lud `Avenger-V5.glb` hoch (ChatGPTs Korrektur der V4-Schachtmängel aus Build 319), ohne Text.
+- **Geprüft vor dem Einbau:** gleiche 105 Knoten und gleiche 7 Clips wie die V4 (Rig, Besatzung, Ground-Tyres unverändert nutzbar; die Gelenktabelle stimmt weiter mit den Clips, `avenger-v5.cjs`). SHA-256 33c471a1…27e2, 5,74 MB. V4 und V5 aus gleichen Blickwinkeln mit echtem Chrome gerendert:
+  - Schlitz bei geschlossenen Klappen: weg, die Klappen schließen bündig mit gewölbter Haut in Rumpffarbe (neues Material „V5 bay exterior – matching lower skin“).
+  - Offener Schacht: geschlossenes dunkelgrünes Futter (x ±0,68, y −1,29…−0,43, z −0,82…4,22, Teil von `Fuselage_and_fixed_fin_2`), kein Blick mehr ins Rumpfinnere.
+  - Klappen jetzt ±0,68 m breit statt ±0,43 m.
+  - Helle Radschacht-Umrisse unter den Flügeln: kaum verändert (schwach, aus Spielentfernung unauffällig).
+- **`avenger-bay.js`:** der Behelfs-Innenraum aus Build 319 (Decke, Wände bei ±0,47, Schotten) entfällt; er hätte im V5-Futter doppelt gestanden (Decke auf gleicher Höhe wie das Futter → Flimmern). Das Spiel fügt nur noch den Torpedo hinzu. `nativeBay` beschreibt jetzt das V5-Futter.
+- Datei: `assets/aircraft/avenger-v5.glb` (die V4-Datei ist aus dem Repo entfernt). Pfade in `torpedo-carrier.html`, `sortie-preview.js`, Provenienz, Credits, `ASSET-CREDITS.md`, `RELEASE-RIGHTS.md`. Tests umbenannt: `avenger-v5.cjs` (prüft jetzt das eigene Futter und dass keine Zusatzwände entstehen), `avenger-v5-browser.cjs`.
+- Grün: Syntax, avenger-v5, avenger-v5-browser, carrier-start (avenger/convoy/submarine), torpedo-attack, carrier-recovery, feedback (Turm-MG), crew-smoke, duel, app-payload (411 Dateien, 131,3 MiB), campaign, start-menu, runtime-safety, custom-sortie, pacific-model-details, game-integration. Bilder im Spiel angesehen (Schacht zu/offen, Seite, Verfolgerkamera).
+- Kennungen 320 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, Duell-/Storm-/Heavy-Showers-Test, iPad-Anleitung, `avenger-native.js`/`avenger-bay.js`/`sortie-preview.js?v=320`).
+**Offen:** Nicht am iPad gesehen. Turmschütze dreht nicht mit dem Turm. Die schwachen Radschacht-Umrisse unter den Flügeln sind noch in der Textur.
+
 **11.12.2026, Build 319: Avenger V4 ersetzt die helijah-Avenger im Pazifikspiel – eigenes Gelenk-Rig, drei Mann Besatzung, Torpedo im echten Schacht, Heck-MG aus dem eigenen Drehturm.**
 Nutzer: lud `Avenger-V4.glb` hoch (von ChatGPT gebaut, Form nach helijah), auf meine Frage „Soll ich mit dem Einbau der Avenger V4 jetzt anfangen, während ChatGPT den Schacht korrigiert?“: „Ja“.
 - **Modell:** `assets/aircraft/avenger-v4.glb` (SHA-256 e7421ea6…3b7b, 64 576 Dreiecke, 16,51 × 12,47 m, Nase +Z). Alle Gelenke sitzen am Scharnier mit Ruhelage Null; die Clips der Datei werden nicht abgespielt, das Spiel dreht die Knoten selbst.
@@ -1994,7 +2007,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 319 · Thunderbolt Squadron BUILD 319 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 320 · Thunderbolt Squadron BUILD 320 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

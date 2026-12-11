@@ -1,4 +1,4 @@
-/* Build 319: Avenger V4 (assets/aircraft/avenger-v4.glb) on the real r128 GLTFLoader.
+/* Build 319/320: the Avenger (V4, since Build 320 V5: assets/aircraft/avenger-v5.glb) on the real r128 GLTFLoader.
  * The rig's hinge table must match the GLB's own clips; gear, morphs, ground tyres, clones,
  * the closed bay with its torpedo and the three crew under the glass are checked on the file. */
 'use strict';
@@ -10,7 +10,7 @@ require(path.join(root,'node_modules/three/examples/js/loaders/GLTFLoader.js'));
 THREE.ImageLoader.prototype.load=function(u,ok){const im={width:1,height:1};setTimeout(()=>ok&&ok(im));return im;};
 for(const f of ['ordnance.js','crew-figures.js','cockpit-crew.js','avenger-native.js','avenger-bay.js','aircraft-articulation.js'])require(path.join(root,f));
 const Rig=global.AvengerRig;
-const buf=fs.readFileSync(path.join(root,'assets/aircraft/avenger-v4.glb'));
+const buf=fs.readFileSync(path.join(root,'assets/aircraft/avenger-v5.glb'));
 new THREE.GLTFLoader().parse(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength),'',gltf=>{
  try{
   const scene=gltf.scene;scene.updateMatrixWorld(true);
@@ -53,11 +53,17 @@ new THREE.GLTFLoader().parse(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.
   assert.notEqual(clone.getObjectByName('Main_tyre_L').morphTargetInfluences,tyre.morphTargetInfluences);
   // 5. Bay: closed interior, torpedo inside the closed doors, doors open to the clip angle.
   const holder=new THREE.Group();holder.add(scene);AvengerBay.install(holder,holder);
-  for(const name of ['avengerBayCeiling','avengerBayWall','avengerBayBulkhead','avengerInternalTorpedo'])assert(holder.getObjectByName(name),name);
+  // Build 320: the V5 brings its own closed bay liner; the game adds only the torpedo (no doubled walls).
+  assert(holder.getObjectByName('avengerInternalTorpedo'),'torpedo stowed');
+  for(const name of ['avengerBayCeiling','avengerBayWall','avengerBayBulkhead'])assert(!holder.getObjectByName(name),'no extra '+name+' inside the V5 liner');
   holder.updateMatrixWorld(true);
+  const liner=new THREE.Box3();scene.traverse(o=>{if(!o.isMesh||o.name.startsWith('Measured_bay_door'))return;if(![].concat(o.material).some(m=>/interior green/i.test(m.name)))return;
+   const a=o.geometry.attributes.position,q=new THREE.Vector3();for(let i=0;i<a.count;i++){q.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);if(q.y<-.3&&q.z>-1&&q.z<4.4&&Math.abs(q.x)<.8)liner.expandByPoint(q);}});
+  const nb=AvengerBay.nativeBay;
+  assert(!liner.isEmpty()&&Math.abs(liner.max.y-nb.top)<.04&&Math.abs(liner.min.z-nb.rear)<.05&&Math.abs(liner.max.z-nb.front)<.05&&Math.abs(liner.max.x-nb.halfWidth)<.05,'own bay liner as recorded '+JSON.stringify([liner.min,liner.max]));
   const exact=o=>{const b=new THREE.Box3(),q=new THREE.Vector3();o.updateMatrixWorld(true);o.traverse(m=>{if(!m.isMesh||!m.visible)return;const a=m.geometry.attributes.position;for(let i=0;i<a.count;i++)b.expandByPoint(q.fromBufferAttribute(a,i).applyMatrix4(m.matrixWorld));});return b;};
   const tb=exact(holder.getObjectByName('avengerInternalTorpedo')),db=exact(scene.getObjectByName('BombBayDoor_L')).union(exact(scene.getObjectByName('BombBayDoor_R')));
-  assert(tb.min.y>db.min.y-.01&&tb.max.z<db.max.z&&tb.min.z>db.min.z&&tb.max.x<db.max.x&&tb.min.x>db.min.x,'torpedo stowed inside the closed doors '+JSON.stringify([tb.min,tb.max,db.min,db.max].map(v=>v.toArray().map(n=>+n.toFixed(3)))));
+  assert(tb.max.y<liner.max.y&&tb.min.y>db.min.y-.01&&tb.max.z<db.max.z&&tb.min.z>db.min.z&&tb.max.x<db.max.x&&tb.min.x>db.min.x,'torpedo stowed inside the closed doors '+JSON.stringify([tb.min,tb.max,db.min,db.max].map(v=>v.toArray().map(n=>+n.toFixed(3)))));
   assert(!AvengerBay.isOpen(holder));AvengerBay.pose(holder,1,1);assert(AvengerBay.isOpen(holder));
   assert(Math.abs(scene.getObjectByName('BombBayDoor_L').rotation.z+82*Math.PI/180)<1e-9,'door opens 82 degrees');
   assert(AvengerBay.releasePoint(holder),'release point');AvengerBay.pose(holder,0,0);assert(!holder.getObjectByName('avengerInternalTorpedo').visible);
@@ -69,6 +75,6 @@ new THREE.GLTFLoader().parse(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.
   Rig.reset(scene);assert.equal(scene.getObjectByName('Turret_Yaw').rotation.y,0);
   // 7. Wing guns and propeller.
   assert.equal(Rig.frontMuzzles(scene,scene).length,2);assert.equal(Rig.propeller(clone).name,'Propeller');
-  console.log('Avenger V4: hinge table = GLB clips, gear morph from '+Rig.MORPH_FROM+', three tagged tyres, independent clones, closed bay with torpedo, crew under glass ('+pilotTop.toFixed(2)+' / '+turretTop.toFixed(2)+' m).');
+  console.log('Avenger V5: hinge table = GLB clips, gear morph from '+Rig.MORPH_FROM+', three tagged tyres, independent clones, closed bay with torpedo, crew under glass ('+pilotTop.toFixed(2)+' / '+turretTop.toFixed(2)+' m).');
  }catch(e){console.error(e);process.exitCode=1;}
 },e=>{console.error(e);process.exitCode=1;});

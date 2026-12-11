@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 319,
+  "build": 320,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 135591699,
+    "bytes": 137659639,
     "fileCount": 411,
     "modelCount": 62,
-    "manifestSha256": "26fc79f7a94161427b62bbe69dda662cb1f029c921ec47116ce3c8f2d5b5af5f"
+    "manifestSha256": "528f5973d982f30443d51d587808ceebd1d139bef1bea1316d39704986e15fb9"
   },
   "files": [
     {
       "path": "ASSET-CREDITS.md",
-      "bytes": 43668,
-      "sha256": "28cdb009b4ee5ccefff5791f46ccfe86f3bec7b3a646e6a618c263353e67600a",
+      "bytes": 44443,
+      "sha256": "1305716f8274723601bded2076d6e3a2b21025aa1b0d363d4da483436df041c8",
       "kind": "code-or-notice"
     },
     {
@@ -101,9 +101,9 @@
       "kind": "model"
     },
     {
-      "path": "assets/aircraft/avenger-v4.glb",
-      "bytes": 3673216,
-      "sha256": "e7421ea64c9e286b4a98973774ec307bdc59ed44e65be993da4cbf068f383b7b",
+      "path": "assets/aircraft/avenger-v5.glb",
+      "bytes": 5739208,
+      "sha256": "33c471a19848d2cd0ebbad3151f6fa7db9b7ba007c141fbda789b8ad02f027e2",
       "kind": "model"
     },
     {
@@ -672,8 +672,8 @@
     },
     {
       "path": "avenger-bay.js",
-      "bytes": 8331,
-      "sha256": "ff300346659bc6ec214579e7a6bdafd38ccca6b4597646c916fba40f1c12d1f5",
+      "bytes": 7712,
+      "sha256": "4d6dfd4780d082a3acf394bb0bd29726b00a749be0e8e631371693dfe5036529",
       "kind": "code-or-notice"
     },
     {
@@ -684,8 +684,8 @@
     },
     {
       "path": "avenger-native.js",
-      "bytes": 4848,
-      "sha256": "c4205322f3b9046798d893b63a12c9a406acd5f0100de22057d83a85394eb751",
+      "bytes": 6067,
+      "sha256": "8f73f8ddf87d38a235009617c17b3ae21e101b1eef52eeb60988565c353253c0",
       "kind": "code-or-notice"
     },
     {
@@ -751,7 +751,7 @@
     {
       "path": "credits.html",
       "bytes": 6453,
-      "sha256": "37a545b2d3403a6e072357b6b5ef1c9093ee47720f5bae2f9e3d89e00f947b62",
+      "sha256": "a89afc12441b0eead216684cb6ffb6e5256a1cb6e59a82cb391b4a52043417d2",
       "kind": "code-or-notice"
     },
     {
@@ -919,7 +919,7 @@
     {
       "path": "hangar.html",
       "bytes": 5101,
-      "sha256": "399017d25ff56cd135ae72ce5a9f866a60a3b38adab183f626ba415979b560e8",
+      "sha256": "742010a7b0257458fe9a413358df636823cd8bc0bb479b7bf477491873aa1386",
       "kind": "code-or-notice"
     },
     {
@@ -931,7 +931,7 @@
     {
       "path": "index.html",
       "bytes": 8114,
-      "sha256": "1e297f5db540b717c05b17eb45d0f2d4c7e2d8c51b46a988a80b0ff86aa29527",
+      "sha256": "af8130fa49efb35457b4e1be6fa5dda4be9cbc445de440ffdad76ed185864988",
       "kind": "code-or-notice"
     },
     {
@@ -1111,7 +1111,7 @@
     {
       "path": "remagen-mission.html",
       "bytes": 668027,
-      "sha256": "195e56f07d31a25892f3a2376ddbdcd5f1c6ecd4cb5487067a2cf46f94639486",
+      "sha256": "700c4b6f82182230596b6a3187ed5ead5468e4521398bb600536bf4915905322",
       "kind": "code-or-notice"
     },
     {
@@ -1183,7 +1183,7 @@
     {
       "path": "sortie-preview.js",
       "bytes": 14697,
-      "sha256": "3daa827b3d10ee03e44da94634d438c06a691e7e2c8ce08d60d00497d59b83b7",
+      "sha256": "8b7b0ca44660973c3f86bd8094dec106acbc563d4914d3989e4e8bebe0ba6c6f",
       "kind": "code-or-notice"
     },
     {
@@ -2400,8 +2400,8 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 620652,
-      "sha256": "9eda89334e1f71d50c77a2c2b2290cc4eb0be54a99306668770c8640324582d6",
+      "bytes": 621225,
+      "sha256": "94b90f71934086bfa521bfa1897dd00d77028309d698d3e20a1f9ce9ce3414b1",
       "kind": "code-or-notice"
     },
     {
@@ -2503,10 +2503,10 @@
       "nextAction": "Own mesh and paint; review the recorded reference source and any applicable attribution/share-alike obligations; credits kept in ASSET-CREDITS.md."
     },
     {
-      "path": "assets/aircraft/avenger-v4.glb",
-      "bytes": 3673216,
-      "sha256": "e7421ea64c9e286b4a98973774ec307bdc59ed44e65be993da4cbf068f383b7b",
-      "title": "TBM Avenger (V4) — commissioned model after helijah's shape",
+      "path": "assets/aircraft/avenger-v5.glb",
+      "bytes": 5739208,
+      "sha256": "33c471a19848d2cd0ebbad3151f6fa7db9b7ba007c141fbda789b8ad02f027e2",
+      "title": "TBM Avenger (V5) — commissioned model after helijah's shape",
       "uploader": "Built for the project owner Oliver Kurzemann with ChatGPT (2026-12-11); shape reference: \"Grumman Tbm Avenger\" by helijah",
       "originalRightsholder": null,
       "sourceUrl": "https://sketchfab.com/3d-models/grumman-tbm-avenger-4db814ed356a498cabe4badafd06ff6c",
@@ -2525,7 +2525,7 @@
       "externalImages": [],
       "originalFile": null,
       "originalSha256": null,
-      "changes": "None to the file. avenger-native.js drives its own hinged parts; avenger-bay.js adds a closed bay interior and the torpedo; cockpit-crew.js seats three crew.",
+      "changes": "None to the file. avenger-native.js drives its own hinged parts; the V5 brings its own closed bay liner and flush curved doors (Build 320); avenger-bay.js adds only the torpedo; cockpit-crew.js seats three crew.",
       "issue": "owner-commissioned-build",
       "commercialPermissionDocument": null,
       "bundleRedistributionGrant": null,

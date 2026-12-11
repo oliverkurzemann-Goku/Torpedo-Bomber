@@ -12,20 +12,15 @@
    if(ina!==inb){const t=da/(da-db),v={p:a.p.clone().lerp(b.p,t),values:a.values.map((v,j)=>v+(b.values[j]-v)*t)};inside.push(v);outside.push(v);}
   }return {inside,outside};
  }
- // Build 319, Avenger V4: the GLB has its own hinged doors (BombBayDoor_L/R). Nothing is cut; the hull above the doors was
- // open up to the canopy, so a dark bay (walls, roof, bulkheads; door frame z -0.79..4.11, doors x +-0.43) closes the view
- // through the aircraft, and the torpedo rides inside it. Coordinates: glTF scene frame, nose +Z.
- const nativeBay={halfWidth:.47,front:4.11,rear:-.79,top:-.42,bottom:-1.22,torpedo:[0,-.88,1.66],scale:.82};   // a 4.0 m Mk 13 that clears the closed doors
+ // Build 320, Avenger V5: the GLB has its own hinged doors (BombBayDoor_L/R) and its own closed dark-green bay liner
+ // (x +-0.68, y -1.29..-0.43, z -0.82..4.22). Nothing is cut or added except the torpedo. (Build 319 built walls and a
+ // roof for the V4, which had none; inside the V5 liner they would double up and flicker.) glTF scene frame, nose +Z.
+ const nativeBay={halfWidth:.68,front:4.22,rear:-.82,top:-.43,bottom:-1.29,torpedo:[0,-.88,1.66],scale:.82};   // a 3.8 m Mk 13 that clears the closed doors
  function installNative(model){
   const host=model.getObjectByName(root.AvengerRig.ROOT).parent;
   const frame=new T.Group();frame.name='avengerBombBay';frame.userData.articulationPart=true;host.add(frame);
-  const interior=new T.MeshStandardMaterial({color:0x283026,roughness:.9,side:T.DoubleSide});interior.color.convertSRGBToLinear();
-  const b=nativeBay,len=b.front-b.rear,mid=(b.front+b.rear)/2,h=b.top-b.bottom,cy=(b.top+b.bottom)/2;
-  const box=(name,size,p)=>{const m=new T.Mesh(new T.BoxGeometry(...size),interior);m.name=name;m.position.set(...p);frame.add(m);};
-  box('avengerBayCeiling',[b.halfWidth*2,.03,len],[0,b.top,mid]);
-  for(const side of [-1,1])box('avengerBayWall',[.025,h,len],[side*b.halfWidth,cy,mid]);
-  for(const z of [b.front,b.rear])box('avengerBayBulkhead',[b.halfWidth*2,h,.025],[0,cy,z]);
-  const torpedo=root.Ordnance.create('torpedo');torpedo.name='avengerInternalTorpedo';torpedo.scale.setScalar(b.scale);torpedo.position.set(...b.torpedo);torpedo.rotation.z=Math.PI/4;frame.add(torpedo);// fins in an X: a + cross reaches .46 m and cut through the closed doors
+  const b=nativeBay,torpedo=root.Ordnance.create('torpedo');torpedo.name='avengerInternalTorpedo';torpedo.scale.setScalar(b.scale);torpedo.position.set(...b.torpedo);
+  torpedo.rotation.z=Math.PI/4;frame.add(torpedo);   // fins in an X: as a + they reach .46 m
   frame.userData.avengerBay={native:true,removedTriangles:0,doorTriangles:0,open:0};pose(model,0,1);
  }
  function install(model,reference){
