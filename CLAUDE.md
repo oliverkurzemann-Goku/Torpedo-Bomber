@@ -9058,6 +9058,7 @@ Echte iPad-Freigabe steht bis zum Nutzer-Test noch aus.
 ## 7. Arbeitsweise, die der Nutzer erwartet
 
 - Kommunikation auf Deutsch, Spiel-UI bleibt Englisch.
+- **Keine Begrüßungs- oder Höflichkeitsfloskeln** (kein „Hallo", keine Anrede nach Tageszeit, kein Lob am Anfang): direkt mit dem Ergebnis beginnen. Wunsch des Nutzers vom 11.12.2026.
 - **Keine Teillieferungen** — vollständige, lauffähige Dateien.
 - **Nie eine Behauptung wie „ist jetzt behoben" ohne Nachweis** — siehe Abschnitt 4.4. Der
   Nutzer hat das wiederholt zu Recht zurückgewiesen.
