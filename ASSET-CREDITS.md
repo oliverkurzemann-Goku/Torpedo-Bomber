@@ -471,8 +471,10 @@ Original runtime model binaries remain unchanged by this preparation.
 
 ### Avenger V5 (Build 320; V4 in Build 319)
 
-`assets/aircraft/avenger-v5.glb` (SHA-256 33c471a19848d2cd0ebbad3151f6fa7db9b7ba007c141fbda789b8ad02f027e2;
-the Build 319 V4 was e7421ea6…3b7b) was commissioned by the project owner and built with ChatGPT. Its outline follows
+`assets/aircraft/avenger-v5.glb` (delivered file SHA-256 33c471a19848d2cd0ebbad3151f6fa7db9b7ba007c141fbda789b8ad02f027e2,
+kept unchanged in `assets/aircraft/source/avenger-v5/`; the shipped file is made from it by
+`scripts/fix-avenger-v5-wells.cjs` (Build 321: wheel-well patches in the atlas repainted, bent wing-skin normals
+around the wells replaced); the Build 319 V4 was e7421ea6…3b7b) was commissioned by the project owner and built with ChatGPT. Its outline follows
 "Grumman Tbm Avenger" by helijah (Emmanuel Baranger), CC BY 4.0,
 https://sketchfab.com/3d-models/grumman-tbm-avenger-4db814ed356a498cabe4badafd06ff6c — credited on
 the game's credits page. Topology, paint, moving parts and markers are new. Since Build 319 the game

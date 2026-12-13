@@ -1,5 +1,5 @@
 /* Build 319 (was the Build 199 livery check): real game, touch device, Avenger V4, since Build 320 V5. The native rig,
- * three crew and the closed bay are installed, its paint keeps up to 2048 px on touch while the
+ * three crew (since Build 321 the turret gunner turns with the turret) and the closed bay are installed, its paint keeps up to 2048 px on touch while the
  * rest of the Pacific stays capped at 512 px, clones share the decoded textures, and the rendered
  * chase view is blue-gray with no 1941 rudder stripes.
  * Local Chrome can be selected with GAME_TEST_CHROME; required in CI. */
@@ -26,7 +26,7 @@ const server=http.createServer((req,res)=>{
   page.setDefaultTimeout(180000);page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(/Shader Error|VALIDATE_STATUS|not compiled|model failed|undefined is not/i.test(m.text()))errors.push(m.text());});
   await page.addInitScript(()=>{window.requestAnimationFrame=()=>0;});
-  await page.goto('http://127.0.0.1:'+server.address().port+'/torpedo-carrier.html?v=320');
+  await page.goto('http://127.0.0.1:'+server.address().port+'/torpedo-carrier.html?v=321');
   await page.waitForFunction(()=>state===ST.MENU,null,{polling:100});
   const result=await page.evaluate(async()=>{
    renderer.setPixelRatio(1);
@@ -52,15 +52,30 @@ const server=http.createServer((req,res)=>{
     if(b>r+8&&b<170&&b-r<70)blueGray++;}
    let cloneMaps=0;clone.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))if(m.map&&maps.has(m.map))cloneMaps++;});
    const frame=gltfRoot.getObjectByName('avengerArticulation')||gltfRoot,crew=gltfRoot.getObjectByName('cockpitCrew');
+   // Build 321: the turret gunner rides on Turret_Yaw and turns with the turret when it tracks a target aft-left
+   const gunner=gltfRoot.getObjectByName('cockpitCrewTurret'),turret=gltfRoot.getObjectByName('Turret_Yaw');
+   const yawOf=o=>{const d=new THREE.Vector3(0,0,1).applyQuaternion(o.getWorldQuaternion(new THREE.Quaternion()));return Math.atan2(d.x,d.z);};
+   planeGroup.updateMatrixWorld(true);const g0=yawOf(gunner.children[0]),t0=yawOf(turret);
+   const aim=noseDir().negate().add(new THREE.Vector3(-nose.z,0,nose.x).multiplyScalar(-.7)).add(new THREE.Vector3(0,.4,0)).normalize();
+   for(let k=0;k<120;k++)AvengerRig.aimRear(gltfRoot,aim,1/60);planeGroup.updateMatrixWorld(true);
+   const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),gunnerTurn=wrap(yawOf(gunner.children[0])-g0),turretTurn=wrap(yawOf(turret)-t0);
+   AvengerRig.reset(gltfRoot);
+   // underside in a steep bank, chase camera below: the wheel-well areas (Build 321 clean-up)
+   P.roll=1.25;updatePlaneMesh();planeGroup.updateMatrixWorld(true);
+   const down=new THREE.Vector3(0,-1,0);camera.position.copy(P.pos).addScaledVector(noseDir(),-9).add(new THREE.Vector3(-nose.z,0,nose.x).multiplyScalar(7)).addScaledVector(down,4);
+   camera.lookAt(P.pos);camera.updateMatrixWorld(true);renderer.render(scene,camera);const under=renderer.domElement.toDataURL('image/png');P.roll=0;updatePlaneMesh();
    return {native:!!gltfRoot.userData.nativeAvenger,articulation:frame.userData.articulation,crew:crew?crew.children.length:0,
-    bay:!!gltfRoot.getObjectByName('avengerBombBay'),bayOpen:AvengerBay.isOpen(gltfRoot),gearUp:Math.abs(gltfRoot.getObjectByName('MainGear_L').rotation.z+Math.PI/2)<1e-6,
+    gunnerOnTurret:gunner?.parent===turret,gunnerTurn,turretTurn,under,bay:!!gltfRoot.getObjectByName('avengerBombBay'),bayOpen:AvengerBay.isOpen(gltfRoot),gearUp:Math.abs(gltfRoot.getObjectByName('MainGear_L').rotation.z+Math.PI/2)<1e-6,
     cap:PacificAssets.maxTextureSize,maxMap:Math.max(...sizes),maps:maps.size,cloneMaps,rect,plane,red,blueGray,canvas:renderer.domElement.toDataURL('image/png')};
   });
   const out=path.join(root,'test-visuals');fs.mkdirSync(out,{recursive:true});
-  fs.writeFileSync(path.join(out,'build320-avenger-v5.png'),Buffer.from(result.canvas.split(',')[1],'base64'));delete result.canvas;
+  fs.writeFileSync(path.join(out,'build321-avenger-v5.png'),Buffer.from(result.canvas.split(',')[1],'base64'));delete result.canvas;
+  fs.writeFileSync(path.join(out,'build321-avenger-v5-underside.png'),Buffer.from(result.under.split(',')[1],'base64'));delete result.under;
   assert.deepEqual(errors,[],'no page or shader errors');
   assert(result.native&&result.articulation&&result.articulation.nativeAvenger,'Avenger V5 with its native rig');
   assert(result.crew>=1,'cockpit crew installed');
+  assert(result.gunnerOnTurret,'turret gunner rides on Turret_Yaw');
+  assert(Math.abs(result.turretTurn)>.3&&Math.abs(result.gunnerTurn-result.turretTurn)<1e-6,'gunner turns with the turret: '+result.gunnerTurn.toFixed(3)+' / '+result.turretTurn.toFixed(3));
   assert(result.bay&&!result.bayOpen,'internal bay installed and closed in cruise');
   assert(result.gearUp,'gear retracted in cruise');
   assert.equal(result.cap,512,'touch device: Pacific textures are capped at 512 px');

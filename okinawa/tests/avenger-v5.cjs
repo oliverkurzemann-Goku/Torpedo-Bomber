@@ -34,9 +34,15 @@ new THREE.GLTFLoader().parse(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.
   assert.deepEqual(tyres.sort(),['Main_tyre_L','Main_tyre_R','Tail_tyre']);
   const crew=scene.getObjectByName('cockpitCrew');assert(crew&&crew.children.length>=1,'crew installed');
   // Helmets stay under the glass: greenhouse top 1.15 m, turret dome (z < 0.12) top 0.96 m.
-  crew.updateMatrixWorld(true);let pilotTop=-9,turretTop=-9;const v=new THREE.Vector3();
-  crew.traverse(o=>{if(!o.isMesh)return;const p=o.geometry.attributes.position;
+  // Build 321: the turret gunner is merged into his own group on Turret_Yaw, so he turns with the turret.
+  const gunner=scene.getObjectByName('cockpitCrewTurret');
+  assert(gunner&&gunner.parent&&gunner.parent.name==='Turret_Yaw'&&gunner.children.length>=1,'turret gunner rides on Turret_Yaw');
+  scene.updateMatrixWorld(true);let pilotTop=-9,turretTop=-9;const v=new THREE.Vector3();
+  for(const g of [crew,gunner])g.traverse(o=>{if(!o.isMesh)return;const p=o.geometry.attributes.position;
    for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);if(v.z<.12)turretTop=Math.max(turretTop,v.y);else pilotTop=Math.max(pilotTop,v.y);}});
+  assert(turretTop>.5,'gunner measured under the dome');
+  const gunnerAt=()=>{scene.updateMatrixWorld(true);const b=new THREE.Box3(),q=new THREE.Vector3();gunner.traverse(o=>{if(!o.isMesh)return;const a=o.geometry.attributes.position;for(let i=0;i<a.count;i++)b.expandByPoint(q.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld));});return b;};
+  const gunner0=gunnerAt();
   assert(pilotTop<1.12&&turretTop<.93,'helmets under the glass '+pilotTop.toFixed(3)+' / '+turretTop.toFixed(3));
   // 3. Gear: down = identity and no morph; up = clip end and morph 1; ground supports invalidated.
   const L=scene.getObjectByName('MainGear_L'),tyre=scene.getObjectByName('Main_tyre_L');
@@ -72,6 +78,13 @@ new THREE.GLTFLoader().parse(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.
   const rear=Rig.rear(scene);scene.updateMatrixWorld(true);
   const gunBase=rear.pivot.getWorldPosition(new THREE.Vector3()),muzzle=rear.pivot.localToWorld(rear.ports[0].clone());
   assert(muzzle.sub(gunBase).normalize().dot(want)>.995,'turret gun points at the target');
+  // The gunner turned with the turret: his mesh frame carries exactly the turret's yaw, and his figure is the rest figure rotated about the turret axis.
+  const ty=scene.getObjectByName('Turret_Yaw'),yaw=ty.rotation.y,pivot=ty.getWorldPosition(new THREE.Vector3());
+  const fwd=new THREE.Vector3(0,0,1).applyQuaternion(gunner.children[0].getWorldQuaternion(new THREE.Quaternion()));
+  assert(Math.abs(yaw)>.3&&Math.abs(Math.atan2(fwd.x,fwd.z)-yaw)<1e-6,'gunner frame yaw '+Math.atan2(fwd.x,fwd.z).toFixed(3)+' = turret '+yaw.toFixed(3));
+  const c0=gunner0.getCenter(new THREE.Vector3()).sub(pivot).applyAxisAngle(new THREE.Vector3(0,1,0),yaw).add(pivot),c1=gunnerAt().getCenter(new THREE.Vector3());
+  assert(c0.distanceTo(c1)<.05,'gunner turns with the turret ('+c0.distanceTo(c1).toFixed(3)+' m)');
+  const cl=scene.clone(true);assert.equal(cl.getObjectByName('cockpitCrewTurret').parent.name,'Turret_Yaw','clones keep the gunner on their own turret');
   Rig.reset(scene);assert.equal(scene.getObjectByName('Turret_Yaw').rotation.y,0);
   // 7. Wing guns and propeller.
   assert.equal(Rig.frontMuzzles(scene,scene).length,2);assert.equal(Rig.propeller(clone).name,'Propeller');

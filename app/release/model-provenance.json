@@ -60,7 +60,7 @@
       "license": "commissioned by project owner (ChatGPT build); shape reference CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution to helijah on the credits page",
       "source": "https://sketchfab.com/3d-models/grumman-tbm-avenger-4db814ed356a498cabe4badafd06ff6c",
       "evidence": "The file's asset.copyright and root-node extras: 'Shape reference: Grumman Tbm Avenger by helijah, CC BY 4.0. Contour-fitted new topology and blue-white paint for Oliver Kurzemann.' The scene extras list the rebuild method per part (QuadriFlow + measured surface fit, new contour grids). Supplier's statement, not verified here.",
-      "changes": "None to the file. avenger-native.js drives its own hinged parts; the V5 brings its own closed bay liner and flush curved doors (Build 320); avenger-bay.js adds only the torpedo; cockpit-crew.js seats three crew."
+      "changes": "Build 321: scripts/fix-avenger-v5-wells.cjs repaints the two flat-painted wheel-well patches in the atlas (paint grain, panel lines carried through) and replaces the bent lower-skin normals around the old wheel wells in Wing_L_Fixed/Wing_R_Fixed with the normals of the intact skin around them. Geometry, UVs, nodes and clips unchanged; the delivered file is kept unchanged in assets/aircraft/source/avenger-v5/ (SHA-256 33c471a19848d2cd0ebbad3151f6fa7db9b7ba007c141fbda789b8ad02f027e2, not in the app). In the game avenger-native.js drives its own hinged parts; the V5 brings its own closed bay liner and flush curved doors (Build 320); avenger-bay.js adds only the torpedo; cockpit-crew.js seats three crew, the turret gunner on the turret (Build 321)."
     }
   }
 }

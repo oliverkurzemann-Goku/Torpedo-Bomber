@@ -29,7 +29,7 @@
    native:{anchor:'Avenger_Contour_Rebuild',crew:[
     {x:0,y:.36,z:2.18,scale:.9},                                 // pilot on the measured seat (cushion z 2.0-2.4)
     {x:0,y:.36,z:.95,scale:.9,yaw:AFT,pose:'seatGun'},           // radioman in the middle canopy, facing aft
-    {x:0,y:.18,z:-.56,scale:.9,yaw:AFT,pose:'seatGun'}]}},       // turret gunner under the dome, facing the gun
+    {x:0,y:.18,z:-.56,scale:.9,yaw:AFT,pose:'seatGun',mount:'Turret_Yaw'}]}},  // turret gunner on the turret's own seat: turns with the turret
   ar234:{anchor:'ar234b2-own',service:'luftwaffe',crew:[{x:0,y:.09,z:3.55,scale:.92}]},
   // Storch: low and slow, no oxygen - goggles pushed up, faces visible
   fi156:{anchor:'Storch',service:'luftwaffe',crew:[{x:0,y:.32,z:.60,scale:.8,open:true},{x:0,y:.32,z:-.08,scale:.8,open:true}]},
@@ -79,15 +79,23 @@
    // The placeholder dolls are taken out of the model, not just hidden: several loaders switch every
    // node of a clone back on (Pacific mission start, wingman/raider clones), which brought them back.
    for(const name of spec.hide||[]){const node=host.getObjectByName(name)||host.getObjectByName(name.replace(/\./g,''));if(node&&node.parent){node.visible=false;node.parent.remove(node);}}
+   // Build 321: a seat with `mount` (the Avenger turret gunner) sits on a moving node of the model and is merged
+   // into its own group under that node, so the figure turns with the turret instead of staying fixed in the hull.
+   const mounted=new Map();
    spec.crew.forEach((seat,i)=>{
     const s=seat.scale||1;
     const figure=root.CrewFigures.create(T,{service:spec.service,role:'pilot',variant:i+(kind.length%3),srgbOutput:api.srgbOutput,cockpit:!seat.open});
     root.CrewFigures.pose(figure,seat.pose||'seat');
     figure.scale.multiplyScalar(s);figure.position.set(seat.x,seat.y-.87*s,seat.z);figure.rotation.y=seat.yaw||0;
-    group.add(figure);
+    const mount=seat.mount&&host.getObjectByName(seat.mount);
+    if(mount){if(!mounted.has(mount)){const g=new T.Group();g.name='cockpitCrewTurret';mounted.set(mount,g);}mounted.get(mount).add(figure);}
+    else group.add(figure);
    });
-   merge(T,group,materialsFor(T,api.srgbOutput));
-   host.add(group);return group;
+   const mats=materialsFor(T,api.srgbOutput);
+   merge(T,group,mats);
+   host.add(group);
+   for(const [mount,g] of mounted){merge(T,g,mats);host.add(g);host.updateMatrixWorld(true);mount.attach(g);}
+   return group;
   }
  };
  root.CockpitCrew=api;if(typeof module==='object'&&module.exports)module.exports=api;

@@ -1,5 +1,21 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**13.12.2026, Build 321: Avenger V5 – Turmschütze dreht mit dem Turm, helle Radschacht-Umrisse unter den Flügeln beseitigt.**
+Nutzer: „Dann erledige bitte die noch offenen Punkte“ (offen aus Build 320: Turmschütze, Radschacht-Umrisse).
+- **Turmschütze (`cockpit-crew.js`):** Ein Sitz kann `mount` tragen. Der Avenger-Turmschütze (`mount:'Turret_Yaw'`) wird in eine eigene Gruppe `cockpitCrewTurret` zusammengelegt und an `Turret_Yaw` gehängt, auf den Turmsitz der V5. Er dreht also mit, Klone behalten ihn an ihrem eigenen Turm. Geprüft: Blickrichtung = Turmwinkel auf 1e-6, Helm weiter unter der Kuppel.
+- **Radschacht-Umrisse, Ursache gemessen:** Sie kamen hauptsächlich aus der **Schattierung**, nicht aus der Farbe. Unbeleuchtet war nichts zu sehen, mit grauem Einheitsmaterial der volle Umriss.
+  - In `Wing_L_Fixed`/`Wing_R_Fixed` hatten die Unterseiten-Ecken um die alten Ausschnitte Normalen bis ~70° neben der Haut.
+  - Zusätzlich war im Atlas je Schacht ein Rechteck flach übermalt (206/211/207, ohne Lackkorn), mit schwarzen Treppenlinien und hellen Bögen.
+- **Neu `scripts/fix-avenger-v5-wells.cjs`** (Original unverändert in `assets/aircraft/source/avenger-v5/`, nicht im App-Paket):
+  1. Normalen der Schachtzone (|x| 1–3,45, z 0,25–3,1, y ≤ −0,2, nach unten zeigend) ← inverse-Abstand-Mittel der intakten Unterseite. Gewichtet: Profiltiefe ab der Vorderkante der jeweiligen Spannweitenstation ×5 gegenüber Spannweite. Vorbild nur Haut außerhalb der Wurzelverkleidung, deren Normale zu ihren eigenen Flächen passt.
+  2. Atlasfelder aus einem sauberen 128-px-Block derselben Flügelunterseite, gespiegelt gekachelt. Die zwei Blechfugen laufen durch, 5 px Übergang.
+  - Nur Bild und die zwei Wing-NORMAL-Views ändern sich. Zwei Läufe ergeben dieselben Bytes. Validator 0/0.
+- **Verworfen:** (a) Pixel mit festen Versätzen kopieren: zog Inselränder und Markierungen herein. (b) Normalen aus den Flächen neu rechnen: zeigt harte Stufen der alten Ausschnitte. (c) Isotropes Mittel: hellte die Vorderkante auf.
+- **Tests:** neu `okinawa/tests/avenger-v5-wells.cjs`. Prüft: Skript reproduziert die Datei, nur Atlas und Wing-Normalen anders, Felder ohne schwarze Linien, Normalen 46° → 17° gegen die äußere Haut gleicher Profiltiefe. `avenger-v5.cjs` (Schütze am Turm, dreht mit, Klone). `avenger-v5-browser.cjs` (Schütze im echten Spiel, Unterseitenbild `test-visuals/build321-avenger-v5-underside.png`).
+- Grün: Syntax, avenger-v5, avenger-v5-wells, campaign, start-menu, runtime-safety, custom-sortie, pacific-model-details, game-integration, app-payload (411 Dateien, 131,6 MiB), avenger-v5-browser, feedback, torpedo-attack, carrier-recovery (Rest siehe Commit).
+- Kennungen 321 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, Duell-/Storm-/Heavy-Showers-Test, iPad-Anleitung, Modul-`?v=321`).
+**Offen:** Nicht am iPad gesehen. Aus nächster Nähe bleiben an der Flügelwurzel ein paar winzige dunkle Striche: Spalten in der Haut selbst, nur mit neuer Geometrie zu beheben (ChatGPT).
+
 **11.12.2026, Build 320: Avenger V5 ersetzt die V4 – Schacht geschlossen bündig, offen mit eigenem grünem Schachtfutter.**
 Nutzer: lud `Avenger-V5.glb` hoch (ChatGPTs Korrektur der V4-Schachtmängel aus Build 319), ohne Text.
 - **Geprüft vor dem Einbau:** gleiche 105 Knoten und gleiche 7 Clips wie die V4 (Rig, Besatzung, Ground-Tyres unverändert nutzbar; die Gelenktabelle stimmt weiter mit den Clips, `avenger-v5.cjs`). SHA-256 33c471a1…27e2, 5,74 MB. V4 und V5 aus gleichen Blickwinkeln mit echtem Chrome gerendert:
@@ -2007,7 +2023,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 320 · Thunderbolt Squadron BUILD 320 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 321 · Thunderbolt Squadron BUILD 321 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des
