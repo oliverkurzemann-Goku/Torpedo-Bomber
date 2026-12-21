@@ -49,7 +49,10 @@
    target.x=Math.max(b.min.x+.05,Math.min(b.max.x-.05,target.x));target.z=Math.max(b.min.z+.05,Math.min(b.max.z-.05,target.z));
    ray.set(new THREE.Vector3(target.x,b.max.y+5,target.z),new THREE.Vector3(0,-1,0));
    let hits=ray.intersectObjects(rig.parts.map(p=>p.proxy),false);
-   if(!hits.length){target.x=0;ray.set(new THREE.Vector3(0,b.max.y+5,target.z),new THREE.Vector3(0,-1,0));hits=ray.intersectObjects(rig.parts.map(p=>p.proxy),false);}
+   // Fall back to the fuselage. Not exactly x=0: models built as two mirrored halves (the P-47 v2) meet in a seam
+   // on the centre line, and a ray straight down that seam slips between both halves (Build 322: no holes at all on the P-47).
+   const off=Math.max(1e-3,b.max.x)/100;   // ~6 cm on a 12 m span, in the model's own units
+   for(const x of [off,-off,3*off]){if(hits.length)break;ray.set(new THREE.Vector3(x,b.max.y+5,target.z),new THREE.Vector3(0,-1,0));hits=ray.intersectObjects(rig.parts.map(p=>p.proxy),false);}
    if(!hits.length)return null;
    const hit=hits[0],normal=hit.face.normal.clone().applyMatrix3(new THREE.Matrix3().getNormalMatrix(hit.object.matrixWorld)).normalize();
    if(normal.y<0)normal.negate();return {point:hit.point.clone().addScaledVector(normal,.014),normal};

@@ -108,7 +108,8 @@ function faceCount(group,minimumY){let total=0;group.updateMatrixWorld(true);gro
  const rocket=(await load('me163.glb')).scene,rocketRoot=new THREE.Group();rocketRoot.add(rocket);
  const points=samplePoints(rocket,3000),yaw=detectYaw(rocket);
  assert.equal(yaw.yaw,Math.PI,'the symmetry heuristic gives the wrong nose for the tailless Me 163');
- assert.match(html,/'me163\.glb':\s*\{yaw:0\}/,'the observed forward-facing orientation overrides that heuristic');
+ // Since Build 209/210 the game loads only the own Komet; its MODEL_FIX entry pins the nose forward.
+ assert.match(html,/'assets\/aircraft\/me163b-own\.glb':\s*\{yaw:0\b/,'the shipped Komet has a fixed forward-facing orientation');
  assert(points.length>3000&&yaw.conf>.95,'real Me 163 model symmetry verified');
  const rocketRig=rigModel(rocketRoot,'me163');
  assert.match(rocketRig,/take-off trolley removed; retractable skid added/);

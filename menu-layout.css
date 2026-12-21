@@ -31,6 +31,11 @@
   .pauseCard button:focus-visible{outline:3px solid #f3cc76;outline-offset:2px;}
 #menu .menuConfig{display:flex;flex-wrap:wrap;align-items:end;gap:10px 16px;margin-top:14px;}
 #menu .difficulty{flex:1;min-width:210px;}
+/* Build 322: the Corsair stores picker sits in the same row as difficulty and the two toggles, labelled like Difficulty.
+   As a full-width label above its own select it pushed Flight hints onto a third line and Begin 47 px off a 1024×600 screen. */
+#menu #corsairLoadoutRow:not([hidden]){display:flex;flex-direction:column;flex:0 1 210px;min-width:170px;margin:0;
+  font:10px system-ui;text-transform:uppercase;letter-spacing:1px;color:#a9ae9e;}
+#menu #corsairLoadoutRow select{margin-top:5px;text-transform:none;letter-spacing:0;font-size:13px;}
 #menu .difficulty .secLbl{font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
 #menu #diffSel,#menu #diffPick{display:flex;gap:6px;margin:0;}
 #menu .difficulty .chip{flex:1;min-width:0;min-height:44px;padding:8px 5px;border-radius:6px;cursor:pointer;

@@ -44,9 +44,21 @@ const server=http.createServer((req,res)=>{
       const index=MISSIONS.findIndex(m=>m.ac===kind&&!m.free);startMission(index);finishLaunchIntro(false);show('menu',false);show('brief',false);state=ST.FLIGHT;
       P.pos.set(AF_X,AF_Y+150,AF_Z);P.heading=0;P.pitch=P.roll=0;P.onGround=false;P.gear=P.gearTgt=1;P.flap=P.flapTgt=0;refreshModels();posePlayerAircraft(0);model=playerModel;frame=model;
      }
-     const panels=frame.getObjectByName('flightFlaps');
+     let panels=frame.getObjectByName('flightFlaps');
+     // Own models drive their real flap surfaces instead of the generic flap group: Ju 87 (Build 207, six Junkers flaps),
+     // Corsair (Build 208/233, six segments), Avenger V4/V5 (Build 319, Flap_L/Flap_R). Left surfaces come first.
+     const art=frame.userData.articulation||{};
+     const nativeFlaps=art.nativeJu87||art.nativeCorsair?['Inner','Middle','Outer'].flatMap(s=>['Left','Right'].map(side=>s+'Flap'+side)):
+      art.nativeAvenger?['Flap_L','Flap_R']:null;
+     if(!panels&&nativeFlaps){
+      const surfaces=nativeFlaps.map(n=>frame.getObjectByName(n));
+      if(surfaces.some(f=>!f))throw Error('Native flaps missing '+kind);
+      panels={children:[surfaces[0],surfaces[1]],traverse(fn){surfaces.forEach(f=>f.traverse(fn));},set visible(v){surfaces.forEach(f=>f.visible=v);}};
+     }
      if(!panels||panels.children.length!==2)throw Error('Flaps are not fitted to both original wings: '+kind+' '+panels?.children.length);
-     const gear=frame.getObjectByName(frame.userData.articulation.gearName),tyres=[];
+     // Build 319: the Avenger V4/V5 carries its tyres on its own gear legs, not in a generated 'gear' group.
+     const legs=art.nativeAvenger?['MainGear_L','MainGear_R','TailGear'].map(n=>frame.getObjectByName(n)):null;
+     const gear=legs?{children:legs,traverse(fn){legs.forEach(l=>l.traverse(fn));}}:frame.getObjectByName(frame.userData.articulation.gearName),tyres=[];
      gear?.traverse(o=>{if(o.userData.groundWheel)tyres.push(o);});
      if(!['ju87','me163'].includes(kind)&&tyres.length!==3)throw Error('Missing grounded wheel assemblies '+kind+' '+tyres.length);
      const down=gear?.children.map(h=>h.rotation.toArray().slice(0,3));
@@ -54,7 +66,10 @@ const server=http.createServer((req,res)=>{
      if(kind==='p47')poseP47Gear(frame,.5);
      const half=gear?.children.map(h=>h.rotation.toArray().slice(0,3));
      if(!['ju87','me163'].includes(kind)&&JSON.stringify(down)===JSON.stringify(half))throw Error('Gear only toggles instead of moving '+kind);
-     if(!(panels.children[0].rotation.x<panels.children[1].rotation.x))throw Error('Flap damage/left-right commands lost '+kind);
+     // Deflection, not sign or axis: the native Me 262 rig (Build 206) lowers its flaps with +x, the generic flaps with -x,
+     // the Corsair rig turns each segment about its own measured hinge axis.
+     const deflection=o=>2*Math.acos(Math.min(1,Math.abs(o.quaternion.w)));
+     if(!(deflection(panels.children[0])>deflection(panels.children[1])+.05))throw Error('Flap damage/left-right commands lost '+kind);
      AircraftArticulation.pose(frame,1,{left:1,right:1});if(kind==='p47')poseP47Gear(frame,1);
      model.updateWorldMatrix(true,true);const box=new THREE.Box3().setFromObject(model),centre=box.getCenter(new THREE.Vector3());
      camera.position.copy(centre).add(new THREE.Vector3(14,1.5,-12).multiplyScalar(kind==='b17'||kind==='b24'?2:1));camera.up.set(0,1,0);camera.lookAt(centre);camera.fov=45;camera.updateProjectionMatrix();
@@ -64,7 +79,7 @@ const server=http.createServer((req,res)=>{
      gl.readPixels(0,0,renderer.domElement.width,renderer.domElement.height,gl.RGBA,gl.UNSIGNED_BYTE,without);panels.visible=true;GameRuntime.render(renderer,scene,camera);
      let changed=0;for(let i=0;i<pixels.length;i+=4)if(Math.max(Math.abs(pixels[i]-without[i]),Math.abs(pixels[i+1]-without[i+1]),Math.abs(pixels[i+2]-without[i+2]))>5)changed++;
      if(changed<20)throw Error('Flaps do not reach the actual framebuffer: '+kind+' '+changed);
-     return {kind,flapPixels:changed,panels:panels.children.map(p=>({root:p.position.toArray(),faces:(p.isMesh?p:p.children[0]).geometry.attributes.position.count/3})),tyres:tyres.length,gear:gear?.children.map(p=>p.position.toArray()),down,half};
+     return {kind,flapPixels:changed,panels:panels.children.map(p=>({root:p.position.toArray(),faces:(()=>{let n=0;p.traverse(o=>{if(o.isMesh)n+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3;});return n;})()})),tyres:tyres.length,gear:gear?.children.map(p=>p.position.toArray()),down,half};
     },{kind,pacific});console.log('Original aircraft rig:',JSON.stringify(report));
     await page.screenshot({path:path.join(out,'build192-'+kind+'-gear-flaps.png')});
     if(['bf109','fw190','ju87'].includes(kind)){
@@ -83,26 +98,34 @@ const server=http.createServer((req,res)=>{
     if(!['b17','b24'].includes(kind)){
      const flight=await page.evaluate(({kind,pacific})=>{
       const results=[];
-      const reset=(gear,flap)=>{
+      const reset=(gear,flap,speed)=>{
        P.alive=true;P.onGround=P.onDeck=false;P.arrestRun=P.deckRun=null;P.departureAge=null;P.touchResolved=false;
        P.pos.set(pacific?-4500:AF_X,pacific?900:AF_Y+1000,pacific?0:AF_Z);P.heading=0;P.pitch=P.roll=P.rollBias=P.pitchVel=P.rollVel=0;
        P.gear=P.gearTgt=kind==='ju87'?1:gear;P.flap=P.flapTgt=flap;P.throttle=1;P.hull=pacific?100:acDef().hull;
        P.fuel=70;P.bombs=P.torps=0;P.tankAttached=false;P.tankFuel=0;SortieFeatures.Damage.reset(P,P.hull);
        const ref=pacific?CarrierRecovery.envelope(P,STALL_SPD,APP_SPD).reference:SortieFeatures.Handling.speeds(P,acDef().stall,acDef().app).reference;
-       P.spd=ref+5;inputPitch=.5;inputRoll=.45;shakeT=0;state=ST.FLIGHT;
+       P.spd=speed??ref+5;inputPitch=.5;inputRoll=.45;shakeT=0;state=ST.FLIGHT;
       };
       for(const fps of [20,60,120]){
        for(const aero of [false,true]){
-        aeroMode=aero;reset(0,0);for(let i=0;i<fps*.5;i++)updateFlight(1/fps);const clean={pitch:P.pitch,roll:P.roll};
-        reset(1,1);for(let i=0;i<fps*.5;i++)updateFlight(1/fps);const landing={pitch:P.pitch,roll:P.roll};
-        if(Math.abs(landing.roll)>=Math.abs(clean.roll)*.97||landing.pitch>=clean.pitch*.97)throw Error('Landing configuration stays twitchy '+JSON.stringify({kind,fps,aero,clean,landing}));
+        // Build 322: both configurations at the same airspeed (clean reference + 5), so only gear and flaps differ between the runs.
+        aeroMode=aero;reset(0,0);const same=P.spd;for(let i=0;i<fps*.5;i++)updateFlight(1/fps);const clean={pitch:P.pitch,roll:P.roll};
+        reset(1,1,same);for(let i=0;i<fps*.5;i++)updateFlight(1/fps);const landing={pitch:P.pitch,roll:P.roll};
+        // Build 322: roll keeps the Build 192 rule in ARCADE (gear and flaps calm the bank response). Pitch no longer can:
+        // since Build 219 the nose rate is capped by the lift the wing delivers at that speed, and lowered flaps add lift, so
+        // at the same slow speed the flapped nose comes up faster (measured: P-47 x1.19, Bf 109 x1.48; Build 225 asked for more
+        // slow-speed pitch). REALISTIC flies the computed core (Build 223/229), where lift and roll rate come from the data.
+        // In both modes pitch and roll must stay finite and must not run away.
+        const runaway=!Number.isFinite(landing.pitch+landing.roll)||Math.abs(landing.pitch)>.6||Math.abs(landing.roll)>1.2;
+        if(runaway||(!aero&&Math.abs(landing.roll)>=Math.abs(clean.roll)*.97))throw Error('Landing configuration stays twitchy '+JSON.stringify({kind,fps,aero,clean,landing}));
        }
        aeroMode=false;reset(1,0);inputRoll=0;inputPitch=.8;const high=P.pos.y;
        for(let i=0;i<fps*5;i++)updateFlight(1/fps);const normal=P.pos.y-high;
        reset(1,0);inputRoll=0;inputPitch=.8;const begin=P.pos.y;SortieFeatures.Handling.beginDeparture(P);
        for(let i=0;i<fps*5;i++)updateFlight(1/fps);const initial=P.pos.y-begin;
-       // The jet already limits low-speed climb in its normal thrust/energy path.
-       const allowance=kind==='me262'?.90:.85;
+       // Build 232: the Me 262 has no departure envelope any more; its energy-based pitch ceiling (me262-performance.js,
+       // checked by me262-arcade-browser.cjs) replaced it on the user's request for a better slow-speed climb.
+       const allowance=kind==='me262'?Infinity:.85;
        if(!P.alive||initial<2||initial>=normal*allowance)throw Error('Departure envelope ineffective '+JSON.stringify({kind,fps,initial,normal,alive:P.alive}));
        results.push({fps,initial,normal});
       }

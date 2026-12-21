@@ -1,5 +1,22 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**21.12.2026, Build 322: Lange rote Browsertests abgearbeitet – drei echte Spielfehler behoben (Einschusslöcher P-47, Himmelsspiegelung Me 262, Corsair-Menü), veraltete Tests nachgezogen.**
+Nutzer: „Ok, mach. Die gegnerischen Flugzeuge brauchen keine neuen Piloten...“ (auf meinen Vorschlag: zuerst die roten Tests, dann Piloten für KI-Bomber/Gegner – Letzteres entfällt damit).
+- **Echte Fehler im Spiel:**
+  - **P-47 bekam keine Einschusslöcher** (`aircraft-damage.js` `probe`): Der Ersatz-Strahl lief genau auf x=0, und die P-47 v2 besteht aus zwei gespiegelten Rumpfhälften, die sich auf der Mittellinie in einer Naht treffen – der Strahl rutschte durch. Brand und Rauch kamen, Löcher nie (gemessen: 0 statt 3). Jetzt drei Versuche knapp neben der Mittellinie (1 % der Halbspannweite). Gilt für jedes Modell mit Mittelnaht.
+  - **Me 262 ohne Himmelsspiegelung** (`remagen-mission.html` Modell-Lader): Seit der eigenen Me 262 Noel (Build 206) wurde sie bei der Lackbehandlung ganz übersprungen und verlor die Spiegelung aus Build 179/277, die alle anderen haben. Jetzt `aircraftFinish.decorate(…,{authored:true})`: eigene Farben/Rauheit bleiben, Spiegelung kommt dazu (wie bei der eigenen Bf 109).
+  - **Corsair-Menü 1024×600** (`menu-layout.css`): Die Zeile „F4U-1D stores“ stand als volle Zeile über ihrer Auswahl und schob „Flight hints“ in eine dritte Zeile – „Begin“ lag 47 px unter dem Bildschirm. Jetzt sitzt die Auswahl beschriftet wie „Difficulty“ in derselben Zeile (Menü genau 600 px, Begin endet bei 569 px).
+  - **Hangar:** das versteckte Abzeichen ✦ (3 s halten → Geheimer Jet) hatte nur 32 px Tippfläche; jetzt 44 px, Kopfzeile unverändert hoch (negativer Rand).
+- **Veraltete Tests (Spiel war richtig), nachgezogen mit Begründung im Test:**
+  - `aircraft-gear.js` suchte den alten Eintrag `'me163.glb'`; seit Build 209/210 gilt `assets/aircraft/me163b-own.glb`.
+  - `fleet-audio-browser`: Ar 234 und Me 262 klingen gleich – beide hatten zwei Jumo 004B und teilen seit Build 294 die eine Jet-Stimme.
+  - `deck-night-browser`: Die Me 262 behält ihre eigene Rauheit (wie die Bf 109); die alte Prüfung „Rauheit < .5“ galt der aufgehellten Altlackierung.
+  - `aircraft-systems-browser`: eigene Klappen von Ju 87 (sechs Junkers-Klappen), Corsair (sechs Segmente, eigene Scharnierachsen) und Avenger V5 (`Flap_L/R`) statt der generischen Klappengruppe; Avenger-Reifen an den eigenen Beinen; Klappenausschlag nach Betrag statt Vorzeichen (Me 262 senkt mit +x); Me 262 ohne Startfreigabe-Hülle (seit Build 232 Energie-Decke). **Regel geändert:** „Landekonfiguration ist ruhiger“ gilt nur noch für das Rollen in ARCADE. Seit Build 219 begrenzt der Auftrieb die Nickrate, Klappen geben mehr Auftrieb, also nickt die Maschine bei gleicher langsamer Fahrt mit Klappen etwas schneller (gemessen P-47 ×1,19, Bf 109 ×1,48; Build 225 wollte mehr Nicken bei Langsamfahrt). REALISTIC fliegt den berechneten Kern (Build 223/229): dort nur „nicht durchgehen“. Flugmodell selbst unverändert.
+- **Ergebnis der früher roten Tests:** grün: `sortie-preview`, `corsair-loadouts`, `fleet-audio`, `pacific-audio`, `deck-night`, `combat-sorties`, `aircraft-systems`, `aircraft-gear` (Terrain). `climb-out`, `pacific-core`, `render-budget` laufen hier sehr lange (Chrome rechnet voll, bis zum Commit kein Fehler; `climb-out` am Stück über 25 min, darum in Pazifik/Rhein geteilt) – Ergebnis im Nachtrag unten.
+- Grün außerdem: Syntax, `combat-systems`, `start-menu`, `campaign`, `custom-sortie`, `runtime-safety`, `game-integration`, `pacific-model-details`, `app-payload` (Register neu, 411 Dateien, 131,6 MiB).
+- Kennungen 322 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, `menu-layout.css`/`aircraft-damage.js?v=322`, Tests, iPad-Anleitung).
+**Offen:** Nicht am iPad gesehen. Die Avenger-V5-Striche an der Flügelwurzel (Geometrie, ChatGPT) bleiben. Gegner bekommen bewusst keine neuen Piloten (Nutzerentscheidung).
+
 **13.12.2026, Build 321: Avenger V5 – Turmschütze dreht mit dem Turm, helle Radschacht-Umrisse unter den Flügeln beseitigt.**
 Nutzer: „Dann erledige bitte die noch offenen Punkte“ (offen aus Build 320: Turmschütze, Radschacht-Umrisse).
 - **Turmschütze (`cockpit-crew.js`):** Ein Sitz kann `mount` tragen. Der Avenger-Turmschütze (`mount:'Turret_Yaw'`) wird in eine eigene Gruppe `cockpitCrewTurret` zusammengelegt und an `Turret_Yaw` gehängt, auf den Turmsitz der V5. Er dreht also mit, Klone behalten ihn an ihrem eigenen Turm. Geprüft: Blickrichtung = Turmwinkel auf 1e-6, Helm weiter unter der Kuppel.
@@ -2023,7 +2040,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 321 · Thunderbolt Squadron BUILD 321 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 322 · Thunderbolt Squadron BUILD 322 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des
