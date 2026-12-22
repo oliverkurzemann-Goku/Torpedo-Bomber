@@ -24,8 +24,64 @@
   const d={frame,parts,morphs,gear:-1,flaps:'',bay:-1};cache.set(frame,d);return d;
  }
  function turn(part,[axis,angle],f){part.rotation.set(0,0,0);part.rotation[axis]=angle*f;}
+ // Build 323: the V5 has 83 primitives, and each costs one draw in the main pass and one in the shadow pass, for every
+ // Avenger in view; over Okinawa that pushed the Pacific past the 800-draw budget (1016). Meshes that move together
+ // (the same rigid body: the airframe, or one hinged part such as the propeller, turret or a bay door) and share a
+ // material are baked into one mesh under that body, in its own frame. 37 static primitives become 12, the propeller's
+ // 7 become 3. Morph meshes (the gear legs) and anything not plain float data stay as they are. Same vertices, same
+ // materials: the picture does not change. The merged mesh keeps the first part's name (tests find doors by prefix);
+ // emptied nodes stay, so every named node (Measured_Hamilton_blade_0, the hinges) is still there. Runs once on the
+ // loaded model; clones share the merged geometry.
+ const MOVING=new Set(PARTS);
+ function mergeStatic(root){
+  root.updateMatrixWorld(true);const groups=new Map(),ids=new Map(),id=o=>{if(!ids.has(o))ids.set(o,ids.size);return ids.get(o);};   // identity, not uuid: uuids collide when Math.random is fixed
+  root.traverse(o=>{
+   if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||Array.isArray(o.material)||o.morphTargetInfluences?.length)return;
+   let body=root;for(let p=o;p&&p!==root;p=p.parent)if(MOVING.has(p.name)){body=p;break;}
+   const g=o.geometry,names=Object.keys(g.attributes).sort();
+   if(names.some(n=>!(g.attributes[n].array instanceof Float32Array)||g.attributes[n].normalized||g.attributes[n].isInterleavedBufferAttribute)||!g.attributes.position||Object.keys(g.morphAttributes||{}).length)return;
+   const key=[id(body),id(o.material),names.map(n=>n+g.attributes[n].itemSize).join(','),o.castShadow,o.receiveShadow,o.renderOrder,o.visible,o.frustumCulled].join('|');
+   if(!groups.has(key))groups.set(key,{body,list:[]});groups.get(key).list.push(o);
+  });
+  let before=0,after=0;
+  for(const {body,list} of groups.values()){
+   before+=list.length;after++;if(list.length<2)continue;
+   const inv=new T.Matrix4().copy(body.matrixWorld).invert();
+   const names=Object.keys(list[0].geometry.attributes),out={},index=[];let total=0;
+   for(const m of list)total+=m.geometry.attributes.position.count;
+   for(const n of names)out[n]=new Float32Array(total*list[0].geometry.attributes[n].itemSize);
+   let base=0;const v=new T.Vector3(),rel=new T.Matrix4(),nm=new T.Matrix3();
+   for(const m of list){
+    const g=m.geometry,count=g.attributes.position.count;rel.multiplyMatrices(inv,m.matrixWorld);nm.getNormalMatrix(rel);
+    for(const n of names){
+     const a=g.attributes[n],s=a.itemSize,dst=out[n];
+     for(let i=0;i<count;i++){
+      if(n==='position'){v.fromBufferAttribute(a,i).applyMatrix4(rel);dst[(base+i)*3]=v.x;dst[(base+i)*3+1]=v.y;dst[(base+i)*3+2]=v.z;}
+      else if(n==='normal'){v.fromBufferAttribute(a,i).applyMatrix3(nm).normalize();dst[(base+i)*3]=v.x;dst[(base+i)*3+1]=v.y;dst[(base+i)*3+2]=v.z;}
+      else for(let k=0;k<s;k++)dst[(base+i)*s+k]=a.array[i*s+k];
+     }
+    }
+    const flip=rel.determinant()<0,tri=g.index?g.index.array:null,n=tri?tri.length:count;
+    for(let i=0;i<n;i+=3){const a=tri?tri[i]:i,b=tri?tri[i+1]:i+1,c=tri?tri[i+2]:i+2;index.push(base+a,base+(flip?c:b),base+(flip?b:c));}
+    base+=count;
+   }
+   const geo=new T.BufferGeometry();for(const n of names)geo.setAttribute(n,new T.BufferAttribute(out[n],list[0].geometry.attributes[n].itemSize));
+   geo.setIndex(total>65535?new T.Uint32BufferAttribute(index,1):new T.Uint16BufferAttribute(index,1));geo.computeBoundingBox();geo.computeBoundingSphere();
+   const first=list[0],mesh=new T.Mesh(geo,first.material);mesh.name=first.name;
+   for(const k of ['castShadow','receiveShadow','renderOrder','visible','frustumCulled'])mesh[k]=first[k];
+   mesh.userData.avengerMerged=list.map(m=>m.name);body.add(mesh);
+   for(const m of list)m.parent.remove(m);
+  }
+  // The game turns frustum culling off for the whole model (setupNativeAvenger); with it off every Avenger is drawn
+  // twice a frame (view and shadow map) even far outside the picture and the shadow box. Plain meshes have exact
+  // bounding spheres, so culling them hides nothing visible. Morph meshes (the gear legs) keep it off: their
+  // sphere does not cover the folded shape.
+  root.traverse(o=>{if(o.isMesh&&!o.morphTargetInfluences?.length&&!o.isSkinnedMesh){if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();o.frustumCulled=true;}});
+  root.userData.avengerMergedDraws={before,after};return {before,after};
+ }
  function install(frame){
   if(!isNative(frame))return false;const root=source(frame);if(root.userData.nativeAvenger)return true;
+  mergeStatic(root);
   frame=root.parent;
   // Ground contact on the real tyres (AircraftGround orders the three tagged meshes itself).
   for(const name of TYRES)frame.getObjectByName(name).userData.groundWheel=true;
@@ -67,6 +123,6 @@
  function propeller(o){return data(o)?.parts.Propeller||null;}
  function point(o,name,space){const d=data(o);if(!d)return null;const p=d.parts[name];p.updateWorldMatrix(true,false);const v=p.getWorldPosition(new T.Vector3());return space?space.worldToLocal(v):v;}
  function frontMuzzles(o,space){return data(o)?['Muzzle_Forward_L','Muzzle_Forward_R'].map(n=>point(o,n,space)):null;}
- global.AvengerRig={ROOT,HINGE,MORPH_FROM,isNative,install,pose,controls,bay,hook,update,propeller,point,frontMuzzles,rear,aimRear,reset};
+ global.AvengerRig={ROOT,HINGE,MORPH_FROM,isNative,install,mergeStatic,pose,controls,bay,hook,update,propeller,point,frontMuzzles,rear,aimRear,reset};
  if(typeof module==='object'&&module.exports)module.exports=global.AvengerRig;
 })(typeof window==='undefined'?globalThis:window);

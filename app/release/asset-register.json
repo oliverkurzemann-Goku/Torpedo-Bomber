@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 322,
+  "build": 323,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 137971814,
+    "bytes": 137976960,
     "fileCount": 411,
     "modelCount": 62,
-    "manifestSha256": "dd22d766f20fc5a86142ca8281766222c2b949f4b5be6bc7a3c1f816e5623d10"
+    "manifestSha256": "ac129dd4d62e20950543ee1212b93a7866b2cf58687ca442fd5fe64ab8d7ecf9"
   },
   "files": [
     {
@@ -684,8 +684,8 @@
     },
     {
       "path": "avenger-native.js",
-      "bytes": 6067,
-      "sha256": "8f73f8ddf87d38a235009617c17b3ae21e101b1eef52eeb60988565c353253c0",
+      "bytes": 10638,
+      "sha256": "3232c3ee838211ad34050503639955c3e13b53aa7d927ef0ed8912ab4262898c",
       "kind": "code-or-notice"
     },
     {
@@ -732,8 +732,8 @@
     },
     {
       "path": "cockpit-crew.js",
-      "bytes": 7705,
-      "sha256": "faaa35d977e0c605dbe6a7b8a27a1ac845258a0f1b35d6670508cae1ce67894a",
+      "bytes": 7920,
+      "sha256": "e1b5ca5dfebd1ecff593b4fd84bbc08c56b4bd411ac1b307b69f498494f03ca7",
       "kind": "code-or-notice"
     },
     {
@@ -751,7 +751,7 @@
     {
       "path": "credits.html",
       "bytes": 6453,
-      "sha256": "393c29f5bc12593286de19bb770c3f018cd5b863cd8c4be7c5094400a304b076",
+      "sha256": "6de40527a9f9a5211bc275c96c0007131501b7242a7ce3944ff1e3105868586a",
       "kind": "code-or-notice"
     },
     {
@@ -919,7 +919,7 @@
     {
       "path": "hangar.html",
       "bytes": 5134,
-      "sha256": "bc6ba1f34844d5d6e5d0f13b0b0d4a6f95730f2420b590948439c3f5b4c683ab",
+      "sha256": "3da563a4f41e9cfb4a114d7ce5937251d175a1e58b9da2e7513323dbfbfc7f8a",
       "kind": "code-or-notice"
     },
     {
@@ -931,7 +931,7 @@
     {
       "path": "index.html",
       "bytes": 8114,
-      "sha256": "9408d8046e4bcba641857805fc3dc379730a9115f12413216fa3d1a4443997e8",
+      "sha256": "3c63695838a774e1f6a03cdb42f6e915da180c60e1ee763db4db7eb2dd26e3a7",
       "kind": "code-or-notice"
     },
     {
@@ -1111,7 +1111,7 @@
     {
       "path": "remagen-mission.html",
       "bytes": 668445,
-      "sha256": "eaaadae7765f6c2f15569644233d751427546d4a36907c5dcb69b195a3a7a337",
+      "sha256": "cc56d2826ba89771504e8112e1a44f52814bd7f7aabb67b6984d474b9ca74592",
       "kind": "code-or-notice"
     },
     {
@@ -2401,7 +2401,7 @@
     {
       "path": "torpedo-carrier.html",
       "bytes": 621293,
-      "sha256": "2e838ee820f75a1fc373eefaa4a0772a01a4da1ecd00eee790f862c47c3bfe9c",
+      "sha256": "5e6223164dbe67e97293bef60bf083ce0140d8e336bf89272f19352c88c7ea9c",
       "kind": "code-or-notice"
     },
     {
@@ -2460,8 +2460,8 @@
     },
     {
       "path": "zero-canopy.js",
-      "bytes": 3856,
-      "sha256": "fe37e7ce475aad3526f2474eaafc8b642f6b743f821ac32f415d66c6de89a357",
+      "bytes": 4216,
+      "sha256": "9566516fc08e4fc6f6cb3580a911fd822b51ef53ba8bb13e7ebb38961b5cfa46",
       "kind": "code-or-notice"
     },
     {

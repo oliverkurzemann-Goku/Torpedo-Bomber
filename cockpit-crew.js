@@ -98,5 +98,7 @@
    return group;
   }
  };
+ // Build 323: zero-canopy.js seats its pilot itself; it merges him the same way (one draw per finish, not ~22).
+ api.mergeFigure=(T,group,srgb)=>merge(T,group,materialsFor(T,srgb===undefined?api.srgbOutput:srgb));
  root.CockpitCrew=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='undefined'?globalThis:window);

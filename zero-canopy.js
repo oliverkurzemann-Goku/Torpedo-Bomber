@@ -37,8 +37,12 @@
    // The low-poly canopy leaves only ~.52 m above the seat, so a full-size aviator sits lower: legs under
    // the cockpit floor, the seat pan hidden, the seat back behind his shoulders, helmet ~5 cm under the glass.
    const s=.85,aviator=root.CrewFigures.create(T,{service:'ijn',role:'pilot',variant:1,srgbOutput:true,cockpit:true});
-   root.CrewFigures.pose(aviator,'seat');aviator.name='zeroSeatedPilot';aviator.scale.multiplyScalar(s);aviator.position.set(0,.28-.87*s,.84);
-   cockpit.remove(pilot);root.CrewFigures.dispose(pilot);cockpit.add(aviator);const seat=cockpit.getObjectByName('zeroSeat');if(seat)cockpit.remove(seat);   // removed, not hidden: mission start switches every Zero node back on
+   root.CrewFigures.pose(aviator,'seat');aviator.scale.multiplyScalar(s);aviator.position.set(0,.28-.87*s,.84);
+   // Build 323: merged like every other cockpit crew (CockpitCrew): ~22 body-part meshes were ~44 draws per Zero
+   // with the shadow pass, and the parked Zeros on Okinawa pushed the Pacific past its draw budget.
+   let seated=aviator;if(root.CockpitCrew?.mergeFigure){seated=new T.Group();seated.add(aviator);root.CockpitCrew.mergeFigure(T,seated,true);}
+   seated.name='zeroSeatedPilot';
+   cockpit.remove(pilot);root.CrewFigures.dispose(pilot);cockpit.add(seated);const seat=cockpit.getObjectByName('zeroSeat');if(seat)cockpit.remove(seat);   // removed, not hidden: mission start switches every Zero node back on
   }
 
   model.userData.zeroCanopy={triangles:56,glassOpacity:.18};

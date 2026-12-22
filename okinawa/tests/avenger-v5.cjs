@@ -28,7 +28,19 @@ new THREE.GLTFLoader().parse(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.
   const w=tracks['Main_tyre_L.morphTargetInfluences'],n=w.times.length,first=Array.from(w.values).findIndex(v=>v>0);
   assert(Math.abs((first-1)/(n-1)-Rig.MORPH_FROM)<.02,'gear morph starts at '+((first-1)/(n-1)));
   // 2. Install: tyres tagged, gear down, three crew.
+  // Build 323: meshes of one rigid body are merged per material (draw budget, 71 mergeable primitives -> 38). Same world-space vertices before and after,
+  // every moving part still a separate node.
+  scene.updateMatrixWorld(true);
+  const worldBox=()=>{const b=new THREE.Box3();scene.traverse(o=>{if(o.isMesh)b.expandByObject(o);});return b;};
+  let vertsBefore=0;scene.traverse(o=>{if(o.isMesh)vertsBefore+=o.geometry.attributes.position.count;});const boxBefore=worldBox();
   assert(AircraftArticulation.install(scene,'avenger'),'articulation install');
+  const merged=scene.getObjectByName(Rig.ROOT).userData.avengerMergedDraws;
+  assert(merged&&merged.before===71&&merged.after<=38,'static draws merged: '+JSON.stringify(merged));
+  let vertsAfter=0;scene.traverse(o=>{if(!o.isMesh)return;for(let p=o;p;p=p.parent)if(/^cockpitCrew/.test(p.name))return;vertsAfter+=o.geometry.attributes.position.count;});
+  assert.equal(vertsAfter,vertsBefore,'merge keeps every vertex');
+  for(const name of Object.keys(Rig.HINGE).concat(['Aileron_L','Elevator_R','Rudder','Propeller','Turret_Yaw','Measured_Hamilton_blade_0']))assert(scene.getObjectByName(name),'moving part kept: '+name);
+  const boxAfter=new THREE.Box3();scene.traverse(o=>{if(!o.isMesh)return;for(let p=o;p;p=p.parent)if(/^cockpitCrew/.test(p.name))return;boxAfter.expandByObject(o);});
+  assert(boxAfter.min.distanceTo(boxBefore.min)<1e-4&&boxAfter.max.distanceTo(boxBefore.max)<1e-4,'merged skin sits where it was');
   assert(scene.userData.articulation.nativeAvenger);
   const tyres=[];scene.traverse(o=>{if(o.userData.groundWheel)tyres.push(o.name);});
   assert.deepEqual(tyres.sort(),['Main_tyre_L','Main_tyre_R','Tail_tyre']);

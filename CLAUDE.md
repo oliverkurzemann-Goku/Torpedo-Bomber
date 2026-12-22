@@ -1,5 +1,18 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**22.12.2026, Build 323: Avenger V5 und Zero-Pilot kosten viel weniger Draw-Calls (Okinawa-Blick 1 016 → 745, Budget 800), Bild unverändert.**
+Nutzer: „Ok, mach“ (rote Tests aus Build 322 zu Ende), danach „Ok, dann mach jetzt weiter“.
+- **Ursache (gemessen, `render-budget-browser` rot):** Die Avenger V5 hat 83 Einzelteile. Jedes kostet einen Draw im Hauptbild und einen im Schattenpass, bei drei Avengern in Sortie 3. `setupNativeAvenger` schaltet zusätzlich das Frustum-Culling ab, die Teile wurden also auch weit außerhalb von Bild und Schattenbox gezeichnet. Dazu saß in jeder Zero (auch in den geparkten auf Okinawa) der Pilot als 21 einzelne Meshes.
+- **`avenger-native.js` `mergeStatic`** (einmal in `install`, Klone teilen das Ergebnis): Teile, die sich gemeinsam bewegen (Zelle, Propeller, Turm, je Schachtklappe) und dasselbe Material haben, werden zu einem Mesh. 71 → 38 Meshes. Fahrwerksbeine mit Morph bleiben einzeln. Alle benannten Knoten bleiben erhalten, das Mesh trägt den Namen seines ersten Teils. Alle Teile ohne Morph haben wieder Frustum-Culling.
+  - Gruppiert wird nach Objektidentität, **nicht nach UUID**: `torpedo-attack-browser` setzt `Math.random` fest, dann haben in r128 alle Materialien dieselbe UUID, und alles verschmolz zu zwei Meshes (vor dem Ausliefern gefunden).
+- **Zero-Pilot (`zero-canopy.js`, `CockpitCrew.mergeFigure`):** derselbe Pilot, wie die übrigen Besatzungen zu 3 Meshes zusammengelegt, ohne Schattenwurf. Kein neuer Pilot (Nutzerentscheidung aus Build 322).
+- **Bildvergleich (Chromium, alt gegen neu):** Avenger je 307 200 Pixel, vier Blicke: höchstens 39 Pixel > 4 Stufen (Maximum 10); mit gedrehtem Turm/Propeller und offenen Klappen keiner. Zero-Cockpit: höchstens 3 Pixel. Draws je Avenger 167 → 101.
+- **Verworfen:** eingefahrene Beine und Reifen ausblenden. Sie sind von unten sichtbar (bis 690 Pixel).
+- **Rest der roten Tests aus Build 322:** `pacific-core` grün (50 min), `render-budget` grün (Pazifik höchstens 745 Draws / 1,70 Mio. Dreiecke, Rhein 559), `climb-out`: Rhein grün, Pazifik-Teilläufe laufen beim Commit noch (Ergebnis wird nachgetragen). Der Test kennt jetzt `GAME_TEST_KINDS`/`GAME_TEST_LAWS` für Teilläufe; Teilläufe überschreiben die Messdatei nicht.
+- Grün außerdem: Syntax, avenger-v5, campaign, start-menu, runtime-safety, custom-sortie, game-integration, pacific-model-details, app-payload (411 Dateien, 131,6 MiB); Browser torpedo-attack, avenger-v5, carrier-start. Weitere Browserläufe beim Commit noch offen (wird nachgetragen).
+- Kennungen 323 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, Tests, iPad-Anleitung, `avenger-native.js`/`cockpit-crew.js`/`zero-canopy.js?v=323`).
+**Offen:** Nicht am iPad gesehen. Größter verbliebener Posten über Okinawa: Dörfer und Bäume (rund 600 Draws), 77 Wolken-Sprites.
+
 **21.12.2026, Build 322: Lange rote Browsertests abgearbeitet – drei echte Spielfehler behoben (Einschusslöcher P-47, Himmelsspiegelung Me 262, Corsair-Menü), veraltete Tests nachgezogen.**
 Nutzer: „Ok, mach. Die gegnerischen Flugzeuge brauchen keine neuen Piloten...“ (auf meinen Vorschlag: zuerst die roten Tests, dann Piloten für KI-Bomber/Gegner – Letzteres entfällt damit).
 - **Echte Fehler im Spiel:**
@@ -12,7 +25,7 @@ Nutzer: „Ok, mach. Die gegnerischen Flugzeuge brauchen keine neuen Piloten...�
   - `fleet-audio-browser`: Ar 234 und Me 262 klingen gleich – beide hatten zwei Jumo 004B und teilen seit Build 294 die eine Jet-Stimme.
   - `deck-night-browser`: Die Me 262 behält ihre eigene Rauheit (wie die Bf 109); die alte Prüfung „Rauheit < .5“ galt der aufgehellten Altlackierung.
   - `aircraft-systems-browser`: eigene Klappen von Ju 87 (sechs Junkers-Klappen), Corsair (sechs Segmente, eigene Scharnierachsen) und Avenger V5 (`Flap_L/R`) statt der generischen Klappengruppe; Avenger-Reifen an den eigenen Beinen; Klappenausschlag nach Betrag statt Vorzeichen (Me 262 senkt mit +x); Me 262 ohne Startfreigabe-Hülle (seit Build 232 Energie-Decke). **Regel geändert:** „Landekonfiguration ist ruhiger“ gilt nur noch für das Rollen in ARCADE. Seit Build 219 begrenzt der Auftrieb die Nickrate, Klappen geben mehr Auftrieb, also nickt die Maschine bei gleicher langsamer Fahrt mit Klappen etwas schneller (gemessen P-47 ×1,19, Bf 109 ×1,48; Build 225 wollte mehr Nicken bei Langsamfahrt). REALISTIC fliegt den berechneten Kern (Build 223/229): dort nur „nicht durchgehen“. Flugmodell selbst unverändert.
-- **Ergebnis der früher roten Tests:** grün: `sortie-preview`, `corsair-loadouts`, `fleet-audio`, `pacific-audio`, `deck-night`, `combat-sorties`, `aircraft-systems`, `aircraft-gear` (Terrain). `climb-out`, `pacific-core`, `render-budget` laufen hier sehr lange (Chrome rechnet voll, bis zum Commit kein Fehler; `climb-out` am Stück über 25 min, darum in Pazifik/Rhein geteilt) – Ergebnis im Nachtrag unten.
+- **Ergebnis der früher roten Tests:** grün: `sortie-preview`, `corsair-loadouts`, `fleet-audio`, `pacific-audio`, `deck-night`, `combat-sorties`, `aircraft-systems`, `aircraft-gear` (Terrain). `climb-out`, `pacific-core`, `render-budget`: siehe Build 323.
 - Grün außerdem: Syntax, `combat-systems`, `start-menu`, `campaign`, `custom-sortie`, `runtime-safety`, `game-integration`, `pacific-model-details`, `app-payload` (Register neu, 411 Dateien, 131,6 MiB).
 - Kennungen 322 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, `menu-layout.css`/`aircraft-damage.js?v=322`, Tests, iPad-Anleitung).
 **Offen:** Nicht am iPad gesehen. Die Avenger-V5-Striche an der Flügelwurzel (Geometrie, ChatGPT) bleiben. Gegner bekommen bewusst keine neuen Piloten (Nutzerentscheidung).
@@ -2040,7 +2053,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 322 · Thunderbolt Squadron BUILD 322 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 323 · Thunderbolt Squadron BUILD 323 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

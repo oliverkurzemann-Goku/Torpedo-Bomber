@@ -19,6 +19,8 @@ const server=http.createServer((req,res)=>{
  if(['/torpedo-carrier.html','/remagen-mission.html'].includes(url.pathname)){res.writeHead(200,{'Content-Type':'text/html'}).end(fs.readFileSync(file,'utf8').replace(/https:[^" ]+\/(three.min.js|FBXLoader.js|SkeletonUtils.js|index.js)/g,'/__deps/$1'));return;}
  fs.stat(file,(e,s)=>{if(e||!s.isFile()){res.writeHead(404).end();return;}res.writeHead(200,{'Content-Type':({'.js':'application/javascript','.css':'text/css','.glb':'model/gltf-binary','.wav':'audio/wav','.json':'application/json'}[path.extname(file)]||'application/octet-stream')});fs.createReadStream(file).pipe(res);});
 });
+// GAME_TEST_KINDS=corsair,zero / GAME_TEST_LAWS=core run only those aircraft / laws (a full Pacific pass is over an hour on software GL).
+const ONLY=process.env.GAME_TEST_KINDS?process.env.GAME_TEST_KINDS.split(','):null,LAWS=process.env.GAME_TEST_LAWS?process.env.GAME_TEST_LAWS.split(','):['classic','core'];
 const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PACIFIC_ONLY?['pac']:['pac','rhine'];
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -28,7 +30,7 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
   const page=await browser.newPage({viewport:{width:1194,height:660},hasTouch:true,deviceScaleFactor:1}),errors=[];
   page.setDefaultTimeout(900000);page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>window.requestAnimationFrame=()=>0);
-  for(const law of ['classic','core'])for(const g of GAMES){
+  for(const law of LAWS)for(const g of GAMES){
    const pacific=g==='pac';
    await page.goto('http://127.0.0.1:'+server.address().port+'/'+(pacific?'torpedo-carrier.html?campaign=1':'remagen-mission.html?')+'&v=climbout'+(law==='core'?'&arcade=core':''));
    await page.waitForFunction(p=>state===ST.MENU&&(p||realWorldReady),pacific,{polling:200});
@@ -39,7 +41,7 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
     const orig=crash;window.__crash=null;crash=(t,m)=>{window.__crash=t+': '+m;orig(t,m);};
    },pacific);
    const kinds=pacific?['avenger','sbd','corsair','zero']:['p47','bf109','fw190','ju87','me262'];   // the Me 163 starts in the air
-   for(const kind of kinds){
+   for(const kind of kinds){if(ONLY&&!ONLY.includes(kind))continue;
     const index=await page.evaluate(({kind,pacific})=>MISSIONS.findIndex(m=>pacific?(kind==='zero'?m.defend:kind==='corsair'?m.corsair&&!m.shoreStrike:kind==='sbd'?m.sbd&&!m.corsair&&m.torps>0:!m.sbd&&!m.corsair&&!m.defend&&!m.free&&!m.qual&&m.torps>0):((m.ac||'p47')===kind&&!m.free&&!m.circuits&&!m.qual)),{kind,pacific});
     assert.ok(index>=0,kind+': a mission exists');
     // mode 'arcade': full back stick from lift-off. mode 'real': REALISTIC chosen on the ground/deck with the real button,
@@ -121,7 +123,7 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
    }
   }
   assert.deepEqual(errors,[]);
-  fs.writeFileSync(path.join(root,'app/release/climb-out-browser.json'),JSON.stringify(report,null,1)+'\n');
+  if(!ONLY&&!process.env.GAME_TEST_LAWS&&GAMES.length===2)fs.writeFileSync(path.join(root,'app/release/climb-out-browser.json'),JSON.stringify(report,null,1)+'\n');
   console.log('Climb-out browser: OK');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exit(1);});
