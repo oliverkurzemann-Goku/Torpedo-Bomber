@@ -95,8 +95,8 @@ The active Fw 190 and Me 163 use new reference-derived exterior geometry and pro
 textures, with measured screenshot landmarks, editable shape tables, museum dimensions
 and generator code. Build 210 corrects the inaccurate Build 209 shapes. User-supplied
 screenshots are not redistributed; their underlying artwork/adaptation review is open.
-The former War Thunder-labelled `fw190.glb` and `me163.glb` remain historical test
-fixtures only and are absent from the current app payload. See ASSET-CREDITS.md and
+The former War Thunder-labelled `fw190.glb` and `me163.glb` left the
+repository in Build 324. See ASSET-CREDITS.md and
 the freshly generated asset-register for exact shipped files and hashes. Earlier
 counts and findings below describe their dated inventories.
 
@@ -105,8 +105,8 @@ counts and findings below describe their dated inventories.
 The supplied HappySunpore model (31e14fecfd9b4d51bdf0c4b27a0572f0) declares CC BY 4.0;
 embedded attribution and public creator-account metadata matched on 23 October.
 Own photo-inspired paint and animation retain attribution/change notices and exact
-source/output hashes. The former War-Thunder-labelled sbd dauntless.glb is excluded
-from runtime and the offline payload. This changes that model's source evidence;
+source/output hashes. The former War-Thunder-labelled sbd dauntless.glb left the
+repository in Build 324. This changes that model's source evidence;
 other files retain their own unresolved status. Painting never removes a license.
 
 ## Build 200 replacement
@@ -158,7 +158,7 @@ of infringement.
 
 ## Prepared enquiries and replacement path
 
-[Four targeted request drafts and follow-up record](app/release/rights-requests.md) are ready.
+[Request notes (obsolete drafts removed in Build 324)](app/release/rights-requests.md) are ready.
 Gaijin's official content-guideline contact is verified; Activision/Wargaming licensing
 recipients still require authoritative routing. **No messages have been sent.**
 

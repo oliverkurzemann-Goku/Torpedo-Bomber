@@ -379,6 +379,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="avenger-native.js?v=323"></script><script src="sbd-native.js?v=220"></script>
 <script>
 "use strict";
 /* ============================================================
@@ -402,8 +403,7 @@ const D2R = Math.PI/180, R2D = 180/Math.PI;
 
 /* ===== Real 3D model =====
    Grumman TBM Avenger (glTF 2.0, textured, full cockpit interior).
-   Single self-contained avenger.glb — upload it next to this HTML on your site.
-   MODEL ATTRIBUTION (CC-BY-4.0, required wherever shared):
+   MODEL ATTRIBUTION: Avenger V5, built for this project; its outline follows (CC-BY-4.0)
      "Grumman Tbm Avenger" by helijah (https://sketchfab.com/helijah),
      https://sketchfab.com/3d-models/grumman-tbm-avenger-4db814ed356a498cabe4badafd06ff6c
      licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
@@ -414,7 +414,7 @@ const D2R = Math.PI/180, R2D = 180/Math.PI;
    - COCKPIT_EYE / COCKPIT_AIM: pilot eye + look-at in plane space (-Z is forward).
        Nudge these if the seat sits too high/low or too far forward/back.
    If the file or the loader is unreachable, the built-in model is used automatically. */
-const PLANE_MODEL_URL = 'grumman%20tbm%20avenger.glb?v=2';
+const PLANE_MODEL_URL = 'assets/aircraft/avenger-v5.glb?v=321';   // Build 324: the current game's Avenger; the retired files left the repository
 let MODEL_YAW = -Math.PI/2;
 let MODEL_SCALE = 1;
 let COCKPIT_EYE = [0, 0.70, -1.5];
@@ -2226,7 +2226,7 @@ function updateSplashes(dt){
 }
 
 // flak
-const SBD_MODEL_URL       = 'sbd%20dauntless.glb?v=2';
+const SBD_MODEL_URL       = 'assets/aircraft/sbd-dauntless.glb?v=201';
 let sbdTemplate=null, playerSBD=null, sbdRotor=null, sbdRotorAxis=null;
 const ZERO_MODEL_URL='zero.glb?v=2';  // external A6M model (nose +Z)
 let zeroTemplate=null;
@@ -2236,6 +2236,11 @@ function loadSBDModel(){
   loader.load(SBD_MODEL_URL, function(gltf){
     try{
       const model=gltf.scene||gltf.scenes[0]; if(!model) return;
+      if(SBDRig.isNative(model)){                        // Build 324: the current game's Dauntless, own rig
+        const holder=new THREE.Group();holder.add(model);
+        model.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true;});
+        SBDRig.install(holder);sbdTemplate=holder;console.log('SBD Dauntless loaded');return;
+      }
       const box=new THREE.Box3().setFromObject(model);
       const size=box.getSize(new THREE.Vector3()), c=box.getCenter(new THREE.Vector3());
       model.position.sub(c);
@@ -3415,6 +3420,12 @@ const PROP_STEP=0.30;   // radians per frame — under the 60° aliasing limit f
 // lateral (starboard) unit vector truly perpendicular to the player's nose — the old slot
 // vector wasn't square to the heading, so the finger-four sat slightly skewed.
 function playerLateral(){ return new THREE.Vector3(-Math.sin(P.heading),0,Math.cos(P.heading)); }
+// Build 324: the native models carry their own propeller and gear; clones fly wheels-up.
+function nativePropeller(inner){
+  if(!inner) return null;
+  if(AvengerRig.isNative(inner)) return AvengerRig.propeller(inner);
+  return SBDRig.isNative(inner)? inner.getObjectByName('sbdRotorBlade') : null;
+}
 function spawnWingman(i){
   const mesh=new THREE.Group();
   const sbd = isSBD();                       // dive-bomb sorties get Dauntless wingmen
@@ -3425,6 +3436,7 @@ function spawnWingman(i){
     // Avenger clone noses -Z and needs the +π flip to face the group's +Z; the SBD template
     // already noses +Z, so it needs none. (Getting this wrong flies them tail-first.)
     if(!(sbd && sbdTemplate)) inner.rotation.y+=Math.PI;
+    if(AvengerRig.isNative(inner)) AvengerRig.pose(inner,0); else if(SBDRig.isNative(inner)) SBDRig.pose(inner,0,{left:0,right:0},0);
     // Wingmen fly gear-UP once airborne — hide the same gear meshes we blank on the raiders.
     if(!sbd){
       const gn=new Set((gearMesh||[]).map(g=>g.name));
@@ -3439,7 +3451,8 @@ function spawnWingman(i){
   // Propeller: if the cloned model already carries one, turn that. Only build blades when it
   // genuinely has none — and then put the hub on the cowl, worked out from the model itself.
   // A fixed 0.3 sat visibly above the nose.
-  let disc=inner? fitPropeller(inner, mesh, +1) : null;
+  let disc=nativePropeller(inner);
+  if(!disc) disc=inner? fitPropeller(inner, mesh, +1) : null;
   if(!disc && inner) disc=rigOwnProp(inner, mesh, +1);
   if(!disc){
     const c=inner? cowlCentre(inner, mesh, +1) : null;
@@ -3645,6 +3658,7 @@ function spawnRaider(i,n){
     inner.traverse(o=>{ o.visible=true; });
     inner.rotation.y+=Math.PI;          // Avenger nose is -Z; raiders fly +Z like the zeros
     mesh.add(inner);
+    if(AvengerRig.isNative(inner)) AvengerRig.pose(inner,0);
     // raiders attack with gear UP: hide the same gear parts we detect on the player's Avenger
     const gearNames=new Set((gearMesh||[]).map(g=>g.name));
     inner.traverse(o=>{
@@ -3653,7 +3667,7 @@ function spawnRaider(i,n){
       if(o.name==='avengerGearCover') o.visible=true;
     });
     // same as the wingmen: turn the model's own propeller if it has one, otherwise build
-    let disc=fitPropeller(inner, mesh, +1) || rigOwnProp(inner, mesh, +1);
+    let disc=nativePropeller(inner) || fitPropeller(inner, mesh, +1) || rigOwnProp(inner, mesh, +1);
     if(!disc){
       const c=cowlCentre(inner, mesh, +1);
       disc=makePropBlades(3.6, c? c.z+0.30 : 5.6, c? c.y : 0.3);
@@ -3700,6 +3714,7 @@ function updateRaiders(dt){
           if(o.name==='avengerGearCover') o.visible=true;
         });
       }
+      if(nativePropeller(nu)){ if(r.disc)r.mesh.remove(r.disc); r.disc=nativePropeller(nu); AvengerRig.pose(nu,0); }
       r.mesh.add(nu); r.fromModel=true;
     }
     const dh2=Math.hypot(r.pos.x-carrierX, r.pos.z);
@@ -3824,6 +3839,15 @@ function loadPlaneModel(){
     try{
       const model=gltf.scene||(gltf.scenes&&gltf.scenes[0]);
       if(!model) return;
+      if(AvengerRig.isNative(model)){                    // Build 324: named moving parts, nothing to search or cut
+        model.position.sub(new THREE.Box3().setFromObject(model).getCenter(new THREE.Vector3()));
+        model.traverse(o=>{if(o.isMesh)o.castShadow=true;});
+        gltfRoot=new THREE.Group();gltfRoot.add(model);gltfRoot.rotation.y=Math.PI;planeGroup.add(gltfRoot);
+        AvengerRig.install(gltfRoot);propPivot=AvengerRig.propeller(gltfRoot);
+        if(planeBody)planeBody.visible=false;
+        gearMesh=[];gearDoors=[];gearWellCovers=[];flapL=flapR=hookMesh=null;
+        planeModelLoaded=true;console.log('Plane model loaded:', PLANE_MODEL_URL);return;
+      }
       const box=new THREE.Box3().setFromObject(model);
       const size=new THREE.Vector3(); box.getSize(size);
       const center=new THREE.Vector3(); box.getCenter(center);
@@ -4362,7 +4386,7 @@ function updatePlaneMesh(dt){
   if(isSBD() && playerSBD){
     if(!sbdRotor){
       // 1) cut the moulded-in blades out and drop a real propeller into the hole
-      const fitted=fitPropeller(playerSBD, planeGroup, -1)
+      const fitted=nativePropeller(playerSBD) || fitPropeller(playerSBD, planeGroup, -1)
                 || rigOwnProp(playerSBD, planeGroup, -1);   // call once, not twice
       if(fitted){
         sbdRotor=fitted; sbdRotorAxis='z';
@@ -4467,7 +4491,10 @@ function updatePlaneMesh(dt){
   // hook mesh carries its own axis/angle pair in userData because, like the flaps above, "down"
   // is a different rotation axis and sign depending on which model built it (placeholder/SBD
   // rotate about local X, the real Avenger model about Z — see where each hook is constructed).
-  const curHook = sbdUp? sbdHookMesh : hookMesh;
+  const rig={gear:g,flaps:{left:fl,right:fl},hook:P.hook==null?1:P.hook,roll:inputRoll,pitch:inputPitch};
+  if(sbdUp && SBDRig.isNative(playerSBD)) SBDRig.update(playerSBD,{...rig,dive:P.diveBrakeVisual,bombs:P.torps,dt:dt||1/60});
+  else if(gltfRoot && AvengerRig.isNative(gltfRoot)) AvengerRig.update(gltfRoot,rig);
+  const curHook = sbdUp? (SBDRig.isNative(playerSBD)?null:sbdHookMesh) : hookMesh;
   if(curHook){
     const ax=curHook.userData.hookAxis||'x';
     curHook.rotation[ax]=curHook.userData.hookUpAngle+

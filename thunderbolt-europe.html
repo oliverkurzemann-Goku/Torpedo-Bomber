@@ -401,7 +401,6 @@ let scene,camera,renderer,clock,sun,hemi;
 let terrainMesh=null, waterMesh=null, roadMesh=null, railMesh=null;
 let bridgeSite=null, worldBridge=null;
 let forest=null, deciduousTrunk=null, deciduousCanopy=null, planeGroup=null, playerModel=null;
-let forestPlacements=null;    // recorded by buildForests(), consumed once by the tree-pack upgrade
 let mission=0, selectedMission=0, score=0, scoreStart=0, bestS=0;
 let targets=[], flakUnits=[], bullets=[], tracers=[], bombs=[], rockets=[];
 let explosions=[], smokes=[], smokePool=[], debris=[], craters=[];
@@ -1000,7 +999,6 @@ function buildRoads(){
 // ============================================================
 let villages=null, roofs=null, hedges=null, chimneys=null, doors=null, laneMeshes=null;
 let rocks=null, bushes=null, poles=null, crossarms=null, fenceposts=null;
-let rockPlacements=null;      // recorded by buildClutter(), consumed once by the tree-pack upgrade
 function buildSettlement(){
   const wallG=new THREE.BoxGeometry(1,1,1);
   const roofG=new THREE.CylinderGeometry(0.72,0.72,1,3);   // a prism makes a pitched roof
@@ -1220,7 +1218,6 @@ function buildForests(){
   // GLB has loaded, see loadTreePack()) can plant real geometry at exactly the same spots
   // instead of re-rolling the dice - the procedural cones/canopies stay as the immediate,
   // always-available fallback if that load is slow or fails.
-  forestPlacements={conifer:[], deciduous:[]};
   const o=new THREE.Object3D(); let k=0, dk=0, guard=0;
   while(k+dk<N && guard<N*8){
     guard++;
@@ -1242,158 +1239,16 @@ function buildForests(){
       o.position.set(x,h+11*s,z); o.scale.set(7*s,6.5*s,7*s);
       o.updateMatrix(); deciduousCanopy.setMatrixAt(dk,o.matrix);
       dk++;
-      forestPlacements.deciduous.push({x,h,z,s,rot});
     } else {
       const rot=Math.random()*3.14;
       o.position.set(x,h+13*s,z); o.scale.set(s,s*(0.8+Math.random()*0.5),s);
       o.rotation.set(0,rot,0);
       o.updateMatrix(); forest.setMatrixAt(k++,o.matrix);
-      forestPlacements.conifer.push({x,h,z,s,rot,variant:Math.floor(Math.random()*3)});
     }
   }
   forest.count=k; scene.add(forest);
   deciduousTrunk.count=dk; deciduousCanopy.count=dk;
   scene.add(deciduousTrunk); scene.add(deciduousCanopy);
-}
-
-// ============================================================
-//  REAL TREE PACK — an "upgrade when it arrives" swap, same shape as
-//  torpedo-carrier.html's upgradeShipsToTemplate() (CLAUDE.md 4.11): the procedural
-//  cone/trunk+icosahedron trees above are already fully playable the instant the sortie
-//  starts, and real geometry replaces them a few seconds later if and when the pack loads -
-//  a slow connection or a missing file never breaks the terrain, it just stays procedural.
-// ============================================================
-const TREEPACK_URL=['treepack.glb','low_poly_forest_tree_pack.glb',
-                     'low%20poly%20forest%20tree%20pack.glb'];
-// Every trunk/branch node in the pack is a Group with exactly one Mesh child (verified against
-// the real file) and the pack itself is laid out as a scattered scene, not unit props at the
-// origin - RootNode carries the Sketchfab cm->m scale, so the ONLY reliable way to get true
-// size/shape is baking each mesh's real matrixWorld into its geometry, never trusting a bare
-// clone() of just the leaf node (that drops every parent transform above it and came out
-// roughly 100x too large the first time this was tried against the real file).
-function bakeTreePackMesh(groupNode){
-  const mesh=groupNode.children[0];
-  const geo=mesh.geometry.clone();
-  geo.applyMatrix4(mesh.matrixWorld);
-  const src=Array.isArray(mesh.material)?mesh.material[0]:mesh.material;
-  const mat=src.clone();
-  // Reported (found by rendering, not guessed): every part of the pack came back solid black
-  // in a real browser despite a correctly loaded, correctly sized diffuse texture - traced to
-  // GLTFLoader setting material.vertexColors=true because the source file declares a COLOR_0
-  // attribute, multiplying that texture by whatever ends up in the (unused, possibly all-zero)
-  // vertex colour. Nothing else in this game colours a material that way; force plain
-  // texture-only shading instead of trusting a per-vertex tint this integration never asked for.
-  mat.vertexColors=false;
-  return {geo, mat};
-}
-function bakeTreePackPair(byName, trunkName, branchName){
-  const t=bakeTreePackMesh(byName[trunkName]), b=bakeTreePackMesh(byName[branchName]);
-  // Recentre on its own footprint and drop it so the trunk base sits at local y=0 - so a plain
-  // (position, yaw, uniform scale) instance matrix, exactly like every other InstancedMesh in
-  // this file, reproduces the pack's real proportions with no per-species offset math.
-  const tmp=new THREE.Group();
-  tmp.add(new THREE.Mesh(t.geo)); tmp.add(new THREE.Mesh(b.geo)); tmp.updateMatrixWorld(true);
-  const box=new THREE.Box3().setFromObject(tmp);
-  const shift=new THREE.Matrix4().makeTranslation(
-    -(box.min.x+box.max.x)/2, -box.min.y, -(box.min.z+box.max.z)/2);
-  t.geo.applyMatrix4(shift); b.geo.applyMatrix4(shift);
-  // Leaves come in as alpha-blended (transparent:true). InstancedMesh does not depth-sort
-  // individual instances, so thousands of overlapping blended leaf cards would show visible
-  // sorting artefacts against each other - switching to an alpha-test cutout (standard practice
-  // for instanced foliage) avoids that with no visual cost this pack's leaf texture doesn't
-  // already pay for (it is a cutout-shaped alpha channel, not a soft blend).
-  b.mat.transparent=false; b.mat.alphaTest=0.5; b.mat.side=THREE.DoubleSide;
-  return {trunkGeo:t.geo, trunkMat:t.mat, branchGeo:b.geo, branchMat:b.mat, height:box.max.y-box.min.y};
-}
-// Rocks recentre on their own bounding-box CENTRE, not their base - the procedural boulder they
-// replace (an IcosahedronGeometry centred at its own origin) is placed half-buried via
-// "gy + s*0.32" (see buildClutter()), and a centre-pivoted real rock slots into that same
-// placement heuristic; a base-pivoted one would sit visibly too high.
-function bakeTreePackRock(byName, name){
-  const r=bakeTreePackMesh(byName[name]);
-  const tmp=new THREE.Mesh(r.geo); tmp.updateMatrixWorld(true);
-  const box=new THREE.Box3().setFromObject(tmp);
-  const c=box.getCenter(new THREE.Vector3());
-  r.geo.applyMatrix4(new THREE.Matrix4().makeTranslation(-c.x,-c.y,-c.z));
-  return r;
-}
-function extractTreePack(gltf){
-  const model=gltf.scene||gltf.scenes[0];
-  model.updateMatrixWorld(true);
-  const root=model.children[0].children[0].children[0];   // Sketchfab_model > Tree_Packfbx > RootNode
-  const byName={}; for(const c of root.children) byName[c.name]=c;
-  const rockNames=['Rocks','Rocks001','Rocks002','Rocks003','Rocks004','Rocks005','Rocks006','Rocks007','Rocks008'];
-  return {
-    conifer:[
-      bakeTreePackPair(byName,'Tree_Trunk_01','Tree_Branches_01001'),      // pairA_small
-      bakeTreePackPair(byName,'Tree_Trunk_01001','Tree_Branches_01'),      // pairB_tall
-      bakeTreePackPair(byName,'Tree_Trunk_01002','Tree_Branches_01002'),   // pairC_med
-    ],
-    deciduous: bakeTreePackPair(byName,'Tree_Trunk_02','Tree_Branches_02'),// pairD_small2 - the
-                                                                            // one pair that reads
-                                                                            // round/bushy rather
-                                                                            // than conical, rendered
-                                                                            // and compared against
-                                                                            // the other three before
-                                                                            // this file was touched
-    rocks: rockNames.map(n=>bakeTreePackRock(byName,n))
-  };
-}
-function buildSpeciesMeshes(part, placements){
-  const n=placements.length;
-  const trunk=new THREE.InstancedMesh(part.trunkGeo, part.trunkMat, Math.max(n,1));
-  const branch=new THREE.InstancedMesh(part.branchGeo, part.branchMat, Math.max(n,1));
-  const o=new THREE.Object3D();
-  for(let i=0;i<n;i++){
-    const p=placements[i];
-    o.position.set(p.x,p.h,p.z); o.rotation.set(0,p.rot,0); o.scale.setScalar(p.s);
-    o.updateMatrix(); trunk.setMatrixAt(i,o.matrix); branch.setMatrixAt(i,o.matrix);
-  }
-  trunk.count=n; branch.count=n;
-  return [trunk,branch];
-}
-function buildRockMeshes(part, placements){
-  const n=placements.length;
-  const m=new THREE.InstancedMesh(part.geo, part.mat, Math.max(n,1));
-  const o=new THREE.Object3D();
-  for(let i=0;i<n;i++){
-    const p=placements[i];
-    o.position.set(p.x,p.gy,p.z); o.rotation.set(p.rx,p.ry,p.rz); o.scale.set(p.s,p.sy,p.sz);
-    o.updateMatrix(); m.setMatrixAt(i,o.matrix);
-  }
-  m.count=n;
-  return m;
-}
-function upgradeForestToTreePack(pack){
-  if(forestPlacements){
-    scene.remove(forest); scene.remove(deciduousTrunk); scene.remove(deciduousCanopy);
-    const byVariant=[[],[],[]];
-    for(const p of forestPlacements.conifer) byVariant[p.variant].push(p);
-    for(let v=0; v<3; v++){
-      for(const m of buildSpeciesMeshes(pack.conifer[v], byVariant[v])) scene.add(m);
-    }
-    for(const m of buildSpeciesMeshes(pack.deciduous, forestPlacements.deciduous)) scene.add(m);
-    console.log('tree pack: upgraded '+forestPlacements.conifer.length+' conifer + '
-      +forestPlacements.deciduous.length+' deciduous trees to real geometry');
-  }
-  if(rockPlacements){
-    scene.remove(rocks);
-    const byVariant=Array.from({length:9},()=>[]);
-    for(const p of rockPlacements) byVariant[p.variant].push(p);
-    for(let v=0; v<9; v++) scene.add(buildRockMeshes(pack.rocks[v], byVariant[v]));
-    console.log('tree pack: upgraded '+rockPlacements.length+' rocks to real geometry');
-  }
-}
-function loadTreePack(){
-  if(typeof THREE.GLTFLoader!=='function') return;
-  const L=new THREE.GLTFLoader();
-  (function tryTP(i){
-    if(i>=TREEPACK_URL.length){ console.warn('tree pack: no file found, procedural trees/rocks stay'); return; }
-    L.load(TREEPACK_URL[i]+'?v=1', gltf=>{
-      try{ upgradeForestToTreePack(extractTreePack(gltf)); }
-      catch(e){ console.warn('tree pack: found but failed to parse, procedural trees/rocks stay', e); }
-    }, undefined, ()=>tryTP(i+1));
-  })(0);
 }
 
 // Reported: "verstreute Objekte" - rocks, bushes, fences, utility poles - none of which existed
@@ -1409,7 +1264,6 @@ function buildClutter(){
   const rockM=new THREE.MeshLambertMaterial({color:0x7d7869});
   const NR=7000;   // "viel viel mehr" - was 3000, see buildForests()'s matching note
   rocks=new THREE.InstancedMesh(rockG,rockM,NR);
-  rockPlacements=[];
   let rk=0, rguard=0;
   while(rk<NR && rguard<NR*6){
     rguard++;
@@ -1429,7 +1283,6 @@ function buildClutter(){
     o.rotation.set(rx,ry,rz);
     o.scale.set(s,sy,sz);
     o.updateMatrix(); rocks.setMatrixAt(rk++,o.matrix);
-    rockPlacements.push({x,gy,z,s,sy,sz,rx,ry,rz,variant:Math.floor(Math.random()*9)});
   }
   rocks.count=rk; scene.add(rocks);
 
@@ -1566,16 +1419,12 @@ const MODEL_URL={
   // carries a perfectly round 3.95 m disc at its +Z end - that is the propeller, so it is
   // already facing the right way. The older p47.glb stays as a fallback.
   p47:   ['assets/aircraft/p47-independent.glb'],
-  bf109: ['bf109new.glb','bf_109_f-1_war_thunder.glb',
-          'bf%20109%20f-1%20war%20thunder.glb',
-          'bf%20109%20-%20messerschmitt.glb','bf_109_-_messerschmitt.glb',
-          'bf109.glb','bf%20109.glb'],
+  bf109: ['assets/aircraft/bf109f2-own.glb'],   // Build 324: own model; the retired third-party files left the repository
   fw190: ['assets/aircraft/fw190a8-own.glb'],
   b17:   ['assets/aircraft/b17-helijah.glb'],
-  b24:   ['b24.glb','b-24_liberator.glb','b-24.glb'],
   me262: ['assets/aircraft/me262-noel.glb']
 };
-const REAL_SPAN={ p47:12.42, bf109:9.92, fw190:10.51, b17:31.62, b24:33.53, me262:12.51 };   // metres, tip to tip
+const REAL_SPAN={ p47:12.42, bf109:9.92, fw190:10.51, b17:31.62, me262:12.51 };   // metres, tip to tip
 // Jet/rocket types: no propeller exists, so rigModel() must not go looking for one (see its
 // own comment - the Me262's round nacelle intakes and tail cone measure enough like a
 // hub/blade annulus to fool the same disc heuristic that works for every propeller aircraft).
@@ -1593,7 +1442,7 @@ const JET_KINDS=['me262'];
 // close enough on that hull that every local-baseline threshold tried also swept in the wing
 // between them) - not reported by the user for this model, and shipping an unverified guess for
 // it would repeat the exact mistake this project keeps relearning (Lektion 1).
-const NO_PROP_KINDS=['b24'];
+const NO_PROP_KINDS=[];
 const MULTI_ENGINE_KINDS=['b17'];
 // The Me262 has tricycle gear (a nosewheel, no tailwheel) - every other aircraft `buildGear()`
 // serves is a taildragger. See buildGear()'s own comment for where this changes the small wheel's
@@ -1611,44 +1460,15 @@ const TRICYCLE_KINDS=['me262'];
 const MODEL_FIX={
   'assets/aircraft/p47-independent.glb': {yaw:0},
   'assets/aircraft/b17-helijah.glb': {yaw:0},
-  'p47.glb':                      {yaw:Math.PI},
-  'bf 109 - messerschmitt.glb':   {yaw:-Math.PI/2},
-  'bf_109_-_messerschmitt.glb':   {yaw:-Math.PI/2},
-  'bf109.glb':                    {yaw:-Math.PI/2},
-  // all three of these were measured span-on-X, length-on-Z, nose already +Z:
-  //  P-47 (new) - round 3.95 m propeller disc at +Z
-  //  B-17       - narrow 5.4 m tall fin and the 12.8 m tailplane both at -Z
-  //  B-24       - the 8 m wide twin tail at -Z
-  'p-47d-28_thunderbolt_1_custom_war_thunder.glb': {yaw:0},
-  'p-47d-28 thunderbolt 1 custom war thunder.glb': {yaw:0},
-  'p47new.glb': {yaw:0},
-  'b17.glb':            {yaw:0},
-  'helijahs_b-17.glb':  {yaw:0},
-  'b24.glb':            {yaw:0},
-  'b-24_liberator.glb': {yaw:0},
-  // both War Thunder fighters carry a round propeller disc at +Z (roundness 0.88 and 0.87
-  // measured across the mesh), so they already face the right way
-  'bf109new.glb':                      {yaw:0},
-  'bf_109_f-1_war_thunder.glb':        {yaw:0},
-  'bf 109 f-1 war thunder.glb':        {yaw:0},
+  'assets/aircraft/bf109f2-own.glb': {yaw:0,scale:1},
   'assets/aircraft/fw190a8-own.glb': {yaw:0,scale:1},
-  'fw190.glb':                                     {yaw:0},
-  'fw_190_f-8_2_custom_payload_war_thunder.glb':   {yaw:0},
-  'fw 190 f-8 2 custom payload war thunder.glb':   {yaw:0},
-  // No propeller disc to measure (it is a jet) - detectYaw()'s tail-surfaces fallback was checked
-  // directly against the real model instead of guessed: 99.6% symmetric on X (span), nose +Z via
-  // the tail assembly, matching every other aircraft's convention already. Recorded here as
-  // known-good rather than left to re-run the detector (and its "unsure" warning path) every load.
   'assets/aircraft/me262-noel.glb': {yaw:0},
-  'me262.glb':                            {yaw:0},
-  'me_262_a1ajabo_war_thunder.glb':       {yaw:0},
-  'me 262 a1ajabo war thunder.glb':       {yaw:0}
 };
 function knownFix(url){
   const k=decodeURIComponent(url.split('?')[0]).toLowerCase();
   return MODEL_FIX[k]||null;
 }
-const AC_KINDS=['p47','bf109','fw190','b17','b24','me262'];
+const AC_KINDS=['p47','bf109','fw190','b17','me262'];
 const modelTpl={}, modelRaw={}, modelBase={};
 let modelAdj={};                            // YOUR correction, in quarter turns, kept on the device
 AC_KINDS.forEach(k=>{ modelTpl[k]=null; modelRaw[k]=null;
@@ -3284,7 +3104,7 @@ const MISSIONS=[
         +"109 to break it. They will not turn and they will not run - they just keep going, and "
         +"every one of them is throwing fifty-calibre back at you. Come in from ahead where they "
         +"have the fewest guns, take one bomber at a time, and never sit behind the formation." },
-  { id:'libs',  title:'Sortie 9', sub:'Liberators at Noon', ac:'bf109', bombers:{n:6,type:'b24'},
+  { id:'libs',  title:'Sortie 9', sub:'Fortresses at Noon', ac:'bf109', bombers:{n:6,type:'b17'},
     enemyAir:2, weather:'haze',
     text:"Liberators this time, and they have brought their little friends. Two Thunderbolts are "
         +"weaving above the stream. Six bombers - kill the escort first or you will never get a "
@@ -5082,7 +4902,6 @@ function init(){
   buildClouds(); applyWeather();   // clouds need ceilingY (set above) to place, then re-tint them
   planeGroup=new THREE.Group(); scene.add(planeGroup);
   loadModels();
-  loadTreePack();
   try{
     const d=localStorage.getItem('eu_diff'); if(d!==null) diffIdx=Math.max(0,Math.min(2,parseInt(d,10)||0));
     const c=localStorage.getItem('eu_chase'); if(c!==null) chaseUp=parseFloat(c)||0;

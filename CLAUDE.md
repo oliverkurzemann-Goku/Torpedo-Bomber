@@ -1,5 +1,16 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**22.12.2026, Build 324: Fremddateien aus dem Repository entfernt; die beiden Classic-Spiele laufen jetzt mit den sauberen Modellen.**
+Nutzer: „Fremddateien raus bitte.“ (offener Punkt aus `RELEASE-RIGHTS.md`).
+- **Entfernt (aktueller Stand, nicht die Git-Historie):** 14 GLBs (War Thunder: `bf109new`, `p47new`, `p47d_alt`, `fw190`, `fw190f8_alt`, `ju87`, `me163`, `me262`, `sbd dauntless`, `f4u-1c_corsair_war_thunder`; dazu `b17` CC BY-NC, `b24`, `grumman tbm avenger`, `treepack`), fünf alte Cockpitfotos, Me-262-Vorbeiflugaufnahme (2 Dateien), Build-199-Lackierung der Avenger samt `avenger-finish.js` und Skript, vier ungenutzte Motorschleifen, `build-p47-weathered.py`. Dazu Tests, die nur diese Modelle prüften: `aircraft-gear.js`, `ju87-prop.js`, `avenger-finish.cjs`.
+- **Behalten, weil sauber:** `zero.glb`, `b17-helijah.glb`, `sbd-dauntless.glb` (CC BY 4.0, auf der Credits-Seite), CC0-Basen und Pferd, Motoraufnahmen laut `audio/engines/CREDITS.md`, Bf-109-Referenzbilder (CC BY-SA). `uss_midway.glb`/`ijn carrier.glb` sind seit Build 239 Eigenbauten.
+- **Classic-Spiele umgestellt statt gelöscht:** `torpedo-carrier-open-sea.html` fliegt Avenger V5 (`AvengerRig`) und die HappySunpore-Dauntless (`SBDRig`), auch Rottenflieger und Angreifer. `thunderbolt-europe.html` fliegt die eigene Bf 109; „Liberators at Noon“ heißt „Fortresses at Noon“ (B-17); Bäume bleiben prozedural.
+- **Neue Tests:** `repo-assets.cjs` (kein GLB mit Fremdspiel oder NC-Lizenz in den Metadaten, jede Dateireferenz existiert), `classic-pages-browser.cjs` (beide Classic-Seiten im Chromium: native Modelle, keine fehlende Datei, kein Fehler; Bilder `test-visuals/build324-classic-*.png`).
+- **Auf die heutigen Modelle umgestellt:** `aircraft-ground`, `bomber-details`, `me262-exhaust`, `carrier-prop`, `carrier-fire`, `pacific-model-details`, `pacific-assets`.
+- Grün: Syntax, Terrain (39 Dateien), Okinawa-Unit, app-payload (410 Dateien, 131,6 MiB), Browser europe-start, carrier-start, sortie-preview, b17-native, sbd-native, avenger-v5, fleet-audio, p47-integration, corsair-loadouts, classic-pages.
+- Beide aktuellen Spiele: keine Änderung an Verhalten oder Bild. Kennungen 324.
+**Offen:** Die Dateien stehen weiter in älteren Commits. Ganz weg nur durch Umschreiben der Historie (Force-Push) oder privates Repo; **nicht ohne ausdrückliche Zustimmung des Nutzers**. Ältere Einträge unten nennen Dateien, die es nicht mehr gibt. Toter Code zum Zerschneiden der alten Modelle steht noch in den HTML-Dateien.
+
 **22.12.2026, Build 323: Avenger V5 und Zero-Pilot kosten viel weniger Draw-Calls (Okinawa-Blick 1 016 → 745, Budget 800), Bild unverändert.**
 Nutzer: „Ok, mach“ (rote Tests aus Build 322 zu Ende), danach „Ok, dann mach jetzt weiter“.
 - **Ursache (gemessen, `render-budget-browser` rot):** Die Avenger V5 hat 83 Einzelteile. Jedes kostet einen Draw im Hauptbild und einen im Schattenpass, bei drei Avengern in Sortie 3. `setupNativeAvenger` schaltet zusätzlich das Frustum-Culling ab, die Teile wurden also auch weit außerhalb von Bild und Schattenbox gezeichnet. Dazu saß in jeder Zero (auch in den geparkten auf Okinawa) der Pilot als 21 einzelne Meshes.
@@ -2053,7 +2064,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 323 · Thunderbolt Squadron BUILD 323 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 324 · Thunderbolt Squadron BUILD 324 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

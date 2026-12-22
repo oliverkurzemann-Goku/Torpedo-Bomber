@@ -75,7 +75,7 @@ Build 215 at 24/48 kHz. `okinawa/tests/fleet-audio-browser.cjs` checks load leve
 Results: `app/release/radial-tone-validation.json` and
 `app/release/growl-engine-validation.json`. Target-iPad listening is not verified.
 
-## Build 215 — cleaner loaded voices (29 October 2026)
+## Build 215 — cleaner loaded voices (29 October 2026; replaced in Build 217, output files removed in Build 324)
 
 P-47, Fw 190 and Avenger use the prepared 25-second loaded recordings with
 persistent cabin tones and hiss reduced and circular envelope leveling. The same
@@ -92,7 +92,7 @@ Reproduce with `scripts/engine-audio/refine-loaded-radials.py --source-dir <exte
 after acquiring the same verified sources as Build 214. Existing source licenses
 and attribution below apply. Raw WAV sources remain outside the checkout.
 
-## Build 214 — loaded radial sound (28 October 2026)
+## Build 214 — loaded radial sound (28 October 2026; replaced in Build 217, output files removed in Build 324)
 
 P-47 uses a new 25-second onboard flying R-2800 recording from Pole Position
 Production's Grumman F8F Bearcat selection in the free SONNISS GameAudioGDC 2017

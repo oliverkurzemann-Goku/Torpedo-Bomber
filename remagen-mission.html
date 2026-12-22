@@ -292,7 +292,7 @@
 .nhMark svg{display:block;width:20px;height:20px;margin:0 auto;fill:rgba(255,122,82,.5);stroke:#ff7a52;stroke-width:1.5;stroke-linejoin:round;opacity:.85;filter:drop-shadow(0 0 2px #000);}
 .nhMark[hidden]{display:none;}
 </style>
-<link rel="stylesheet" href="menu-layout.css?v=323">
+<link rel="stylesheet" href="menu-layout.css?v=324">
 <link rel="stylesheet" href="duel.css?v=267">
 </head>
 <body>
@@ -315,7 +315,7 @@
   <div style="width:100%;height:4px;background:repeating-linear-gradient(45deg,#ffd400,#ffd400 8px,#111 8px,#111 16px);"></div>
   <span id="testVersionBannerText" style="background:#111;color:#ffd400;font-family:monospace;font-weight:800;font-size:11px;letter-spacing:.5px;padding:3px 10px;border:1px solid #ffd400;border-top:none;border-radius:0 0 6px 6px;"></span>
 </div>
-<script>document.getElementById('testVersionBannerText').textContent='TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 323';</script>
+<script>document.getElementById('testVersionBannerText').textContent='TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 324';</script>
 <!-- ===== END TEMP TEST-ONLY VERSION BANNER ===== -->
 <div id="app"></div>
 <style>
@@ -357,7 +357,7 @@
   <div id="gunsight"></div>
   <div id="radio"></div>
   <div id="rhinePerfHud" hidden></div>
-  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">THUNDERBOLT BUILD 323 · REAL RHINE</div>
+  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">THUNDERBOLT BUILD 324 · REAL RHINE</div>
 
   <div id="apr">
     <div id="aprCall"></div>
@@ -412,7 +412,7 @@
 </div>
 
 <div class="overlay hidden" id="menu" data-campaign="europe">
-  <div class="menuTop"><a id="selBtn" href="index.html?v=323">&#9664; Change Game</a><span class="menuMeta">RHINE OPERATIONS<br>BUILD 323</span></div>
+  <div class="menuTop"><a id="selBtn" href="index.html?v=324">&#9664; Change Game</a><span class="menuMeta">RHINE OPERATIONS<br>BUILD 324</span></div>
   <div class="card menuCard">
     <aside class="menuOverview" aria-label="Campaign and pilot options">
     <div class="campaignArt" aria-hidden="true"></div>
@@ -443,13 +443,13 @@
       rivers, forests and buildings, not an invented valley.<br>
       Fifteen sorties, three bonus missions and training with the P-47D, Bf 109, Fw 190, Me 262, Me 163 and Ju 87.
       <br>Bomber: B-17 by helijah (sketchfab.com), CC BY 4.0 ·
-      <a href="credits.html?v=323" style="color:inherit">All credits &amp; licences</a>
+      <a href="credits.html?v=324" style="color:inherit">All credits &amp; licences</a>
     </div>
     </div></details>
     </aside>
     <section class="missionPanel" aria-label="Mission selection">
       <div class="secLbl">Choose your sortie · missions, bonus sorties &amp; training</div>
-      <a class="hangarLink" href="hangar.html?theatre=europe&amp;v=323">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
+      <a class="hangarLink" href="hangar.html?theatre=europe&amp;v=324">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
 <div id="missionSel" role="group" aria-label="European missions"></div>
       <div id="missionBlurb" class="missionBlurb" aria-live="polite"></div>
       <div class="menuConfig">
@@ -1056,7 +1056,7 @@ async function loadRealWorld(){
 
   if(OSMManager.BUILD!==23||HistoricalObjectManager.BUILD!==21||LivingWorld.BUILD!==22||WorldVehicles.BUILD!==24) throw new Error('Terrain version mismatch. Reload Remagen.');
   document.getElementById('testVersionBannerText').textContent=
-    'TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 323 · MODULE 23';
+    'TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 324 · MODULE 23';
   heightProvider=new DEMHeightProvider(RTILE,'terrain-system/real/data/dem/');
   terrain=new TerrainManager(scene,RTILE,heightProvider);
   osmMgr=new OSMManager(scene,RTILE,terrain,'terrain-system/real/data/osm/');
@@ -1265,7 +1265,6 @@ const MODEL_URL={
   bf109: ['assets/aircraft/bf109f2-own.glb'],
   fw190: ['assets/aircraft/fw190a8-own.glb'],
   b17:   ['assets/aircraft/b17-helijah.glb'],
-  b24:   ['b24.glb','b-24_liberator.glb','b-24.glb'],
   ju87:  ['assets/aircraft/ju87b2-own.glb'],
   fi156: ['assets/aircraft/fi156c2-player.glb'],
   // Build 252: the Catalina in day paint (#27) and in Black Cat paint (night sorties; same geometry, key 'pbyn' - see modelKey)
@@ -1311,9 +1310,6 @@ const MODEL_FIX={
   'assets/aircraft/fw190a8-own.glb': {yaw:0,scale:1},
   'assets/aircraft/me163b-own.glb': {yaw:0,scale:1},
   'assets/aircraft/bf109f2-own.glb':   {yaw:0,scale:1},   // contract frame: metres, nose +Z, span 9.97 m (PDF)
-  // B-24 measured span-on-X, length-on-Z, nose already +Z (8 m wide twin tail at -Z)
-  'b24.glb':            {yaw:0},
-  'b-24_liberator.glb': {yaw:0},
   // Jet: no propeller disc to measure; checked against the real model (99.6% symmetric on X, nose +Z).
   'assets/aircraft/me262-noel.glb': {yaw:0},
   'assets/aircraft/ju87b2-own.glb': {yaw:0},
@@ -1326,7 +1322,7 @@ function knownFix(url){
   const k=decodeURIComponent(url.split('?')[0]).toLowerCase();
   return MODEL_FIX[k]||null;
 }
-const AC_KINDS=['p47','bf109','fw190','ju87','fi156','pby','pbyn','b17','b24','me262','me163','ar234'];
+const AC_KINDS=['p47','bf109','fw190','ju87','fi156','pby','pbyn','b17','me262','me163','ar234'];
 // Build 252: the Catalina's night paint is a second template; every model lookup goes through this key
 function modelKey(k){return k==='pby'&&typeof M==='function'&&M()?.night?'pbyn':k;}
 const modelTpl={}, modelRaw={}, modelBase={};
@@ -9726,7 +9722,7 @@ function init(){
   // menu wiring
   document.getElementById('startBtn').onclick=()=>showBrief(selectedMission);
   duelInit();
-  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenuFromPause(true);window.location.href='index.html?v=323';};
+  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenuFromPause(true);window.location.href='index.html?v=324';};
   document.getElementById('logBtn').onclick=()=>{ show('menu',false); showLogbook(); };
   document.getElementById('skipLaunchPreview').onclick=()=>finishLaunchIntro();
   document.getElementById('brBack').onclick=()=>{ show('brief',false); show('menu',true);if(navigation){navigation.reset();navigation.button.style.display='none';} state=ST.MENU; };

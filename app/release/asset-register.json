@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 323,
+  "build": 324,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 137976960,
-    "fileCount": 411,
+    "bytes": 137970398,
+    "fileCount": 410,
     "modelCount": 62,
-    "manifestSha256": "ac129dd4d62e20950543ee1212b93a7866b2cf58687ca442fd5fe64ab8d7ecf9"
+    "manifestSha256": "407c19ec742b67d591b7d533ec567963b866c993d27212a253379bd9c13cbe25"
   },
   "files": [
     {
       "path": "ASSET-CREDITS.md",
-      "bytes": 44691,
-      "sha256": "ce89481d9913c8f92e178dcb87f83a9f2c2a5b59840ff90a3a7ce67263222717",
+      "bytes": 41916,
+      "sha256": "567b96ceacd3783ba8a6cf288874a0e9c5c2c24dd9430f7fd334ab215bd5f01f",
       "kind": "code-or-notice"
     },
     {
@@ -516,8 +516,8 @@
     },
     {
       "path": "audio/engines/CREDITS.md",
-      "bytes": 11386,
-      "sha256": "0db11ac57352884e026b5f814e2b3332e351009df0cca9f63d7b8fdeb4b5aa58",
+      "bytes": 11502,
+      "sha256": "d5853d9cc34397992ec94729e38b18867429aab0f088e486daa48fad7f88be76",
       "kind": "code-or-notice"
     },
     {
@@ -677,12 +677,6 @@
       "kind": "code-or-notice"
     },
     {
-      "path": "avenger-finish.js",
-      "bytes": 2927,
-      "sha256": "5f9861e48895cd12577416f76807f38404c2a65df4e66bcdfcb83e4dbcb066fa",
-      "kind": "code-or-notice"
-    },
-    {
       "path": "avenger-native.js",
       "bytes": 10638,
       "sha256": "3232c3ee838211ad34050503639955c3e13b53aa7d927ef0ed8912ab4262898c",
@@ -751,7 +745,7 @@
     {
       "path": "credits.html",
       "bytes": 6453,
-      "sha256": "6de40527a9f9a5211bc275c96c0007131501b7242a7ce3944ff1e3105868586a",
+      "sha256": "24124e41ae66a25cb87a2525e9f0c71735e1565cf163477481e4f88995fe936f",
       "kind": "code-or-notice"
     },
     {
@@ -919,7 +913,7 @@
     {
       "path": "hangar.html",
       "bytes": 5134,
-      "sha256": "3da563a4f41e9cfb4a114d7ce5937251d175a1e58b9da2e7513323dbfbfc7f8a",
+      "sha256": "e8c8b84b5eb7cf7cf7c3a41552aa58f8dfc1cf750f09a962dd1ca92de69506a9",
       "kind": "code-or-notice"
     },
     {
@@ -931,7 +925,7 @@
     {
       "path": "index.html",
       "bytes": 8114,
-      "sha256": "3c63695838a774e1f6a03cdb42f6e915da180c60e1ee763db4db7eb2dd26e3a7",
+      "sha256": "878c13bf43aaa5f52338da803f9272086c24541cc61bd29801b2e04eaf001502",
       "kind": "code-or-notice"
     },
     {
@@ -1110,8 +1104,8 @@
     },
     {
       "path": "remagen-mission.html",
-      "bytes": 668445,
-      "sha256": "cc56d2826ba89771504e8112e1a44f52814bd7f7aabb67b6984d474b9ca74592",
+      "bytes": 668233,
+      "sha256": "75fa08998dbc3fae0566004f70dfee2b3a5e4ce477d0828443deaeeab0dedaa3",
       "kind": "code-or-notice"
     },
     {
@@ -2400,8 +2394,8 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 621293,
-      "sha256": "5e6223164dbe67e97293bef60bf083ce0140d8e336bf89272f19352c88c7ea9c",
+      "bytes": 620529,
+      "sha256": "51a1a510b30ccd9347c8b8dbe93aa15d09c3a5cc7d3d99aa663525d3aaf3a1e0",
       "kind": "code-or-notice"
     },
     {
@@ -4004,12 +3998,6 @@
         "terrain-system/data/**"
       ],
       "status": "Synthetic prototype and historical fixtures are also currently copied by the payload builder; distinguish them from real datasets."
-    },
-    {
-      "paths": [
-        "assets/aircraft/avenger-1942-*"
-      ],
-      "status": "Adapted from the CC BY 4.0 airframe texture in grumman tbm avenger.glb (helijah / Emmanuel Baranger, with Laurent Hayvel) by scripts/bake-avenger-livery.cjs; same review as that model, changes listed in ASSET-CREDITS.md."
     },
     {
       "paths": [

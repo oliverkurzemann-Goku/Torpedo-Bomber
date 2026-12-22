@@ -587,7 +587,7 @@ Pass 1 collects all forest placements for a tile first and then renders a maximu
 
 Source-polygon overlap is de-duplicated on a small world-space cell. Scale and rotation are deterministic from world coordinates, so reloads do not reshuffle the landscape. Tree trunks are embedded into the ground slightly to hide small rendered-height changes caused by terrain LOD.
 
-This is deliberately still a lightweight procedural representation. The existing `treepack.glb` is a candidate for a later pass, but should only replace these shapes after its load cost and iPad memory impact are measured.
+This is deliberately still a lightweight procedural representation. (The tree pack once considered as a replacement left the repository in Build 324.)
 
 ### Buildings
 
@@ -663,7 +663,7 @@ This is a structural regression test, not a rendering test. Before shipping a te
 ## Next terrain priorities
 
 1. Validate BUILD 9's corrected water outlines, river continuity, water exclusions and building-detail cost on the real iPad; distinguish genuine source-data gaps from the removed triangulation wedges.
-2. Test replacing procedural tree canopies with instanced geometry extracted from the existing `treepack.glb`. Measure load time, memory, draw calls and frame time on iPad before adopting it.
+2. (Dropped: the tree pack left the repository in Build 324.)
 3. Preserve richer building attributes in `fetch_overture.py` when the source actually provides them (height/storeys/subtype). Use those before procedural guesses. Consider footprint geometry only after measuring the cost versus the current minimum-rotated-rectangle representation.
 4. If buildings/trees visibly move relative to terrain during LOD transitions, implement an explicit per-tile instance-height rebake keyed to actual LOD changes. Do not continuously rebake every frame.
 5. Only after the above is stable: near-camera detail LOD for buildings (chimneys, gables, facade hints) while keeping distant buildings in cheap instanced buckets.

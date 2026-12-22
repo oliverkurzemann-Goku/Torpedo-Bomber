@@ -25,11 +25,11 @@ THREE.GLTFLoader.prototype.load=function(url,yes,_progress,no){
 };
 function geometryStats(group){const stats=[];group.traverse(o=>{if(o.isMesh)stats.push([o.name,o.geometry.attributes.position.count,o.geometry.index?.count]);});return stats;}
 (async()=>{
- const bytes=fs.readFileSync(path.join(root,'sbd dauntless.glb'));
+ const bytes=fs.readFileSync(path.join(root,'assets/aircraft/sbd-dauntless.glb'));
  const sbd=await new Promise((yes,no)=>new THREE.GLTFLoader().parse(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'',g=>yes(g.scene),no));
  const geometry=geometryStats(sbd),memory=PacificAssets.boundTextures(sbd,512);
- assert(memory.before>100*1024*1024,'the original SBD really has a large decoded material texture budget');
- assert(memory.after<24*1024*1024&&memory.after/memory.before<.22,'512px cap removes over 78% of SBD texture allocation');
+ assert(memory.before>20*1024*1024,'the Dauntless carries one 2048 px atlas (21.3 MiB decoded)');
+ assert(memory.after<2*1024*1024,'the 512px cap brings it to 1.3 MiB');
  assert.deepEqual(geometryStats(sbd),geometry,'no wings, cowl, propeller or geometry are cut by texture bounding');
  sbd.traverse(o=>{for(const m of [].concat(o.material||[]))for(const t of Object.values(m))if(t?.isTexture){
   assert(Math.max(t.image.width,t.image.height)<=512);assert.equal(t.flipY,false,'GLB UV orientation retained');

@@ -26,7 +26,7 @@ const server=http.createServer((req,res)=>{
   page.setDefaultTimeout(180000);page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(/Shader Error|VALIDATE_STATUS|not compiled|model failed|undefined is not/i.test(m.text()))errors.push(m.text());});
   await page.addInitScript(()=>{window.requestAnimationFrame=()=>0;});
-  await page.goto('http://127.0.0.1:'+server.address().port+'/torpedo-carrier.html?v=323');
+  await page.goto('http://127.0.0.1:'+server.address().port+'/torpedo-carrier.html?v=324');
   await page.waitForFunction(()=>state===ST.MENU,null,{polling:100});
   const result=await page.evaluate(async()=>{
    renderer.setPixelRatio(1);

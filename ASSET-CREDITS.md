@@ -1,5 +1,15 @@
 ## Pacific aircraft details (Build 220)
 
+## Build 324 — third-party files removed
+
+The repository no longer contains models taken from other games (War Thunder, Call of Duty, World of Warships, Arma),
+the CC BY-NC B-17, the B-24 whose licence page is gone, the old helijah Avenger import with its Build 199 repaint,
+the unused tree pack, five cockpit photographs of unknown origin, the unused Me 262 airshow recording and four unused
+engine loops. `okinawa/tests/repo-assets.cjs` fails if such a file comes back. Third-party material still in use:
+`zero.glb` (Waroxed), `b17-helijah.glb` (helijah), `sbd-dauntless.glb` (HappySunpore), all CC BY 4.0; the CC0 bases of the
+P-47 and Me 262; the Quaternius horse (CC0); the engine recordings listed in `audio/engines/CREDITS.md`; map data.
+Older sections below describe the state of their build. Earlier git commits still contain the removed files.
+
 Runtime adaptations by this project, with the source model credits below retained:
 
 - `zero-canopy.js`: splits the A6M canopy's existing UV islands into clear glazing
@@ -94,8 +104,7 @@ The Fw 190 includes its own three-blade rotor, inward-folding wide-track gear, f
 ailerons, elevators, rudder and six named visual muzzle origins. The tailless Komet
 includes mixed elevons, split landing flaps, rudder, retractable skid/tailwheel and
 a small air-driven nose generator. Its existing sorties begin after trolley release.
-`fw190.glb` and `me163.glb` are retained only as historical test fixtures, excluded
-from active aircraft loaders and the offline app payload. Preview: `fw190-komet-preview.html`.
+The former `fw190.glb` and `me163.glb` left the repository in Build 324. Preview: `fw190-komet-preview.html`.
 
 ## Bf 109 F-2, own build (Build 203)
 
@@ -145,7 +154,7 @@ Original upload stb_dauntless.glb is preserved separately, unchanged.
 
 Runtime: sbd-native.js; native clone-local pivots and barrel origins, no generic
 replacement gear or stationary duplicate propeller. Former War-Thunder-labelled
-sbd dauntless.glb excluded from runtime and app payload; repository history retained.
+sbd dauntless.glb left the repository in Build 324.
 A repaint does not remove source-license obligations. Other app assets retain
 their own provenance and unresolved release status. No physical-iPad certification.
 
@@ -164,8 +173,7 @@ formations. Original exterior geometry, UVs and paint retained. This adaptation
 is offered under the same CC BY 4.0 terms. Source/output hashes are recorded in
 b17-helijah-provenance.json. No photograph embedded. This is an adaptation of the
 supplied model, not a claim of newly authored geometry or CAD accuracy.
-The former sabrezor/Arma CC BY-NC model b17.glb is excluded from runtime and the
-native app payload; it remains a historical repository file and legacy test fixture.
+The former sabrezor/Arma CC BY-NC model b17.glb left the repository in Build 324.
 
 
 ## P-47 independent replacement (Build 203)
@@ -185,8 +193,7 @@ Build 276: the three 4096 px textures (livery, normal, wear) are shipped at 2048
 (`scripts/reduce-p47-textures.cjs`, 2x2 box filter, lossless PNG). Geometry, UVs,
 materials and clips are byte-identical; the unreduced model is kept as
 `assets/aircraft/source/p47-independent/p47-independent-4096.glb` (not in the app).
-The legacy root `p47new.glb` is retained only for historical mesh-cut regression
-tests; it is excluded from the app payload and is not a runtime fallback.
+The legacy root `p47new.glb` left the repository in Build 324.
 The obsolete derivative `p47-weathered.glb` was removed from the active assets.
 Historical performance anchors and explicit approximations: `P47-PERFORMANCE.md`.
 
@@ -208,7 +215,7 @@ The third-party ground vehicle and building binaries described in the
 historical credits below were retired from the current game and app payload.
 The existing CC0 horse is still used with its original credit.
 
-## Vehicle models (historical)
+## Vehicle models (historical: none of the third-party files named here is in the repository any more, except the CC0 horse)
 
 Build 14 uses existing repository models as static scenery. Build 19 also reuses the
 selected Tiger as the moving tracked-target visual. Build 21 adds licensed period traffic.
@@ -288,50 +295,10 @@ Build 19 also reuses the repository's existing `merchant_ship.glb` as a two-copy
 metadata, so none is invented here. It is a visual stand-in, not a historically exact
 Remagen ferry; the original file remains unchanged.
 
-- **Me 262 engine loop** — LEJ.approach/dvldi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Messerschmitt_Me-262_At_Hahnweide_Air_Show_2011.ogv),
-  [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The source is a 2011
-  airshow video of a Me 262 replica powered by modern GE J85 jet engines, not an
-  original Jumo 004 recording. `me262-engine-loop.wav` is a 1.6-second mono PCM loop derived from the
-  excerpt around 1:15–1:17 of that video. Build 129 applies a circular 240 Hz high-pass,
-  reduces short level surges and crossfades the seam; PCM avoids codec padding during
-  repetition. Both this WAV and `me262-engine.mp3` are unused archival assets as of Build 131.
-
 Attribution for the original repository GLBs is transcribed from each GLB's
 `asset.extras`. Build 21 attribution and licenses were checked against the linked primary
 model pages; public mirrors supplied the two downloadable source archives. This record does
 not establish rights beyond those granted by the named uploaders.
-
-## Me 262 aircraft and low-poly tree pack
-
-Not previously listed here even though both are active runtime assets, not archival —
-found while syncing this file against the actual code (`grep` for each `.glb` filename,
-not assumed). Attribution below is transcribed from each GLB's own `asset.extras`, the
-same method this file already uses for the vehicle models above.
-
-- **Me 262 A-1a/Jabo (War Thunder)** — KojfDiscord. Source:
-  https://sketchfab.com/3d-models/me-262-a-1ajabo-war-thunder-a6e4bd7a047f49b292e59ad285850310
-  Author: https://sketchfab.com/KojfDiscord
-  License recorded in the supplied GLB: **CC BY 4.0**,
-  https://creativecommons.org/licenses/by/4.0/
-  File: `me262.glb`. Used as the player's Me 262 in both `thunderbolt-europe.html` (EU
-  BUILD 50+) and `remagen-mission.html`. Runtime changes: standard rigging shared with
-  every other playable aircraft in these files (gear/canopy fitting, `KHR_materials_
-  pbrSpecularGlossiness` replaced by a plain textured `MeshStandardMaterial` for iOS
-  texture-loading reliability); the model is a jet, so the shared propeller-cutting
-  step (3.1) is skipped for it. Original GLB unchanged.
-- **Low Poly Forest Tree Pack** — 99.Miles. Source:
-  https://sketchfab.com/3d-models/low-poly-forest-tree-pack-5ff5a51e74324845a4e4905f182dfb2b
-  Author: https://sketchfab.com/99.Miles
-  License recorded in the supplied GLB: **CC BY 4.0**,
-  https://creativecommons.org/licenses/by/4.0/
-  File: `treepack.glb`. Used by `thunderbolt-europe.html` (EU BUILD 51+) to upgrade the
-  procedural conifer/rock scenery to real geometry once it finishes loading (the
-  procedural version stays as a fallback and during load). Runtime changes: each
-  trunk/crown pair's `matrixWorld` is baked into its own geometry before cloning
-  (the pack ships as one arranged scene, not origin-centred parts); `material.
-  vertexColors` is forced off (the source file's `COLOR_0` attribute produced no
-  usable per-vertex color and just re-tinted the texture); Lambert/Standard material
-  conversion. Original GLB unchanged.
 
 ## Build 131 jet sound
 
@@ -417,7 +384,10 @@ No third-party model, scan or texture is included; reference photographs, drawin
 appearance (listed in each model's README). Published dimensions, reconstructed details, no established tolerance. License status:
 `project-own`. Details and what is wired in: `PERIOD-MODELS.md`.
 
-## Build 172 — uploaded fleet, Corsair and period buildings
+## Build 172 — uploaded fleet, Corsair and period buildings (historical)
+
+**These uploads were replaced by the project's own models of the same file names (ships Build 239/240, buildings and
+vehicles Build 241/242); the Corsair by Build 208/233. The list records what the files used to be, not what they are.**
 
 The previous `merchant_ship.glb` is retired. Ship exports preserve original geometry and textures, isolate collection members, bake static world transforms and cap embedded texture size at 1024px. Aircraft preserve the original exterior and animate the original rotor. Optional buildings use 512px textures, shared geometry and bounded nearby detail.
 
@@ -436,7 +406,10 @@ The previous `merchant_ship.glb` is retired. Ship exports preserve original geom
 Build 175 replaced the earlier procedural observation-post stand-ins with optimized versions of the supplied photographic scans. `assets/buildings/observation-post.glb` derives from davidetheridge’s Putsborough scan; `assets/buildings/bunker.glb` derives from matousekfoto’s bunker scan. Their exact original hashes and attribution are recorded in `app/release/model-provenance.json`. Large warehouse and Carentan files remain references, excluded from the native payload.
 
 
-## Build 196 — complete native model inventory, checked 2026-10-14
+## Build 196 — model inventory of 2026-10-14 (historical)
+
+**Of the files in this inventory only `zero.glb` is still the listed third-party model. The others were replaced by
+the project's own models or removed in Build 324.**
 
 The Build 196 offline package contained 35 model files (34 GLB + one FBX). The full exact-file
 register is [app/release/asset-register.md](app/release/asset-register.md), with SHA-256
@@ -478,22 +451,8 @@ around the wells replaced); the Build 319 V4 was e7421ea6…3b7b) was commission
 "Grumman Tbm Avenger" by helijah (Emmanuel Baranger), CC BY 4.0,
 https://sketchfab.com/3d-models/grumman-tbm-avenger-4db814ed356a498cabe4badafd06ff6c — credited on
 the game's credits page. Topology, paint, moving parts and markers are new. Since Build 319 the game
-loads only this model for the Avenger (V5 from Build 320: closed bay liner, flush curved doors); the helijah GLB and the Build 199 livery below stay in the
-repository for older tests and are not part of the app.
-
-### Avenger 1942 livery (Build 199, retired in Build 319)
-
-`assets/aircraft/avenger-1942-livery.webp` and `assets/aircraft/avenger-1942-normal.png` are an
-**adaptation** of the airframe texture inside `grumman tbm avenger.glb`: "Grumman Tbm Avenger"
-by **helijah** (Emmanuel Baranger), with **Laurent Hayvel** credited in the original texture
-("GRUMMAN TBM/TBF Avenger : 2008 - BARANGER Emmanuel / HAYVEL Laurent"), Sketchfab,
-CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Changes: repainted from the
-tri-colour scheme to 1942 non-specular Blue-Gray over Light Gray; 1941 rudder stripes,
-1943 insignia bars, numbers, diamonds and the carrier name removed; star-in-circle insignia,
-fin number, an original squadron badge, stencils, weathering, walkways, chipped edges and
-yellow propeller tips added; panel-line normal map derived from the original art. Made by
-`scripts/bake-avenger-livery.cjs`; the GLB itself is unchanged. The adapted files are
-offered under the same CC BY 4.0 terms.
+loads only this model for the Avenger (V5 from Build 320: closed bay liner, flush curved doors); the helijah GLB and its Build 199 livery left the
+repository in Build 324.
 
 Geographic source notices: [okinawa/README.md](okinawa/README.md) and [TERRAIN.md](TERRAIN.md). Offline packaging does not remove database/attribution obligations or resolve exact upstream contributor tracing.
 
@@ -513,8 +472,7 @@ are in `scripts/own-aircraft/ju87b2/shape.json`. The source PDF is not redistrib
 Cross sections, airfoil thickness, gull-wing height, interior and small fittings are visual
 approximations. S2+AN camouflage/markings are fictional. The game flight model is unchanged.
 Six preview clips are embedded; the runtime drives the same named parts directly.
-The previous `ju87.glb` remains only as a historical test fixture and is excluded from the
-offline app payload. Preview: `ju87-preview.html`.
+The previous `ju87.glb` left the repository in Build 324. Preview: `ju87-preview.html`.
 
 ## Original F4U-1D Corsair — Build 208 (superseded by Build 233, see below)
 
