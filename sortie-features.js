@@ -7,6 +7,7 @@ const angle=n=>Math.atan2(Math.sin(n),Math.cos(n));
 // half an internal tank and no external stores. Existing stick modes are retained.
 const loadProfiles={
  p47:{fuel:.12,bomb:.045,rocket:.0025,tank:.028,tankFuel:.07},
+ p38:{fuel:.14,bomb:.057,rocket:0,tank:.014,tankFuel:.11},   // Build 325: 410 gal, two 1 000 lb bombs or two 165 gal tanks on 17 500 lb
  bf109:{fuel:.11,bomb:.085,rocket:.002,tank:.022,tankFuel:.0825}, // tankFuel: 300 l at the 400 l internal fraction
  fw190:{fuel:.12,bomb:.065,rocket:.0025,tank:.025,tankFuel:.06},
  ju87:{fuel:.12,bomb:.055,rocket:.002},me262:{fuel:.14,bomb:.055,rocket:.002},
@@ -20,7 +21,7 @@ const loadProfiles={
 };
 const Handling={
  // Normal final approach (m/s), not touchdown speed; gameplay reference loading.
- fieldLanding:{p47:{reference:130*.44704,cleanAdd:5.4,flapGain:6},bf109:{reference:105.5*.44704,cleanAdd:6,flapGain:7}, // Bf 109 F: G-6 110 MPH x sqrt(180/195 kg/m2) from the PDF wing loadings
+ fieldLanding:{p47:{reference:130*.44704,cleanAdd:5.4,flapGain:6},p38:{reference:120*.44704,cleanAdd:6,flapGain:7},bf109:{reference:105.5*.44704,cleanAdd:6,flapGain:7}, // Bf 109 F: G-6 110 MPH x sqrt(180/195 kg/m2) from the PDF wing loadings
   fw190:{reference:125*.44704,cleanAdd:6,flapGain:7},ju87:{reference:150/3.6,cleanAdd:6.5,flapGain:7},
   me262:{reference:230/3.6,cleanAdd:8,flapGain:5},me163:{reference:200/3.6,cleanAdd:9,flapGain:10},
   fi156:{reference:70/3.6,cleanAdd:5,flapGain:4},
@@ -38,13 +39,13 @@ const Handling={
   if(p.departureAge==null)return {release:1,rate:Infinity,acceleration:Infinity};
   p.departureAge+=dt;
   const kind=p.loadProfile?.kind||p.ac;
-  const initial={p47:17.5,bf109:12,fw190:11,ju87:7.5,me262:14,me163:24,avenger:8,sbd:8.5,corsair:12,zero:11,fi156:6,pby:5,ar234:12}[kind]||9;
-  const climbSpeed={p47:92,bf109:105,fw190:108,ju87:78,me262:140,me163:200,avenger:90,sbd:86,corsair:110,zero:94,fi156:30,pby:46,ar234:130}[kind]||100;
+  const initial={p47:17.5,p38:16,bf109:12,fw190:11,ju87:7.5,me262:14,me163:24,avenger:8,sbd:8.5,corsair:12,zero:11,fi156:6,pby:5,ar234:12}[kind]||9;
+  const climbSpeed={p47:92,p38:96,bf109:105,fw190:108,ju87:78,me262:140,me163:200,avenger:90,sbd:86,corsair:110,zero:94,fi156:30,pby:46,ar234:130}[kind]||100;
   // Only airspeed opens the envelope: waiting or gaining height cannot release it.
   const entry=stall*1.12,phase=clamp((p.spd-entry)/Math.max(15,climbSpeed-entry),0,1),release=phase*phase*(3-2*phase);
   const rate=(initial+Math.max(0,p.spd-entry)*.16)*(.35+.65*clamp(p.throttle||0,0,1))*Damage.power(p);
   if(release>=1)p.departureAge=null;
-  const acceleration={p47:4.5,bf109:3.8,fw190:3.5,ju87:2,me262:5,me163:8,avenger:2.2,sbd:2.4,corsair:3.8,zero:3.6,fi156:2.4,pby:1.5,ar234:4}[kind]||3;
+  const acceleration={p47:4.5,p38:4.6,bf109:3.8,fw190:3.5,ju87:2,me262:5,me163:8,avenger:2.2,sbd:2.4,corsair:3.8,zero:3.6,fi156:2.4,pby:1.5,ar234:4}[kind]||3;
   return {release,rate,acceleration};
  },
  sample(p){
@@ -125,8 +126,9 @@ function segmentDistance(a,b,p){
  const t=clamp(((p.x-a.x)*x+(p.y-a.y)*y+(p.z-a.z)*z)/(x*x+y*y+z*z||1),0,1);
  return Math.hypot(a.x+x*t-p.x,a.y+y*t-p.y,a.z+z*t-p.z);
 }
+const TWINS=['p38'];
 const Damage={
- reset(p,maxHull=100){p.systemDamage={fuelLeak:0,engine:1,gearLock:null,taken:0,next:18,maxHull,smokeT:0,
+ reset(p,maxHull=100){p.systemDamage={fuelLeak:0,engine:1,engineOut:null,gearLock:null,taken:0,next:18,maxHull,smokeT:0,
   surfaces:{aileronLeft:1,aileronRight:1,elevator:1,flapLeft:null,flapRight:null}};},
  hit(p,amount,cause='',random=Math.random){
   const s=p.systemDamage;if(!s||!p.alive)return null;
@@ -142,6 +144,11 @@ const Damage={
    return this.surfaceHit(p,type,left?'left':'right',.32);
   }
   if(roll<.4){s.fuelLeak=Math.min(.16,s.fuelLeak+.07);return 'FUEL LEAK — RETURN TO BASE';}
+  // Build 325: a twin loses one of its engines instead (propeller feathered, .62 of the power left: the other one is pushed); a second hit hurts the good one
+  if((roll<.78||fixed)&&TWINS.includes(p.ac)){
+   if(!s.engineOut){s.engineOut=random()<.5?'left':'right';s.engine=Math.min(s.engine,.62);return s.engineOut.toUpperCase()+' ENGINE HIT — FEATHERED. SHE FLIES ON ONE';}
+   s.engine=Math.max(.5,s.engine-.06);return 'ENGINE HIT — THE GOOD ONE IS LOSING POWER';
+  }
   if(roll<.78||fixed){s.engine=Math.max(.68,s.engine-.14);return 'ENGINE HIT — POWER REDUCED';}
   if(s.gearLock==null){s.gearLock=clamp(p.gear||0,0,1);return s.gearLock<.6?'GEAR JAMMED UP — GENTLE BELLY LANDING REQUIRED':'GEAR JAMMED DOWN — EXPECT DRAG';}
   s.fuelLeak=Math.min(.16,s.fuelLeak+.04);return 'WING TANK HIT — FUEL LEAK WORSENING';
@@ -166,8 +173,10 @@ const Damage={
   // Both player conventions bank the pilot's LEFT wing down for positive roll:
   // Rhine noses +Z / rotates -roll, Pacific noses -Z / rotates +roll.
   const sign=-1;
-  return {roll,pitch,bias:clamp(((aL-aR)*.06+(left-right)*.14)*sign,-.16,.16),
-   drag:asymmetry*5+(1-roll)*2,stallPenalty:asymmetry*2+(1-roll)*1.5,
+  // Build 325: the dead engine drags its side down and back, the more the harder the good one pulls (positive = the pilot's left wing down)
+  const out=p.systemDamage?.engineOut,pull=out?(out==='left'?1:-1)*.085*clamp(p.throttle||0,0,1):0;
+  return {roll,pitch,bias:clamp(((aL-aR)*.06+(left-right)*.14)*sign+pull,-.16,.16),
+   drag:asymmetry*5+(1-roll)*2+(out?1.5:0),stallPenalty:asymmetry*2+(1-roll)*1.5,
    flaps:{left,right,mean:(left+right)/2,asymmetry}};
  },
  hullPercent(p){return Math.round(clamp(p.hull/(p.systemDamage?.maxHull||100)*100,0,100));},
@@ -184,7 +193,7 @@ const Damage={
  },
  status(p){const s=p.systemDamage;if(!s)return '';
   const surface=s.surfaces||{};
-  return [s.fuelLeak?'FUEL LEAK':'',s.engine<1?'ENGINE '+Math.round(s.engine*100)+'%':'',s.gearLock!=null?'GEAR JAM '+(s.gearLock<.6?'UP':'DOWN'):'',
+  return [s.fuelLeak?'FUEL LEAK':'',s.engineOut?s.engineOut.toUpperCase()+' ENGINE OUT':s.engine<1?'ENGINE '+Math.round(s.engine*100)+'%':'',s.gearLock!=null?'GEAR JAM '+(s.gearLock<.6?'UP':'DOWN'):'',
    surface.aileronLeft<1?'L AILERON':'',surface.aileronRight<1?'R AILERON':'',surface.elevator<1?'ELEVATOR':'',
    surface.flapLeft!=null?'L FLAP JAM':'',surface.flapRight!=null?'R FLAP JAM':''].filter(Boolean).join(' · ');
  },

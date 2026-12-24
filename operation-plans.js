@@ -43,6 +43,9 @@ g.FlightPlans={
   // Build 296: Tank Hunt and Armed Patrol (indices 35-36)
   {weather:['haze','broken'],deadline:960,notes:'Fictional tank hunt: the rings are where the tanks were reported. Search the treelines; a hit tank scatters its group, the crews fire machine guns.',events:[{at:300,weather:'lowcloud',message:'CLOUD BASE COMING DOWN — KEEP UNDER IT'}]},
   {weather:['broken','haze'],deadline:960,notes:'Fictional armed patrol: three patrol points in order. Contact reports arrive during the flight with a search ring each.',events:[]},
+  // Build 325: the P-38 sorties (indices 37-38)
+  {weather:['clear','haze'],deadline:900,notes:'Fictional photo reconnaissance, unarmed: four points, 1,500-4,100 ft over the ground, wings level for three seconds inside each ring. Heavy flak, fighters after the second picture, a jet after the third.',events:[]},
+  {weather:['clear'],deadline:960,notes:'Fictional night intruder: wait for the Bf 110s that land on the German strip, lights on. Three kills, in the air or on the ground. Light flak, two searchlights, rear gunners.',events:[]},
  ],
  pacific:[{}, {},
   {weather:['broken','haze'],deadline:480,notes:'Confirm the contact in the blue search area, then intercept the moving merchant.',recon:{x:600,z:2450,radius:850,min:60,max:650,seconds:5}},

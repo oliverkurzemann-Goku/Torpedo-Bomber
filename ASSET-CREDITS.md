@@ -1,5 +1,13 @@
 ## Pacific aircraft details (Build 220)
 
+## P-38L Lightning "Night Jackal" (Build 325)
+
+`assets/aircraft/p38l-night-jackal.glb` is built by `scripts/prepare-p38.cjs` from the package the project owner supplied
+on 2026-12-24 (`assets/aircraft/source/p38l-night-jackal-v4/`: aircraft, bombs, drop tanks; unmodified, not in the app).
+The delivered model was a static display mesh. The script cuts flaps, ailerons, elevator and rudders out of its skins,
+makes the landing gear and the six bay doors move, merges the materials and adds the stores. The files name no author and
+no third-party source; the package is treated as another ChatGPT build for the owner, which he has not separately confirmed.
+
 ## Build 324 — third-party files removed
 
 The repository no longer contains models taken from other games (War Thunder, Call of Duty, World of Warships, Arma),

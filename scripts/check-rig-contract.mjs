@@ -116,7 +116,7 @@ export function checkContract(bytes){
       for(let k=0;k<pos.length;k+=3){
         const p=apply(world[i],[pos[k],pos[k+1],pos[k+2]]);
         for(let a=0;a<3;a++){box[a]=Math.min(box[a],p[a]);box[a+3]=Math.max(box[a+3],p[a]);}
-        for(const part of ['Propeller','Rudder','GearLeft','GearRight','TailGear']){const pi=names.get(part);if(pi!==undefined&&isAncestor(pi,i)){const b=partBox[part]||(partBox[part]=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]);for(let a=0;a<3;a++){b[a]=Math.min(b[a],p[a]);b[a+3]=Math.max(b[a+3],p[a]);}}}
+        for(const part of ['Propeller','PropellerLeft','Rudder','RudderLeft','GearLeft','GearRight','TailGear']){const pi=names.get(part);if(pi!==undefined&&isAncestor(pi,i)){const b=partBox[part]||(partBox[part]=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]);for(let a=0;a<3;a++){b[a]=Math.min(b[a],p[a]);b[a+3]=Math.max(b[a+3],p[a]);}}}
       }
     }
   });
@@ -146,6 +146,9 @@ export function checkContract(bytes){
       if(!Number.isInteger(rig.blades)||rig.blades<2||rig.blades>5)fail('Propeller rig.blades must be 2..5');
     }else if(Contract.GAIN_DRIVES.includes(drive)){
       if(!Number.isFinite(rig.gain)||rig.gain===0||Math.abs(rig.gain)>.8)fail(name+' gain must be finite, non-zero and within 0.8 rad');
+    }else if(rig.keys){   // Build 325: angles at evenly spaced amounts (gear with doors); down (the last key) is the delivered pose for the legs
+      if(!Array.isArray(rig.keys)||rig.keys.length<2||rig.keys.some(v=>!Number.isFinite(v)||Math.abs(v)>4))fail(name+' keys must be at least two finite angles');
+      if(spec.tyres[name]&&Math.abs(rig.keys[rig.keys.length-1])>1e-6)fail(name+' must be down in its stored pose');
     }else if(!Array.isArray(rig.range)||rig.range.length!==2||rig.range.some(v=>!Number.isFinite(v)||Math.abs(v)>Math.PI))fail(name+' range must be two angles within pi');
   }
   // tyres: exactly one tagged ground wheel under each leg
@@ -159,8 +162,8 @@ export function checkContract(bytes){
   report.muzzles=muzzles.length;
 
   // orientation: nose +Z, fin up +Y, Left on -X (as the existing native P-47/SBD rigs)
-  const pb=partBox.Propeller,rb=partBox.Rudder,gl=partBox.GearLeft,gr=partBox.GearRight;
-  if(pb&&rb){if(!((pb[2]+pb[5])/2>center[2]+.3*size[2]))fail('propeller must be at the +Z nose');if(!((rb[2]+rb[5])/2<center[2]-.3*size[2]))fail('rudder must be at the -Z tail');if(!(rb[4]>center[1]+.2*size[1]))fail('fin must point up +Y');}
+  const pb=partBox.Propeller||partBox.PropellerLeft,rb=partBox.Rudder||partBox.RudderLeft,gl=partBox.GearLeft,gr=partBox.GearRight;
+  if(pb&&rb){if(!((pb[2]+pb[5])/2>center[2]+(partBox.Propeller?.3:0)*size[2]))fail('propeller must be at the +Z nose');if(!((rb[2]+rb[5])/2<center[2]-.3*size[2]))fail('rudder must be at the -Z tail');if(!(rb[4]>center[1]+.2*size[1]))fail('fin must point up +Y');}
   if(gl&&gr&&!((gl[0]+gl[3])/2<0&&(gr[0]+gr[3])/2>0))fail('GearLeft must be on -X and GearRight on +X');
 
   // budget

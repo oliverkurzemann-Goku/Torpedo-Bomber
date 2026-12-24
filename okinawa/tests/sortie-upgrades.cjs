@@ -48,7 +48,7 @@ const eu=fs.readFileSync('remagen-mission.html','utf8');
 const missions=vm.runInNewContext(eu.slice(eu.indexOf('const MISSIONS=['),eu.indexOf('function M()'))+'\nMISSIONS');
 for(const [i,m] of missions.entries()){
  const o=new Operation(withPhases(m,{...ctx.FlightPlans.europe[i],practice:!!(m.free||m.circuits)}));
- if(m.free||m.circuits){assert.equal(o.phase(),null);continue;}
+ if(m.free||m.circuits||m.photo||m.jackal){assert.equal(o.phase(),null);continue;}   // Build 325: a photo run and a night intruder have no strike phases
  assert.equal(o.phase().id,'locate');assert(!o.ready());
  if(m.ac==='me163')assert(o.config.phases.some(p=>p.id==='glide'));
 }

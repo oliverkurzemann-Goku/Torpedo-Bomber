@@ -1,0 +1,288 @@
+{
+ "takeoff": {
+  "kind": "p38",
+  "name": "P-38L Lightning",
+  "bombs": 2,
+  "tank": false,
+  "tanksShown": false,
+  "bombsShown": [
+   true,
+   true
+  ],
+  "crew": true,
+  "spin": [
+   0.3,
+   -0.3
+  ],
+  "tyre": [
+   -0.009512380269399046,
+   -0.01331312081592273,
+   -0.013313120815979573
+  ],
+  "t": 13.583333333333588,
+  "run": 419.7671795379065,
+  "v": 58.87423341425885,
+  "alive": true,
+  "gear": 0,
+  "agl": 297.50058619995133,
+  "v2": 117.53122784972855,
+  "gearShown": false
+ },
+ "weapons": {
+  "ammo": 2150,
+  "ui": "2000/150",
+  "muzzles": [
+   [
+    -0.1720000000004802,
+    0.15565512800230863,
+    5.5732998137464165
+   ],
+   [
+    -0.056000000000494765,
+    0.20965512800216857,
+    5.841299813746446
+   ],
+   [
+    0.06099999999969441,
+    0.20965512800216857,
+    5.711299813747246
+   ],
+   [
+    0.1790000000000873,
+    0.15565512800230863,
+    5.52229981374694
+   ],
+   [
+    0,
+    0.060655128002281344,
+    5.707299813746431
+   ]
+  ],
+  "first": 5,
+  "off": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "empty": 35.21666666666595,
+  "left": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "p1": [
+   1.4500000000007276,
+   -0.6199999999998909,
+   0.049999999999272404
+  ],
+  "p2": [
+   -1.4500000000007276,
+   -0.6199999999998909,
+   0.049999999999272404
+  ],
+  "v1": [
+   true,
+   false
+  ],
+  "v2": [
+   false,
+   false
+  ],
+  "heavy": true,
+  "tank": true,
+  "tankFuel": 79.99897666666666,
+  "tankShown": true,
+  "squad": [
+   "p38"
+  ],
+  "enemy": [
+   "me163",
+   "bf109"
+  ],
+  "falling": 2,
+  "tankAfter": false,
+  "fell": 4.9867500000002565
+ },
+ "engineOut": {
+  "arcade": {
+   "msg": "LEFT ENGINE HIT — FEATHERED. SHE FLIES ON ONE",
+   "spin": [
+    true,
+    false
+   ],
+   "drift": 0.0821494456571014,
+   "power": 0.62,
+   "climb": 505.47233840514514,
+   "v": 107.8367745164752,
+   "alive": true,
+   "status": "LEFT ENGINE OUT",
+   "aero": false
+  },
+  "realistic": {
+   "msg": "LEFT ENGINE HIT — FEATHERED. SHE FLIES ON ONE",
+   "spin": [
+    true,
+    false
+   ],
+   "drift": 0.03874336673353325,
+   "power": 0.62,
+   "climb": 639.2272142384836,
+   "v": 75.19968628204334,
+   "alive": true,
+   "status": "LEFT ENGINE OUT",
+   "aero": true
+  }
+ },
+ "photo": {
+  "points": [
+   "THE CROSSING",
+   "THE WORKS",
+   "THE RADAR STATION",
+   "THE ENEMY AIRFIELD"
+  ],
+  "ammoLbl": "PHOTOS",
+  "ammo": "0/4",
+  "fireBtn": "none",
+  "tank": true,
+  "bombs": 0,
+  "chase": [
+   {
+    "n": 1,
+    "t": 38,
+    "kinds": [],
+    "text": "PHOTOS 1/4 — OVER THE BLUE RINGS, 1,500–4,100 FT, WINGS LEVEL"
+   },
+   {
+    "n": 2,
+    "t": 48,
+    "kinds": [
+     "bf109",
+     "bf109"
+    ],
+    "text": "PHOTOS 2/4 — OVER THE BLUE RINGS, 1,500–4,100 FT, WINGS LEVEL"
+   },
+   {
+    "n": 3,
+    "t": 77,
+    "kinds": [
+     "bf109",
+     "bf109",
+     "me262"
+    ],
+    "text": "PHOTOS 3/4 — OVER THE BLUE RINGS, 1,500–4,100 FT, WINGS LEVEL"
+   },
+   {
+    "n": 4,
+    "t": 166,
+    "kinds": [
+     "bf109",
+     "bf109",
+     "me262"
+    ],
+    "text": "RTB — LAND AT BEAUFORT"
+   }
+  ],
+  "texts": {
+   "low": "TOO LOW — CLIMB ABOVE 1,500 FT"
+  },
+  "shots": 0,
+  "low": 0,
+  "bank": 0,
+  "t": 166.23333333332647,
+  "photos": 4,
+  "sharp": 0,
+  "rtb": true,
+  "blocking": 0,
+  "said": [
+   "PHOTO LEAD — THE RADAR STATION IS ON FILM. 3 TO GO",
+   "PHOTO LEAD — THE WORKS IS ON FILM. 2 TO GO",
+   "THEY WANT THAT FILM — FIGHTERS CLIMBING AFTER YOU. DROP THE TANKS AND RUN",
+   "PHOTO LEAD — THE CROSSING IS ON FILM. 1 TO GO",
+   "JET BEHIND YOU — YOU CANNOT OUTRUN HIM. TURN INSIDE HIM",
+   "PHOTO LEAD — THE ENEMY AIRFIELD IS ON FILM. BRING THE FILM HOME",
+   "ALL FOUR ON FILM — RUN FOR BEAUFORT, THE FILM MATTERS MORE THAN A KILL"
+  ],
+  "v": 163.05444515702055,
+  "result": {
+   "title": "MISSION ACCOMPLISHED",
+   "text": "The film is in the laboratory. This sortie: 4 photoHull 100% · 51 hits taken · fuel 100%SCORE 2000 · BEST 2000LOGBOOK — 1 sorties · 1 landings · 0 aircraft lost"
+  }
+ },
+ "jackal": {
+  "lights": true,
+  "events": [
+   "4:inbound:x-8751:z-3357:agl845",
+   "38:inbound:x-9072:z4182:agl799",
+   "41:final:x-6100:z-848:agl456",
+   "83:final:x-6097:z890:agl491",
+   "114:roll:x-254:z0:agl0",
+   "139:parked:x372:z-46:agl0"
+  ],
+  "searchlights": 2,
+  "guards": 2,
+  "text0": "NIGHT FIGHTERS 3 — WAIT WEST OF THEIR FIELD, STAY LOW AND DARK",
+  "minA": 447.07257608710984,
+  "maxRate": 0.9000000000000002,
+  "t": 139.09999999999738,
+  "models": true,
+  "parkedY": 0,
+  "parkedPos": [
+   372.038962704959,
+   -46.08091119283199
+  ],
+  "navOnParked": false,
+  "said": [
+   "GROUND CONTROL — THEIR NIGHT FIGHTERS ARE COMING HOME, FIELD NORTH-EAST OF YOU. STAY LOW, WAIT FOR THE LIGHTS",
+   "GROUND CONTROL — BANDIT 8 O'CLOCK HIGH, 4.9 MI",
+   "GROUND CONTROL — BANDIT 8 O'CLOCK LEVEL, 3.8 MI",
+   "GROUND CONTROL — ONE OF THEM IS TURNING FINAL, LIGHTS ON",
+   "GROUND CONTROL — BANDIT 8 O'CLOCK LEVEL, 2.8 MI",
+   "GROUND CONTROL — BANDIT 8 O'CLOCK LOW, 2.1 MI",
+   "GROUND CONTROL — BANDIT 9 O'CLOCK LOW, 1.9 MI",
+   "GROUND CONTROL — ONE OF THEM IS TURNING FINAL, LIGHTS ON",
+   "GROUND CONTROL — BANDIT 8 O'CLOCK LOW, 2.1 MI",
+   "GROUND CONTROL — BANDIT 9 O'CLOCK LOW, 1.9 MI",
+   "GROUND CONTROL — BANDIT 10 O'CLOCK LOW, 2.0 MI",
+   "HE IS DOWN — CATCH HIM ON THE STRIP OR WAIT FOR THE NEXT ONE"
+  ],
+  "kills": {
+   "nav": true,
+   "rear": 4,
+   "k1": 1,
+   "dark": 22,
+   "lightsOff": true,
+   "text1": "NIGHT FIGHTERS 2 — FIELD DARK 22 S",
+   "k2": 2,
+   "relit": 22.000000000000178,
+   "lightsOn": true,
+   "evade": "evade",
+   "k3": 3,
+   "crashed": true,
+   "rtb": true,
+   "blocking": 0,
+   "title": "MISSION ACCOMPLISHED",
+   "said": [
+    "GROUND CONTROL — ONE OF THEM IS TURNING FINAL, LIGHTS ON",
+    "GROUND CONTROL — BANDIT 8 O'CLOCK LOW, 2.1 MI",
+    "GROUND CONTROL — BANDIT 9 O'CLOCK LOW, 1.9 MI",
+    "GROUND CONTROL — BANDIT 10 O'CLOCK LOW, 2.0 MI",
+    "HE IS DOWN — CATCH HIM ON THE STRIP OR WAIT FOR THE NEXT ONE",
+    "NIGHT FIGHTER DOWN — 2 MORE",
+    "THE FIELD IS GOING DARK",
+    "NIGHT FIGHTER DOWN — 1 MORE",
+    "GROUND CONTROL — BANDIT 8 O'CLOCK HIGH, 4.9 MI",
+    "GROUND CONTROL — BANDIT 8 O'CLOCK LEVEL, 3.9 MI",
+    "THEIR RUNWAY LIGHTS ARE ON AGAIN — SOMEBODY WANTS TO LAND",
+    "HE IS BREAKING AWAY — STAY WITH HIM",
+    "THAT IS THREE — THE JACKAL HAS EATEN, COME HOME",
+    "JACKAL, THAT WILL DO — COME HOME TO BEAUFORT"
+   ],
+   "cleared": true,
+   "trainBombs": 2
+  }
+ }
+}

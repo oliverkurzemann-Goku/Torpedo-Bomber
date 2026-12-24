@@ -11,6 +11,7 @@
  const H=-Math.PI/2,AFT=Math.PI;   // Avenger GLB: nose along -X; AFT: gunner faces the tail
  const SEATS={
   p47:{anchor:'P47D_Independent_v2',service:'usaaf',crew:[{x:0,y:-.42,z:.42}]},
+  p38:{anchor:'P38L_Night_Jackal',service:'usaaf',crew:[{x:0,y:.15,z:.92,scale:.8}]},
   me262:{anchor:'Me262_Noel',service:'luftwaffe',crew:[{x:0,y:1.82,z:.50}]},
   bf109:{anchor:'Bf109F2_Own',service:'luftwaffe',hide:['Pilot'],crew:[{x:0,y:.20,z:.70,scale:.9}]},
   fw190:{anchor:'Fw190A8_Original',service:'luftwaffe',hide:['PilotBody','PilotHead','PilotFace'],crew:[{x:0,y:.18,z:.08,scale:.9}]},

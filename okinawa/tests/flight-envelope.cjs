@@ -7,7 +7,7 @@ const E=require('../../flight-envelope');const F=require('../../flight-dynamics'
 // it has its own checks at the end of the sheet block below.
 // Build 294: the Ar 234 flies on the computed core only (CORE_ONLY), never on this classic envelope; FlightCore checks it (ar234-rig.cjs).
 const kinds=Object.keys(E.SHEETS).filter(k=>k!=='fi156'&&k!=='pby'&&k!=='ar234'),G=9.81,DEG=Math.PI/180;
-assert.deepEqual(kinds.sort(),['avenger','bf109','corsair','fw190','ju87','me163','me262','p47','sbd','zero'].sort(),'sheet covers the ten playable aircraft');
+assert.deepEqual(kinds.sort(),['avenger','bf109','corsair','fw190','ju87','me163','me262','p38','p47','sbd','zero'].sort(),'sheet covers the eleven playable aircraft');
 for(const kind of kinds)assert(F.profiles[kind],kind+' has an energy profile');
 
 // ---- the data sheet reproduces the documented anchors --------------------------------------
@@ -21,7 +21,7 @@ assert(d.zero.vs<d.bf109.vs&&d.bf109.vs<d.p47.vs,'stall speed rises with wing lo
 for(const kind of kinds){
  const q=d[kind];
  assert(q.vs>30&&q.vs<65,kind+' clean stall in a plausible range');
- assert(q.clmax>1&&q.clmax<1.6,kind+' CLmax plausible');
+ assert(q.clmax>1&&q.clmax<(kind==='p38'?1.85:1.6),kind+' CLmax plausible');   // Build 325: the P-38 figure is the indicated 108 mph of the pilot manual taken as true airspeed
  assert(q.corner>q.vs&&Math.abs(q.corner-q.vs*Math.sqrt(q.nLimit))<1e-9,kind+' corner speed = Vs*sqrt(n)');
 }
 

@@ -8,7 +8,7 @@ for(const [ac,count] of [['p47',8],['bf109',4],['fw190',4],['me262',4],['me163',
   P:{ac,alive:true,ammo:10000,pos:new THREE.Vector3(100,500,300),pitch:.21,heading:.8,roll:.65},
   state:1,ST:{FLIGHT:1},JET_KINDS:['me262','me163'],gunT:0,gunVolley:0,bullets:[],
   noseDir:()=>new THREE.Vector3(Math.sin(.8)*Math.cos(.21),Math.sin(.21),Math.cos(.8)*Math.cos(.21)),
-  acDef:()=>({gunRate:.1,gunDmg:8}),sfxGun(){},updateGunUI(){}});
+  acDef:()=>({gunRate:.1,gunDmg:8}),M:()=>({}),sfxGun(){},updateGunUI(){}});
  vm.runInContext(code,ctx);
  // Other aircraft/AA advance the global tracer counter between player volleys.
  for(let volley=0;volley<40;volley++){
@@ -42,7 +42,7 @@ for(const fps of [20,60,120]){
   P:{ac:'bf109',alive:true,pos:new THREE.Vector3(100,500,300),pitch:.21,heading:.8,roll:.65},
   state:1,ST:{FLIGHT:1},JET_KINDS:['me262','me163'],gunT:0,gunVolley:0,bullets:[],
   noseDir:()=>new THREE.Vector3(Math.sin(.8)*Math.cos(.21),Math.sin(.21),Math.cos(.8)*Math.cos(.21)),
-  acDef:()=>bf,sfxGun(){},updateGunUI(){}});
+  acDef:()=>bf,M:()=>({}),sfxGun(){},updateGunUI(){}});
  vm.runInContext(code,ctx);ctx.armGuns();
  assert.equal(ctx.P.ammo,1200);assert.equal(ctx.gunCount(),'1000/200');
  const counts=[0,0,0],ports=ctx.gunMuzzles();let t=0,cannonDry=null,mgDry=null;

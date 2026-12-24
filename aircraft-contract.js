@@ -88,9 +88,32 @@
    tyres:{GearLeft:1,GearRight:1,NoseGear:1},
    muzzles:2,   // two rear-firing MG 151/20 (MuzzleRear1/2): the game's gunner fires them at pursuers
    budget:{triangles:25000,meshes:40,materials:10,images:4,imageSize:2048,bytes:4*1024*1024}
+  },
+  // Build 325: twin-boom fighter (Lockheed P-38L). Two counter-rotating propellers (rig.turn +1 / -1), a tricycle gear with folding drag braces and
+  // bay doors, flaps inboard and outboard of the booms, one elevator between the fins and two rudders. Legs, braces and doors carry `rig.keys`
+  // (angles at evenly spaced gear amounts, 0 = up) because the doors open before the legs move. Bombs and drop tanks are nodes the game shows or hides.
+  'twin-boom-fighter':{
+   parts:{
+    PropellerLeft:{drive:'prop'},PropellerRight:{drive:'prop'},
+    gear:{group:true},GearDoors:{group:true},Stores:{group:true},
+    GearLeft:{drive:'gear',parent:'gear'},GearRight:{drive:'gear',parent:'gear'},NoseGear:{drive:'gear',parent:'gear'},
+    flightFlaps:{group:true},
+    FlapLeft:{drive:'flapLeft',parent:'flightFlaps'},FlapRight:{drive:'flapRight',parent:'flightFlaps'},
+    FlapInnerLeft:{drive:'flapLeft',parent:'flightFlaps'},FlapInnerRight:{drive:'flapRight',parent:'flightFlaps'},
+    AileronLeft:{drive:'roll'},AileronRight:{drive:'roll'},
+    ElevatorLeft:{drive:'pitch'},ElevatorRight:{drive:'pitch'},RudderLeft:{drive:'yaw'},RudderRight:{drive:'yaw'}
+   },
+   optional:{NoseGearBraceUpper:'gear',NoseGearBraceLower:'gear',GearLeftBraceUpper:'gear',GearLeftBraceLower:'gear',GearRightBraceUpper:'gear',GearRightBraceLower:'gear',
+    NoseDoorLeft:'gear',NoseDoorRight:'gear',LeftDoorInner:'gear',LeftDoorOuter:'gear',RightDoorInner:'gear',RightDoorOuter:'gear'},
+   stores:{bombs:['BombLeft','BombRight'],tanks:['TankLeft','TankRight']},
+   tyres:{GearLeft:1,GearRight:1,NoseGear:1},
+   muzzles:5,   // four .50 in and one 20 mm, all in the nose
+   budget:{triangles:30000,meshes:40,materials:16,images:34,imageSize:2048,bytes:14*1024*1024}
   }
  };
- const MOVING=['GearLeft','GearRight','TailGear','NoseGear','FlapLeft','FlapRight','AileronLeft','AileronRight','ElevatorLeft','ElevatorRight','Rudder','Canopy','GearDoorLeft','GearDoorRight','RadiatorFlapLeft','RadiatorFlapRight','FloatLeft','FloatRight','BlisterHatchLeft','BlisterHatchRight'];
+ const MOVING=['GearLeft','GearRight','TailGear','NoseGear','FlapLeft','FlapRight','AileronLeft','AileronRight','ElevatorLeft','ElevatorRight','Rudder','Canopy','GearDoorLeft','GearDoorRight','RadiatorFlapLeft','RadiatorFlapRight','FloatLeft','FloatRight','BlisterHatchLeft','BlisterHatchRight',
+  'FlapInnerLeft','FlapInnerRight','RudderLeft','RudderRight','NoseGearBraceUpper','NoseGearBraceLower','GearLeftBraceUpper','GearLeftBraceLower','GearRightBraceUpper','GearRightBraceLower',
+  'NoseDoorLeft','NoseDoorRight','LeftDoorInner','LeftDoorOuter','RightDoorInner','RightDoorOuter'];
  const T=()=>global.THREE,cache=new WeakMap(),roots=new WeakMap(),clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,Number(n)||0));
  function source(o){
   if(!o?.traverse)return null;if(roots.has(o))return roots.get(o);
@@ -201,9 +224,10 @@
   const n=spec.nose;leg('NoseGear',new V(0,n.y,n.z),new V(0,spec.ground+n.radius-n.y,0),n.radius,n.width,n.up);
   d.src.add(group);d.parts.gear=group;return true;
  }
+ function keyed(keys,amount){const f=clamp(amount)*(keys.length-1),i=Math.min(keys.length-2,Math.floor(f));return keys[i]+(keys[i+1]-keys[i])*(f-i);}
  function turn(d,node,amount){
   const rig=node.userData.rig;if(!rig)return;
-  const angle=GAIN_DRIVES.includes(rig.drive)?rig.gain*clamp(amount,-1,1):rig.range[0]+(rig.range[1]-rig.range[0])*clamp(amount);
+  const angle=rig.keys?keyed(rig.keys,amount):GAIN_DRIVES.includes(rig.drive)?rig.gain*clamp(amount,-1,1):rig.range[0]+(rig.range[1]-rig.range[0])*clamp(amount);
   d.axis.fromArray(rig.axis).normalize();node.quaternion.fromArray(node.userData.rigRest).multiply(d.q.setFromAxisAngle(d.axis,angle));
  }
  function install(frame){
@@ -216,6 +240,7 @@
   if(d.parts.gear)d.parts.gear.userData.articulationPart=true;if(d.parts.flightFlaps)d.parts.flightFlaps.userData.articulationPart=true;
   buildFlaps(d);   // Build 259: the amphibian's GLB has no flaps; its class spec generates the hinged panels
   buildCenterSection(d);   // Build 259: the Storch's wing centre section
+  stores(frame,{});   // Build 325: delivered bombs and tanks stay hidden until the game loads them
   frame.userData.nativeContract=true;pose(frame,1,{left:0,right:0});return true;
  }
  function pose(o,gear,flaps={left:0,right:0},extra={}){
@@ -235,14 +260,24 @@
  function controls(o,roll,pitch){
   const d=data(o);if(!d)return;
   // No rudder pedals in these games: the rudder follows the stick's roll axis, as in the native rigs.
-  for(const name of ['AileronLeft','AileronRight','ElevatorLeft','ElevatorRight','Rudder']){
-   const node=d.parts[name];turn(d,node,node.userData.rig.drive==='pitch'?pitch:roll);
+  for(const name of ['AileronLeft','AileronRight','ElevatorLeft','ElevatorRight','Rudder','RudderLeft','RudderRight']){
+   const node=d.parts[name];if(node)turn(d,node,node.userData.rig.drive==='pitch'?pitch:roll);
   }
+ }
+ // Build 325: show the stores a model brings along. bombs = how many are left (the last one hangs on the left), tanks = still attached.
+ function stores(o,{bombs=0,tanks=false}={}){
+  const d=data(o),spec=d?.spec.stores;if(!spec)return false;
+  spec.bombs.forEach((n,i)=>{const m=d.src.getObjectByName(n);if(m)m.visible=i<bombs;});spec.tanks.forEach(n=>{const m=d.src.getObjectByName(n);if(m)m.visible=!!tanks;});return true;
+ }
+ // Spins the named rotors of a twin; `step` is the angle of this frame, `left`/`right` scale it (a stopped engine: 0). Counter-rotating rotors carry rig.turn.
+ function spin(o,step,left=1,right=1){
+  const d=data(o);if(!d?.parts.PropellerLeft)return false;
+  for(const [n,k] of [['PropellerLeft',left],['PropellerRight',right]]){const p=d.parts[n];p.rotation.z+=step*k*(p.userData.rig.turn??-1);}return true;
  }
  function muzzles(o,space){
   const d=data(o);if(!d)return null;const V=T().Vector3;
   return d.muzzles.map(n=>{n.updateWorldMatrix(true,false);const p=n.getWorldPosition(new V());if(space)space.worldToLocal(p);p.name=n.name;return p;});
  }
- global.AircraftContract={VERSION,CLASSES,RANGE_DRIVES,GAIN_DRIVES,MOVING,isContract,source,install,pose,controls,muzzles};
+ global.AircraftContract={VERSION,CLASSES,RANGE_DRIVES,GAIN_DRIVES,MOVING,isContract,source,install,pose,controls,stores,spin,muzzles};
  if(typeof module==='object'&&module.exports)module.exports=global.AircraftContract;
 })(typeof window==='undefined'?globalThis:window);

@@ -56,6 +56,19 @@ const SOURCES={
    row('climb',10000*FT,2920*FPM,'A1','2920 ft/min @ 10 000 ft'),row('climb',20000*FT,2470*FPM,'A1','2470 ft/min @ 20 000 ft')],
   stall:{mass:13230*LB,clean:116*MPH,landing:98*MPH,ref:'A2',text:'116 / 98 mph IAS power off at 13 230 lb'},
   roll:{peak:95,at:130,fall:.8,ref:'B2'}},
+ // Build 325: Lockheed P-38L. Two turbo-supercharged V-1710 (one drag, one thrust: the core treats the pair as one power and two discs).
+ p38:{name:'P-38L Lightning (2 x Allison V-1710-111/113, 1 600 hp WEP each)',
+  refs:{B1:'P-38L specification sheets (reddog1944.com; National Museum of the USAF fact sheet): 414 mph at 25 000 ft, 17 500 lb, 52 ft, 327.5 sq ft',
+   B2:'P-38J/L flight-test figures quoted on wwiiaircraftperformance.org: 345 mph at sea level, about 4 000 ft/min, 20 000 ft in about 7 min',
+   B3:'P-38L stall figures from a simulator write-up of the pilot manual: 108 mph clean, 95 mph flaps down',
+   B4:'Curtiss Electric propeller, 11 ft 6 in (quoted, not confirmed)',B5:'aileron boost of the J-25/L: high roll rate at high speed, slow below'},
+  mass:17500*LB,massRef:'B1',S:327.5*FT*FT,b:15.85,geomRef:'B1',propD:3.51,propRef:'B4',
+  engine:{kind:'turbo',power:1600*HP,count:2,ref:'B1',text:'2 x 1 600 bhp WEP'},
+  perf:[row('speed',0,345*MPH,'B2','345 mph @ SL'),row('speed',25000*FT,414*MPH,'B1','414 mph @ 25 000 ft'),
+   row('climb',0,4000*FPM,'B2','4 000 ft/min @ SL'),row('time',0,420,'B2','20 000 ft in 7 min','max',20000*FT)],
+  stall:{mass:17500*LB,clean:108*MPH,landing:95*MPH,ref:'B3',text:'108 / 95 mph at 17 500 lb'},
+  fuel:{kg:410*GAL*AVGAS,ref:'B1',text:'410 US gal internal'},
+  roll:{peak:85,at:150,fall:.35,ref:'B5'}},
  bf109:{name:'Bf 109F-2 (DB 601N)',
   refs:{A1:'User-supplied Bf 109 reference PDF (German Wikipedia, 51 p.), data table',
    B1:'IL-2 Great Battles aircraft specification, Bf 109 F-2 (il2sturmovik.com museum; aergistal/il2 spec sheets)',
@@ -244,6 +257,9 @@ const A_=(o)=>Object.freeze({...CLASS,...o});
 const ASSUMED={
  p47:A_({nLimit:7.0,mcrit:.72,mlimit:.75,vne:500*MPH,tankArea:.05,severity:.3,
   stores:{bomb:227,bombArea:.02,rocket:64,rocketArea:.005,tankFuel:108*GAL*AVGAS,tankShell:45,fuel:370*GAL*AVGAS}}),
+ // Build 325: P-38L. Its dive limit was the tail buffet above Mach .68 (dive-recovery flaps on the L); Fowler flaps drag less than split ones (C).
+ p38:A_({nLimit:6.5,mcrit:.65,mlimit:.70,vne:440*MPH,flapCD:.045,severity:.10,
+  stores:{bomb:454,bombArea:.035,tankFuel:2*165*GAL*AVGAS,tankShell:110}}),
  bf109:A_({nLimit:6.5,mlimit:.78,severity:.25,stores:{bomb:250,bombArea:.02,tankFuel:300*AVGAS,tankShell:30}}),
  // Build 235: the Fw 190 rolled up to 206 deg/s (peak 229 before the fleet ceiling), 1.2-3.9x the Bf 109 and well above every other type;
  // "a bit too agile". Published ordering kept (Fw 190 rolls faster than the Bf 109 at every speed, 1.23-3.9x), its game ceiling is
@@ -506,7 +522,7 @@ function has(kind){return !!SOURCES[kind];}
 /* ---- live mass and store drag from the game's loadout ---- */
 // p: {fuel 0-100 (internal), tankAttached, tankFuel, tankCapacity, bombs, rockets, torps, bombKg, torpedo}
 // Store counts are capped at what the airframe physically carries (the games allow arcade reloads).
-const CAPACITY={p47:{bomb:2,rocket:10},bf109:{bomb:1},fw190:{bomb:1},ju87:{bomb:4},me262:{bomb:2},ar234:{bomb:1},avenger:{bomb:4,torpedo:1},
+const CAPACITY={p47:{bomb:2,rocket:10},p38:{bomb:2},bf109:{bomb:1},fw190:{bomb:1},ju87:{bomb:4},me262:{bomb:2},ar234:{bomb:1},avenger:{bomb:4,torpedo:1},
  sbd:{bomb:1},corsair:{bomb:2,rocket:8},zero:{bomb:2},pby:{bomb:2}};
 function loadout(m,p={}){
  const st=m.stores||{},cap=CAPACITY[m.kind]||{},fuel=clamp((p.fuel??100)/100,0,1);

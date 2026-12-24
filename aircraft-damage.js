@@ -94,6 +94,7 @@
     if(rig.engines.length){fire.position.copy(rig.engines[rig.engines.length-1]);fire.position.z-=forward*.45/rig.scale;}
     else if(rig.kind==='b17'||rig.kind==='b24')fire.position.set(b.max.x*.40,b.max.y*.12,b.max.z*.28);
     else if(rig.kind==='me262')fire.position.set(2.22,-1.0,-.25);
+    else if(rig.kind==='p38')fire.position.set(2.44,.1,2.2);   // Build 325: at the engine that was hit (side below), not on the gun nose
     for(let i=0;i<3;i++){
      const color=new THREE.Color(i?0xea6b16:0xffb642);if(options.srgbOutput)color.convertSRGBToLinear();
      const m=new THREE.Sprite(new THREE.SpriteMaterial({map:fireMap,color,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,fog:true}));
@@ -101,7 +102,7 @@
     }
     rig.overlay.add(fire);rig.fire=fire;
    }
-   if(rig.fire)rig.fire.visible=burning;
+   if(rig.fire){rig.fire.visible=burning;if(rig.kind==='p38')rig.fire.position.x=model.userData.engineOut==='right'?-2.44:2.44;}
   }
   function forget(model){
    const r=rigs.get(model);if(!r)return;

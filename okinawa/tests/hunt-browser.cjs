@@ -24,7 +24,7 @@ const server=http.createServer((req,res)=>{
   await page.goto('http://127.0.0.1:'+server.address().port+'/remagen-mission.html?v=hunt&surprises=off');
   await page.waitForFunction(()=>state===ST.MENU&&realWorldReady,null,{polling:200});
   await page.waitForFunction(()=>['panzer4','jagdpanther','tigerGrey','blitz','halftrack'].every(k=>worldVehicles?.templates?.has(k)),null,{polling:500,timeout:300000}).catch(()=>{});
-  await page.evaluate(async()=>{await ensureModel('p47');renderer.setPixelRatio(.25);renderer.shadowMap.enabled=false;if(typeof flightQuality!=='undefined')flightQuality.enabled=false;
+  await page.evaluate(async()=>{await ensureModel('p47');await ensureModel('p38');renderer.setPixelRatio(.25);renderer.shadowMap.enabled=false;if(typeof flightQuality!=='undefined')flightQuality.enabled=false;
    window.said=[];const r=radioSay;radioSay=m=>{said.push(m);r(m);};
    window.begin=(id,diff)=>{diffIdx=diff;const i=MISSIONS.findIndex(m=>m.id===id);selectedMission=i;showBrief(i);const brief=(briefPlan.intelAreas||[]).map(a=>({key:a.key,x:a.x,z:a.z,r:a.r}));
     const plan=JSON.parse(JSON.stringify(briefPlan.hunt));startMission(i);finishLaunchIntro(false);show('menu',false);show('brief',false);state=ST.FLIGHT;said.length=0;return {i,brief,plan};};

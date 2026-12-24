@@ -8,6 +8,8 @@
  function unlockSecretJet(){secretUnlocked=true;}
  const planes={
   p47:{name:'P-47D Thunderbolt',theatre:'europe',kits:['guns','bombs','rockets','mixed','range'],bombs:2,rockets:8,tank:60},
+  // Build 325: P-38L, two 1 000 lb bombs or two drop tanks on the inner pylons
+  p38:{name:'P-38L Lightning',theatre:'europe',kits:['guns','bombs','range'],bombs:2,tank:80},
   bf109:{name:'Bf 109F-2',theatre:'europe',kits:['guns','bombs','range'],bombs:1,tank:75},
   fw190:{name:'Fw 190A-8',theatre:'europe',kits:['guns','bombs','range'],bombs:1,tank:60},
   ju87:{name:'Ju 87B-2 Stuka',theatre:'europe',kits:['guns','bombs'],bombs:4},
@@ -43,7 +45,7 @@
  function aircraft(theatre,task){return Object.keys(planes).filter(ac=>{
   const p=planes[ac];if(p.theatre!==theatre)return false;
   if(ac==='secretjet')return task==='free'&&secretJetUnlocked();
-  if(theatre==='europe')return (task!=='intercept'||ac!=='p47')&&(!p.airOnly||['free','fighter','intercept'].includes(task))&&(!p.freeOnly||task==='free')&&(!p.strikeOnly||['free','convoy','bridge','factory'].includes(task));
+  if(theatre==='europe')return (task!=='intercept'||!['p47','p38'].includes(ac))&&(!p.airOnly||['free','fighter','intercept'].includes(task))&&(!p.freeOnly||task==='free')&&(!p.strikeOnly||['free','convoy','bridge','factory'].includes(task));
   return task==='torpedo'?ac==='avenger':task==='defend'?ac==='zero':task==='ships'?ac!=='zero':true;
  });}
  function loadouts(ac,task){const p=planes[ac];if(!p)return [];
@@ -75,7 +77,7 @@
  function mission(input){const c=normalize(input),s=stores(c),brief=summary(c),common={custom:c,customId:fingerprint(c),title:'Custom Sortie',sub:brief.title,weather:c.weather,free:c.task==='free',solo:true,
    text:brief.notes+'<br><br>'+brief.armament+'<br>'+brief.conditions,night:c.time==='night'};
   if(c.theatre==='europe'){
-   const m={...common,ac:c.ac,id:c.task==='intercept'?'boxes':c.task==='convoy'&&c.ac!=='p47'?(c.ac==='ju87'?'stuka':'jabo'):c.task};
+   const m={...common,ac:c.ac,id:c.task==='intercept'?'boxes':c.task==='convoy'&&!['p47','p38'].includes(c.ac)?(c.ac==='ju87'?'stuka':'jabo'):c.task};
    if(c.task==='fighter')m.enemyAir=c.enemies;
    if(c.task==='intercept')m.bombers={n:c.enemies,type:'b17'};
    if(['convoy','bridge','factory'].includes(c.task)){m.kills=c.task==='convoy'?{truck:4}:c.task==='bridge'?{bridge:1}:{factory:1};m.enemyAir=c.enemies;m.flakDefense=c.task==='convoy'?0:1;if(c.task==='convoy')m.traffic='convoy';}

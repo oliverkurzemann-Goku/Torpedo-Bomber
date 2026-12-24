@@ -23,6 +23,9 @@ const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
 const SHEETS={
  p47:{name:'P-47D-28 Thunderbolt',m:5775,S:27.87,b:12.42,kW:1939,propD:3.99,vs:51.86,nLimit:7.0,
   roll:{peak:95,at:130,fall:.8},pitchClass:1,tag:{m:'A',S:'A',kW:'A',vs:'A',nLimit:'C',roll:'B'}},
+ // Build 325: P-38L (17 500 lb, 327.5 sq ft, 108 mph clean stall; FlightCore SOURCES.p38). propD = one disc with the area of the two 3.51 m propellers.
+ p38:{name:'P-38L Lightning',m:7938,S:30.43,b:15.85,kW:2386,propD:4.96,vs:48.28,nLimit:6.5,
+  roll:{peak:85,at:150,fall:.35},pitchClass:.95,tag:{m:'B',S:'B',kW:'B',vs:'B',nLimit:'C',roll:'C'}},
  bf109:{name:'Bf 109F-2',m:2890,S:16.1,b:9.92,kW:750,propD:3.0,vs:45,nLimit:6.5,
   roll:{peak:100,at:95,fall:1.7},pitchClass:1,tag:{m:'A',S:'A',kW:'A',vs:'B',nLimit:'C',roll:'B'}},
  fw190:{name:'Fw 190A-8',m:4270,S:18.3,b:10.5,kW:1273,propD:3.3,clmax:1.4,nLimit:6.5,

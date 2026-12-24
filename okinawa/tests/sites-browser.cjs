@@ -30,7 +30,7 @@ const server=http.createServer((req,res)=>{
   await page.addInitScript(()=>window.requestAnimationFrame=()=>0);
   await page.goto('http://127.0.0.1:'+server.address().port+'/remagen-mission.html?v=sites&surprises=off');
   await page.waitForFunction(()=>state===ST.MENU&&realWorldReady,null,{polling:200});
-  await page.evaluate(async()=>{await Promise.all(['p47','bf109'].map(ensureModel));await loadMissionSites({radar:true,searchlights:3,ramp:true,depot:true});
+  await page.evaluate(async()=>{await Promise.all(['p47','p38','bf109'].map(ensureModel));await loadMissionSites({radar:true,searchlights:3,ramp:true,depot:true});
    renderer.setPixelRatio(.25);renderer.shadowMap.enabled=false;if(typeof flightQuality!=='undefined')flightQuality.enabled=false;});
 
   const start=(id)=>page.evaluate((id)=>{diffIdx=1;const index=MISSIONS.findIndex(m=>m.id===id);selectedMission=index;briefPlan=chooseEuropePlan(index);
@@ -136,7 +136,7 @@ const server=http.createServer((req,res)=>{
     distAllied:Math.hypot(p.x-ALLIED_AF_X,p.z-ALLIED_AF_Z),top:targetTop(t),text:objectiveText()};
   });
   const Rp=report.ramp;
-  assert.equal(Rp.rotte,21,'old mission indices are unchanged');assert.equal(Rp.index,22,'the V-1 sortie appends at the end');assert.equal(Rp.count,37,'the depot sortie follows the V-1 sortie; the Storch, the Night Hunt and the three Storch sorties come after it');assert.ok(/V-1/.test(Rp.plan));
+  assert.equal(Rp.rotte,21,'old mission indices are unchanged');assert.equal(Rp.index,22,'the V-1 sortie appends at the end');assert.equal(Rp.count,39,'the depot sortie follows the V-1 sortie; the Storch, the Night Hunt and the three Storch sorties come after it');assert.ok(/V-1/.test(Rp.plan));
   assert.ok(Rp.primary&&!Rp.secondary&&!Rp.fallback&&Rp.inTargets&&Rp.kills.ramp===1,'the ramp is the primary target with the real model');
   assert.equal(Rp.allTargets,Rp.checkpointTargets,'the primary ramp is part of a checkpoint');
   assert.ok(Rp.yawErr<1e-6,'the rail points at the Allied strip');assert.ok(Rp.clear,'clear of water and buildings along the rail');assert.ok(Rp.slope<=6,'level enough along the rail: '+Rp.slope);
@@ -207,7 +207,7 @@ const server=http.createServer((req,res)=>{
     marker:europeBriefTargets(M()).some(o=>/dump/.test(o.label))};
   });
   const Dp=report.depot;
-  assert.equal(Dp.index,23);assert.equal(Dp.count,37,'the depot sortie appends after the V-1 sortie (the Storch, Night Hunt and Storch-sortie entries follow it: 29 in all)');assert.ok(Dp.plan,'a spot was found for the dump');
+  assert.equal(Dp.index,23);assert.equal(Dp.count,39,'the depot sortie appends after the V-1 sortie (the Storch, Night Hunt and Storch-sortie entries follow it: 29 in all)');assert.ok(Dp.plan,'a spot was found for the dump');
   assert.deepEqual(Dp.kinds,{depotTank:2,depotDrums:3,depotCrates:3,depotNet:1,depotHut:2,depotBerm:2});
   assert.equal(Dp.exp,8);assert.deepEqual(Dp.primary,['depotCrates','depotCrates','depotCrates','depotDrums','depotDrums','depotDrums','depotTank','depotTank']);assert.equal(Dp.optional,5);
   assert.ok(!Dp.fallback,'real models');assert.deepEqual(Dp.left,{depot:6});assert.ok(/STORES 6/.test(Dp.text),Dp.text);assert.equal(Dp.checkpointTargets,8,'the eight stores are part of a checkpoint');
@@ -257,7 +257,7 @@ const server=http.createServer((req,res)=>{
    await page.goto('http://127.0.0.1:'+server.address().port+'/remagen-mission.html?v=sites&surprises=off');
    await page.waitForFunction(()=>state===ST.MENU&&realWorldReady&&window.sortieCheckpoint?.ready,null,{polling:200});
    const before=await page.evaluate(async kill=>{
-    renderer.setPixelRatio(.25);renderer.shadowMap.enabled=false;await ensureModel('p47');await ensureModel('bf109');
+    renderer.setPixelRatio(.25);renderer.shadowMap.enabled=false;await ensureModel('p47');await ensureModel('p38');await ensureModel('bf109');
     const index=MISSIONS.findIndex(m=>m.id==='buzz');diffIdx=1;selectedMission=index;briefPlan=chooseEuropePlan(index);startMission(index);finishLaunchIntro(false);show('menu',false);show('brief',false);
     state=ST.FLIGHT;P.alive=true;P.onGround=false;const t=siteRecs.find(s=>s.kind==='ramp'),p=t.group.position;
     P.pos.set(p.x-3000,groundY(p.x-3000,p.z)+700,p.z);P.spd=85;P.throttle=.6;P.heading=0;P.fuel=80;
@@ -291,7 +291,7 @@ const server=http.createServer((req,res)=>{
   await page.goto('http://127.0.0.1:'+server.address().port+'/remagen-mission.html?v=sites&surprises=off');
   await page.waitForFunction(()=>state===ST.MENU&&realWorldReady&&window.sortieCheckpoint?.ready,null,{polling:200});
   const dBefore=await page.evaluate(async()=>{
-   renderer.setPixelRatio(.25);renderer.shadowMap.enabled=false;await ensureModel('p47');await ensureModel('bf109');await loadMissionSites({depot:true});
+   renderer.setPixelRatio(.25);renderer.shadowMap.enabled=false;await ensureModel('p47');await ensureModel('p38');await ensureModel('bf109');await loadMissionSites({depot:true});
    const index=MISSIONS.findIndex(m=>m.id==='depot');diffIdx=1;selectedMission=index;briefPlan=chooseEuropePlan(index);startMission(index);finishLaunchIntro(false);show('menu',false);show('brief',false);
    state=ST.FLIGHT;P.alive=true;P.onGround=false;
    const parts=siteRecs.filter(t=>t.part&&t.primary),tanks=parts.filter(t=>t.kind==='depotTank'),drums=parts.filter(t=>t.kind==='depotDrums'),p=tanks[0].group.position;

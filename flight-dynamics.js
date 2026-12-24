@@ -5,6 +5,7 @@
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const profiles={
  p47:{max:194,power:680,induced:.70,turnDrag:2.4,corner:100,spool:1.25,stiff:175,floor:.72,ground:8.1,character:'Heavy, stable · carries speed through dives'},
+ p38:{max:186,power:760,induced:.68,turnDrag:2.3,corner:96,spool:1.05,stiff:185,floor:.82,ground:7.6,character:'Twin-engined fighter · no torque, strong climb, slow to start a roll'},
  bf109:{max:176,power:720,induced:.65,turnDrag:2.0,corner:86,spool:.70,stiff:130,floor:.55,ground:6.1,character:'Light climber · tight turns, heavier controls at speed'},
  fw190:{max:194,power:690,induced:.85,turnDrag:3.1,corner:100,spool:.95,stiff:175,floor:.78,ground:6.0,character:'Quick roll · fast passes, hard turns cost speed'},
  ju87:{max:113,power:390,induced:.85,turnDrag:2.0,corner:70,spool:1.05,stiff:110,floor:.70,ground:5.5,character:'Steady dive bomber · deliberate turns and modest climb'},

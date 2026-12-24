@@ -31,7 +31,7 @@ const NAMES={
  axis:['Ofw. Keller','Lt. Vogt','Hptm. Reiner','Uffz. Lindner','Lt. Sauer','Fw. Hartmann','Lt. Brandl','Ofw. Wendt']
 };
 const CALLSIGNS=['TWO','THREE'];
-const HP={p47:125,bf109:86,fw190:100,me262:93,ju87:112,me163:74};  // hull points: about 97 % of the player's own hull of the type (the game hits them at 70 %, see TOUGH)
+const HP={p47:125,p38:126,bf109:86,fw190:100,me262:93,ju87:112,me163:74};  // hull points: about 97 % of the player's own hull of the type (the game hits them at 70 %, see TOUGH)
 const TOUGH=.7;                     // what a tracer does to a wingman compared with the player: they are meant to last the sortie, not to be targets
 const ROLE_TEXT={strike:'ground attack',hunter:'fighter / bomber hunter',cover:'high cover'};
 

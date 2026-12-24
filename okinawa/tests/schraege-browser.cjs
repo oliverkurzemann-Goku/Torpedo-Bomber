@@ -29,7 +29,7 @@ const server=http.createServer((req,res)=>{
   await page.addInitScript(()=>window.requestAnimationFrame=()=>0);
   await page.goto('http://127.0.0.1:'+server.address().port+'/remagen-mission.html?v=248&surprises=off');
   await page.waitForFunction(()=>state===ST.MENU&&realWorldReady,null,{polling:200});
-  await page.evaluate(async()=>{await Promise.all(['p47','bf109'].map(ensureModel));await loadMissionSites({schraege:true,radar:true});
+  await page.evaluate(async()=>{await Promise.all(['p38','bf109'].map(ensureModel));await loadMissionSites({schraege:true,radar:true});
    renderer.setPixelRatio(.25);renderer.shadowMap.enabled=false;if(typeof flightQuality!=='undefined')flightQuality.enabled=false;});
 
 

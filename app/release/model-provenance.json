@@ -46,6 +46,16 @@
       "evidence": "Unmodified supplied file kept in assets/aircraft/source/corsair-f4u1d-v3/. The file's own root-node extras claim 'new mathematical surfaces and original hand-drawn textures, 2026-10-30'; this is the supplier's statement, not verified here. No third-party mesh or texture is declared. Replaces the generated Build 208 model (scripts/build-own-corsair.cjs, kept as history).",
       "changes": "scripts/finalize-corsair-v3.cjs only adds TEXCOORD_0 to three textured primitives that had none (glTF validator errors), tags the three tyre meshes userData.groundWheel and renumbers Rocket0..7 so they alternate port/starboard. Geometry, textures, materials and the nine clips are untouched."
     },
+    "assets/aircraft/p38l-night-jackal.glb": {
+      "title": "P-38L Lightning \"Night Jackal\" (v4) — commissioned model",
+      "author": "Supplied by the project owner Oliver Kurzemann on 2026-12-24 (package p38l-night-jackal-v4); taken as another ChatGPT build like his earlier packages, not separately confirmed",
+      "license": "commissioned by project owner (ChatGPT build); no licence file or third-party notice in the package",
+      "source": "assets/aircraft/source/p38l-night-jackal-v4/p38l-night-jackal-v4.glb",
+      "originalFile": "assets/aircraft/source/p38l-night-jackal-v4/p38l-night-jackal-v4.glb",
+      "originalSha256": "021bec4835de070620f7587e7863a9485c9d67ada7e8c18ad659b707f1bf888f",
+      "evidence": "The three unmodified supplied GLB files are kept in assets/aircraft/source/p38l-night-jackal-v4/. Their metadata name no author and no third-party mesh or texture.",
+      "changes": "scripts/prepare-p38.cjs: hinged flaps, ailerons, elevator and rudders cut from the delivered skins, moving landing gear and bay doors, merged materials, bombs and drop tanks added from the supplied store files, wing star and red lamp put on the correct side. Shape and paint otherwise as delivered."
+    },
     "assets/aircraft/geheimer-jet.glb": {
       "title": "Secret jet — commissioned fantasy aircraft",
       "author": "Built for the project owner Oliver Kurzemann with ChatGPT",

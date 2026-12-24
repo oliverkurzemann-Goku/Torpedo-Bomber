@@ -174,7 +174,7 @@
 }
 /* Build 248: the longest Rhine / Komet briefings overflow a 660 px tablet by ~11 px (found since Build 238); a slightly tighter line height gives that back */
 @media (orientation:landscape) and (min-width:900px) and (max-height:700px){
-  #brief .brief{line-height:1.36;}
+  #brief .brief{line-height:1.33;}
 }
 @media (orientation:landscape) and (min-width:900px) and (max-height:600px){
   #menu:not(.hidden){padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom));}

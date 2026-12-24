@@ -63,7 +63,7 @@ const server=http.createServer((req,res)=>{
    // the player flies away from the box at a distance far beyond the break-away range
    const away=new THREE.Vector3(bx.c.x-bx.c.x,0,0);const dirAway=new THREE.Vector3(Math.sin(bx.lead.heading+Math.PI),0,Math.cos(bx.lead.heading+Math.PI));
    P.onGround=false;P.gear=P.gearTgt=0;P.flap=P.flapTgt=0;P.spd=140;P.throttle=.9;setThrottleUI(.9);
-   P.pos.copy(bx.c).addScaledVector(dirAway,11000);P.pos.y=bx.c.y+100;P.heading=bx.lead.heading+Math.PI;P.pitch=0;P.roll=0;
+   P.pos.copy([[1500,1500],[1500,30500],[26500,1500],[26500,30500]].map(([x,z])=>new THREE.Vector3(x,0,z)).sort((a,b)=>b.distanceTo(bx.c)-a.distanceTo(bx.c))[0]);/* Build 325: 11 km along the box's track could lie outside the map */P.pos.y=bx.c.y+100;P.heading=bx.lead.heading+Math.PI;P.pitch=0;P.roll=0;
    const dist=[],rel=[];let minAgl=1e9,nan=false,released=0;
    for(let i=0;i<fps*20;i++){inputPitch=inputRoll=0;P.fuel=100;P.hull=130;P.pos.y=Math.max(P.pos.y,groundY(P.pos.x,P.pos.z)+300);animate();
     const b=bomberBox(esc[0].pos);if(!b)break;

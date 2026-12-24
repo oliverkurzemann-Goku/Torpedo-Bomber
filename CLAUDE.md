@@ -1,5 +1,23 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**24.12.2026, Build 325: P-38L Lightning „Night Jackal“ im Rheinspiel; sechs P-47-Einsätze fliegen jetzt mit ihr, dazu zwei neue: Fotoflug ohne Waffen und Nachtjagd am deutschen Platz.**
+Nutzer: lud `p38l-night-jackal-v4.zip` hoch. „Verwende die [P-38] für unser Spiel. Es gibt zuviele p47 Missionen, oder lass dir sonst etwas einfallen....“
+- **Modell:** Die Lieferung war ein starres Schaumodell (Fahrwerk fest unten, keine Ruder). `scripts/prepare-p38.cjs` macht daraus `assets/aircraft/p38l-night-jackal.glb` (27 751 Dreiecke, 61 Draws, rund 62 MB Texturspeicher). Es schneidet Klappen, Querruder, Höhenruder und Seitenruder aus der gelieferten Haut und macht Fahrwerk und sechs Schachttore beweglich. Stern und rote Lampe saßen spiegelverkehrt und sind getauscht. Zwei Läufe ergeben dieselben Bytes. Originale in `assets/aircraft/source/p38l-night-jackal-v4/` (nicht in der App).
+- **Neue Rig-Klasse `twin-boom-fighter`** (`aircraft-contract.js`): `rig.keys` (Winkel über den Fahrwerksweg, Tore öffnen vor den Beinen), `stores()` (Bomben/Tanks zeigen), `spin()` (gegenläufige Propeller, je Seite abschaltbar). Achtung: Teile namens „Left“ liegen auf −X, also rechts vom Piloten.
+- **Fliegen:** fliegt ARCADE und REALISTIC. Vier MG und eine Kanone in der Nase mit eigenen Magazinen (2000/150). Zwei 1 000-lb-Bomben **oder** zwei Zusatztanks, weil beide an denselben Trägern hängen (`SortieFuel.carries`). Im Hangar, Freiflug und Duell wählbar, als Rottenflieger im „Valley Patrol“.
+- **Motorausfall (`sortie-features.js`, `TWINS`):** Ein schwerer Treffer stellt einen Motor ab statt nur Leistung zu kosten. Der Propeller steht, es bleiben 62 % Leistung, sie zieht zur toten Seite, das Feuer sitzt an diesem Motor. Der zweite Motor fällt nie ganz aus.
+- **Von der P-47 auf die P-38 umgestellt:** Rail Cut, Valley Patrol, Moonlight Works, Depot Raid, Night Hunt, Armed Patrol. Einsatznummern unverändert.
+- **Neu, hinten angehängt** (`lightning-sorties.js` reine Regeln, Block „LIGHTNING SORTIES“ in `remagen-mission.html`):
+  - **Bonus Photo Run (37):** unbewaffnet. Vier Punkte in 450–1 250 m über Grund, drei Sekunden waagerecht im blauen Ring. Nach dem zweiten Bild zwei Jäger, nach dem dritten eine Me 262. Danach heim, die Verfolger zählen nicht für das Ziel.
+  - **Bonus Night Jackal (38):** Bf 110 kommen nacheinander zum deutschen Platz heim und schalten im Endanflug Positionslichter ein, die Piste leuchtet. Drei abschießen, im Anflug oder am Boden. Schüsse nahe am Platz löschen die Lichter für 22 s, die übrigen warten dann. Heckschützen, Flak und zwei Scheinwerfer.
+  - Beide werden nicht im Checkpoint gespeichert. Phasentexte („Press the attack“) entfallen dort.
+- **Nebenbei gefunden:** In `huntSpot` stand die Prüfung „kein Platz gefunden“ versehentlich im Kommentar (Tank Hunt/Patrouille wären dann abgestürzt), wiederhergestellt. USAAF-Lederjacke dunkler, sie wirkte in der P-38 und P-47 wie nackte Haut. Briefing bei ≤ 700 px Höhe etwas enger (Komet-Einsatz lief 2 px über).
+- **Gemessen im echten Spiel (`okinawa/tests/p38-browser.cjs` → `app/release/p38-browser.json`):** Start mit Bomben nach 13,6 s / 420 m, drei Räder am Boden (≤ 1,4 cm), alle fünf Rohre an den Mündungen. Mit einem Motor steigt sie in 30 s noch 462 m (ARCADE) bzw. 663 m (REALISTIC). Beide neuen Einsätze bis „MISSION ACCOMPLISHED“, mit einem Testpiloten bzw. gesetzten Treffern. Bilder `test-visuals/build325-*.png`.
+- **Tests:** neu `p38-rig.cjs`, `p38-browser.cjs`. Angepasst auf 39 Einsätze, 14 Hangar-Flugzeuge, 5 Duell-Flugzeuge: `campaign`, `custom-sortie`, `flight-envelope`, `sortie-upgrades`, `player-guns`, `remagen-startup`, `sites-`/`squad-`/`schraege-`/`hunt-`/`convoy-`/`deck-night-`/`duel-browser`. `escort-browser` setzte den Spieler manchmal außerhalb der Karte ab, jetzt immer in eine Ecke.
+- Browser grün: p38, schraege, hunt, squad, sites, convoy, custom-sortie, fleet-audio, sortie-preview, menu-help, p47-integration, checkpoint, carrier-start, deck-night, combat-sorties, intel, storch, duel, escort, takeoff-briefing.
+- Kennungen 325 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, Tests, iPad-Anleitung, geänderte Module `?v=325`). Register neu (412 Dateien, 144,4 MiB).
+**Offen:** Nicht am iPad gesehen oder geflogen. Flugdaten der P-38 stammen aus Sekundärquellen, die Einsatzwerte sind Schätzungen (`PHOTO`/`JACKAL` in `lightning-sorties.js`). Herkunft des Modells (ChatGPT-Bau wie die früheren) vom Nutzer nicht eigens bestätigt. Die Umschreibung der Git-Historie (Build 324) ist weiter unbeantwortet.
+
 **22.12.2026, Build 324: Fremddateien aus dem Repository entfernt; die beiden Classic-Spiele laufen jetzt mit den sauberen Modellen.**
 Nutzer: „Fremddateien raus bitte.“ (offener Punkt aus `RELEASE-RIGHTS.md`).
 - **Entfernt (aktueller Stand, nicht die Git-Historie):** 14 GLBs (War Thunder: `bf109new`, `p47new`, `p47d_alt`, `fw190`, `fw190f8_alt`, `ju87`, `me163`, `me262`, `sbd dauntless`, `f4u-1c_corsair_war_thunder`; dazu `b17` CC BY-NC, `b24`, `grumman tbm avenger`, `treepack`), fünf alte Cockpitfotos, Me-262-Vorbeiflugaufnahme (2 Dateien), Build-199-Lackierung der Avenger samt `avenger-finish.js` und Skript, vier ungenutzte Motorschleifen, `build-p47-weathered.py`. Dazu Tests, die nur diese Modelle prüften: `aircraft-gear.js`, `ju87-prop.js`, `avenger-finish.cjs`.
@@ -2064,7 +2082,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 324 · Thunderbolt Squadron BUILD 324 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 325 · Thunderbolt Squadron BUILD 325 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

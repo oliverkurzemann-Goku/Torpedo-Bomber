@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 324,
+  "build": 325,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 137970398,
-    "fileCount": 410,
-    "modelCount": 62,
-    "manifestSha256": "407c19ec742b67d591b7d533ec567963b866c993d27212a253379bd9c13cbe25"
+    "bytes": 151411436,
+    "fileCount": 412,
+    "modelCount": 63,
+    "manifestSha256": "d6aa250c77811f0a4fe3c3eb779d43caea421766ae7b7244a501f1be4bab27f6"
   },
   "files": [
     {
       "path": "ASSET-CREDITS.md",
-      "bytes": 41916,
-      "sha256": "567b96ceacd3783ba8a6cf288874a0e9c5c2c24dd9430f7fd334ab215bd5f01f",
+      "bytes": 42573,
+      "sha256": "2d617a73bbf14010c539f1ecd9f73141ea3472ba3fb3047eb28322c0ed6cc6ab",
       "kind": "code-or-notice"
     },
     {
@@ -30,14 +30,14 @@
     },
     {
       "path": "aircraft-contract.js",
-      "bytes": 21351,
-      "sha256": "018862f69de89d0d06d41be880224b2e128e6c902b599ec7671c71190e694d8e",
+      "bytes": 24563,
+      "sha256": "5671459ed45594191de8b289b67df6d6ad7a4f72889393eecb196971a1409f4c",
       "kind": "code-or-notice"
     },
     {
       "path": "aircraft-damage.js",
-      "bytes": 10262,
-      "sha256": "e0323189f46a5e93449f3b82ab7f00896a7afcb64aabd318fb1ac133224921d8",
+      "bytes": 10488,
+      "sha256": "593996d9cc27beb3956e49690e471e75f3ae3163769e4b6bdb6172017b740a00",
       "kind": "code-or-notice"
     },
     {
@@ -188,6 +188,12 @@
       "path": "assets/aircraft/me262-noel.glb",
       "bytes": 9681836,
       "sha256": "6bfd4650965bd16e465037d3bdee08f2fe68eaf3e5ee99b273c435a00c256895",
+      "kind": "model"
+    },
+    {
+      "path": "assets/aircraft/p38l-night-jackal.glb",
+      "bytes": 13404516,
+      "sha256": "6aaa6bdb50c5b660a3cd37a5caa9fe1b7c4ef3d981e59651e90e3629b56deb72",
       "kind": "model"
     },
     {
@@ -510,8 +516,8 @@
     },
     {
       "path": "audio/aircraft-engine.js",
-      "bytes": 12585,
-      "sha256": "2748f9fd019500ce1d200587fe49beee03e4ee1c0bbee06e7ab745030e2da1a9",
+      "bytes": 13124,
+      "sha256": "c86c6c912dca8f97faff67e8d8cfd28d6d9e253475f5768de2811af53f9c6716",
       "kind": "code-or-notice"
     },
     {
@@ -720,14 +726,14 @@
     },
     {
       "path": "checkpoint-rhine.js",
-      "bytes": 7146,
-      "sha256": "8a68c62914712a1996e4bde2d1780bb919d8d4404c21f65eb591ebf14e514cd5",
+      "bytes": 7169,
+      "sha256": "0c36dedafe564e7086665c41bc397a35b497b91fbe935546381a35ee2222f567",
       "kind": "code-or-notice"
     },
     {
       "path": "cockpit-crew.js",
-      "bytes": 7920,
-      "sha256": "e1b5ca5dfebd1ecff593b4fd84bbc08c56b4bd411ac1b307b69f498494f03ca7",
+      "bytes": 8006,
+      "sha256": "875b7e22e4312fdef1d1a4295b700bb36fb1d24362514692c9dd4318e7d1fc32",
       "kind": "code-or-notice"
     },
     {
@@ -744,14 +750,14 @@
     },
     {
       "path": "credits.html",
-      "bytes": 6453,
-      "sha256": "24124e41ae66a25cb87a2525e9f0c71735e1565cf163477481e4f88995fe936f",
+      "bytes": 6470,
+      "sha256": "f0da6be26223bbf8206f3f76398ba1ae75396f1467e49b90f37ab94dafb4765c",
       "kind": "code-or-notice"
     },
     {
       "path": "crew-figures.js",
       "bytes": 21427,
-      "sha256": "bac9719d891241ad90e9943fc575b6dc5dd11d586cb57861a1bed246e601257d",
+      "sha256": "26a8b994b8afb76f06a2a222ed17d15be64883a60911bf054be500c19a4ec073",
       "kind": "code-or-notice"
     },
     {
@@ -762,8 +768,8 @@
     },
     {
       "path": "custom-sortie.js",
-      "bytes": 12939,
-      "sha256": "1265444c56117abc86ed0f7c490e692fbbc10f4f2ca9af652be1b9ca95a6eb99",
+      "bytes": 13148,
+      "sha256": "ab578866792b8911d1b7aa91751edb5ecc0a7e32358cbaa69b2c48e61431f935",
       "kind": "code-or-notice"
     },
     {
@@ -774,8 +780,8 @@
     },
     {
       "path": "dogfight-ai.js",
-      "bytes": 22016,
-      "sha256": "469b0b179a2ab52930ba2465cb52df2045165df0cb25d47760ccc975fb2fc0fa",
+      "bytes": 22027,
+      "sha256": "bc5a15f5d1249a91d5761280c1bc1f3ccc54e4310944db5aef44a905a037d92a",
       "kind": "code-or-notice"
     },
     {
@@ -792,8 +798,8 @@
     },
     {
       "path": "duel.js",
-      "bytes": 10664,
-      "sha256": "c84dca2384d3bdacd61b1ac23948e05314d505906b59fc4dc4ff357cd05c13c9",
+      "bytes": 10673,
+      "sha256": "fe354b9ccc04cc9096c370186009e7815b54b8ba99e9589bc6099f7b11d0a22b",
       "kind": "code-or-notice"
     },
     {
@@ -816,20 +822,20 @@
     },
     {
       "path": "flight-core.js",
-      "bytes": 49329,
-      "sha256": "28a0369e1e94e7085a19d868f90461e7db94a7bba5cd3ee2623d503f15e030a4",
+      "bytes": 51007,
+      "sha256": "c7d31bcf05eb121791a2b34cb185f256b9ccd5f67ba65d36cad5ac9e1837e811",
       "kind": "code-or-notice"
     },
     {
       "path": "flight-dynamics.js",
-      "bytes": 6218,
-      "sha256": "ce7695b2c7db85e12636c6fdd9b0bf4ef04e496348d276ddeb9292bcbfbff79d",
+      "bytes": 6403,
+      "sha256": "f05972add267e5775ba3b3d61692b6ae008f97d4cae196181b2683c732029aae",
       "kind": "code-or-notice"
     },
     {
       "path": "flight-envelope.js",
-      "bytes": 11278,
-      "sha256": "ae116f9f1ede8ca99cf4173ac9b352c3a0e84af6f0e5e98023c9b890cb84d670",
+      "bytes": 11625,
+      "sha256": "9e79593ef1d857bbbfd57fdb6af3a565e3af26e695783d3d9161c70a9403f0eb",
       "kind": "code-or-notice"
     },
     {
@@ -913,7 +919,7 @@
     {
       "path": "hangar.html",
       "bytes": 5134,
-      "sha256": "e8c8b84b5eb7cf7cf7c3a41552aa58f8dfc1cf750f09a962dd1ca92de69506a9",
+      "sha256": "0d62728dafa3f8d9c5fd9d603c916b485895417f6ce7adb3d6823699cc7bd212",
       "kind": "code-or-notice"
     },
     {
@@ -924,14 +930,20 @@
     },
     {
       "path": "index.html",
-      "bytes": 8114,
-      "sha256": "878c13bf43aaa5f52338da803f9272086c24541cc61bd29801b2e04eaf001502",
+      "bytes": 8122,
+      "sha256": "11c27be7e41aa334a3582a4585956ddd630cbca36b84ed63891c8d428a0ca041",
       "kind": "code-or-notice"
     },
     {
       "path": "ju87-native.js",
       "bytes": 1994,
       "sha256": "380e75bc31f6f08bb979856bfa291d84142094bfc833342bdd927ac364093c2e",
+      "kind": "code-or-notice"
+    },
+    {
+      "path": "lightning-sorties.js",
+      "bytes": 6327,
+      "sha256": "a4ee32f68a5730775c7ce911bed97623fa107ef570daf5b96ad421d745e503e4",
       "kind": "code-or-notice"
     },
     {
@@ -967,7 +979,7 @@
     {
       "path": "menu-layout.css",
       "bytes": 20692,
-      "sha256": "ce0adbcf821846afe17691b3bc675068220361506a85544f76e5f26d015ea817",
+      "sha256": "07342c0093636cc8415e501ed10671752bc916a068fded82f90b98138ac3de82",
       "kind": "code-or-notice"
     },
     {
@@ -1026,8 +1038,8 @@
     },
     {
       "path": "operation-plans.js",
-      "bytes": 13167,
-      "sha256": "933f80ceffd4a7bbca5cb06d04e04a83c1f85948bceba3a5fb933a9a013bfda9",
+      "bytes": 13710,
+      "sha256": "6f126740203114a1c42793789ad6f96c6fc7e81f6583b653c3157143c26a68d5",
       "kind": "code-or-notice"
     },
     {
@@ -1104,8 +1116,8 @@
     },
     {
       "path": "remagen-mission.html",
-      "bytes": 668233,
-      "sha256": "75fa08998dbc3fae0566004f70dfee2b3a5e4ce477d0828443deaeeab0dedaa3",
+      "bytes": 689033,
+      "sha256": "d90a616d159232570326710395da24b6b83be64749705802ca7f413250e2eb90",
       "kind": "code-or-notice"
     },
     {
@@ -1164,20 +1176,20 @@
     },
     {
       "path": "sortie-features.js",
-      "bytes": 13361,
-      "sha256": "5b114588125003a57c1a6fd89e51eebba0ea060ba65e0a2c2b466c709f6be4f6",
+      "bytes": 14389,
+      "sha256": "06ba84eb8ee49e757afca4bbbe5f9adc371353f6ebbb5919171fce1679098dfa",
       "kind": "code-or-notice"
     },
     {
       "path": "sortie-fuel.js",
-      "bytes": 1352,
-      "sha256": "711d3aa5ba80d8079777d1ddf8baba6565ccfc19a0951d7376e2324d6d4ed97b",
+      "bytes": 1649,
+      "sha256": "6d623db4cbaf07b590400e61dae8c7edba34aa02ecc6e751380c08bc13d2055b",
       "kind": "code-or-notice"
     },
     {
       "path": "sortie-preview.js",
-      "bytes": 14697,
-      "sha256": "ae28694c6ed83aed5c6a3d373a846755a5077be4f1fccf7c4d6cffe40898abd5",
+      "bytes": 14914,
+      "sha256": "09577693f8c3ca5e49ff2952f9fb203f6dabc8a9c4767cffe89d01a2be4018c1",
       "kind": "code-or-notice"
     },
     {
@@ -1188,8 +1200,8 @@
     },
     {
       "path": "sortie-systems.js",
-      "bytes": 13196,
-      "sha256": "4921e2e8b569b5d6ad7d3fe0bbcbbb1de2a092581db48c272c6f9fb352be53ae",
+      "bytes": 13291,
+      "sha256": "afaa810f9b3594f505e97386d69dc42535e547d0dce4ad7714f2ef23af08819a",
       "kind": "code-or-notice"
     },
     {
@@ -1224,8 +1236,8 @@
     },
     {
       "path": "squad.js",
-      "bytes": 18247,
-      "sha256": "a9d9d662a069eba0cb6bf606c6f6535cd33b018ad89d44e3c9c7fd9359d7e90f",
+      "bytes": 18255,
+      "sha256": "984f1b9ca703533e0adf927f1f7e9527874dff602ecfef65a48eb0d9826526e4",
       "kind": "code-or-notice"
     },
     {
@@ -2395,7 +2407,7 @@
     {
       "path": "torpedo-carrier.html",
       "bytes": 620529,
-      "sha256": "51a1a510b30ccd9347c8b8dbe93aa15d09c3a5cc7d3d99aa663525d3aaf3a1e0",
+      "sha256": "02c040369957f9b123dc06c1ae53d99c012ef80cf409696ade8ccf76c3f696de",
       "kind": "code-or-notice"
     },
     {
@@ -2838,6 +2850,30 @@
       "originalFile": null,
       "originalSha256": null,
       "changes": "Two Noel names replaced by 0.62 metre black Z003 Medium Italic outlines; original geometry, PBR and native surfaces retained.",
+      "issue": "owner-commissioned-build",
+      "commercialPermissionDocument": null,
+      "bundleRedistributionGrant": null,
+      "releaseApproved": false,
+      "nextAction": "Commissioned for the owner (ChatGPT build); keep the owner statement and the original file; check that no third-party mesh or texture went into it."
+    },
+    {
+      "path": "assets/aircraft/p38l-night-jackal.glb",
+      "bytes": 13404516,
+      "sha256": "6aaa6bdb50c5b660a3cd37a5caa9fe1b7c4ef3d981e59651e90e3629b56deb72",
+      "title": "P-38L Lightning \"Night Jackal\" (v4) — commissioned model",
+      "uploader": "Supplied by the project owner Oliver Kurzemann on 2026-12-24 (package p38l-night-jackal-v4); taken as another ChatGPT build like his earlier packages, not separately confirmed",
+      "originalRightsholder": null,
+      "sourceUrl": "assets/aircraft/source/p38l-night-jackal-v4/p38l-night-jackal-v4.glb",
+      "acquiredOn": null,
+      "declaredLicense": "commissioned by project owner (ChatGPT build); no licence file or third-party notice in the package",
+      "licenseUrl": null,
+      "licenseEvidence": "The three unmodified supplied GLB files are kept in assets/aircraft/source/p38l-night-jackal-v4/. Their metadata name no author and no third-party mesh or texture.",
+      "sourceCheck": null,
+      "embeddedImageCount": 32,
+      "externalImages": [],
+      "originalFile": "assets/aircraft/source/p38l-night-jackal-v4/p38l-night-jackal-v4.glb",
+      "originalSha256": "021bec4835de070620f7587e7863a9485c9d67ada7e8c18ad659b707f1bf888f",
+      "changes": "scripts/prepare-p38.cjs: hinged flaps, ailerons, elevator and rudders cut from the delivered skins, moving landing gear and bay doors, merged materials, bombs and drop tanks added from the supplied store files, wing star and red lamp put on the correct side. Shape and paint otherwise as delivered.",
       "issue": "owner-commissioned-build",
       "commercialPermissionDocument": null,
       "bundleRedistributionGrant": null,
