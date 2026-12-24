@@ -42,7 +42,9 @@ const server=http.createServer((req,res)=>{
      for(const e of [...enemyAir]){e.alive=false;scene.remove(e.group);}enemyAir.length=0;
      const out={brainOn:false,fighters:0,volleys:0,minAgl:1e9,minEdge:1e9,modes:{},modeSeq:[],finite:true,nearMiss:0};
      // the player flies a steady 105 m/s (a fighter pilot's combat speed), then weaves; he cannot die in this test (we count what would have hit)
-     P.alive=true;P.hull=1000;P.pos.set(14000,2200,16000);P.heading=0;P.pitch=0;P.roll=0;P.spd=105;P.throttle=.5;P.onGround=false;P.gear=P.gearTgt=0;P.flap=P.flapTgt=0;
+     // Build 326: at the fighters' own start height (they start 460-880 m up). At 2 200 m only the Me 163 of the old P-47 "Valley Patrol"
+     // could reach him; that sortie flies the P-38 since Build 325, and a Bf 109 climbs 1 700 m for minutes without a shot.
+     P.alive=true;P.hull=1000;P.pos.set(14000,groundY(14000,16000)+750,16000);P.heading=0;P.pitch=0;P.roll=0;P.spd=105;P.throttle=.5;P.onGround=false;P.gear=P.gearTgt=0;P.flap=P.flapTgt=0;
      spawnEnemyAir(3);
      const orig=tracers.push.bind(tracers);tracers.push=(...a)=>{out.volleys+=a.length;return orig(...a);};
      out.fighters=enemyAir.filter(e=>!e.bomber).length;out.brainOn=enemyAir.every(e=>e.bomber||brainOn(e));

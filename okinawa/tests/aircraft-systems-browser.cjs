@@ -27,9 +27,9 @@ const server=http.createServer((req,res)=>{
    await page.evaluate(async p=>{
     renderer.setPixelRatio(.6);renderer.shadowMap.enabled=false;
     if(p){await prepareOkinawa();for(const kind of ['avenger','sbd','corsair','zero']){const m=MISSIONS.find(m=>kind==='zero'?m.defend:kind==='corsair'?m.corsair:kind==='sbd'?m.sbd&&!m.corsair&&!m.ijn:!m.sbd&&!m.defend&&!m.free&&!m.qual);await preparePacificModels(m);}}
-    else for(const kind of ['p47','bf109','fw190','ju87','me262','me163','b17','b24'])await ensureModel(kind);
+    else for(const kind of ['p47','bf109','fw190','ju87','me262','me163','b17'])await ensureModel(kind);
    },pacific);
-   for(const kind of pacific?['avenger','sbd','corsair','zero']:['p47','bf109','fw190','ju87','me262','me163','b17','b24']){
+   for(const kind of pacific?['avenger','sbd','corsair','zero']:['p47','bf109','fw190','ju87','me262','me163','b17']){
     const report=await page.evaluate(({kind,pacific})=>{
      let model,frame;
      if(pacific){

@@ -84,7 +84,7 @@ const server=http.createServer((req,res)=>{
     return {elapsed,speed:P.spd};
    },pacific);console.log('Recovery before service:',{game,...recovery});
    const servicePause=await page.evaluate(()=>{togglePause();const t=sortieService.elapsed;animate();if(state!==ST.PAUSED||sortieService.elapsed!==t)throw Error('Service continues while paused');togglePause();return true;});assert(servicePause);
-   await page.evaluate(()=>{const draw=GameRuntime.render;GameRuntime.render=()=>{};try{for(let i=0;i<800;i++)animate();}finally{GameRuntime.render=draw;}if(!sortieService.ready||P.fuel!==100||P.ammo<=0||P.hull!==(P.systemDamage?.maxHull||100))throw Error('Fuel/armament/repair did not complete');});
+   await page.evaluate(()=>{const draw=GameRuntime.render;GameRuntime.render=()=>{};try{for(let i=0;i<800;i++)animate();}finally{GameRuntime.render=draw;}if(!sortieService.ready||P.fuel!==100||(P.ammo<=0&&!(typeof hasForwardGuns==='function'&&!hasForwardGuns()))||P.hull!==(P.systemDamage?.maxHull||100))throw Error('Fuel/armament/repair did not complete');});
    await page.locator('#serviceLaunch').click();
    const continuation=await page.evaluate(p=>{const live=p?ships:targets;if(!live.every((t,i)=>t===window.__targets[i])||(p?pacificOps:europeOps)!==window.__operation||score<window.__score)throw Error('Next start reset the current mission');if(sortieService.active||flareSupport.remaining!==4)throw Error('Turnaround did not finish');return {score,targets:live.length,flaring:flareSupport.remaining};},pacific);console.log('Night flare pixels and continued sortie:',{light,continuation});
    console.log(game,{damage,crew,paused});
