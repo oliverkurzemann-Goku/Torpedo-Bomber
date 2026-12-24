@@ -54,7 +54,7 @@ const Duel_victim=(pct,kind)=>pct/({p47:1.15,fw190:1.0,bf109:.9,me262:.9,me163:.
     stunBox:document.getElementById('dlStun').checked,duelNet:typeof DuelNet,duel:typeof Duel};
   })));
   report.lobby=lobby;
-  for(const l of lobby){assert.ok(l.btn&&l.shown&&l.menuHidden,'the lobby opens from the menu');assert.equal(l.chips,5,'five aircraft to choose (Build 325: plus the P-38)');assert.equal(l.duelNet,'object');assert.equal(l.duel,'object');}
+  for(const l of lobby){assert.ok(l.btn&&l.shown&&l.menuHidden,'the lobby opens from the menu');assert.equal(l.chips,6,'six aircraft to choose (Build 326: plus the Spitfire)');assert.equal(l.duelNet,'object');assert.equal(l.duel,'object');}
   await Promise.all([A,B].map(p=>p.evaluate(()=>{document.getElementById('dlStun').checked=false;})));
   await A.evaluate(()=>{document.getElementById('dlName').value='ALPHA';document.getElementById('dlName').dispatchEvent(new Event('input'));document.querySelector('#dlAc [data-ac="p47"]').click();});
   await B.evaluate(()=>{document.getElementById('dlName').value='BRAVO';document.getElementById('dlName').dispatchEvent(new Event('input'));document.querySelector('#dlAc [data-ac="bf109"]').click();});
