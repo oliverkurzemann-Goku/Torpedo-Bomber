@@ -38,7 +38,7 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
    },pacific);
    const kinds=pacific?['avenger','sbd','corsair','zero']:['p47','bf109','fw190','ju87','me262'];
    for(const kind of kinds){
-    const index=await page.evaluate(({kind,pacific})=>MISSIONS.findIndex(m=>pacific?(kind==='zero'?m.defend:kind==='corsair'?m.corsair&&!m.shoreStrike:kind==='sbd'?m.sbd&&!m.corsair&&m.torps>0:!m.sbd&&!m.corsair&&!m.defend&&!m.free&&!m.qual&&!m.shoreStrike):m.ac===kind&&!m.free&&!m.circuits),{kind,pacific});
+    const index=await page.evaluate(({kind,pacific})=>MISSIONS.findIndex(m=>pacific?(kind==='zero'?m.defend:kind==='corsair'?m.corsair&&!m.shoreStrike:kind==='sbd'?m.sbd&&!m.corsair&&!m.ijn&&m.torps>0:!m.sbd&&!m.corsair&&!m.defend&&!m.free&&!m.qual&&!m.shoreStrike):m.ac===kind&&!m.free&&!m.circuits),{kind,pacific});
     assert.ok(index>=0,kind+': a mission exists');
     report[g+'-'+kind]=await page.evaluate(async ({kind,pacific,index})=>{
      const dt=1/60,ids=id=>document.getElementById(id);

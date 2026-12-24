@@ -143,7 +143,7 @@ function fight(kind,seed,{seconds=100,skill=.7,altitude=2600,player='straight',t
   let seed=4242;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
   const dt=1/fps,SPEED=80,leader={pos:new THREE.Vector3(0,400,0),heading:0,pitch:0,roll:0,spd:SPEED,vSpeed:0};
   const e={alive:true,kind:'avenger',mode:'form',cool:999,side:1,pos:new THREE.Vector3(-40,398,34),heading:Math.PI/2,pitch:0,roll:0,spd:SPEED,vel:new THREE.Vector3(SPEED,0,0),mesh:new THREE.Group()};
-  const c=vm.createContext({AvengerBay,GameRuntime,FlightSupport,CarrierRecovery,THREE,Math,P:leader,ships:[],wingmen:[e],PROP_STEP:.3,isDefend:()=>false,
+  const c=vm.createContext({AvengerBay,GameRuntime,FlightSupport,CarrierRecovery,THREE,Math,P:leader,MISSIONS:[{}],mission:0,ships:[],wingmen:[e],PROP_STEP:.3,isDefend:()=>false,
    DROP_MAX_SPD:62,DROP_MAX_ALT:55,windHead:0,windZ:0,windGust:0,radioSay:()=>{},NavalAssets:{label:()=>'FREIGHTER'}});
   vm.runInContext(source('playerLateral','spawnWingman')+'\n'+source('updateWingmen','updateWingShots')+'\n'+source('noseDir','loadPlaneModel'),c);
   let bankT=0,climbT=0,tb=0,tc=0,lastRoll=0,lastP=0,maxAcc=0,maxAlong=0,minS=1e9,maxS=0,samples=0,sumAlong=0;

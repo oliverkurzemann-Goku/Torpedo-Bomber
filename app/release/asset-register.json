@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 325,
+  "build": 326,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 151411493,
-    "fileCount": 412,
-    "modelCount": 63,
-    "manifestSha256": "d38f88921eb75b5781e4ef532306ee5b25aea4bf0a652acf5206949365c70eab"
+    "bytes": 169369017,
+    "fileCount": 418,
+    "modelCount": 67,
+    "manifestSha256": "dcc548fc098f5ee13458df6e2f5acd1824634c22c069ee67909f15b1a6037ed6"
   },
   "files": [
     {
       "path": "ASSET-CREDITS.md",
-      "bytes": 42594,
-      "sha256": "0de9824de6c106d4ba4997fb2392e07c88da4c3e058a4fc9e1a3f0b460124f6e",
+      "bytes": 43408,
+      "sha256": "ee64f26193ef4324591739c506484069a3ad7b724bf213041b272552d8491035",
       "kind": "code-or-notice"
     },
     {
@@ -30,8 +30,8 @@
     },
     {
       "path": "aircraft-contract.js",
-      "bytes": 24563,
-      "sha256": "5671459ed45594191de8b289b67df6d6ad7a4f72889393eecb196971a1409f4c",
+      "bytes": 27192,
+      "sha256": "45c8ef88f0651d3fd09a1cddb25edbb930424b599e68afad25faf203012925f5",
       "kind": "code-or-notice"
     },
     {
@@ -119,6 +119,12 @@
       "kind": "model"
     },
     {
+      "path": "assets/aircraft/b5n2-kate.glb",
+      "bytes": 6727504,
+      "sha256": "2351e33e590a868449aee5658491e313fad69d084afb4d0e663756e9ebec45df",
+      "kind": "model"
+    },
+    {
       "path": "assets/aircraft/bf109f2-own.glb",
       "bytes": 4348948,
       "sha256": "efb76f22bf5057a1f24feab3f450787f1bc5decad8a76f79cbbac16698981f1f",
@@ -134,6 +140,12 @@
       "path": "assets/aircraft/corsair-f4u1d-own.glb",
       "bytes": 6323084,
       "sha256": "23f6f2fa2e24687c9eede33d077aafacc4f83e89a8339b599fa53da02a135c66",
+      "kind": "model"
+    },
+    {
+      "path": "assets/aircraft/d3a2-val.glb",
+      "bytes": 2670928,
+      "sha256": "c2717ac224540a2f8237b8241138fa4f4e8c24e6b34d18dc3af36c71ba00f8c4",
       "kind": "model"
     },
     {
@@ -191,6 +203,12 @@
       "kind": "model"
     },
     {
+      "path": "assets/aircraft/ohka-model11.glb",
+      "bytes": 4809772,
+      "sha256": "c0b672348b7ed29ef6e75789ebb9fd0d3535fb4797a5b2721a347a86cc551ca1",
+      "kind": "model"
+    },
+    {
       "path": "assets/aircraft/p38l-night-jackal.glb",
       "bytes": 13404516,
       "sha256": "6aaa6bdb50c5b660a3cd37a5caa9fe1b7c4ef3d981e59651e90e3629b56deb72",
@@ -230,6 +248,12 @@
       "path": "assets/aircraft/sbd-dauntless.glb",
       "bytes": 7229376,
       "sha256": "80b06926d6c4d3168e9a52a61379b1a00a1841a8130afcca71f842870d8336e1",
+      "kind": "model"
+    },
+    {
+      "path": "assets/aircraft/spitfire-mk9c.glb",
+      "bytes": 3684152,
+      "sha256": "8ab59d83f2231223eb5a39b9e5c16ce16f4009df125d8e0ab0f5406244d343dc",
       "kind": "model"
     },
     {
@@ -516,8 +540,8 @@
     },
     {
       "path": "audio/aircraft-engine.js",
-      "bytes": 13124,
-      "sha256": "c86c6c912dca8f97faff67e8d8cfd28d6d9e253475f5768de2811af53f9c6716",
+      "bytes": 14539,
+      "sha256": "34291d7c6a47a2b48f99ee71c73451635eca5acceeacc67277035f66e7ad49c1",
       "kind": "code-or-notice"
     },
     {
@@ -720,20 +744,20 @@
     },
     {
       "path": "checkpoint-pacific.js",
-      "bytes": 7766,
-      "sha256": "2b6b2f0500d48a728ac0853979a7b8d5e405a3cd2240ce25f0851f6ffc7217fe",
+      "bytes": 8291,
+      "sha256": "182648a931ba6aca6d58f910bcd95f17317448ab9f0298f5cf8b8e1cdfe078eb",
       "kind": "code-or-notice"
     },
     {
       "path": "checkpoint-rhine.js",
-      "bytes": 7169,
-      "sha256": "0c36dedafe564e7086665c41bc397a35b497b91fbe935546381a35ee2222f567",
+      "bytes": 7190,
+      "sha256": "4759c303ea9d6a3d7b11a1676bac2f35677b6335ae6737d15eec52c1b9672412",
       "kind": "code-or-notice"
     },
     {
       "path": "cockpit-crew.js",
-      "bytes": 8006,
-      "sha256": "875b7e22e4312fdef1d1a4295b700bb36fb1d24362514692c9dd4318e7d1fc32",
+      "bytes": 8533,
+      "sha256": "7112bfb72ea3d85d4dfa4dd1ae2ef3acea8de0e83217cee133ce0606d1caf4cd",
       "kind": "code-or-notice"
     },
     {
@@ -750,14 +774,14 @@
     },
     {
       "path": "credits.html",
-      "bytes": 6506,
-      "sha256": "b34bd911537e5fbc41e72deaecbe908df3778d5d8eac8e8f55fed0bb4cffe67c",
+      "bytes": 6562,
+      "sha256": "e2aa4cc234c7c2d4ebc59aac62a9dd544314adf3d1c24225eb92d43d735d4ddb",
       "kind": "code-or-notice"
     },
     {
       "path": "crew-figures.js",
-      "bytes": 21427,
-      "sha256": "26a8b994b8afb76f06a2a222ed17d15be64883a60911bf054be500c19a4ec073",
+      "bytes": 21852,
+      "sha256": "4cbe44ddd782c5e3263c57c3db050a3999a6c23a0b6893258fa106e7021107a7",
       "kind": "code-or-notice"
     },
     {
@@ -768,8 +792,8 @@
     },
     {
       "path": "custom-sortie.js",
-      "bytes": 13148,
-      "sha256": "ab578866792b8911d1b7aa91751edb5ecc0a7e32358cbaa69b2c48e61431f935",
+      "bytes": 13989,
+      "sha256": "1dca49c89722ad2c3eef17cd44467ac3089833c247b0813f35986c02a44eb18e",
       "kind": "code-or-notice"
     },
     {
@@ -780,8 +804,8 @@
     },
     {
       "path": "dogfight-ai.js",
-      "bytes": 22027,
-      "sha256": "bc5a15f5d1249a91d5761280c1bc1f3ccc54e4310944db5aef44a905a037d92a",
+      "bytes": 22043,
+      "sha256": "41a8227257ee8122bb344ecf44faa73949cd50df0956e5c9515eb18d84192c79",
       "kind": "code-or-notice"
     },
     {
@@ -798,14 +822,14 @@
     },
     {
       "path": "duel.js",
-      "bytes": 10673,
-      "sha256": "fe354b9ccc04cc9096c370186009e7815b54b8ba99e9589bc6099f7b11d0a22b",
+      "bytes": 10685,
+      "sha256": "1f696e65d9144e46088b46e48e8d35febad5b56dc686ee7bd68aaadebd8727dc",
       "kind": "code-or-notice"
     },
     {
       "path": "enemy-bailouts.js",
-      "bytes": 2735,
-      "sha256": "c3404ddf2a90fee6afa4fd5c130c0b8e1ef14519c63996adb898777641a61c8a",
+      "bytes": 2764,
+      "sha256": "9e36131d6824144e540c93f6109434264712fdd2acae5cb9663f9767ac073b5f",
       "kind": "code-or-notice"
     },
     {
@@ -822,20 +846,20 @@
     },
     {
       "path": "flight-core.js",
-      "bytes": 51007,
-      "sha256": "c7d31bcf05eb121791a2b34cb185f256b9ccd5f67ba65d36cad5ac9e1837e811",
+      "bytes": 54652,
+      "sha256": "ec51001e93f9649e55aaac25eb291ca5af2d85ef9d60bb0b1e8cdc1721aaa71e",
       "kind": "code-or-notice"
     },
     {
       "path": "flight-dynamics.js",
-      "bytes": 6403,
-      "sha256": "f05972add267e5775ba3b3d61692b6ae008f97d4cae196181b2683c732029aae",
+      "bytes": 7012,
+      "sha256": "be73a9413cb8406857f415d3d1ce6e51b798af876012ccc61b2bcc806caf11ca",
       "kind": "code-or-notice"
     },
     {
       "path": "flight-envelope.js",
-      "bytes": 11625,
-      "sha256": "9e79593ef1d857bbbfd57fdb6af3a565e3af26e695783d3d9161c70a9403f0eb",
+      "bytes": 12285,
+      "sha256": "5040d6a35de157fa72f897465de052e0526aa10785e6228c108bc33161e6ecb6",
       "kind": "code-or-notice"
     },
     {
@@ -919,7 +943,7 @@
     {
       "path": "hangar.html",
       "bytes": 5134,
-      "sha256": "0d62728dafa3f8d9c5fd9d603c916b485895417f6ce7adb3d6823699cc7bd212",
+      "sha256": "07e5eca3fa2be384b3389705461115e9cf0ce40f0d6570b30d74572a72ad2082",
       "kind": "code-or-notice"
     },
     {
@@ -929,9 +953,15 @@
       "kind": "code-or-notice"
     },
     {
+      "path": "imperial-sorties.js",
+      "bytes": 5791,
+      "sha256": "9d2cbc5d5f33bea8b7896a6b4ebfaf201736fb196c0cc8438ee9bf9b9cbb0505",
+      "kind": "code-or-notice"
+    },
+    {
       "path": "index.html",
       "bytes": 8122,
-      "sha256": "11c27be7e41aa334a3582a4585956ddd630cbca36b84ed63891c8d428a0ca041",
+      "sha256": "9becc81c636fc5ae167a0596ea5b33a77828818f5ea27b58d0599ea6cde129a1",
       "kind": "code-or-notice"
     },
     {
@@ -978,14 +1008,14 @@
     },
     {
       "path": "menu-layout.css",
-      "bytes": 20692,
-      "sha256": "07342c0093636cc8415e501ed10671752bc916a068fded82f90b98138ac3de82",
+      "bytes": 21216,
+      "sha256": "9c3ebadb980abb9314874b351108ede243477eccdd16d09a0c37f75be9b0b74a",
       "kind": "code-or-notice"
     },
     {
       "path": "naval-assets.js",
-      "bytes": 3271,
-      "sha256": "a853e2aad7bd3cc53fc19cfb719bb2fbafc3ec9b6171754f078a05b7e15db75c",
+      "bytes": 3509,
+      "sha256": "32be20234d361c73f2e33c9c099fd7dafb1068e9fedc98402e21af97d116b0d0",
       "kind": "code-or-notice"
     },
     {
@@ -1038,8 +1068,8 @@
     },
     {
       "path": "operation-plans.js",
-      "bytes": 13710,
-      "sha256": "6f126740203114a1c42793789ad6f96c6fc7e81f6583b653c3157143c26a68d5",
+      "bytes": 14271,
+      "sha256": "0a7f5a775cff4902eba60f67354fac0f5b30e51d530c12913ef7ef0572abf321",
       "kind": "code-or-notice"
     },
     {
@@ -1062,8 +1092,8 @@
     },
     {
       "path": "pacific-theater.js",
-      "bytes": 21036,
-      "sha256": "d75c6505a3ff55c640e608138355cc4a9ef26f09c63e60d68ad5958f058a2b1f",
+      "bytes": 21110,
+      "sha256": "13084f15872eee8dce756e9a262c29dc18d071cae2d9e88a536a3c4226b89aaa",
       "kind": "code-or-notice"
     },
     {
@@ -1116,8 +1146,8 @@
     },
     {
       "path": "remagen-mission.html",
-      "bytes": 689033,
-      "sha256": "d90a616d159232570326710395da24b6b83be64749705802ca7f413250e2eb90",
+      "bytes": 706611,
+      "sha256": "51a35ce7887168c8ccaf701b4413ec03a3253ae59d70581bf9f6eed57ec4894a",
       "kind": "code-or-notice"
     },
     {
@@ -1176,20 +1206,20 @@
     },
     {
       "path": "sortie-features.js",
-      "bytes": 14389,
-      "sha256": "06ba84eb8ee49e757afca4bbbe5f9adc371353f6ebbb5919171fce1679098dfa",
+      "bytes": 14875,
+      "sha256": "b5ee8f0936b0b9912a255e94beb986bc025434fa7e629a47fc05a5ea74d21fd3",
       "kind": "code-or-notice"
     },
     {
       "path": "sortie-fuel.js",
-      "bytes": 1649,
-      "sha256": "6d623db4cbaf07b590400e61dae8c7edba34aa02ecc6e751380c08bc13d2055b",
+      "bytes": 1757,
+      "sha256": "0c9facded3fc4790b4dfdc3b756613e030c979decf3af4831ae3b68449b23a2f",
       "kind": "code-or-notice"
     },
     {
       "path": "sortie-preview.js",
-      "bytes": 14914,
-      "sha256": "09577693f8c3ca5e49ff2952f9fb203f6dabc8a9c4767cffe89d01a2be4018c1",
+      "bytes": 15194,
+      "sha256": "f1a1389f1c41cd0b158c8c647dccfe49985f7ef8fcfa16305bd7b5c51de9f906",
       "kind": "code-or-notice"
     },
     {
@@ -1200,8 +1230,8 @@
     },
     {
       "path": "sortie-systems.js",
-      "bytes": 13291,
-      "sha256": "afaa810f9b3594f505e97386d69dc42535e547d0dce4ad7714f2ef23af08819a",
+      "bytes": 13340,
+      "sha256": "f70a8e8d1de9684e94c6404991ea37620cca57e79c38b9570d56af1444fd63bc",
       "kind": "code-or-notice"
     },
     {
@@ -1235,9 +1265,15 @@
       "kind": "code-or-notice"
     },
     {
+      "path": "spitfire-sorties.js",
+      "bytes": 5006,
+      "sha256": "1e508fb325c751f21234cd485fc23cb89c3c623c60954751e38bd100103aecd3",
+      "kind": "code-or-notice"
+    },
+    {
       "path": "squad.js",
-      "bytes": 18255,
-      "sha256": "984f1b9ca703533e0adf927f1f7e9527874dff602ecfef65a48eb0d9826526e4",
+      "bytes": 18267,
+      "sha256": "148c8abf23a83423262d3d36f014dda7214943ed0fd6d85f78d3b872dd5b3f4e",
       "kind": "code-or-notice"
     },
     {
@@ -2406,8 +2442,8 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 620529,
-      "sha256": "02c040369957f9b123dc06c1ae53d99c012ef80cf409696ade8ccf76c3f696de",
+      "bytes": 642766,
+      "sha256": "cc0706191833ed11e9070279f650a5ea2a23ff30b537dd2a10e8fe4be9afc92c",
       "kind": "code-or-notice"
     },
     {
@@ -2569,6 +2605,30 @@
       "nextAction": "Retain license/attribution/change notices, validate mesh/texture provenance and app-store redistribution conditions."
     },
     {
+      "path": "assets/aircraft/b5n2-kate.glb",
+      "bytes": 6727504,
+      "sha256": "2351e33e590a868449aee5658491e313fad69d084afb4d0e663756e9ebec45df",
+      "title": "Nakajima B5N2 \"Kate\" — commissioned model",
+      "uploader": "Built for the project owner Oliver Kurzemann by Instinct (package B5N2-Kate-Rig, supplied 2026-12-24)",
+      "originalRightsholder": null,
+      "sourceUrl": "assets/aircraft/source/instinct-1944/B5N2_Kate.glb",
+      "acquiredOn": null,
+      "declaredLicense": "commissioned by project owner (Instinct build); no licence file or third-party notice in the package",
+      "licenseUrl": null,
+      "licenseEvidence": "The unmodified supplied GLB files and their README are kept in assets/aircraft/source/instinct-1944/. The READMEs describe the model as independently made and list drawings and photographs as visual references; the files name no third-party mesh or texture. Owner statement 2026-12-24 that Instinct built it for him; Instinct's terms for commercial use are not on file.",
+      "sourceCheck": null,
+      "embeddedImageCount": 23,
+      "externalImages": [],
+      "originalFile": "assets/aircraft/source/instinct-1944/B5N2_Kate.glb",
+      "originalSha256": "5e6a204b29ba221cab67e08ea0bd0dead2b0376e184168c6aa3d4c4be5da4c65",
+      "changes": "scripts/prepare-instinct-1944.cjs: rig-contract node names and hinges, one node per tyre, parts merged by material, roughness maps halved, stores as nodes, muzzle markers, turned to nose +Z, flexible rear gun, arrester hook. No delivered surface changes its shape.",
+      "issue": "owner-commissioned-build",
+      "commercialPermissionDocument": null,
+      "bundleRedistributionGrant": null,
+      "releaseApproved": false,
+      "nextAction": "Commissioned for the owner (ChatGPT build); keep the owner statement and the original file; check that no third-party mesh or texture went into it."
+    },
+    {
       "path": "assets/aircraft/bf109f2-own.glb",
       "bytes": 4348948,
       "sha256": "efb76f22bf5057a1f24feab3f450787f1bc5decad8a76f79cbbac16698981f1f",
@@ -2634,6 +2694,30 @@
       "originalFile": "assets/aircraft/source/corsair-f4u1d-v3/Corsair_F4U1D_Review.glb",
       "originalSha256": "105feec11948106d1bf49e273b3b91bf0f0bbe929de69f4ce7e4c77e458ee4bc",
       "changes": "scripts/finalize-corsair-v3.cjs only adds TEXCOORD_0 to three textured primitives that had none (glTF validator errors), tags the three tyre meshes userData.groundWheel and renumbers Rocket0..7 so they alternate port/starboard. Geometry, textures, materials and the nine clips are untouched.",
+      "issue": "owner-commissioned-build",
+      "commercialPermissionDocument": null,
+      "bundleRedistributionGrant": null,
+      "releaseApproved": false,
+      "nextAction": "Commissioned for the owner (ChatGPT build); keep the owner statement and the original file; check that no third-party mesh or texture went into it."
+    },
+    {
+      "path": "assets/aircraft/d3a2-val.glb",
+      "bytes": 2670928,
+      "sha256": "c2717ac224540a2f8237b8241138fa4f4e8c24e6b34d18dc3af36c71ba00f8c4",
+      "title": "Aichi D3A2 Model 22 \"Val\" — commissioned model",
+      "uploader": "Built for the project owner Oliver Kurzemann by Instinct (package Aichi-D3A2-Val-Model22, supplied 2026-12-24)",
+      "originalRightsholder": null,
+      "sourceUrl": "assets/aircraft/source/instinct-1944/D3A2_Val_Base.glb",
+      "acquiredOn": null,
+      "declaredLicense": "commissioned by project owner (Instinct build); no licence file or third-party notice in the package",
+      "licenseUrl": null,
+      "licenseEvidence": "The unmodified supplied GLB files and their README are kept in assets/aircraft/source/instinct-1944/. The READMEs describe the model as independently made and list drawings and photographs as visual references; the files name no third-party mesh or texture. Owner statement 2026-12-24 that Instinct built it for him; Instinct's terms for commercial use are not on file.",
+      "sourceCheck": null,
+      "embeddedImageCount": 23,
+      "externalImages": [],
+      "originalFile": "assets/aircraft/source/instinct-1944/D3A2_Val_Base.glb",
+      "originalSha256": "f3b3efbc7290ef26fc6e6f14cc65702d66ee159ad612cd9037d5ea51103a5543",
+      "changes": "scripts/prepare-instinct-1944.cjs: rig-contract node names and hinges, one node per tyre, parts merged by material, roughness maps halved, stores as nodes, muzzle markers, flexible rear gun, hinged arrester hook. No delivered surface changes its shape.",
       "issue": "owner-commissioned-build",
       "commercialPermissionDocument": null,
       "bundleRedistributionGrant": null,
@@ -2857,6 +2941,30 @@
       "nextAction": "Commissioned for the owner (ChatGPT build); keep the owner statement and the original file; check that no third-party mesh or texture went into it."
     },
     {
+      "path": "assets/aircraft/ohka-model11.glb",
+      "bytes": 4809772,
+      "sha256": "c0b672348b7ed29ef6e75789ebb9fd0d3535fb4797a5b2721a347a86cc551ca1",
+      "title": "Yokosuka MXY7 Ohka Model 11 — commissioned model",
+      "uploader": "Built for the project owner Oliver Kurzemann by Instinct (package yokosuka-ohka-model11, supplied 2026-12-24)",
+      "originalRightsholder": null,
+      "sourceUrl": "assets/aircraft/source/instinct-1944/ohka_model11.glb",
+      "acquiredOn": null,
+      "declaredLicense": "commissioned by project owner (Instinct build); no licence file or third-party notice in the package",
+      "licenseUrl": null,
+      "licenseEvidence": "The unmodified supplied GLB files and their README are kept in assets/aircraft/source/instinct-1944/. The READMEs describe the model as independently made and list drawings and photographs as visual references; the files name no third-party mesh or texture. Owner statement 2026-12-24 that Instinct built it for him; Instinct's terms for commercial use are not on file.",
+      "sourceCheck": null,
+      "embeddedImageCount": 11,
+      "externalImages": [],
+      "originalFile": "assets/aircraft/source/instinct-1944/ohka_model11.glb",
+      "originalSha256": "c2d2b969f52679335e73d3831b17fe53f64fcaa9b640cba97660b85de6457e17",
+      "changes": "scripts/prepare-instinct-1944.cjs: rig-contract node names and hinges, one node per tyre, parts merged by material, roughness maps halved, stores as nodes, muzzle markers. No delivered surface changes its shape.",
+      "issue": "owner-commissioned-build",
+      "commercialPermissionDocument": null,
+      "bundleRedistributionGrant": null,
+      "releaseApproved": false,
+      "nextAction": "Commissioned for the owner (ChatGPT build); keep the owner statement and the original file; check that no third-party mesh or texture went into it."
+    },
+    {
       "path": "assets/aircraft/p38l-night-jackal.glb",
       "bytes": 13404516,
       "sha256": "6aaa6bdb50c5b660a3cd37a5caa9fe1b7c4ef3d981e59651e90e3629b56deb72",
@@ -2981,6 +3089,30 @@
       "bundleRedistributionGrant": null,
       "releaseApproved": false,
       "nextAction": "Retain license/attribution/change notices, validate mesh/texture provenance and app-store redistribution conditions."
+    },
+    {
+      "path": "assets/aircraft/spitfire-mk9c.glb",
+      "bytes": 3684152,
+      "sha256": "8ab59d83f2231223eb5a39b9e5c16ce16f4009df125d8e0ab0f5406244d343dc",
+      "title": "Supermarine Spitfire Mk IXc — commissioned model",
+      "uploader": "Built for the project owner Oliver Kurzemann by Instinct (package Spitfire-MkIXc-R2, supplied 2026-12-24)",
+      "originalRightsholder": null,
+      "sourceUrl": "assets/aircraft/source/instinct-1944/Spitfire_MkIXc.glb",
+      "acquiredOn": null,
+      "declaredLicense": "commissioned by project owner (Instinct build); no licence file or third-party notice in the package",
+      "licenseUrl": null,
+      "licenseEvidence": "The unmodified supplied GLB files and their README are kept in assets/aircraft/source/instinct-1944/. The READMEs describe the model as independently made and list drawings and photographs as visual references; the files name no third-party mesh or texture. Owner statement 2026-12-24 that Instinct built it for him; Instinct's terms for commercial use are not on file.",
+      "sourceCheck": null,
+      "embeddedImageCount": 20,
+      "externalImages": [],
+      "originalFile": "assets/aircraft/source/instinct-1944/Spitfire_MkIXc.glb",
+      "originalSha256": "b935b67a7c06c25d2d99dfc688d5b33ddb0242e6968dfccd3180c000ea9b9cd7",
+      "changes": "scripts/prepare-instinct-1944.cjs: rig-contract node names and hinges, one node per tyre, parts merged by material, roughness maps halved, stores as nodes, muzzle markers, turned to nose +Z, two beer kegs on wing racks. No delivered surface changes its shape.",
+      "issue": "owner-commissioned-build",
+      "commercialPermissionDocument": null,
+      "bundleRedistributionGrant": null,
+      "releaseApproved": false,
+      "nextAction": "Commissioned for the owner (ChatGPT build); keep the owner statement and the original file; check that no third-party mesh or texture went into it."
     },
     {
       "path": "assets/buildings/bunker.glb",

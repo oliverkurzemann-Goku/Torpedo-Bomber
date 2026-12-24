@@ -13,7 +13,9 @@
   hospital:{propellers:2,file:'hospital-ship-own',length:163.3,draft:9.23,yaw:0,name:'Hospital ship'},
   // Build 248: the fleet oiler Nagisa (143.5 m, keel 8.08 m) and the battleship Yamato, April 1945 (263 m, keel 10.4 m). Both +Z forward.
   oiler:{propellers:2,file:'fleet-oiler-own',length:143.5,draft:8.08,yaw:0,name:'Fleet oiler'},
-  yamato:{propellers:4,file:'yamato-1945-own',length:263,draft:10.4,yaw:0,name:'Battleship Yamato'}
+  yamato:{propellers:4,file:'yamato-1945-own',length:263,draft:10.4,yaw:0,name:'Battleship Yamato'},
+  // Build 326: the target of the Japanese sorties - the same USS Enterprise the player lands on elsewhere (246.7 m, keel 7.91 m)
+  enterprise:{propellers:4,file:'enterprise-cv6-1942',length:246.7,draft:7.91,yaw:0,name:'USS Enterprise'}
  };
  const tasks=new Map(),templates=new Map();
  function key(def){return def.model||(def.type==='destroyer'?'samidare':'cargo');}

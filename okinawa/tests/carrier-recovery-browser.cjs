@@ -23,7 +23,7 @@ const server=http.createServer((req,res)=>{
   await page.waitForFunction(()=>state===ST.MENU,null,{polling:200});
   await page.evaluate(async()=>{
    await prepareOkinawa();for(const kind of ['avenger','sbd','corsair','zero']){
-    const m=MISSIONS.find(m=>kind==='avenger'?!m.sbd&&!m.defend&&!m.free&&!m.qual:kind==='zero'?m.defend:kind==='corsair'?m.corsair:m.sbd&&!m.corsair);
+    const m=MISSIONS.find(m=>kind==='avenger'?!m.sbd&&!m.defend&&!m.free&&!m.qual:kind==='zero'?m.defend:kind==='corsair'?m.corsair:m.sbd&&!m.corsair&&!m.ijn);
     await preparePacificModels(m);
    }
    renderer.setPixelRatio(.5);renderer.shadowMap.enabled=false;
@@ -31,7 +31,7 @@ const server=http.createServer((req,res)=>{
   for(const kind of ['avenger','sbd','corsair','zero'])for(const fps of [20,60,120]){
    const result=await page.evaluate(({kind,fps})=>{
     function setup(late){
-     const index=MISSIONS.findIndex(m=>kind==='avenger'?!m.sbd&&!m.defend&&!m.free&&!m.qual:kind==='zero'?m.defend:kind==='corsair'?m.corsair:m.sbd&&!m.corsair);
+     const index=MISSIONS.findIndex(m=>kind==='avenger'?!m.sbd&&!m.defend&&!m.free&&!m.qual:kind==='zero'?m.defend:kind==='corsair'?m.corsair:m.sbd&&!m.corsair&&!m.ijn);
      startMission(index);finishCarrierIntro();state=ST.FLIGHT;hideOverlays();DIFF='ace';P.alive=true;P.rtb=true;
      for(const s of ships)s.alive=false;raiders=[];etorps=[];enemyBombs=[];shoreTargets=[];pacificOps=null;
      windHead=6;windZ=0;windGust=0;seaState=0;P.heading=0;P.pitch=-.06;P.roll=0;P.pitchVel=P.rollVel=0;

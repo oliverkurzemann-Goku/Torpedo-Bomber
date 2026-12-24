@@ -26,6 +26,9 @@ const SHEETS={
  // Build 325: P-38L (17 500 lb, 327.5 sq ft, 108 mph clean stall; FlightCore SOURCES.p38). propD = one disc with the area of the two 3.51 m propellers.
  p38:{name:'P-38L Lightning',m:7938,S:30.43,b:15.85,kW:2386,propD:4.96,vs:48.28,nLimit:6.5,
   roll:{peak:85,at:150,fall:.35},pitchClass:.95,tag:{m:'B',S:'B',kW:'B',vs:'B',nLimit:'C',roll:'C'}},
+ // Build 326: FlightCore SOURCES.spitfire
+ spitfire:{name:'Spitfire Mk IXc',m:3357,S:22.48,b:11.23,kW:1167,propD:3.28,vs:40.2,nLimit:7.0,
+  roll:{peak:105,at:90,fall:1.2},pitchClass:1.05,tag:{m:'B',S:'B',kW:'B',vs:'B',nLimit:'C',roll:'B'}},
  bf109:{name:'Bf 109F-2',m:2890,S:16.1,b:9.92,kW:750,propD:3.0,vs:45,nLimit:6.5,
   roll:{peak:100,at:95,fall:1.7},pitchClass:1,tag:{m:'A',S:'A',kW:'A',vs:'B',nLimit:'C',roll:'B'}},
  fw190:{name:'Fw 190A-8',m:4270,S:18.3,b:10.5,kW:1273,propD:3.3,clmax:1.4,nLimit:6.5,
@@ -52,7 +55,12 @@ const SHEETS={
  corsair:{name:'F4U-1D Corsair',m:5461,S:29.17,b:12.5,kW:1491,propD:4.06,clmax:1.35,nLimit:7.0,
   roll:{peak:100,at:130,fall:.8},pitchClass:1,tag:{m:'A',S:'A',kW:'A',vs:'C',nLimit:'C',roll:'B'}},
  zero:{name:'A6M2 Zero',m:2410,S:22.44,b:12.0,kW:700,propD:2.9,clmax:1.4,nLimit:6.0,
-  roll:{peak:115,at:85,fall:1.5},pitchClass:1,tag:{m:'A',S:'A',kW:'A',vs:'C',nLimit:'C',roll:'B'}}
+  roll:{peak:115,at:85,fall:1.5},pitchClass:1,tag:{m:'A',S:'A',kW:'A',vs:'C',nLimit:'C',roll:'B'}},
+ // Build 326: FlightCore SOURCES.val / SOURCES.kate
+ val:{name:'D3A2 Model 22',m:3800,S:34.9,b:14.37,kW:969,propD:3.2,clmax:1.4,nLimit:6.0,
+  roll:{peak:75,at:80,fall:1},pitchClass:.95,tag:{m:'B',S:'B',kW:'B',vs:'C',nLimit:'C',roll:'C'}},
+ kate:{name:'B5N2',m:3800,S:37.7,b:15.52,kW:746,propD:3.2,clmax:1.4,nLimit:4.5,
+  roll:{peak:55,at:80,fall:1},pitchClass:.8,tag:{m:'B',S:'B',kW:'B',vs:'C',nLimit:'C',roll:'C'}}
 };
 
 /* The only arcade knobs. Real physics for every aircraft, then the same scaling for all of them. */

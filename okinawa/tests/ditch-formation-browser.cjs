@@ -36,13 +36,13 @@ const server=http.createServer((req,res)=>{
     renderer.setPixelRatio(.65);renderer.shadowMap.enabled=false;clock.getDelta=()=>.05;
     await prepareOkinawa();
     for(const kind of ['avenger','sbd','corsair','zero']){
-      const m=MISSIONS.find(m=>kind==='sbd'?m.sbd&&!m.corsair:kind==='corsair'?m.corsair:kind==='zero'?m.defend:!m.sbd&&!m.corsair&&!m.defend);
+      const m=MISSIONS.find(m=>kind==='sbd'?m.sbd&&!m.corsair&&!m.ijn:kind==='corsair'?m.corsair:kind==='zero'?m.defend:!m.sbd&&!m.corsair&&!m.defend);
       await preparePacificModels(m);
     }
   });
   for(const kind of ['avenger','sbd','corsair','zero'])for(const sinkFpm of [100,200])for(const difficulty of ['rookie','ace']){
     const result=await page.evaluate(({kind,sinkFpm,difficulty})=>{
-      DIFF=difficulty;const i=MISSIONS.findIndex(m=>kind==='sbd'?m.sbd&&!m.corsair:kind==='corsair'?m.corsair:kind==='zero'?m.defend:!m.sbd&&!m.corsair&&!m.defend);
+      DIFF=difficulty;const i=MISSIONS.findIndex(m=>kind==='sbd'?m.sbd&&!m.corsair&&!m.ijn:kind==='corsair'?m.corsair:kind==='zero'?m.defend:!m.sbd&&!m.corsair&&!m.defend);
       startMission(i);finishCarrierIntro();state=ST.FLIGHT;hideOverlays();
       P.alive=true;P.hull=sinkFpm===200?30:100;P.pos.set(-1500,2,0);P.spd=65/KT;
       P.gear=P.gearTgt=0;P.flap=P.flapTgt=1;P.hook=P.hookTgt=1;P.roll=P.rollBias=P.pitchVel=P.rollVel=0;
@@ -78,7 +78,7 @@ const server=http.createServer((req,res)=>{
   }
   for(const kind of ['avenger','sbd']){
     const result=await page.evaluate(kind=>{
-      DIFF='ace';startMission(MISSIONS.findIndex(m=>kind==='sbd'?m.sbd&&!m.corsair:!m.sbd&&!m.corsair&&!m.defend));
+      DIFF='ace';startMission(MISSIONS.findIndex(m=>kind==='sbd'?m.sbd&&!m.corsair&&!m.ijn:!m.sbd&&!m.corsair&&!m.defend));
       finishCarrierIntro();state=ST.FLIGHT;hideOverlays();P.alive=true;P.hull=100;P.pos.set(-2200,300,0);P.heading=0;P.spd=65/KT;
       P.gear=P.gearTgt=P.hook=P.hookTgt=0;P.flap=P.flapTgt=1;P.roll=P.rollBias=P.pitchVel=P.rollVel=0;
       const mass=SortieFeatures.Handling.sample(P),core=typeof coreOn==='function'&&coreOn();let hold=()=>{};

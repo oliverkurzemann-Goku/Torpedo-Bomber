@@ -71,6 +71,46 @@
       "source": "https://sketchfab.com/3d-models/grumman-tbm-avenger-4db814ed356a498cabe4badafd06ff6c",
       "evidence": "The file's asset.copyright and root-node extras: 'Shape reference: Grumman Tbm Avenger by helijah, CC BY 4.0. Contour-fitted new topology and blue-white paint for Oliver Kurzemann.' The scene extras list the rebuild method per part (QuadriFlow + measured surface fit, new contour grids). Supplier's statement, not verified here.",
       "changes": "Build 321: scripts/fix-avenger-v5-wells.cjs repaints the two flat-painted wheel-well patches in the atlas (paint grain, panel lines carried through) and replaces the bent lower-skin normals around the old wheel wells in Wing_L_Fixed/Wing_R_Fixed with the normals of the intact skin around them. Geometry, UVs, nodes and clips unchanged; the delivered file is kept unchanged in assets/aircraft/source/avenger-v5/ (SHA-256 33c471a19848d2cd0ebbad3151f6fa7db9b7ba007c141fbda789b8ad02f027e2, not in the app). In the game avenger-native.js drives its own hinged parts; the V5 brings its own closed bay liner and flush curved doors (Build 320); avenger-bay.js adds only the torpedo; cockpit-crew.js seats three crew, the turret gunner on the turret (Build 321)."
+    },
+    "assets/aircraft/d3a2-val.glb": {
+      "title": "Aichi D3A2 Model 22 \"Val\" — commissioned model",
+      "author": "Built for the project owner Oliver Kurzemann by Instinct (package Aichi-D3A2-Val-Model22, supplied 2026-12-24)",
+      "license": "commissioned by project owner (Instinct build); no licence file or third-party notice in the package",
+      "source": "assets/aircraft/source/instinct-1944/D3A2_Val_Base.glb",
+      "originalFile": "assets/aircraft/source/instinct-1944/D3A2_Val_Base.glb",
+      "originalSha256": "f3b3efbc7290ef26fc6e6f14cc65702d66ee159ad612cd9037d5ea51103a5543",
+      "evidence": "The unmodified supplied GLB files and their README are kept in assets/aircraft/source/instinct-1944/. The READMEs describe the model as independently made and list drawings and photographs as visual references; the files name no third-party mesh or texture. Owner statement 2026-12-24 that Instinct built it for him; Instinct's terms for commercial use are not on file.",
+      "changes": "scripts/prepare-instinct-1944.cjs: rig-contract node names and hinges, one node per tyre, parts merged by material, roughness maps halved, stores as nodes, muzzle markers, flexible rear gun, hinged arrester hook. No delivered surface changes its shape."
+    },
+    "assets/aircraft/b5n2-kate.glb": {
+      "title": "Nakajima B5N2 \"Kate\" — commissioned model",
+      "author": "Built for the project owner Oliver Kurzemann by Instinct (package B5N2-Kate-Rig, supplied 2026-12-24)",
+      "license": "commissioned by project owner (Instinct build); no licence file or third-party notice in the package",
+      "source": "assets/aircraft/source/instinct-1944/B5N2_Kate.glb",
+      "originalFile": "assets/aircraft/source/instinct-1944/B5N2_Kate.glb",
+      "originalSha256": "5e6a204b29ba221cab67e08ea0bd0dead2b0376e184168c6aa3d4c4be5da4c65",
+      "evidence": "The unmodified supplied GLB files and their README are kept in assets/aircraft/source/instinct-1944/. The READMEs describe the model as independently made and list drawings and photographs as visual references; the files name no third-party mesh or texture. Owner statement 2026-12-24 that Instinct built it for him; Instinct's terms for commercial use are not on file.",
+      "changes": "scripts/prepare-instinct-1944.cjs: rig-contract node names and hinges, one node per tyre, parts merged by material, roughness maps halved, stores as nodes, muzzle markers, turned to nose +Z, flexible rear gun, arrester hook. No delivered surface changes its shape."
+    },
+    "assets/aircraft/spitfire-mk9c.glb": {
+      "title": "Supermarine Spitfire Mk IXc — commissioned model",
+      "author": "Built for the project owner Oliver Kurzemann by Instinct (package Spitfire-MkIXc-R2, supplied 2026-12-24)",
+      "license": "commissioned by project owner (Instinct build); no licence file or third-party notice in the package",
+      "source": "assets/aircraft/source/instinct-1944/Spitfire_MkIXc.glb",
+      "originalFile": "assets/aircraft/source/instinct-1944/Spitfire_MkIXc.glb",
+      "originalSha256": "b935b67a7c06c25d2d99dfc688d5b33ddb0242e6968dfccd3180c000ea9b9cd7",
+      "evidence": "The unmodified supplied GLB files and their README are kept in assets/aircraft/source/instinct-1944/. The READMEs describe the model as independently made and list drawings and photographs as visual references; the files name no third-party mesh or texture. Owner statement 2026-12-24 that Instinct built it for him; Instinct's terms for commercial use are not on file.",
+      "changes": "scripts/prepare-instinct-1944.cjs: rig-contract node names and hinges, one node per tyre, parts merged by material, roughness maps halved, stores as nodes, muzzle markers, turned to nose +Z, two beer kegs on wing racks. No delivered surface changes its shape."
+    },
+    "assets/aircraft/ohka-model11.glb": {
+      "title": "Yokosuka MXY7 Ohka Model 11 — commissioned model",
+      "author": "Built for the project owner Oliver Kurzemann by Instinct (package yokosuka-ohka-model11, supplied 2026-12-24)",
+      "license": "commissioned by project owner (Instinct build); no licence file or third-party notice in the package",
+      "source": "assets/aircraft/source/instinct-1944/ohka_model11.glb",
+      "originalFile": "assets/aircraft/source/instinct-1944/ohka_model11.glb",
+      "originalSha256": "c2d2b969f52679335e73d3831b17fe53f64fcaa9b640cba97660b85de6457e17",
+      "evidence": "The unmodified supplied GLB files and their README are kept in assets/aircraft/source/instinct-1944/. The READMEs describe the model as independently made and list drawings and photographs as visual references; the files name no third-party mesh or texture. Owner statement 2026-12-24 that Instinct built it for him; Instinct's terms for commercial use are not on file.",
+      "changes": "scripts/prepare-instinct-1944.cjs: rig-contract node names and hinges, one node per tyre, parts merged by material, roughness maps halved, stores as nodes, muzzle markers. No delivered surface changes its shape."
     }
   }
 }

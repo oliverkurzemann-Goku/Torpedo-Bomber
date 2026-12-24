@@ -102,7 +102,7 @@ const server=http.createServer((req,res)=>{
   await page.evaluate(async()=>{renderer.setPixelRatio(.65);renderer.shadowMap.enabled=false;clock.getDelta=()=>.05;await prepareOkinawa();for(const m of MISSIONS)await preparePacificModels(m);});
   for(const kind of ['avenger','sbd','corsair','zero']){
     const result=await page.evaluate(kind=>{
-      const i=MISSIONS.findIndex(m=>kind==='sbd'?m.sbd&&!m.corsair:kind==='corsair'?m.corsair:kind==='zero'?m.defend:!m.sbd&&!m.corsair&&!m.defend);
+      const i=MISSIONS.findIndex(m=>kind==='sbd'?m.sbd&&!m.corsair&&!m.ijn:kind==='corsair'?m.corsair:kind==='zero'?m.defend:!m.sbd&&!m.corsair&&!m.defend);
       if(i<0)throw Error('Missing mission '+kind);startMission(i);finishCarrierIntro();state=ST.FLIGHT;hideOverlays();P.alive=true;P.hull=100;P.pos.set(-1500,.55,0);P.spd=APP_SPD;P.pitch=-.015;P.roll=0;P.pitchVel=P.rollVel=0;P.gear=P.gearTgt=0;P.hook=P.hookTgt=0;P.flap=P.flapTgt=0;P.throttle=0;inputPitch=inputRoll=0;
       P.spd=CarrierRecovery.envelope(P,STALL_SPD,APP_SPD).reference;
       updateFlight(.05);if(!ditching||!bailRescue)throw Error('Sea contact did not enter ditching '+kind+' '+JSON.stringify({speed:P.spd,sink:P.vSpeed,mass:SortieFeatures.Handling.sample(P).ratio}));

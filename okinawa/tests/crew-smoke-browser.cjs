@@ -48,7 +48,7 @@ const server=http.createServer((req,res)=>{
     assert.deepEqual(avenger,{boats:1,done:true,recovered:3,aboard:3});
     await proof('shared-avenger-rescue',()=>{const p=bailRescue.group.position;camera.position.copy(p).add(new THREE.Vector3(8,5,9));camera.lookAt(p.clone().add(new THREE.Vector3(0,1,0)));});
     // The Dauntless gunner lands first; a later pilot reuses that same launch.
-    await page.evaluate(async()=>{await preparePacificModels(MISSIONS.find(m=>m.sbd&&!m.corsair));startMission(MISSIONS.findIndex(m=>m.sbd&&!m.corsair));carrierIntro=null;state=ST.FLIGHT;hideOverlays();P.pos.set(-1000,300,0);P.alive=true;P.spd=90;});
+    await page.evaluate(async()=>{await preparePacificModels(MISSIONS.find(m=>m.sbd&&!m.corsair&&!m.ijn));startMission(MISSIONS.findIndex(m=>m.sbd&&!m.corsair&&!m.ijn));carrierIntro=null;state=ST.FLIGHT;hideOverlays();P.pos.set(-1000,300,0);P.alive=true;P.spd=90;});
     await page.locator('#bailBtn').dispatchEvent('pointerdown',{pointerId:178});
     await page.evaluate(()=>{for(let i=0;i<60;i++)advanceBailout(1/60);bailout.position.set(-1040,150,20);crewBailouts[0].chute.position.set(-990,4,-15);for(let i=0;i<100&&!crewWaterRescue;i++)advanceBailout(.05);if(!crewWaterRescue||bailRescue)throw Error('Gunner should signal before the pilot lands');window.__rescueBoat=crewWaterRescue.group;});
     const paused=await page.evaluate(()=>{togglePause();const p=crewWaterRescue.group.position.clone(),t=crewBailouts[0].rescue.elapsed;animate();const held=state===ST.PAUSED&&p.equals(crewWaterRescue.group.position)&&t===crewBailouts[0].rescue.elapsed;togglePause();return held;});assert(paused,'shared launch freezes while paused');

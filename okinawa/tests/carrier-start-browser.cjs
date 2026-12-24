@@ -28,8 +28,8 @@ const server=http.createServer((req,res)=>{
   console.log('Browser: carrier menu loaded');
   await page.evaluate(()=>{renderer.setPixelRatio(.25);renderer.shadowMap.enabled=false;});
   const out=path.join(root,'test-visuals');fs.mkdirSync(out,{recursive:true});
-  for(const ac of (process.env.GAME_TEST_AIRCRAFT?process.env.GAME_TEST_AIRCRAFT.split(','):['avenger','sbd','zero','corsair','submarine','convoy','coastal'])){
-   const index=await page.evaluate(ac=>MISSIONS.findIndex(m=>ac==='submarine'?m.sub==='Submarine Sweep':ac==='convoy'?m.sub==='Cover the Landing':ac==='coastal'?m.corsair&&m.shoreStrike:ac==='zero'?m.defend:ac==='corsair'?m.corsair&&!m.shoreStrike:ac==='sbd'?m.sbd&&!m.corsair:!m.sbd&&!m.defend&&!m.free&&!m.qual),ac);
+  for(const ac of (process.env.GAME_TEST_AIRCRAFT?process.env.GAME_TEST_AIRCRAFT.split(','):['avenger','sbd','zero','corsair','val','kate','submarine','convoy','coastal'])){
+   const index=await page.evaluate(ac=>MISSIONS.findIndex(m=>ac==='submarine'?m.sub==='Submarine Sweep':ac==='convoy'?m.sub==='Cover the Landing':ac==='coastal'?m.corsair&&m.shoreStrike:ac==='val'||ac==='kate'?m.ijn===ac:ac==='zero'?m.defend:ac==='corsair'?m.corsair&&!m.shoreStrike:ac==='sbd'?m.sbd&&!m.corsair&&!m.ijn:!m.sbd&&!m.defend&&!m.free&&!m.qual),ac);
    await page.locator('#missionSel .chip').nth(index).click();await page.locator('#startBtn').click();
    await page.locator('#launchBtn').waitFor({state:'visible'});await page.locator('#launchBtn').click();
    await page.waitForFunction(()=>{updatePlaneMesh(0);return carrierAircraftReady()&&carrierIntro&&state===ST.LAUNCH;},null,{polling:200});
@@ -43,7 +43,7 @@ const server=http.createServer((req,res)=>{
     window.checkDeckContact=()=>{
      const model=isDefend()?playerZero:isSBD()?playerSBD:planeGroup;
      const supports=AircraftGround.supports(model,'carrier');if(supports.length!==3)throw Error('Missing deck wheels');
-     const gear=isDefend()?playerZero.getObjectByName('zeroGear'):isSBD()?playerSBD.getObjectByName('sbdGear'):(gltfRoot.getObjectByName('avengerArticulation').getObjectByName('gear')||gltfRoot.getObjectByName('MainGear_L'));   // Build 319: the V4 hinges its own gear
+     const gear=isDefend()?playerZero.getObjectByName('zeroGear'):isSBD()?(playerSBD.getObjectByName('sbdGear')||playerSBD.getObjectByName('gear')):(gltfRoot.getObjectByName('avengerArticulation').getObjectByName('gear')||gltfRoot.getObjectByName('MainGear_L'));   // Build 319: the V4 hinges its own gear
      if(!gear?.visible)throw Error('Undercarriage hidden in intro');
      for(const [index,vertices] of supports.entries()){const p=new THREE.Vector3(),low=new THREE.Vector3(0,Infinity,0);
       for(let i=0;i<vertices.length;i+=3){p.fromArray(vertices,i).applyQuaternion(planeGroup.quaternion);if(p.y<low.y)low.copy(p);}
@@ -63,7 +63,7 @@ const server=http.createServer((req,res)=>{
    for(const k of ['fuel','hull','pos','carrierX','launchTimer'])assert.deepEqual(shot[k],initial[k],k+' frozen during camera shot');
    assert(Math.abs(shot.focus[0])<.8&&Math.abs(shot.focus[1])<.8,'aircraft framed');
    const deckGaps=await page.evaluate(()=>{
-    const model=isDefend()?playerZero:isSBD()?playerSBD:planeGroup,hull=isDefend()?ijnCarrierModel:carrierModel;
+    const model=isDefend()?playerZero:isSBD()?playerSBD:planeGroup,hull=isIJN()?ijnCarrierModel:carrierModel;
     // r128's CPU raycaster does not normalize integer POSITION attributes,
     // although WebGL does. Decode them in a detached collision copy.
     const collision=hull.clone(true),owned=[];
@@ -113,10 +113,12 @@ const server=http.createServer((req,res)=>{
     P.pos.y=300;P.spd=80;const ammo=P.ammo;firing=true;
     const render=GameRuntime.render;GameRuntime.render=()=>true;
     try{for(let i=0;i<180;i++)animateFrame();}finally{GameRuntime.render=render;firing=false;}
-    return P.ammo<ammo&&!runtimeFault;
+    return (hasForwardGuns()?P.ammo<ammo:P.ammo===ammo)&&!runtimeFault;   // Build 326: the B5N2 has no forward guns
    });assert(fired,'actual aircraft continues flying and firing after intro');
+   const legs=await page.evaluate(()=>{if(!isIjnStrike())return null;const leg=()=>{planeGroup.updateMatrixWorld(true);return new THREE.Box3().setFromObject(playerSBD.getObjectByName('GearLeft')).min.y-planeGroup.position.y;};P.roll=P.pitch=0;P.gear=1;updatePlaneMesh(0);const down=leg();P.gear=0;updatePlaneMesh(0);return {fixed:fixedGear(),travel:leg()-down};});
+   if(legs)assert(legs.fixed?Math.abs(legs.travel)<1e-6:legs.travel>.5,ac+' gear '+JSON.stringify(legs));   // Build 326: spatted legs of the Val, folding legs of the Kate
    await page.evaluate(()=>{P.gear=0;P.gearTgt=0;updatePlaneMesh(0);});
-   assert(await page.evaluate(()=>isDefend()?!playerZero.getObjectByName('zeroGear').visible:isSBD()?(SBDRig.isNative(playerSBD)?['GearLeft','GearRight'].every(n=>Math.abs(playerSBD.getObjectByName(n).rotation.z)<1e-6):!playerSBD.getObjectByName('sbdGear').visible):AvengerRig.isNative(gltfRoot)?Math.abs(gltfRoot.getObjectByName('MainGear_L').rotation.z+Math.PI/2)<1e-6&&gltfRoot.getObjectByName('Main_tyre_L').morphTargetInfluences[0]===1:!gltfRoot.getObjectByName('avengerArticulation').getObjectByName('gear').visible),'all wheels retract normally');
+   if(!legs)assert(await page.evaluate(()=>isDefend()?!playerZero.getObjectByName('zeroGear').visible:isSBD()?(SBDRig.isNative(playerSBD)?['GearLeft','GearRight'].every(n=>Math.abs(playerSBD.getObjectByName(n).rotation.z)<1e-6):!(playerSBD.getObjectByName('sbdGear')||playerSBD.getObjectByName('gear')).visible):AvengerRig.isNative(gltfRoot)?Math.abs(gltfRoot.getObjectByName('MainGear_L').rotation.z+Math.PI/2)<1e-6&&gltfRoot.getObjectByName('Main_tyre_L').morphTargetInfluences[0]===1:!gltfRoot.getObjectByName('avengerArticulation').getObjectByName('gear').visible),'all wheels retract normally');
    await page.evaluate(()=>launch());
    assert(await page.locator('#skipCarrierPreview').isEnabled());await page.locator('#skipCarrierPreview').click();
    assert(await page.evaluate(()=>!carrierIntro&&state===ST.LAUNCH),'real Skip starts the rolling departure');

@@ -12,6 +12,10 @@
  const SEATS={
   p47:{anchor:'P47D_Independent_v2',service:'usaaf',crew:[{x:0,y:-.42,z:.42}]},
   p38:{anchor:'P38L_Night_Jackal',service:'usaaf',crew:[{x:0,y:.15,z:.92,scale:.8}]},
+  // Build 326 (Instinct's models): the canopies are low, so the figures sit deep in the closed fuselage and only heads and shoulders show
+  spitfire:{anchor:'Spitfire_MkIXc_Rig',service:'raf',crew:[{x:0,y:.47,z:-.98,scale:.62}]},
+  val:{anchor:'D3A2_Val_Model22',service:'ijn',crew:[{x:0,y:.36,z:.45,scale:.8},{x:0,y:.36,z:-.78,scale:.8,yaw:AFT,pose:'seatGun'}]},
+  kate:{anchor:'B5N2_Kate_Rig',service:'ijn',crew:[{x:0,y:.40,z:1.22,scale:.9},{x:0,y:.36,z:.25,scale:.88},{x:0,y:.30,z:-.62,scale:.85,yaw:AFT,pose:'seatGun'}]},
   me262:{anchor:'Me262_Noel',service:'luftwaffe',crew:[{x:0,y:1.82,z:.50}]},
   bf109:{anchor:'Bf109F2_Own',service:'luftwaffe',hide:['Pilot'],crew:[{x:0,y:.20,z:.70,scale:.9}]},
   fw190:{anchor:'Fw190A8_Original',service:'luftwaffe',hide:['PilotBody','PilotHead','PilotFace'],crew:[{x:0,y:.18,z:.08,scale:.9}]},

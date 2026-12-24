@@ -16,7 +16,7 @@ const server=http.createServer((req,res)=>{
  fs.stat(file,(e,s)=>{if(e||!s.isFile()){res.writeHead(404).end();return;}res.writeHead(200,{'Content-Type':({'.js':'application/javascript','.css':'text/css','.glb':'model/gltf-binary','.wav':'audio/wav','.json':'application/json'}[path.extname(file)]||'application/octet-stream')});fs.createReadStream(file).pipe(res);});
 });
 
-const KINDS={avenger:m=>!m.sbd&&!m.corsair&&!m.defend&&!m.free&&!m.qual&&m.torps>0,sbd:m=>m.sbd&&m.torps>0,corsair:m=>m.corsair&&!m.shoreStrike,zero:m=>m.defend};
+const KINDS={avenger:m=>!m.sbd&&!m.corsair&&!m.defend&&!m.free&&!m.qual&&m.torps>0,sbd:m=>m.sbd&&!m.ijn&&m.torps>0,corsair:m=>m.corsair&&!m.shoreStrike,zero:m=>m.defend};
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const browser=await chromium.launch({executablePath:executable,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader']});

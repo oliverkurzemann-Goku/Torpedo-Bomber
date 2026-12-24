@@ -34,7 +34,7 @@ const carrier=html('torpedo-carrier.html');
 const waveStart=carrier.indexOf('function checkObjectiveCleared(){');
 const waveEnd=carrier.indexOf('\nfunction ',waveStart+10);
 const theater=vm.runInNewContext(html('pacific-theater.js')+'\nwindow.PacificTheater',{window:{}});
-const carrierMissions=vm.runInNewContext(carrier.slice(carrier.indexOf('const MISSIONS = ['),carrier.indexOf('\nasync function prepareOkinawa'))+'\nMISSIONS',{PacificTheater:theater,PbyPatrol:require('../../pby-patrol.js')});   // Build 258: the Catalina sorties (24-27) come from pby-patrol.js
+const carrierMissions=vm.runInNewContext(carrier.slice(carrier.indexOf('const MISSIONS = ['),carrier.indexOf('\nasync function prepareOkinawa'))+'\nMISSIONS',{PacificTheater:theater,ImperialSorties:require('../../imperial-sorties.js'),PbyPatrol:require('../../pby-patrol.js')});   // Build 258: the Catalina sorties (24-27) come from pby-patrol.js
 const sortie=carrierMissions[12];
 assert.equal(sortie.reinforcement.targets.length,2,'Okinawa reconnaissance has a second convoy');
 const spawned=[],jets=[],pilot={rtb:false};let points=0;
@@ -53,13 +53,19 @@ assert.equal(pilot.rtb,true,'second kill unlocks carrier recovery');assert.equal
 const script=html('remagen-mission.html');
 const start=script.indexOf('const MISSIONS=['),end=script.indexOf('\nfunction M()',start);
 const missions=vm.runInNewContext(script.slice(start,end)+'\nMISSIONS',{});
-assert.equal(missions.length,39,'training plus thirty-seven real-terrain combat sorties (the six Storch, the two Catalina, the Ar 234, the two search bonuses and the two Lightning sorties are appended last)');
+assert.equal(missions.length,41,'training plus thirty-nine real-terrain combat sorties (the six Storch, the two Catalina, the Ar 234, the two search bonuses, the two Lightning and the two Spitfire sorties are appended last)');
+assert.equal(missions[39].id,'diver','Build 326: the flying-bomb patrol appends');assert.equal(missions[39].ac,'spitfire');assert.equal(missions[39].kills.v1,4);assert.ok(missions[39].diver&&missions[39].bonus);
+assert.equal(missions[40].id,'kegs','Build 326: the beer run appends');assert.equal(missions[40].ac,'spitfire');assert.equal(missions[40].kills.beer,1);assert.ok(missions[40].kegs&&missions[40].bonus);
+// Build 326: the Pacific flies both sides. The Japanese strike sorties keep their place in the cruise, the four new ones stand before the Okinawa free flight.
+assert.deepEqual([...carrierMissions].filter(m=>m.ijn).map(m=>m.ijn),['kate','val','val','kate']);
+{const own=[...carrierMissions].filter(m=>m.ijn||m.zero||m.defend).length;assert(own>=7,'sorties flown from the Japanese side: '+own);}
+assert(carrierMissions.at(-1).free&&carrierMissions.length===34);
 assert.equal(missions[37].id,'photo','Build 325: the photo run appends');assert.equal(missions[37].ac,'p38');assert.equal(missions[37].kills.photo,4);assert.ok(missions[37].photo&&missions[37].bonus);
 assert.equal(missions[38].id,'jackal','Build 325: the night intruder appends');assert.equal(missions[38].ac,'p38');assert.equal(missions[38].kills.nightfighter,3);assert.ok(missions[38].jackal&&missions[38].night&&missions[38].bonus);
 assert.deepEqual([...missions].filter(m=>m.ac==='p38').map(m=>m.id),['train','fighter','nightworks','depot','schraege','patrol','photo','jackal'],'Build 325: six P-47 sorties moved to the Lightning');
 assert.equal(missions[34].id,'blitz','Build 294: the Ar 234 bridge strike appends at the end');assert.equal(missions[34].ac,'ar234');assert.equal(JSON.stringify(missions[34].kills),'{"bridge":1}');
-assert.deepEqual([...new Set(missions.map(m=>m.ac))].sort(),['ar234','bf109','fi156','fw190','ju87','me163','me262','p38','p47','pby']);
-assert.equal(missions.filter(m=>m.kills||m.enemyAir||m.bombers).length,37);
+assert.deepEqual([...new Set(missions.map(m=>m.ac))].sort(),['ar234','bf109','fi156','fw190','ju87','me163','me262','p38','p47','pby','spitfire']);
+assert.equal(missions.filter(m=>m.kills||m.enemyAir||m.bombers).length,39);
 assert.equal(missions[35].id,'hunt','Build 296: Tank Hunt appends');assert.ok(missions[35].hunt&&missions[35].bonus);assert.equal(missions[35].kills.tank,4);
 assert.equal(missions[36].id,'patrol','Build 296: Armed Patrol appends');assert.ok(missions[36].patrol&&missions[36].bonus);assert.equal(JSON.stringify(missions[36].kills),'{"leg":3,"hunt":4}');
 assert.equal(missions.filter(m=>m.ac==='me262').length,4,'four jet sorties');

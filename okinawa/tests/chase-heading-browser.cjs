@@ -30,7 +30,7 @@ const server=http.createServer((req,res)=>{
    await page.waitForFunction(pacific=>state===ST.MENU&&(pacific||realWorldReady),pacific,{polling:100});
    await page.evaluate(async pacific=>{
     renderer.setPixelRatio(.5);renderer.shadowMap.enabled=false;
-    if(pacific){await prepareOkinawa();const m=MISSIONS.find(m=>m.sbd&&!m.corsair);await preparePacificModels(m);startMission(MISSIONS.indexOf(m));finishCarrierIntro();hideOverlays();}
+    if(pacific){await prepareOkinawa();const m=MISSIONS.find(m=>m.sbd&&!m.corsair&&!m.ijn);await preparePacificModels(m);startMission(MISSIONS.indexOf(m));finishCarrierIntro();hideOverlays();}
     else{await ensureModel('p47');startMission(MISSIONS.findIndex(m=>m.ac==='p47'&&!m.free&&!m.circuits));finishLaunchIntro(false);show('menu',false);show('brief',false);}
     state=ST.FLIGHT;shakeT=0;
    },pacific);

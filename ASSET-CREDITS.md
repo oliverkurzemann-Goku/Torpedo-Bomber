@@ -1,5 +1,14 @@
 ## Pacific aircraft details (Build 220)
 
+## Val, Kate, Spitfire and Ohka (Build 326)
+
+`assets/aircraft/d3a2-val.glb`, `b5n2-kate.glb`, `spitfire-mk9c.glb` and `ohka-model11.glb` are built by `scripts/prepare-instinct-1944.cjs`
+from the four packages the project owner supplied on 2026-12-24 (`assets/aircraft/source/instinct-1944/`, unmodified, not in the app).
+The script renames the hinged parts after the rig contract, gives every tyre its own node, merges the rest by material, halves the
+roughness maps and adds rear guns, arrester hooks, muzzle markers, the delivered stores and two beer kegs for the Spitfire. No delivered
+surface changes its shape. The owner states that Instinct built them for the project; the READMEs in the packages name drawings and
+photographs as visual references only. Instinct's terms for commercial use are not on file.
+
 ## P-38L Lightning "Night Jackal" (Build 325)
 
 `assets/aircraft/p38l-night-jackal.glb` is built by `scripts/prepare-p38.cjs` from the package the project owner supplied

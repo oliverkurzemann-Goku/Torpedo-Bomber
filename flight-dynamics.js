@@ -6,6 +6,7 @@ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const profiles={
  p47:{max:194,power:680,induced:.70,turnDrag:2.4,corner:100,spool:1.25,stiff:175,floor:.72,ground:8.1,character:'Heavy, stable · carries speed through dives'},
  p38:{max:186,power:760,induced:.68,turnDrag:2.3,corner:96,spool:1.05,stiff:185,floor:.82,ground:7.6,character:'Twin-engined fighter · no torque, strong climb, slow to start a roll'},
+ spitfire:{max:174,power:745,induced:.60,turnDrag:1.9,corner:82,spool:.70,stiff:128,floor:.58,ground:6.6,character:'Light and willing · tightest turn over the Rhine, ailerons stiffen at speed'},
  bf109:{max:176,power:720,induced:.65,turnDrag:2.0,corner:86,spool:.70,stiff:130,floor:.55,ground:6.1,character:'Light climber · tight turns, heavier controls at speed'},
  fw190:{max:194,power:690,induced:.85,turnDrag:3.1,corner:100,spool:.95,stiff:175,floor:.78,ground:6.0,character:'Quick roll · fast passes, hard turns cost speed'},
  ju87:{max:113,power:390,induced:.85,turnDrag:2.0,corner:70,spool:1.05,stiff:110,floor:.70,ground:5.5,character:'Steady dive bomber · deliberate turns and modest climb'},
@@ -17,7 +18,9 @@ const profiles={
  avenger:{max:121,power:395,induced:.90,turnDrag:3.0,corner:72,spool:1.45,stiff:120,floor:.66,ground:9.0,stall:31,reference:40,character:'Heavy torpedo bomber · slow response, stable approach'},
  sbd:{max:113,power:425,induced:.68,turnDrag:2.0,corner:70,spool:1.05,stiff:120,floor:.72,ground:9.4,stall:32,reference:40,character:'Balanced dive bomber · steady dive and gentle recovery'},
  corsair:{max:172,power:690,induced:.80,turnDrag:2.7,corner:100,spool:1.10,stiff:170,floor:.76,ground:10.8,stall:36,reference:45,character:'Powerful fast fighter · strong climb, keep your speed'},
- zero:{max:147,power:525,induced:.55,turnDrag:1.65,corner:78,spool:.65,stiff:108,floor:.46,ground:10.2,stall:29,reference:37,character:'Light turn fighter · agile when slow, stiff at high speed'}
+ zero:{max:147,power:525,induced:.55,turnDrag:1.65,corner:78,spool:.65,stiff:108,floor:.46,ground:10.2,stall:29,reference:37,character:'Light turn fighter · agile when slow, stiff at high speed'},
+ val:{max:119,power:455,induced:.70,turnDrag:1.9,corner:68,spool:1.0,stiff:118,floor:.74,ground:9.6,stall:31,reference:39,character:'Fixed-gear dive bomber · very steady dive, turns better than it looks'},
+ kate:{max:105,power:355,induced:.72,turnDrag:2.3,corner:66,spool:1.2,stiff:112,floor:.68,ground:9.2,stall:29.5,reference:38,character:'Torpedo bomber · light on the wing, gentle and slow'}
 };
 for(const p of Object.values(profiles))Object.freeze(p);
 Object.freeze(profiles);
@@ -36,7 +39,7 @@ function acceleration(type,p,o={}){
  const bank=clamp(Math.abs(Math.sin(o.bank??p.roll??0)),0,1),E=root.FlightEnvelope;
  // The load factor really flown (turn or pull) replaces the bank-angle proxy when the caller knows it.
  const induce=o.n!=null&&E?E.inducedFactor(type,o.n):1+q.turnDrag*bank*bank;
- const gear=(type==='ju87'||type==='fi156')?0:clamp(p.gear||0,0,1),flaps=clamp(o.flaps??p.flap??0,0,1);
+ const gear=(type==='ju87'||type==='fi156'||type==='val')?0:clamp(p.gear||0,0,1),flaps=clamp(o.flaps??p.flap??0,0,1);
  const config=gear*.65+flaps*1.10+(p.tankAttached?.3:0)+(o.drag||0)*.15+(p.diveBrake?(type==='ju87'?7.0:5.0):0);
  // Rocket-off flight keeps the previously verified Komet recovery envelope.
  if(type==='me163'&&((p.fuel??100)<=0||(p.throttle||0)<.01))return -1.1-v*.008-9.81*Math.sin(p.pitch||0)-flaps*.25;

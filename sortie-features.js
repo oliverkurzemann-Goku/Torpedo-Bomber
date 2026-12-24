@@ -8,6 +8,7 @@ const angle=n=>Math.atan2(Math.sin(n),Math.cos(n));
 const loadProfiles={
  p47:{fuel:.12,bomb:.045,rocket:.0025,tank:.028,tankFuel:.07},
  p38:{fuel:.14,bomb:.057,rocket:0,tank:.014,tankFuel:.11},   // Build 325: 410 gal, two 1 000 lb bombs or two 165 gal tanks on 17 500 lb
+ spitfire:{fuel:.083,bomb:.034,rocket:0,tank:.0075,tankFuel:.044,keg:.036},   // Build 326: 85 gal on 7 400 lb, a 45 gal slipper tank; a keg = 82 l and the barrel
  bf109:{fuel:.11,bomb:.085,rocket:.002,tank:.022,tankFuel:.0825}, // tankFuel: 300 l at the 400 l internal fraction
  fw190:{fuel:.12,bomb:.065,rocket:.0025,tank:.025,tankFuel:.06},
  ju87:{fuel:.12,bomb:.055,rocket:.002},me262:{fuel:.14,bomb:.055,rocket:.002},
@@ -17,11 +18,12 @@ const loadProfiles={
  pby:{fuel:.26,bomb:.016,rocket:0},   // Build 252: Catalina, 4 770 kg of fuel on 16 066 kg
  me163:{fuel:.20,bomb:0,rocket:0},
  avenger:{fuel:.15,bomb:.040,torpedo:.095},sbd:{fuel:.12,bomb:.045},
- corsair:{fuel:.12,bomb:.040,rocket:.0025},zero:{fuel:.10,bomb:.045,torpedo:0}
+ corsair:{fuel:.12,bomb:.040,rocket:.0025},zero:{fuel:.10,bomb:.045,torpedo:0},
+ val:{fuel:.20,bomb:.032},kate:{fuel:.22,bomb:.066,torpedo:.10}   // Build 326
 };
 const Handling={
  // Normal final approach (m/s), not touchdown speed; gameplay reference loading.
- fieldLanding:{p47:{reference:130*.44704,cleanAdd:5.4,flapGain:6},p38:{reference:120*.44704,cleanAdd:6,flapGain:7},bf109:{reference:105.5*.44704,cleanAdd:6,flapGain:7}, // Bf 109 F: G-6 110 MPH x sqrt(180/195 kg/m2) from the PDF wing loadings
+ fieldLanding:{p47:{reference:130*.44704,cleanAdd:5.4,flapGain:6},p38:{reference:120*.44704,cleanAdd:6,flapGain:7},spitfire:{reference:95*.44704,cleanAdd:5,flapGain:6},bf109:{reference:105.5*.44704,cleanAdd:6,flapGain:7}, // Bf 109 F: G-6 110 MPH x sqrt(180/195 kg/m2) from the PDF wing loadings
   fw190:{reference:125*.44704,cleanAdd:6,flapGain:7},ju87:{reference:150/3.6,cleanAdd:6.5,flapGain:7},
   me262:{reference:230/3.6,cleanAdd:8,flapGain:5},me163:{reference:200/3.6,cleanAdd:9,flapGain:10},
   fi156:{reference:70/3.6,cleanAdd:5,flapGain:4},
@@ -29,7 +31,7 @@ const Handling={
   pby:{reference:78*.514444,cleanAdd:3,flapGain:0}},   // Build 252: Catalina final approach about 78 kt (1.2 x the loaded stall; no flaps)   // Build 249: Storch final approach about 70 km/h (about 1.3 x the landing stall)
  configure(p,kind,weapon='bomb',theatre='europe'){p.loadProfile={kind,weapon,theatre};},
  configuration(p,stall){
-  const kind=p.loadProfile?.kind||p.ac,gear=(kind==='ju87'||kind==='fi156')?0:clamp(p.gear||0,0,1),flap=Damage.controls(p).flaps.mean;
+  const kind=p.loadProfile?.kind||p.ac,gear=(kind==='ju87'||kind==='fi156'||kind==='val')?0:clamp(p.gear||0,0,1),flap=Damage.controls(p).flaps.mean;
   const slow=clamp((1.95-p.spd/Math.max(1,stall))/.85,0,1);
   return {authority:1-(gear*.13+flap*.17)*(.45+.55*slow),bank:1-(gear*.10+flap*.12)*slow,
    gFactor:1-(gear*.12+flap*.14)*slow,climb:1-gear*.10-flap*.12};
@@ -39,19 +41,19 @@ const Handling={
   if(p.departureAge==null)return {release:1,rate:Infinity,acceleration:Infinity};
   p.departureAge+=dt;
   const kind=p.loadProfile?.kind||p.ac;
-  const initial={p47:17.5,p38:16,bf109:12,fw190:11,ju87:7.5,me262:14,me163:24,avenger:8,sbd:8.5,corsair:12,zero:11,fi156:6,pby:5,ar234:12}[kind]||9;
-  const climbSpeed={p47:92,p38:96,bf109:105,fw190:108,ju87:78,me262:140,me163:200,avenger:90,sbd:86,corsair:110,zero:94,fi156:30,pby:46,ar234:130}[kind]||100;
+  const initial={p47:17.5,p38:16,spitfire:14,val:9,kate:8,bf109:12,fw190:11,ju87:7.5,me262:14,me163:24,avenger:8,sbd:8.5,corsair:12,zero:11,fi156:6,pby:5,ar234:12}[kind]||9;
+  const climbSpeed={p47:92,p38:96,spitfire:100,val:84,kate:80,bf109:105,fw190:108,ju87:78,me262:140,me163:200,avenger:90,sbd:86,corsair:110,zero:94,fi156:30,pby:46,ar234:130}[kind]||100;
   // Only airspeed opens the envelope: waiting or gaining height cannot release it.
   const entry=stall*1.12,phase=clamp((p.spd-entry)/Math.max(15,climbSpeed-entry),0,1),release=phase*phase*(3-2*phase);
   const rate=(initial+Math.max(0,p.spd-entry)*.16)*(.35+.65*clamp(p.throttle||0,0,1))*Damage.power(p);
   if(release>=1)p.departureAge=null;
-  const acceleration={p47:4.5,p38:4.6,bf109:3.8,fw190:3.5,ju87:2,me262:5,me163:8,avenger:2.2,sbd:2.4,corsair:3.8,zero:3.6,fi156:2.4,pby:1.5,ar234:4}[kind]||3;
+  const acceleration={p47:4.5,p38:4.6,spitfire:4.2,val:2.5,kate:2.2,bf109:3.8,fw190:3.5,ju87:2,me262:5,me163:8,avenger:2.2,sbd:2.4,corsair:3.8,zero:3.6,fi156:2.4,pby:1.5,ar234:4}[kind]||3;
   return {release,rate,acceleration};
  },
  sample(p){
   const config=p.loadProfile,profile=config&&loadProfiles[config.kind];
   if(!profile)return {ratio:1,speed:1,acceleration:1,climb:1,turn:1,inertia:1,stores:0};
-  let stores=Math.max(0,p.bombs||0)*(profile.bomb||0)+Math.max(0,p.rockets||0)*(profile.rocket||0);
+  let stores=Math.max(0,p.bombs||0)*(profile.bomb||0)+Math.max(0,p.rockets||0)*(profile.rocket||0)+Math.max(0,p.kegs||0)*(profile.keg||0);
   if(p.torps)stores+=Math.max(0,p.torps)*(config.weapon==='torpedo'?(profile.torpedo||0):(profile.bomb||0));
   if(p.tankAttached)stores+=(profile.tank||0)+(profile.tankFuel||0)*clamp((p.tankFuel||0)/(p.tankCapacity||60),0,1);
   const ratio=clamp(1+profile.fuel*(clamp(p.fuel??50,0,100)/100-.5)+stores,.90,1.24);
@@ -105,7 +107,7 @@ function flyRaider(r,goal,dt){
  // released; same run-in speeds, bank and turn-rate limits as before, now inside what the wing gives.
  const kind=r.kind||r.def?.type;
  if(root.FlightCoreEnabled&&root.FlightControl&&root.FlightCore?.has(kind)&&dt>0){
-  r.kind=kind;const torpedo=kind==='avenger';
+  r.kind=kind;const torpedo=kind==='avenger'||kind==='kate';
   r.loadout={fuel:70,torps:!r.dropped&&torpedo?1:0,torpedo,bombs:!r.dropped&&!torpedo?1:0};
   const h=Math.atan2(dx,dz),p=clamp(Math.atan2(goal.y-r.pos.y,Math.max(180,d)),-.20,.16);
   root.FlightControl.ai(r,dt,{x:Math.sin(h)*Math.cos(p),y:Math.sin(p),z:Math.cos(h)*Math.cos(p)},r.dropped?82:r.runIn?76:72,{maxBank:.78,maxYaw:.2});
@@ -114,7 +116,7 @@ function flyRaider(r,goal,dt){
  }
  const bank=clamp(angle(Math.atan2(dx,dz)-r.heading)*1.6,-.78,.78);
  r.roll+=(bank-r.roll)*(1-Math.exp(-2.1*dt));
- r.spd+=((r.dropped?82:r.runIn?76:72)-r.spd)*(1-Math.exp(-.35*dt));
+ r.spd+=((r.dropped?82:r.runIn?76:r.cruise||72)-r.spd)*(1-Math.exp(-.35*dt));
  r.heading+=clamp(9.81*Math.tan(r.roll)/Math.max(55,r.spd),-.2,.2)*dt;
  r.pitch+=(clamp(Math.atan2(goal.y-r.pos.y,Math.max(180,d)),-.20,.16)-r.pitch)*(1-Math.exp(-1.3*dt));
  r.vel.set(Math.sin(r.heading)*Math.cos(r.pitch)*r.spd,Math.sin(r.pitch)*r.spd,Math.cos(r.heading)*Math.cos(r.pitch)*r.spd);
@@ -135,7 +137,7 @@ const Damage={
   s.taken+=Math.max(0,amount);
   if(s.taken<s.next||p.hull>s.maxHull*.8)return null;
   s.next=s.taken+26;
-  const roll=random(),fixed=p.ac==='ju87'||p.ac==='me163'||p.ac==='fi156';
+  const roll=random(),fixed=p.loadProfile?.kind==='val'||p.ac==='ju87'||p.ac==='me163'||p.ac==='fi156';
   // Preserve the previous system failures; a bounded portion of serious hits
   // now damages a particular control surface instead of another generic fault.
   if(p.loadProfile&&roll>=.82&&roll<.94){

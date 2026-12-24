@@ -46,6 +46,9 @@ g.FlightPlans={
   // Build 325: the P-38 sorties (indices 37-38)
   {weather:['clear','haze'],deadline:900,notes:'Fictional photo reconnaissance, unarmed: four points, 1,500-4,100 ft over the ground, wings level for three seconds inside each ring. Heavy flak, fighters after the second picture, a jet after the third.',events:[]},
   {weather:['clear'],deadline:960,notes:'Fictional night intruder: wait for the Bf 110s that land on the German strip, lights on. Three kills, in the air or on the ground. Light flak, two searchlights, rear gunners.',events:[]},
+  // Build 326: the Spitfire sorties (indices 39-40)
+  {weather:['clear','haze'],notes:'Fictional Diver patrol: V-1s cross from east to west at about 375 mph, one every half minute or so. Wait above their lane, dive, fire from beyond 500 ft or tip them over with the wing. New ones keep coming until four are down.',events:[]},
+  {weather:['broken','clear'],notes:'Beer Run: two kegs, 15 °C when you take over. The air loses 6.5 °C per 3,300 ft. Below 10.5 °C on landing counts as cold; more than 2.3 g, hits and a hard touchdown build up foam.',events:[]},
  ],
  pacific:[{}, {},
   {weather:['broken','haze'],deadline:480,notes:'Confirm the contact in the blue search area, then intercept the moving merchant.',recon:{x:600,z:2450,radius:850,min:60,max:650,seconds:5}},

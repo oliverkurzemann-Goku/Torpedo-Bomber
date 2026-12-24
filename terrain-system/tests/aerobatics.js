@@ -12,7 +12,7 @@ function controller(file,start){
   assert(a>0&&b>a,file+' attitude controller not found');
   const handling=Object.fromEntries(['zero','corsair','sbd','avenger'].map(kind=>{const h=FlightEnvelope.handling(kind,{rollLim:kind==='zero'?1.52:1.42});return [kind,{roll:h.rollAuth,pitch:h.pitchAuth,name:kind}];}));
   return vm.runInNewContext('(function(P,inputRoll,inputPitch,aeroMode,dt,d,stallSpd,steerSign){'+
-    'const load=SortieFeatures.Handling.sample(P),controls=SortieFeatures.Damage.controls(P),configuration=SortieFeatures.Handling.configuration(P,stallSpd),departure=SortieFeatures.Handling.departure(P,dt,stallSpd);'+html.slice(a,b)+'})',{SortieFeatures,FlightDynamics,FlightEnvelope,PAC_HANDLING:handling,MISSIONS:[{}],mission:0,P47Performance:require('../../p47-performance'),STALL_SPD:40,isDefend:()=>true,isSBD:()=>false});
+    'const load=SortieFeatures.Handling.sample(P),controls=SortieFeatures.Damage.controls(P),configuration=SortieFeatures.Handling.configuration(P,stallSpd),departure=SortieFeatures.Handling.departure(P,dt,stallSpd);'+html.slice(a,b)+'})',{SortieFeatures,FlightDynamics,FlightEnvelope,PAC_HANDLING:handling,MISSIONS:[{}],mission:0,P47Performance:require('../../p47-performance'),STALL_SPD:40,isDefend:()=>true,isSBD:()=>false,pacificKind:()=>'zero'});
 }
 function turnController(file,kind){
   const html=fs.readFileSync(path.join(root,file),'utf8');

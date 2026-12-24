@@ -10,6 +10,8 @@
   p47:{name:'P-47D Thunderbolt',theatre:'europe',kits:['guns','bombs','rockets','mixed','range'],bombs:2,rockets:8,tank:60},
   // Build 325: P-38L, two 1 000 lb bombs or two drop tanks on the inner pylons
   p38:{name:'P-38L Lightning',theatre:'europe',kits:['guns','bombs','range'],bombs:2,tank:80},
+  // Build 326: Spitfire Mk IXc, two 250 lb bombs or a 45-gallon slipper tank
+  spitfire:{name:'Spitfire Mk IXc',theatre:'europe',kits:['guns','bombs','range'],bombs:2,tank:53},
   bf109:{name:'Bf 109F-2',theatre:'europe',kits:['guns','bombs','range'],bombs:1,tank:75},
   fw190:{name:'Fw 190A-8',theatre:'europe',kits:['guns','bombs','range'],bombs:1,tank:60},
   ju87:{name:'Ju 87B-2 Stuka',theatre:'europe',kits:['guns','bombs'],bombs:4},
@@ -25,6 +27,9 @@
   sbd:{name:'SBD Dauntless',theatre:'pacific',kits:['guns','bombs'],bombs:3},
   corsair:{name:'F4U-1D Corsair',theatre:'pacific',kits:['guns','bombs','rockets','mixed'],bombs:2,rockets:8},
   zero:{name:'A6M Zero',theatre:'pacific',kits:['guns']},
+  // Build 326: the other two aircraft of a Japanese carrier; the observer's rear gun fires by itself, the Kate has no forward guns
+  val:{name:'D3A2 Val',theatre:'pacific',kits:['bombs','guns'],bombs:3},
+  kate:{name:'B5N2 Kate',theatre:'pacific',kits:['torpedo'],ijnTorpedo:true},
   secretjet:{name:'Geheimer Jet',theatre:'pacific',kits:['turrets'],airOnly:true}
  };
  const tasks={
@@ -45,8 +50,8 @@
  function aircraft(theatre,task){return Object.keys(planes).filter(ac=>{
   const p=planes[ac];if(p.theatre!==theatre)return false;
   if(ac==='secretjet')return task==='free'&&secretJetUnlocked();
-  if(theatre==='europe')return (task!=='intercept'||!['p47','p38'].includes(ac))&&(!p.airOnly||['free','fighter','intercept'].includes(task))&&(!p.freeOnly||task==='free')&&(!p.strikeOnly||['free','convoy','bridge','factory'].includes(task));
-  return task==='torpedo'?ac==='avenger':task==='defend'?ac==='zero':task==='ships'?ac!=='zero':true;
+  if(theatre==='europe')return (task!=='intercept'||!['p47','p38','spitfire'].includes(ac))&&(!p.airOnly||['free','fighter','intercept'].includes(task))&&(!p.freeOnly||task==='free')&&(!p.strikeOnly||['free','convoy','bridge','factory'].includes(task));
+  return task==='torpedo'?['avenger','kate'].includes(ac):ac==='kate'?task==='free':task==='defend'?ac==='zero':task==='ships'?ac!=='zero':true;
  });}
  function loadouts(ac,task){const p=planes[ac];if(!p)return [];
   return p.kits.filter(k=>task==='torpedo'?k==='torpedo':['bridge','factory','convoy'].includes(task)?['bombs','rockets','mixed'].includes(k)&&(task!=='bridge'||k!=='rockets'):task==='ships'?['bombs','rockets','mixed'].includes(k):true);
@@ -70,22 +75,23 @@
  }
  function fingerprint(c){let h=2166136261;for(const n of JSON.stringify(normalize(c))){h^=n.charCodeAt(0);h=Math.imul(h,16777619);}return (h>>>0).toString(16);}
  function summary(input){const c=normalize(input),p=planes[c.ac],s=stores(c),task=tasks[c.theatre].find(t=>t.id===c.task);
-  const armament=[c.kit==='rear'?'Rear gunner':c.ac==='secretjet'?'Upper and lower MG turrets · 2,100 rounds':'Guns',s.bombs?s.bombs+' bombs':'',s.rockets?s.rockets+' rockets':'',s.torpedoes?'1 internal torpedo':'',s.tank?'Drop tank +'+s.tank+'%':''].filter(Boolean).join(' · ');
+  const armament=[c.kit==='rear'||c.ac==='kate'?'Rear gunner':c.ac==='secretjet'?'Upper and lower MG turrets · 2,100 rounds':'Guns',s.bombs?s.bombs+' bombs':'',s.rockets?s.rockets+' rockets':'',s.torpedoes?(p.ijnTorpedo?'1 Type 91 torpedo':'1 internal torpedo'):'',s.tank?'Drop tank +'+s.tank+'%':''].filter(Boolean).join(' · ');
   return {title:task.name,aircraft:p.name,armament,conditions:weatherNames[c.weather]+' · '+(c.time==='night'?'Night':'Day')+' · '+(c.start==='air'?'Airborne start':c.theatre==='pacific'?'Carrier start':'Airfield start'),
-   notes:c.ac==='secretjet'?'Airborne test flight. A toggles Realistic, J engages afterburner. Cycle crew stations with T, aim with the stick and fire with GUNS or F.':task.note+(c.ac==='me163'?' Rocket interceptor: airborne after trolley release; recovery is an unpowered skid landing.':'')+(c.task==='free'?' Practice fuel is unlimited.':' Fuel: '+c.fuel+'% internal.')};
+   notes:c.ac==='secretjet'?'Airborne test flight. A toggles Realistic, J engages afterburner. Cycle crew stations with T, aim with the stick and fire with GUNS or F.':(p.ijnTorpedo&&c.task==='torpedo'?'Attack the American supply ships from low level, below 280 ft and 155 kt, and return to the carrier. One Type 91 torpedo; deck service rearms you.':task.note)+(c.ac==='me163'?' Rocket interceptor: airborne after trolley release; recovery is an unpowered skid landing.':'')+(c.task==='free'?' Practice fuel is unlimited.':' Fuel: '+c.fuel+'% internal.')};
  }
  function mission(input){const c=normalize(input),s=stores(c),brief=summary(c),common={custom:c,customId:fingerprint(c),title:'Custom Sortie',sub:brief.title,weather:c.weather,free:c.task==='free',solo:true,
    text:brief.notes+'<br><br>'+brief.armament+'<br>'+brief.conditions,night:c.time==='night'};
   if(c.theatre==='europe'){
-   const m={...common,ac:c.ac,id:c.task==='intercept'?'boxes':c.task==='convoy'&&!['p47','p38'].includes(c.ac)?(c.ac==='ju87'?'stuka':'jabo'):c.task};
+   const m={...common,ac:c.ac,id:c.task==='intercept'?'boxes':c.task==='convoy'&&!['p47','p38','spitfire'].includes(c.ac)?(c.ac==='ju87'?'stuka':'jabo'):c.task};
    if(c.task==='fighter')m.enemyAir=c.enemies;
    if(c.task==='intercept')m.bombers={n:c.enemies,type:'b17'};
    if(['convoy','bridge','factory'].includes(c.task)){m.kills=c.task==='convoy'?{truck:4}:c.task==='bridge'?{bridge:1}:{factory:1};m.enemyAir=c.enemies;m.flakDefense=c.task==='convoy'?0:1;if(c.task==='convoy')m.traffic='convoy';}
    return m;
   }
-  const m={...common,body:common.text,time:c.time,fuel:c.fuel,torps:s.torpedoes||s.bombs,zeros:0,targets:[],loadout:c.kit==='torpedo'?'torpedo':'divebomb',defend:c.ac==='zero',sbd:['sbd','corsair'].includes(c.ac),corsair:c.ac==='corsair',raiders:c.task==='defend'?c.enemies:0};
+  const ijn=['val','kate'].includes(c.ac),m={...common,body:common.text,time:c.time,fuel:c.fuel,torps:s.torpedoes||s.bombs,zeros:0,targets:[],loadout:c.kit==='torpedo'?'torpedo':'divebomb',defend:c.ac==='zero',sbd:['sbd','corsair','val','kate'].includes(c.ac),corsair:c.ac==='corsair',raiders:c.task==='defend'?c.enemies:0};
+  if(ijn)m.ijn=c.ac;
   if(c.ac==='secretjet'){m.secretJet=true;m.loadout='guns';}
-  if(['ships','torpedo'].includes(c.task)){m.zeros=c.enemies;m.targets=[{type:'freighter',pos:[-350,0,3500],hp:1},{type:'freighter',pos:[450,0,4200],hp:1}];}
+  if(['ships','torpedo'].includes(c.task)){m.zeros=c.enemies;const type=ijn?'liberty':'freighter';m.targets=[{type,pos:[-350,0,3500],hp:1},{type,pos:[450,0,4200],hp:1}];}
   return m;
  }
  function operation(input){const c=normalize(input);return {weather:[c.weather],practice:c.task==='free',fuel:c.fuel,events:[],notes:summary(c).notes};}

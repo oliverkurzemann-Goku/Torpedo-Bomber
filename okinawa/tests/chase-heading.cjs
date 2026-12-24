@@ -11,7 +11,7 @@ for(const [file,pacific] of [['torpedo-carrier.html',true],['remagen-mission.htm
   camera.position.copy(P.pos).addScaledVector(nd,-30).add(new THREE.Vector3(0,8,0));
   const c=vm.createContext({THREE,camera,P,launchIntro:null,aeroMode,killCam:null,chaseH:6,chaseUp:0,
    APP_SPD:70,MAX_SPD:230,groundY:()=>0,shakeT:0,dbgOn:false,ST:{FLIGHT:1},state:1,
-   document:{querySelector:()=>reticle},window:{innerWidth:1536,innerHeight:927},applyShake(){},noseDir,
+   document:{querySelector:()=>reticle},window:{innerWidth:1536,innerHeight:927},applyShake(){},noseDir,hasForwardGuns:()=>true,
    pacificGunMuzzles:()=>[new THREE.Vector3(-3.5,-.11,-2.59),new THREE.Vector3(3.5,-.11,-2.59)],
    pacificAircraftQuaternion:()=>new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,-1),nd)});
   vm.runInContext(fs.readFileSync(path.join(root,'game-runtime.js'),'utf8'),c);c.GameRuntime=c.window.GameRuntime;

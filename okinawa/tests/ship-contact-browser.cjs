@@ -26,7 +26,7 @@ const server=http.createServer((req,res)=>{
   await page.evaluate(async()=>{
    await prepareOkinawa();
    for(const kind of ['avenger','sbd','corsair','zero']){
-    const m=MISSIONS.find(m=>kind==='avenger'?!m.sbd&&!m.defend&&!m.free&&!m.qual:kind==='zero'?m.defend:kind==='corsair'?m.corsair:m.sbd&&!m.corsair);
+    const m=MISSIONS.find(m=>kind==='avenger'?!m.sbd&&!m.defend&&!m.free&&!m.qual:kind==='zero'?m.defend:kind==='corsair'?m.corsair:m.sbd&&!m.corsair&&!m.ijn);
     await preparePacificModels(m);
    }
    for(const name of Object.keys(NavalAssets.specs))await NavalAssets.load(name);
@@ -104,7 +104,7 @@ const server=http.createServer((req,res)=>{
   const out=path.join(root,'test-visuals');fs.mkdirSync(out,{recursive:true});
   for(const kind of ['avenger','sbd','corsair','zero'])for(const fps of [20,60,120]){
    const result=await page.evaluate(({kind,fps})=>{
-    const index=MISSIONS.findIndex(m=>kind==='avenger'?!m.sbd&&!m.defend&&!m.free&&!m.qual:kind==='zero'?m.defend:kind==='corsair'?m.corsair:m.sbd&&!m.corsair);
+    const index=MISSIONS.findIndex(m=>kind==='avenger'?!m.sbd&&!m.defend&&!m.free&&!m.qual:kind==='zero'?m.defend:kind==='corsair'?m.corsair:m.sbd&&!m.corsair&&!m.ijn);
     startMission(index);finishCarrierIntro();state=ST.FLIGHT;hideOverlays();DIFF='ace';P.alive=true;P.rtb=true;
     ships=[];supportFleet=[];raiders=[];etorps=[];enemyBombs=[];shoreTargets=[];pacificOps=null;
     P.heading=0;P.pitch=-.04;P.roll=.018;P.pitchVel=P.rollVel=0;P.flap=P.flapTgt=P.gear=P.gearTgt=P.hook=P.hookTgt=1;

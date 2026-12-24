@@ -35,14 +35,14 @@ const GAMES=process.env.GAME_TEST_RHINE_ONLY?['rhine']:process.env.GAME_TEST_PAC
    await page.goto('http://127.0.0.1:'+server.address().port+'/'+(pacific?'torpedo-carrier.html?campaign=1':'remagen-mission.html?')+'&v=climbout'+(law==='core'?'&arcade=core':''));
    await page.waitForFunction(p=>state===ST.MENU&&(p||realWorldReady),pacific,{polling:200});
    await page.evaluate(async p=>{
-    if(p){await prepareOkinawa();for(const kind of ['avenger','sbd','corsair','zero']){const m=MISSIONS.find(m=>kind==='zero'?m.defend:kind==='corsair'?m.corsair:kind==='sbd'?m.sbd&&!m.corsair:!m.sbd&&!m.defend&&!m.free&&!m.qual);await preparePacificModels(m);}}
+    if(p){await prepareOkinawa();for(const kind of ['avenger','sbd','corsair','zero']){const m=MISSIONS.find(m=>kind==='zero'?m.defend:kind==='corsair'?m.corsair:kind==='sbd'?m.sbd&&!m.corsair&&!m.ijn:!m.sbd&&!m.defend&&!m.free&&!m.qual);await preparePacificModels(m);}}
     else await Promise.all(['p47','bf109','fw190','ju87','me262','me163'].map(ensureModel));
     renderer.setPixelRatio(.25);renderer.shadowMap.enabled=false;if(typeof flightQuality!=='undefined')flightQuality.enabled=false;
     const orig=crash;window.__crash=null;crash=(t,m)=>{window.__crash=t+': '+m;orig(t,m);};
    },pacific);
    const kinds=pacific?['avenger','sbd','corsair','zero']:['p47','bf109','fw190','ju87','me262'];   // the Me 163 starts in the air
    for(const kind of kinds){if(ONLY&&!ONLY.includes(kind))continue;
-    const index=await page.evaluate(({kind,pacific})=>MISSIONS.findIndex(m=>pacific?(kind==='zero'?m.defend:kind==='corsair'?m.corsair&&!m.shoreStrike:kind==='sbd'?m.sbd&&!m.corsair&&m.torps>0:!m.sbd&&!m.corsair&&!m.defend&&!m.free&&!m.qual&&m.torps>0):((m.ac||'p47')===kind&&!m.free&&!m.circuits&&!m.qual)),{kind,pacific});
+    const index=await page.evaluate(({kind,pacific})=>MISSIONS.findIndex(m=>pacific?(kind==='zero'?m.defend:kind==='corsair'?m.corsair&&!m.shoreStrike:kind==='sbd'?m.sbd&&!m.corsair&&!m.ijn&&m.torps>0:!m.sbd&&!m.corsair&&!m.defend&&!m.free&&!m.qual&&m.torps>0):((m.ac||'p47')===kind&&!m.free&&!m.circuits&&!m.qual)),{kind,pacific});
     assert.ok(index>=0,kind+': a mission exists');
     // mode 'arcade': full back stick from lift-off. mode 'real': REALISTIC chosen on the ground/deck with the real button,
     // a 2.5 s pull of 0.4 after lift-off, then neutral.

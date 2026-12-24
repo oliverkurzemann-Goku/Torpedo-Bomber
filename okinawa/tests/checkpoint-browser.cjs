@@ -25,7 +25,7 @@ const server=http.createServer((req,res)=>{
    await page.waitForFunction(pac=>state===ST.MENU&&window.sortieCheckpoint?.ready&&(pac||realWorldReady),pac,{polling:200});
    const before=await page.evaluate(async({pac,campaign})=>{
     renderer.setPixelRatio(.25);renderer.shadowMap.enabled=false;
-    const index=pac?MISSIONS.findIndex(m=>campaign==='zero'?m.defend:m.sbd&&!m.corsair):MISSIONS.findIndex(m=>m.id==='factory');
+    const index=pac?MISSIONS.findIndex(m=>campaign==='zero'?m.defend:m.sbd&&!m.corsair&&!m.ijn):MISSIONS.findIndex(m=>m.id==='factory');
     if(pac){await prepareOkinawa();await preparePacificModels(MISSIONS[index]);startMission(index);finishCarrierIntro();}
     else {await ensureModel('p47');await ensureModel('bf109');startMission(index);finishLaunchIntro(false);}
     state=ST.FLIGHT;P.alive=true;P.pos.set(pac?-1500:10000,700,pac?800:18500);

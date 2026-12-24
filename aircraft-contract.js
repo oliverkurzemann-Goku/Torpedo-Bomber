@@ -6,7 +6,7 @@
  'use strict';
  const VERSION=1;
  // 0..1 drives use rig.range [angle at 0, angle at 1]; -1..1 drives use rig.gain (angle at +1).
- const RANGE_DRIVES=['gear','flapLeft','flapRight','canopy','radiator','floatLeft','floatRight'],GAIN_DRIVES=['roll','pitch','yaw'];
+ const RANGE_DRIVES=['gear','flapLeft','flapRight','canopy','radiator','floatLeft','floatRight','hook','brake'],GAIN_DRIVES=['roll','pitch','yaw'];
  const CLASSES={
   'tailwheel-fighter':{
    parts:{
@@ -21,7 +21,7 @@
    optional:{Canopy:'canopy',GearDoorLeft:'gear',GearDoorRight:'gear',RadiatorFlapLeft:'radiator',RadiatorFlapRight:'radiator'},
    tyres:{GearLeft:1,GearRight:1,TailGear:1},
    muzzles:1,
-   budget:{triangles:75000,meshes:48,materials:16,images:8,imageSize:2048,bytes:12*1024*1024}
+   budget:{triangles:75000,meshes:48,materials:16,images:24,imageSize:2048,bytes:12*1024*1024}
   },
   // Build 249: light liaison aircraft (Fieseler Fi 156 Storch). Same hinged parts as the fighter class, but the legs are fixed
   // (their gear range is [0,0]), and the model may carry a flexible rear gun that the game aims (an optional yaw drive).
@@ -109,11 +109,30 @@
    tyres:{GearLeft:1,GearRight:1,NoseGear:1},
    muzzles:5,   // four .50 in and one 20 mm, all in the nose
    budget:{triangles:30000,meshes:40,materials:16,images:34,imageSize:2048,bytes:14*1024*1024}
+  },
+  // Build 326: Japanese carrier attack aircraft (Aichi D3A2, Nakajima B5N2). The hinged parts of the fighter class plus an arrester hook, dive brakes (Val),
+  // a rear gun the game aims (aimRear) and delivered stores. Fixed legs (Val) carry the gear range [0,0]. Bombs: the last of the list is dropped first.
+  'carrier-attack':{
+   parts:{
+    Propeller:{drive:'prop'},
+    gear:{group:true},Stores:{group:true},
+    GearLeft:{drive:'gear',parent:'gear'},GearRight:{drive:'gear',parent:'gear'},TailGear:{drive:'gear',parent:'gear'},
+    flightFlaps:{group:true},
+    FlapLeft:{drive:'flapLeft',parent:'flightFlaps'},FlapRight:{drive:'flapRight',parent:'flightFlaps'},
+    AileronLeft:{drive:'roll'},AileronRight:{drive:'roll'},
+    ElevatorLeft:{drive:'pitch'},ElevatorRight:{drive:'pitch'},Rudder:{drive:'yaw'},
+    ArrestorHook:{drive:'hook'},RearGun:{drive:'yaw'}
+   },
+   optional:{DiveBrakeLeft:'brake',DiveBrakeRight:'brake'},
+   stores:{bombs:['BombLeft','BombRight','BombCenter'],tanks:[],torpedo:'Torpedo'},
+   tyres:{GearLeft:1,GearRight:1,TailGear:1},
+   muzzles:1,   // MuzzleRear; the Val's two cowl guns come on top, the Kate has no fixed gun
+   budget:{triangles:30000,meshes:32,materials:12,images:28,imageSize:2048,bytes:8*1024*1024}
   }
  };
  const MOVING=['GearLeft','GearRight','TailGear','NoseGear','FlapLeft','FlapRight','AileronLeft','AileronRight','ElevatorLeft','ElevatorRight','Rudder','Canopy','GearDoorLeft','GearDoorRight','RadiatorFlapLeft','RadiatorFlapRight','FloatLeft','FloatRight','BlisterHatchLeft','BlisterHatchRight',
   'FlapInnerLeft','FlapInnerRight','RudderLeft','RudderRight','NoseGearBraceUpper','NoseGearBraceLower','GearLeftBraceUpper','GearLeftBraceLower','GearRightBraceUpper','GearRightBraceLower',
-  'NoseDoorLeft','NoseDoorRight','LeftDoorInner','LeftDoorOuter','RightDoorInner','RightDoorOuter'];
+  'NoseDoorLeft','NoseDoorRight','LeftDoorInner','LeftDoorOuter','RightDoorInner','RightDoorOuter','ArrestorHook','DiveBrakeLeft','DiveBrakeRight'];
  const T=()=>global.THREE,cache=new WeakMap(),roots=new WeakMap(),clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,Number(n)||0));
  function source(o){
   if(!o?.traverse)return null;if(roots.has(o))return roots.get(o);
@@ -265,19 +284,29 @@
   }
  }
  // Build 325: show the stores a model brings along. bombs = how many are left (the last one hangs on the left), tanks = still attached.
- function stores(o,{bombs=0,tanks=false}={}){
-  const d=data(o),spec=d?.spec.stores;if(!spec)return false;
-  spec.bombs.forEach((n,i)=>{const m=d.src.getObjectByName(n);if(m)m.visible=i<bombs;});spec.tanks.forEach(n=>{const m=d.src.getObjectByName(n);if(m)m.visible=!!tanks;});return true;
+ // Build 326: only the stores the model really has count; a class without a list may still carry a Stores group (the Spitfire's beer kegs), hidden unless `kegs`.
+ function stores(o,{bombs=0,tanks=false,torpedo=false,kegs=0}={}){
+  const d=data(o),spec=d?.spec.stores;if(!d)return false;
+  ['KegLeft','KegRight'].forEach((n,i)=>{const m=d.src.getObjectByName(n);if(m)m.visible=i<kegs;});if(!spec)return false;
+  spec.bombs.map(n=>d.src.getObjectByName(n)).filter(Boolean).forEach((m,i)=>{m.visible=i<bombs;});
+  if(spec.torpedo){const m=d.src.getObjectByName(spec.torpedo);if(m)m.visible=!!torpedo;}spec.tanks.forEach(n=>{const m=d.src.getObjectByName(n);if(m)m.visible=!!tanks;});return true;
  }
  // Spins the named rotors of a twin; `step` is the angle of this frame, `left`/`right` scale it (a stopped engine: 0). Counter-rotating rotors carry rig.turn.
  function spin(o,step,left=1,right=1){
   const d=data(o);if(!d?.parts.PropellerLeft)return false;
   for(const [n,k] of [['PropellerLeft',left],['PropellerRight',right]]){const p=d.parts[n];p.rotation.z+=step*k*(p.userData.rig.turn??-1);}return true;
  }
- function muzzles(o,space){
-  const d=data(o);if(!d)return null;const V=T().Vector3;
-  return d.muzzles.map(n=>{n.updateWorldMatrix(true,false);const p=n.getWorldPosition(new V());if(space)space.worldToLocal(p);p.name=n.name;return p;});
+ // Build 326: swings the flexible rear gun so that its barrel (local -Z) points along a world direction, inside a cone about dead astern; without a direction it rests.
+ function aimRear(o,dir,limit=1.05){
+  const d=data(o),gun=d?.parts.RearGun;if(!gun)return false;const V=T().Vector3;
+  if(!dir){gun.quaternion.fromArray(gun.userData.rigRest);return true;}
+  gun.parent.updateWorldMatrix(true,false);const local=new V().copy(dir).transformDirection(new (T().Matrix4)().copy(gun.parent.matrixWorld).invert()),rest=new V(0,0,-1),a=rest.angleTo(local);
+  d.q.setFromUnitVectors(rest,local);gun.quaternion.identity().slerp(d.q,a>limit?limit/a:1).multiply(d.r.fromArray(gun.userData.rigRest));return a<=limit;
  }
- global.AircraftContract={VERSION,CLASSES,RANGE_DRIVES,GAIN_DRIVES,MOVING,isContract,source,install,pose,controls,stores,spin,muzzles};
+ function muzzles(o,space,rear=false){   // forward guns; rear=true: the flexible gun of a carrier-attack aircraft
+  const d=data(o);if(!d)return null;const V=T().Vector3,flexible=d.spec===CLASSES['carrier-attack'];
+  return d.muzzles.filter(n=>!flexible||(n.name==='MuzzleRear')===rear).map(n=>{n.updateWorldMatrix(true,false);const p=n.getWorldPosition(new V());if(space)space.worldToLocal(p);p.name=n.name;return p;});
+ }
+ global.AircraftContract={VERSION,CLASSES,RANGE_DRIVES,GAIN_DRIVES,MOVING,isContract,source,install,pose,controls,stores,spin,muzzles,aimRear};
  if(typeof module==='object'&&module.exports)module.exports=global.AircraftContract;
 })(typeof window==='undefined'?globalThis:window);

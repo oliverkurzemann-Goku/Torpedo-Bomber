@@ -7,7 +7,7 @@ const E=require('../../flight-envelope');const F=require('../../flight-dynamics'
 // it has its own checks at the end of the sheet block below.
 // Build 294: the Ar 234 flies on the computed core only (CORE_ONLY), never on this classic envelope; FlightCore checks it (ar234-rig.cjs).
 const kinds=Object.keys(E.SHEETS).filter(k=>k!=='fi156'&&k!=='pby'&&k!=='ar234'),G=9.81,DEG=Math.PI/180;
-assert.deepEqual(kinds.sort(),['avenger','bf109','corsair','fw190','ju87','me163','me262','p38','p47','sbd','zero'].sort(),'sheet covers the eleven playable aircraft');
+assert.deepEqual(kinds.sort(),['avenger','bf109','corsair','fw190','ju87','kate','me163','me262','p38','p47','sbd','spitfire','val','zero'].sort(),'sheet covers the fourteen playable fighters and strike aircraft');
 for(const kind of kinds)assert(F.profiles[kind],kind+' has an energy profile');
 
 // ---- the data sheet reproduces the documented anchors --------------------------------------
@@ -82,7 +82,7 @@ assert(Math.abs(E.springPeak(.8)-.424)<.002,'damped spring velocity peak');
 // ---- pitch --------------------------------------------------------------------------------------------
 for(const kind of kinds){
  assert(E.pitchRateLimit(kind,70,0)>=E.ARC.pitchFloor-1e-12,kind+' assisted pitch keeps its floor');
- assert(E.pitchRateLimit(kind,110,0)>=E.pitchRateLimit(kind,60,0),kind+' more pitch rate with more lift');
+ assert(E.pitchRateLimit(kind,Math.min(110,d[kind].corner),0)>=E.pitchRateLimit(kind,60,0),kind+' more pitch rate with more lift');   // Build 326: up to the corner speed (the 4.5 g B5N2 reaches it at 72 m/s)
  assert(E.pitchRateLimit(kind,100,1.2)>E.pitchRateLimit(kind,100,0),kind+' a steep attitude leaves more lift for rotating (less weight component)');
 }
 assert(E.pitchRateLimit('zero',70,0)>E.pitchRateLimit('p47',70,0)*1.4,'the light Zero can pitch much faster than the Jug at 70 m/s');

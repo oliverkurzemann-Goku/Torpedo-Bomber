@@ -11,7 +11,7 @@
     qualTraps,qualStep,carrierHP,sortieTorpFired,sortieTorpHit,sortieBombFired,sortieBombHit,sortieShipsSunk,sortieZeros,hitsTaken,sortieWingmenLost,
     reinforcementsLaunched,radioEvadeCalled,wingmenPending,wingmenPendingT,launchTimer,lastTorpDud}),
    ships:ships.map(s=>({...C.entity(s),damage:shipDamage?.checkpoint(s)})),support:supportFleet.map(s=>C.entity(s)),shore:shoreTargets.map(t=>C.entity(t)),
-   zeros:zeros.map(z=>C.entity(z)),raiders:raiders.map(r=>C.entity(r)),
+   zeros:zeros.map(z=>C.entity(z)),strikeLead:typeof strikeLead!=='undefined'&&strikeLead?C.capture(strikeLead):null,raiders:raiders.map(r=>C.entity(r)),
    wingmen:wingmen.map(w=>({...C.entity(w),targetIndex:ships.indexOf(w.target)})),patrolIndex:wingmen.indexOf(patrolRecovery),
    weapons:{torpedoes:C.projectiles(torpedoes),bombs:C.projectiles(bombs),bullets:C.projectiles(bullets),tracers:C.projectiles(tracers),
     etorps:C.projectiles(etorps),enemyBombs:C.projectiles(enemyBombs),wingShots:wingShots.map(w=>({...C.entity(w),targetIndex:ships.indexOf(w.tgt)}))},
@@ -34,7 +34,7 @@
   ({carrierX,CARRIER_SPD,score,scoreStart,loadout,DIFF,aeroMode,invertPitch,steerSign,weather,seaState,windZ,windHead,windGust,timeMode,menuTime,
    qualTraps,qualStep,carrierHP,sortieTorpFired,sortieTorpHit,sortieBombFired,sortieBombHit,sortieShipsSunk,sortieZeros,hitsTaken,sortieWingmenLost,
    reinforcementsLaunched,radioEvadeCalled,wingmenPending,wingmenPendingT,launchTimer,lastTorpDud}=g);
-  if(!isSBD()&&!isDefend()&&loadout==='torpedo')P.torps=Math.max(0,Math.min(1,P.torps||0));
+  if((!isSBD()&&!isDefend()||typeof strikeKind==='function'&&strikeKind()==='kate')&&loadout==='torpedo')P.torps=Math.max(0,Math.min(1,P.torps||0));
   P.avengerBayPending=false;P.avengerBayHold=0;
   for(const s of ships)GameRuntime.release(s.group);ships=[];
   for(const s of saved.ships){spawnShip(s.state.def);const ship=ships.at(-1);C.applyEntity(ship,s);shipDamage?.restoreCheckpoint(ship,s.damage);}
@@ -50,11 +50,12 @@
   for(const z of zeros)GameRuntime.release(z.mesh);zeros=[];
   saved.zeros.forEach((s,i)=>{spawnZero(i,saved.zeros.length);const z=C.applyEntity(zeros.at(-1),s);if(z.tac&&typeof z.tac.rng!=='function')z.tac=null;});   // the brain's random source is a function and is not saved: build it again
   for(const r of raiders)GameRuntime.release(r.mesh);raiders=[];
-  saved.raiders.forEach((s,i)=>{(s.state.betty&&typeof spawnBettyRaider==='function'?spawnBettyRaider:s.state.japanese?spawnJapaneseRaider:spawnRaider)(i,saved.raiders.length);const r=raiders.at(-1);C.applyEntity(r,s);if(r.bombRack)r.bombRack.visible=!r.dropped;if(r.betty)bettyApplyLook(r);});
+  saved.raiders.forEach((s,i)=>{(s.state.ohka?()=>spawnOhka(new THREE.Vector3(),new THREE.Vector3(0,0,1),0,true):s.state.betty&&typeof spawnBettyRaider==='function'?spawnBettyRaider:s.state.japanese?spawnJapaneseRaider:spawnRaider)(i,saved.raiders.length);const r=raiders.at(-1);C.applyEntity(r,s);if(r.bombRack)r.bombRack.visible=!r.dropped;if(r.betty)bettyApplyLook(r);});
   if(typeof bettyWaveSeq!=='undefined')bettyWaveSeq=raiders.reduce((m,r)=>Math.max(m,r.wave||0),0);
   for(const w of wingmen)GameRuntime.release(w.mesh);wingmen=[];
-  saved.wingmen.forEach((s,i)=>{spawnWingman(i);const w=wingmen.at(-1);C.applyEntity(w,s);w.target=ships[s.targetIndex]||null;});
+  saved.wingmen.forEach((s,i)=>{spawnWingman(i,s.state.slot?s.state.kind:null);const w=wingmen.at(-1);C.applyEntity(w,s);w.target=ships[s.targetIndex]||null;});
   patrolRecovery=wingmen[saved.patrolIndex]||null;
+  if(typeof strikeLead!=='undefined'){strikeLead=null;if(saved.strikeLead){strikeLead=C.restore({pos:new THREE.Vector3()},saved.strikeLead);strikeLead.pos=new THREE.Vector3(strikeLead.pos.x,strikeLead.pos.y,strikeLead.pos.z);}}   // Build 326: the leader of the strike group
   const w=saved.weapons;
   torpedoes=C.restoreProjectiles(w.torpedoes,'torpedo',scene);bombs=C.restoreProjectiles(w.bombs,'bomb',scene);
   bullets=C.restoreProjectiles(w.bullets,'round',scene);tracers=C.restoreProjectiles(w.tracers,'aa',scene);

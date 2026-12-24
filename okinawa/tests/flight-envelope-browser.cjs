@@ -23,7 +23,7 @@ const server=http.createServer((req,res)=>{
    await page.goto('http://127.0.0.1:'+server.address().port+'/'+(pacific?'torpedo-carrier.html':'remagen-mission.html')+'?v=219&arcade=core');
    await page.waitForFunction(p=>state===ST.MENU&&(p||realWorldReady),pacific,{polling:200});
    await page.evaluate(async p=>{
-    if(p){await prepareOkinawa();for(const kind of ['avenger','sbd','corsair','zero']){const m=MISSIONS.find(m=>kind==='zero'?m.defend:kind==='corsair'?m.corsair:kind==='sbd'?m.sbd&&!m.corsair:!m.sbd&&!m.defend&&!m.free&&!m.qual);await preparePacificModels(m);}}
+    if(p){await prepareOkinawa();for(const kind of ['avenger','sbd','corsair','zero']){const m=MISSIONS.find(m=>kind==='zero'?m.defend:kind==='corsair'?m.corsair:kind==='sbd'?m.sbd&&!m.corsair&&!m.ijn:!m.sbd&&!m.defend&&!m.free&&!m.qual);await preparePacificModels(m);}}
     else await Promise.all(['p47','bf109','fw190','ju87','me262','me163'].map(ensureModel));
     renderer.setPixelRatio(.3);renderer.shadowMap.enabled=false;if(typeof flightQuality!=='undefined')flightQuality.enabled=false;
    },pacific);
@@ -33,7 +33,7 @@ const server=http.createServer((req,res)=>{
    const kinds=pacific?['avenger','sbd','corsair','zero']:['p47','bf109','fw190','ju87','me262','me163'];
    for(const kind of kinds){
     all[kind]=await page.evaluate(({kind,pacific})=>{
-     const index=MISSIONS.findIndex(m=>pacific?(kind==='zero'?m.defend:kind==='corsair'?m.corsair:kind==='sbd'?m.sbd&&!m.corsair:!m.sbd&&!m.defend&&!m.free&&!m.qual):(m.ac||'p47')===kind&&!m.free);
+     const index=MISSIONS.findIndex(m=>pacific?(kind==='zero'?m.defend:kind==='corsair'?m.corsair:kind==='sbd'?m.sbd&&!m.corsair&&!m.ijn:!m.sbd&&!m.defend&&!m.free&&!m.qual):(m.ac||'p47')===kind&&!m.free);
      startMission(index);if(pacific){finishCarrierIntro();hideOverlays();}else{finishLaunchIntro(false);show('menu',false);show('brief',false);}
      const E=FlightEnvelope,DEG=E.DEG,vmax=FlightDynamics.profile(kind).max,unwrap=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
      const setup=(speed,throttle=1)=>{

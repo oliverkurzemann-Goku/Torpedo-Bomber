@@ -102,7 +102,7 @@ const server=http.createServer((req,res)=>{
    return {climb,crew:3,mount:(nativeRear?nativeRear.pivot:rearArmament).getWorldPosition(new THREE.Vector3()).sub(P.pos).toArray(),muzzle:muzzle.toArray()};
   });console.log('Avenger:',avenger);
   await proof('avenger-crew',()=>{const p=bailout.position;camera.position.copy(p).add(new THREE.Vector3(23,10,25));camera.lookAt(p.clone().add(new THREE.Vector3(0,3,0)));});
-  await page.evaluate(()=>{startMission(MISSIONS.findIndex(m=>m.sbd&&!m.corsair));carrierIntro=null;state=ST.FLIGHT;hideOverlays();P.pos.set(-1000,320,0);P.spd=100;P.gear=0;P.gearTgt=0;updatePlaneMesh(0);});
+  await page.evaluate(()=>{startMission(MISSIONS.findIndex(m=>m.sbd&&!m.corsair&&!m.ijn));carrierIntro=null;state=ST.FLIGHT;hideOverlays();P.pos.set(-1000,320,0);P.spd=100;P.gear=0;P.gearTgt=0;updatePlaneMesh(0);});
   await proof('dauntless-gun',()=>{camera.fov=45;camera.updateProjectionMatrix();camera.position.copy(P.pos).add(new THREE.Vector3(-8,4,7));camera.lookAt(P.pos.clone().add(new THREE.Vector3(-1,1,0)));});
   const sbd=await page.evaluate(()=>{
    const nativeRear=SBDRig.isNative(playerSBD)?SBDRig.rear(playerSBD):null;

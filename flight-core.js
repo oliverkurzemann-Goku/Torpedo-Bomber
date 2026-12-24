@@ -69,6 +69,19 @@ const SOURCES={
   stall:{mass:17500*LB,clean:108*MPH,landing:95*MPH,ref:'B3',text:'108 / 95 mph at 17 500 lb'},
   fuel:{kg:410*GAL*AVGAS,ref:'B1',text:'410 US gal internal'},
   roll:{peak:85,at:150,fall:.35,ref:'B5'}},
+ // Build 326: Spitfire F Mk IXc. The Merlin 61's two-stage, two-speed blower is read as a linear power lapse (engine kind turbo), which the three speeds fix.
+ spitfire:{name:'Spitfire F Mk IXc (Merlin 61, +15 lb)',
+  refs:{B1:'Trial figures at +15 lb, 3 000 rpm as listed on mnealon.eosc.edu: 380 mph at 15 000 ft, 405 mph at 28 000 ft; Merlin 61 1 565 hp at 12 250 ft in M.S. gear',
+   B2:'About 312 mph at sea level and 3 900 ft/min, as commonly quoted for the F Mk IX at +15 lb (not re-read in the reports)',
+   B3:'242 sq ft, 36 ft 10 in, 7 400 lb, 10 ft 9 in Rotol propeller (standard Mk IX data)',
+   B4:'Stall about 90 mph clean and 77 mph with wheels and flaps down, as commonly quoted from the pilot notes (not re-read)',B5:'NACA 868 roll chart: about 105 deg/s near 200 mph, falling with stick force'},
+  mass:7400*LB,massRef:'B3',S:242*FT*FT,b:11.23,geomRef:'B3',propD:3.28,propRef:'B3',
+  engine:{kind:'turbo',power:1565*HP,count:1,ref:'B1',text:'Merlin 61, 1 565 hp'},
+  perf:[row('speed',0,312*MPH,'B2','312 mph @ SL'),row('speed',15000*FT,380*MPH,'B1','380 mph @ 15 000 ft'),
+   row('speed',28000*FT,405*MPH,'B1','405 mph @ 28 000 ft'),row('climb',0,3900*FPM,'B2','3 900 ft/min @ SL')],
+  stall:{mass:7400*LB,clean:90*MPH,landing:77*MPH,ref:'B4',text:'90 / 77 mph IAS'},
+  fuel:{kg:85*4.54609*AVGAS,ref:'B3',text:'85 imp gal internal'},
+  roll:{peak:105,at:90,fall:1.2,ref:'B5'}},
  bf109:{name:'Bf 109F-2 (DB 601N)',
   refs:{A1:'User-supplied Bf 109 reference PDF (German Wikipedia, 51 p.), data table',
    B1:'IL-2 Great Battles aircraft specification, Bf 109 F-2 (il2sturmovik.com museum; aergistal/il2 spec sheets)',
@@ -214,6 +227,24 @@ const SOURCES={
   stall:{mass:12039*LB,landing:86*MPH,ref:'B2',text:'86 mph IAS power off, full load'},
   fuel:{kg:237*GAL*AVGAS,ref:'C',text:'237 gal (C)'},
   roll:{peak:100,at:130,fall:.8,ref:'B4'},stallChar:{severity:.7,ref:'B5'}},
+ // Build 326: the two Japanese strike aircraft. Neither has a published stall speed: the class lift coefficients are used (C).
+ val:{name:'Aichi D3A2 Model 22 (Kinsei 54)',
+  refs:{B1:'430 km/h at 6 200 m, Kinsei 54 1 300 hp, 34.9 m2, 3 800 kg loaded (Wikipedia, migflug.com, tracesofwar.com)',
+   B2:'1 869 ft/min (planesoffame.org)',B3:'Span 14.37 m (as delivered with the model)'},
+  mass:3800,massRef:'B1',S:34.9,b:14.37,geomRef:'B1',propD:3.2,propRef:'C',
+  engine:{kind:'piston',power:1300*HP,count:1,fth:6200,ref:'B1',text:'Kinsei 54 1 300 hp; full-throttle height = altitude of the published top speed'},
+  perf:[row('speed',6200,430*KMH,'B1','430 km/h @ 6 200 m'),row('climb',0,1869*FPM,'B2','1 869 ft/min @ SL')],
+  stores:{refBombs:3},fuel:{kg:1079*AVGAS,ref:'C',text:'1 079 l (C)'},
+  diveBrake:{speed:444*KMH,angle:60*DEG,ref:'C',text:'240 kt in a 60 deg dive (C)'},
+  roll:{peak:75,at:80,fall:1,ref:'C'}},
+ kate:{name:'Nakajima B5N2 (Sakae 11)',
+  refs:{B1:'378 km/h, Sakae 11 1 000 hp (970 hp at 3 000 m), 37.7 m2, 3 800 kg (Wikipedia, j-aircraft.com, tracesofwar.com)',
+   B2:'3 000 m in 7 min 40 s (j-aircraft.com)',B3:'Span 15.52 m (as delivered with the model)'},
+  mass:3800,massRef:'B1',S:37.7,b:15.52,geomRef:'B1',propD:3.2,propRef:'C',
+  engine:{kind:'piston',power:1000*HP,count:1,fth:3600,ref:'B1',text:'Sakae 11 1 000 hp; full-throttle height 3 600 m (C)'},
+  perf:[row('speed',3600,378*KMH,'B1','378 km/h @ 3 600 m (altitude C)'),row('time',0,460,'B2','3 000 m in 7 min 40 s','max',3000)],
+  stores:{refTorps:1},fuel:{kg:1150*AVGAS,ref:'C',text:'1 150 l (C)'},
+  roll:{peak:55,at:80,fall:1,ref:'C'}},
  zero:{name:'A6M2 Model 21 Zero (Sakae 12)',
   refs:{B1:'Japanese data via j-aircraft / Francillon / Dunn: 2 410 kg, 533 km/h @ 4 550 m, 945 m/min, Sakae 12 940 hp',
    A1:'22.44 m2, 12.0 m span (FLIGHT-ENVELOPE.md)',B2:'Roll rate: Navy Akutan tests, light controls to 200 mph, stiff above (FLIGHT-ENVELOPE.md)'},
@@ -260,6 +291,8 @@ const ASSUMED={
  // Build 325: P-38L. Its dive limit was the tail buffet above Mach .68 (dive-recovery flaps on the L); Fowler flaps drag less than split ones (C).
  p38:A_({nLimit:6.5,mcrit:.65,mlimit:.70,vne:440*MPH,flapCD:.045,severity:.10,
   stores:{bomb:454,bombArea:.035,tankFuel:2*165*GAL*AVGAS,tankShell:110}}),
+ // Build 326
+ spitfire:A_({nLimit:7.0,mcrit:.76,mlimit:.85,vne:450*MPH,severity:.15,stores:{bomb:113,bombArea:.012,tankFuel:45*4.54609*AVGAS,tankShell:25}}),
  bf109:A_({nLimit:6.5,mlimit:.78,severity:.25,stores:{bomb:250,bombArea:.02,tankFuel:300*AVGAS,tankShell:30}}),
  // Build 235: the Fw 190 rolled up to 206 deg/s (peak 229 before the fleet ceiling), 1.2-3.9x the Bf 109 and well above every other type;
  // "a bit too agile". Published ordering kept (Fw 190 rolls faster than the Bf 109 at every speed, 1.23-3.9x), its game ceiling is
@@ -278,6 +311,9 @@ const ASSUMED={
  sbd:A_({nLimit:5.5,mcrit:.66,mlimit:.70,vne:350*MPH,severity:.2,stores:{bomb:454,bombArea:.03}}),
  corsair:A_({nLimit:7.0,mcrit:.70,mlimit:.73,vne:450*KT,stores:{bomb:454,bombArea:.03,rocket:64,rocketArea:.005}}),
  zero:A_({nLimit:6.0,mcrit:.68,mlimit:.72,vne:340*KT,severity:.15,stores:{bomb:60,bombArea:.008,tankFuel:330*AVGAS,tankShell:25}}),
+ // Build 326: bomb = a third of the Val's 250 + 2 x 60 kg load; the Type 91 torpedo weighed about 838 kg
+ val:A_({nLimit:6.0,mcrit:.64,mlimit:.68,vne:300*KT,gearCD:0,severity:.2,stores:{bomb:123,bombArea:.015}}),   // fixed gear: in the measured drag
+ kate:A_({nLimit:4.5,mcrit:.64,mlimit:.68,vne:280*KT,severity:.2,stores:{torpedo:838,torpedoArea:.06,bomb:250,bombArea:.02}}),
  b17:A_({nLimit:3.0,nNegative:1.0,mcrit:.62,mlimit:.68,severity:.1}),
  b24:A_({nLimit:3.0,nNegative:1.0,mcrit:.62,mlimit:.68,severity:.1})
 };
@@ -522,15 +558,15 @@ function has(kind){return !!SOURCES[kind];}
 /* ---- live mass and store drag from the game's loadout ---- */
 // p: {fuel 0-100 (internal), tankAttached, tankFuel, tankCapacity, bombs, rockets, torps, bombKg, torpedo}
 // Store counts are capped at what the airframe physically carries (the games allow arcade reloads).
-const CAPACITY={p47:{bomb:2,rocket:10},p38:{bomb:2},bf109:{bomb:1},fw190:{bomb:1},ju87:{bomb:4},me262:{bomb:2},ar234:{bomb:1},avenger:{bomb:4,torpedo:1},
- sbd:{bomb:1},corsair:{bomb:2,rocket:8},zero:{bomb:2},pby:{bomb:2}};
+const CAPACITY={p47:{bomb:2,rocket:10},p38:{bomb:2},spitfire:{bomb:2},bf109:{bomb:1},fw190:{bomb:1},ju87:{bomb:4},me262:{bomb:2},ar234:{bomb:1},avenger:{bomb:4,torpedo:1},
+ sbd:{bomb:1},corsair:{bomb:2,rocket:8},zero:{bomb:2},val:{bomb:3},kate:{bomb:1,torpedo:1},pby:{bomb:2}};
 function loadout(m,p={}){
  const st=m.stores||{},cap=CAPACITY[m.kind]||{},fuel=clamp((p.fuel??100)/100,0,1);
  let mass=m.empty+m.fuelKg*fuel,area=0;
  const n=(count,key)=>Math.max(0,Math.min(count||0,cap[key]??0));
  const torps=p.torpedo?n(p.torps,'torpedo'):0,bombs=n(p.torpedo?0:(p.bombs??p.torps),'bomb');
  const bombKg=p.bombKg??st.bomb??0,bombArea=(p.bombKg&&st.bomb?p.bombKg/st.bomb:1)*(st.bombArea??CLASS.bombArea);
- mass+=bombs*bombKg+torps*(st.torpedo||0);area+=bombs*bombArea;
+ mass+=bombs*bombKg+torps*(st.torpedo||0);area+=bombs*bombArea+torps*(st.torpedoArea||0);
  const rockets=n(p.rockets,'rocket');mass+=rockets*(st.rocket||0);area+=rockets*(st.rocketArea||0);
  const tank=!!p.tankAttached&&st.tankFuel!=null;
  if(tank){mass+=(st.tankShell??CLASS.tankShell)+st.tankFuel*clamp((p.tankFuel||0)/(p.tankCapacity||60),0,1);}

@@ -26,14 +26,14 @@ const server=http.createServer((req,res)=>{
    await page.waitForFunction(p=>state===ST.MENU&&(p||realWorldReady),pacific,{polling:200});
    await page.evaluate(async p=>{
     renderer.setPixelRatio(.6);renderer.shadowMap.enabled=false;
-    if(p){await prepareOkinawa();for(const kind of ['avenger','sbd','corsair','zero']){const m=MISSIONS.find(m=>kind==='zero'?m.defend:kind==='corsair'?m.corsair:kind==='sbd'?m.sbd&&!m.corsair:!m.sbd&&!m.defend&&!m.free&&!m.qual);await preparePacificModels(m);}}
+    if(p){await prepareOkinawa();for(const kind of ['avenger','sbd','corsair','zero']){const m=MISSIONS.find(m=>kind==='zero'?m.defend:kind==='corsair'?m.corsair:kind==='sbd'?m.sbd&&!m.corsair&&!m.ijn:!m.sbd&&!m.defend&&!m.free&&!m.qual);await preparePacificModels(m);}}
     else for(const kind of ['p47','bf109','fw190','ju87','me262','me163','b17','b24'])await ensureModel(kind);
    },pacific);
    for(const kind of pacific?['avenger','sbd','corsair','zero']:['p47','bf109','fw190','ju87','me262','me163','b17','b24']){
     const report=await page.evaluate(({kind,pacific})=>{
      let model,frame;
      if(pacific){
-      const index=MISSIONS.findIndex(m=>kind==='zero'?m.defend:kind==='corsair'?m.corsair:kind==='sbd'?m.sbd&&!m.corsair:!m.sbd&&!m.defend&&!m.free&&!m.qual);
+      const index=MISSIONS.findIndex(m=>kind==='zero'?m.defend:kind==='corsair'?m.corsair:kind==='sbd'?m.sbd&&!m.corsair&&!m.ijn:!m.sbd&&!m.defend&&!m.free&&!m.qual);
       startMission(index);finishCarrierIntro();hideOverlays();state=ST.FLIGHT;
       P.pos.set(-3000,150,0);P.heading=0;P.pitch=P.roll=0;P.onDeck=false;P.gear=P.gearTgt=1;P.flap=P.flapTgt=0;updatePlaneMesh(0);
       model=kind==='avenger'?gltfRoot:kind==='zero'?playerZero:playerSBD;

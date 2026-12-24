@@ -44,7 +44,7 @@ const STYLE={
  jet:{attack:{highSix:.45,beam:.15,headOn:.2,tail:.1,lowSix:.1},zoom:.5,
   defence:{brk:.4,barrel:.6,splitS:.8,dive:1.4,jink:.6,loop:.15,climbTurn:.1}}
 };
-const KIND_STYLE={fw190:'boom',p47:'boom',p38:'boom',me163:'jet',me262:'jet',bf109:'mixed',zero:'turn',corsair:'boom',f4u:'boom'};
+const KIND_STYLE={fw190:'boom',p47:'boom',p38:'boom',me163:'jet',me262:'jet',bf109:'mixed',spitfire:'turn',zero:'turn',corsair:'boom',f4u:'boom'};
 
 function pick(rng,weights){
  let sum=0;for(const k in weights)sum+=Math.max(0,weights[k]);

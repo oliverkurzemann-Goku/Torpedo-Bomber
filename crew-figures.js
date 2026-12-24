@@ -3,6 +3,7 @@
  'use strict';
  const uniforms={
   usnavy:{coat:0x35434d,pants:0x35434d,leather:0x583c2b,web:0xc3ae87,vest:0xd8a638,shirt:0xc4b290,cap:0xe1d9bd,canopy:[0xece4d1,0xd8d0be]},
+  raf:{coat:0x3f4a5a,pants:0x3f4a5a,leather:0x4a3425,web:0xb7ac8c,vest:0xc9a53f,shirt:0x9fb0bd,cap:0x3f4a5a,canopy:[0xefeade,0xd8d2c4]},   // Build 326: battledress blue, yellow Mae West
   ijn:{coat:0x704535,pants:0x704535,leather:0x473526,web:0xb09b72,vest:0xb19251,shirt:0xb8a985,cap:0x263142,canopy:[0xede0c4,0xd7c5a4]},
   usaaf:{coat:0x46301f,pants:0x5f5c40,leather:0x3f2b20,web:0xcabb96,shirt:0xd4c0a1,cap:0x65644d,canopy:[0xf0eadb,0xd9d2c2]},
   luftwaffe:{coat:0x555e69,pants:0x555d69,leather:0x4d382c,web:0x88826a,shirt:0xaea58f,cap:0x545d53,canopy:[0xe2ddd2,0xc9c4b8]}
@@ -10,10 +11,12 @@
  const outfits={
   usnavy:{deckhand:[0x536979,0x43566a],boatMedic:[0x82775a,0x6d674e],medic:[0x666f51,0x6c6c52],bearer:[0x9a8867,0x6c6c52]},
   ijn:{deckhand:[0x293749,0x303f51],boatMedic:[0x6e7056,0x65634e],medic:[0x686d55,0x666650],bearer:[0x837650,0x666650]},
+  raf:{deckhand:[0x4c5866,0x454f5b],boatMedic:[0x55606c,0x4a5460],medic:[0x55606c,0x4c5866],bearer:[0x5a6673,0x4c5866]},
   usaaf:{deckhand:[0x637681,0x45515a],boatMedic:[0x82775a,0x6d674e],medic:[0x666f51,0x6c6c52],bearer:[0x9a8867,0x6c6c52]},
   luftwaffe:{deckhand:[0x4f5e65,0x444b53],boatMedic:[0x626657,0x53594f],medic:[0x576157,0x5d655b],bearer:[0x6a5946,0x5d655b],agent:[0x484b44,0x594c41],observer:[0x687165,0x595f51],officer:[0x56644f,0x55594c]}
  };
  const aviator={
+  raf:{helmet:0x4b3222,rubber:0x232322,mask:0x35403a,lens:0x5d6a6c,scarf:0xf0ece2},
   usaaf:{helmet:0x3f2919,rubber:0x2c2c2a,mask:0x4b5140,lens:0x7a5a1e,scarf:0xe8e2d2},
   usnavy:{helmet:0x8c7a54,rubber:0x30302d,mask:0x50564a,lens:0x3d5a48,scarf:0xd9cfb4},
   luftwaffe:{helmet:0x3b2a20,rubber:0x262524,mask:0x3c3b37,lens:0x50585a,scarf:0xf0ece2},
@@ -22,7 +25,7 @@
  // Shades rendered with their own finish: satin leather/rubber, glossy tinted glass.
  const FINISH={helmet:'satin',helmetDark:'satin',rubber:'satin',mask:'satin',lensRim:'satin',lens:'glass'};
  const skinTones=[0xc29573,0xb68667,0xcd9f79,0xa87b60,0xb7886d];
- const groundUniforms={usaaf:[0x626b4f,0x858364,0x697050],luftwaffe:[0x596259,0x6a7276,0x4d584e],ijn:[0x887552,0x978664,0x81714d]};
+ const groundUniforms={raf:[0x4c5866,0x5a6673,0x55606c],usaaf:[0x626b4f,0x858364,0x697050],luftwaffe:[0x596259,0x6a7276,0x4d584e],ijn:[0x887552,0x978664,0x81714d]};
  function create(T,{service='usaaf',role='pilot',variant=0,srgbOutput=false,cockpit=false}={}){
   service=Object.hasOwn(uniforms,service)?service:'usaaf';
   const u=uniforms[service],pilot=['pilot','wounded','survivor'].includes(role),sea=service==='usnavy'||service==='ijn';

@@ -1,5 +1,25 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**24.12.2026, Build 326: Spitfire, Val, Kate und Ohka im Spiel; der Pazifik wird öfter von der japanischen Seite geflogen, zwei neue Spitfire-Einsätze am Rhein.**
+Nutzer: lud vier Modellpakete hoch (D3A2 Val, B5N2 Kate, Spitfire Mk IXc, Ohka Model 11). „Von instinct für mich gebaut. Pazifik ist bisher sehr Amerika lastig. Und für die spitfire kannst du dir ja etwas einfallen lassen....“
+- **Modelle:** `scripts/prepare-instinct-1944.cjs` macht aus den unveränderten Lieferungen (`assets/aircraft/source/instinct-1944/`, nicht in der App) vier Spielmodelle: `d3a2-val.glb`, `b5n2-kate.glb`, `spitfire-mk9c.glb`, `ohka-model11.glb`. Formen bleiben, dazu kommen Gelenknamen nach Vertrag, je Reifen ein Knoten, Heck-MG, Fanghaken, Mündungen, Bomben/Torpedo und zwei Bierfässer für die Spitfire. Zwei Läufe ergeben dieselben Bytes.
+- **Neue Rig-Klasse `carrier-attack`** (`aircraft-contract.js`): Haken, Sturzflugbremsen (Val), `aimRear()` für das Heck-MG, `stores({bombs,torpedo,kegs})`. Die Val hat ein festes Fahrwerk, die Kate keine starren Waffen (nur Heckschütze).
+- **Pazifik, japanische Seite** (`imperial-sorties.js` + Block „IMPERIAL NAVY“ in `torpedo-carrier.html`; Mission mit `ijn:'val'|'kate'`):
+  - Sortie 5 fliegt jetzt die Kate (Nachtangriff mit Torpedo auf die Enterprise), Sortie 8 die Val (Sturzbomber gegen einen Konvoi). Sorties 6 und 10 bleiben Zero.
+  - Neu, vor dem Okinawa-Freiflug: **28 Val · Enterprise**, **29 Kate · Hammer and Anvil** (die Rotte greift von einer Seite an, der Spieler von der anderen), **30 Zero · Strike Escort** (zwei Kates und drei Vals fliegen ihren eigenen Angriff, drei Corsairs wollen sie abschießen), **31 Corsair · Ohka** (Bettys lassen die Rakete etwa 4,6 km vor dem Schiff los, danach holt sie nichts mehr ein).
+  - Der Okinawa-Freiflug hat jetzt Index 33. Die Angriffe der Sorties 18/19 kommen mit Vals.
+  - Die Ohka ist bewusst **nicht** vom Spieler zu fliegen: eine Einwegwaffe ohne Rückflug und Landung.
+- **Spitfire am Rhein** (`spitfire-sorties.js` reine Regeln, Block „SPITFIRE SORTIES“ in `remagen-mission.html`), hinten angehängt:
+  - **Bonus Diver (39):** V-1 kommen von Osten, im Geradeausflug kaum einzuholen. Aus dem Sturz und aus über 150 m schießen (nah dran trifft die Explosion einen selbst), oder den Flügel unter ihren schieben und sie umkippen (mehr Punkte). Vier nötig, ab der zweiten kommt Begleitschutz.
+  - **Bonus Beer Run (40, „Modification XXX“):** zwei Bierfässer unter den Flügeln, wie es die RAF 1944 tatsächlich machte. In rund 2 900 m kühlt das Bier ab, hartes Fliegen lässt es schäumen, bei 100 % platzt ein Fass. Dann weich landen.
+  - Dazu im Hangar, Freiflug und Duell wählbar. 2 × 20 mm und 4 × .303 mit eigenen Magazinen. Fliegt ARCADE und REALISTIC. Beide Einsätze nicht im Checkpoint.
+- **Menü:** Rhein 41 Karten in elf Spalten, Pazifik 34 in neun, je vier Reihen (`menu-layout.css`). „Begin“ liegt in acht Größen von 1024×520 bis 1536×930 im Bild, alle Briefings passen ohne Scrollen.
+- **Gemessen im echten Spiel:** `okinawa/tests/spitfire-browser.cjs` (Start nach 10,7 s / 248 m, V-1 aus 300 m ohne Schaden, aus 40 m −29 Rumpf, Umkippen durch das echte Flugmodell nach 9,6 s, Bier nach 81 s kalt, beide Einsätze bis „MISSION ACCOMPLISHED“) und `okinawa/tests/imperial-browser.cjs` (Val-Bombe und Kate-Torpedo treffen, der Verband versenkt die Enterprise nach 148 s, unbeachtete Ohka trifft das Deck nach 23 s, früh abgeschossene Betty nimmt sie mit, kaltes Neuladen von Sortie 30 und 31). Beide in Teilen: `SPIT_PART`, `IMP_PART`. Bilder `test-visuals/build326-*.png`.
+- **Tests:** neu `instinct-1944-rig.cjs`, die zwei Browsertests. Angepasst an 41 Rhein- und 34 Pazifikeinsätze, 17 Hangar-Flugzeuge und die neuen Hilfsfunktionen (`isIjnStrike`, `hasForwardGuns`, `pacificKind`, `strikeKind` …): VM-Ausschnitt-Tests brauchen dafür Stubs oder `MISSIONS`/`mission`.
+- **Zwischenstand:** Abschlussprüfung läuft noch (43 Browsertests, Unit- und Geländetests am Endstand); noch nicht auf `main`.
+- Kennungen 326 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, Tests, iPad-Anleitung, geänderte Module `?v=326`). Register neu.
+**Offen:** Nicht am iPad gesehen oder geflogen. Flugdaten aus Sekundärquellen, Einsatzwerte sind Schätzungen (`DIVER`/`KEGS`, `OHKA`). Instincts Bedingungen zur kommerziellen Nutzung liegen für alle fünf Modelle nicht vor. Umschreiben der Git-Historie weiter unbeantwortet.
+
 **24.12.2026, Build 325: P-38L Lightning „Night Jackal“ im Rheinspiel; sechs P-47-Einsätze fliegen jetzt mit ihr, dazu zwei neue: Fotoflug ohne Waffen und Nachtjagd am deutschen Platz.**
 Nutzer: lud `p38l-night-jackal-v4.zip` hoch. „Verwende die [P-38] für unser Spiel. Es gibt zuviele p47 Missionen, oder lass dir sonst etwas einfallen....“
 - **Modell:** Die Lieferung war ein starres Schaumodell (Fahrwerk fest unten, keine Ruder). `scripts/prepare-p38.cjs` macht daraus `assets/aircraft/p38l-night-jackal.glb` (27 751 Dreiecke, 61 Draws, rund 62 MB Texturspeicher). Es schneidet Klappen, Querruder, Höhenruder und Seitenruder aus der gelieferten Haut und macht Fahrwerk und sechs Schachttore beweglich. Stern und rote Lampe saßen spiegelverkehrt und sind getauscht. Zwei Läufe ergeben dieselben Bytes. Originale in `assets/aircraft/source/p38l-night-jackal-v4/` (nicht in der App).
@@ -2082,7 +2102,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 325 · Thunderbolt Squadron BUILD 325 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 326 · Thunderbolt Squadron BUILD 326 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

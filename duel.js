@@ -19,7 +19,7 @@ const HIT_RADIUS=9;          // metres, the same bubble the AI fighters have
 const PROTECT=3;             // seconds nobody can hurt you after a spawn
 const RESPAWN=4;             // seconds between going down and the new aeroplane
 const RELOAD=15;             // seconds with empty guns until a fresh magazine (nobody should be stuck unable to fight)
-const TOUGH={p47:1.15,p38:1.05,fw190:1.0,bf109:.9,me262:.9,me163:.7,ju87:1.1};   // structural toughness (game decision)
+const TOUGH={p47:1.15,p38:1.05,spitfire:.9,fw190:1.0,bf109:.9,me262:.9,me163:.7,ju87:1.1};   // structural toughness (game decision)
 const FLAG={GEAR:1,FIRING:2,GROUND:4,ALIVE:8,PROTECT:16,PAUSED:32};
 const STATE_HZ=20;
 

@@ -29,7 +29,7 @@ async function glb(file){const b=fs.readFileSync(path.join(root,file));return ne
   const rotor=kind==='corsair'?aircraft.getObjectByName('sbdRotorBlade'):new THREE.Group();if(kind!=='corsair'){rotor.name='sbdRotorBlade';aircraft.add(rotor);}
   const combatFX=CombatFX.create(scene),P={alive:true,pos:new THREE.Vector3(0,300,0),heading:0,pitch:0,roll:0,throttle:1,gear:0,flap:0,hook:0,torps:2,ammo:5000};
   const ctx=vm.createContext({THREE,AvengerRig:global.AvengerRig,SBDRig:global.SBDRig,nativeAvenger:()=>kind==='avenger',AvengerBay:global.AvengerBay,CorsairRig:global.CorsairRig,corsairConfig:()=>({bombScale:1}),inputRoll:0,inputPitch:0,SortieFeatures:global.SortieFeatures,AircraftArticulation:global.AircraftArticulation,FlightSupport:global.FlightSupport,seaUniforms:null,seaHeightAt:()=>0,updateRearArmament(){},GameRuntime,CombatFX,Math,console,P,scene,planeGroup,combatFX,
-   state:3,ST:{FLIGHT:3},MISSIONS:[{corsair:kind==='corsair'}],mission:0,firing:true,gunCool:0,bullets:[],ships:[],zeros:[],raiders:[],etorps:[],shoreTargets:[],
+   state:3,ST:{FLIGHT:3},MISSIONS:[{corsair:kind==='corsair',sbd:kind==='sbd'||kind==='corsair',defend:kind==='zero'}],mission:0,firing:true,gunCool:0,bullets:[],ships:[],zeros:[],raiders:[],etorps:[],shoreTargets:[],
    isDefend:()=>kind==='zero',isSBD:()=>kind==='sbd'||kind==='corsair',loadout:'divebomb',
    zeroTemplate:null,fitCarrierAircraft(){},playerZero:kind==='zero'?aircraft:null,playerSBD:kind==='sbd'||kind==='corsair'?aircraft:null,
    sbdRotor:kind==='sbd'||kind==='corsair'?rotor:null,sbdRotorAxis:'z',zeroRotor:null,zeroRotorAxis:null,zeroProp:null,
@@ -40,7 +40,7 @@ async function glb(file){const b=fs.readFileSync(path.join(root,file));return ne
    document:{querySelectorAll:()=>[]},shoreHeight:()=>0,sfxGun(){},updateHUD(){},radioSay(){},
    setSBDGearVisible(){},setZeroGearVisible(){},spawnSparks(){},spawnSmoke(){},addScore(){},spawnSplash(){}
   });ctx.window={__avStash:[]};
-  vm.runInContext(extract('updateAvengerBay','corsairConfig')+'\n'+extract('isCorsair','isSBD')+'\n'+extract('noseDir','loadPlaneModel')+'\n'+gunCode+'\n'+poseCode,ctx);
+  vm.runInContext(html.slice(html.indexOf('function fliesZero('),html.indexOf('const AIRCRAFT_BADGE='))+'\n'+extract('updateAvengerBay','corsairConfig')+'\n'+extract('isCorsair','isSBD')+'\n'+extract('noseDir','loadPlaneModel')+'\n'+gunCode+'\n'+poseCode,ctx);
   planeGroup.updateMatrixWorld(true);
   const ports=ctx.pacificGunMuzzles(),nearest=ports.map(()=>Infinity),tri=new THREE.Triangle(),point=new THREE.Vector3();
   function vert(attr,i){const v=new THREE.Vector3().fromBufferAttribute(attr,i);if(attr.normalized){const d=attr.array instanceof Int16Array?32767:attr.array instanceof Uint16Array?65535:1;v.multiplyScalar(1/d);}return v;}

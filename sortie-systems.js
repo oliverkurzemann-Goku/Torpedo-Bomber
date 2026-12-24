@@ -123,7 +123,7 @@ class Operation{
  }
 }
 function withPhases(m,config){
- if(config.practice||m.photo||m.jackal)return config;   // Build 325: a photo run and a night intruder have no strike to announce
+ if(config.practice||m.photo||m.jackal||m.diver||m.kegs)return config;   // Build 325/326: a photo run, a night intruder, a Diver patrol and a beer run have no strike to announce
  const phases=[{id:'locate',label:m.defend?'INTERCEPT':'LOCATE',seconds:2,message:m.defend?'INTERCEPT THE INBOUND RAIDERS':'LOCATE THE CONTACT — FOLLOW THE ROUTE'}];
  if(m.kills?.flak)phases.push({id:'suppress',label:'SUPPRESS FLAK',message:'SILENCE THE REQUIRED FLAK POSITIONS BEFORE THE STRIKE'});
  phases.push({id:'strike',label:m.defend?'DEFEND FLEET':m.bombers?'INTERCEPT':'STRIKE',message:m.defend?'PROTECT THE DECK — SHIP\'S GUNS ARE ENGAGING':m.bombers?'BREAK THE BOMBER FORMATION — KEEP YOUR SPEED':'CONTACT CONFIRMED — PRESS THE ATTACK'});
