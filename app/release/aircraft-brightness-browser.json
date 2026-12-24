@@ -11,5 +11,9 @@
  "spitfire": {
   "chase": 123,
   "side": 76
+ },
+ "ju87": {
+  "chase": 101,
+  "side": 63
  }
 }

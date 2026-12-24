@@ -1,4 +1,4 @@
-# Offline app asset register — Build 327
+# Offline app asset register — Build 328
 
 Checked 2026-10-23. 418 payload files, 67 model files, 161.3 MiB.
 

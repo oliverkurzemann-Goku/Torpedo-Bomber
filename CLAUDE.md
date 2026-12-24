@@ -1,5 +1,13 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**24.12.2026, Build 328: Ju 87 genauso aufgehellt wie P-38 und Spitfire.**
+Nutzer: „Ja bitte“ (auf „Soll ich die Ju 87 genauso aufhellen?“).
+- Gleiche Ursache und gleicher Fix wie Build 327: `paint` + `reflect` im Modell-Lader von `remagen-mission.html` gelten jetzt auch für `ju87`. GLB unverändert.
+- **Mittlere Helligkeit (0–255), von hinten / von der Seite:** 27/18 → 101/63 (P-38 106/67, Spitfire 123/76, Bf 109 75/85).
+- **Tests:** `aircraft-paint.cjs` und `aircraft-brightness-browser.cjs` prüfen die Ju 87 mit. Grün außerdem: Syntax (14 Dateien), Okinawa-Unit, Gelände (39), App-Paket, Browser `ju87-integration` (Start und Flug), `europe-start`, `duel`.
+- Kennungen 328 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, Tests, iPad-Anleitung, `menu-layout.css`); `aircraft-finish.js` behält `?v=327`.
+**Offen:** Nicht am iPad gesehen.
+
 **24.12.2026, Build 327: P-38 und Spitfire im Rheinspiel nicht mehr fast schwarz.**
 Nutzer: „Die spitfire und p38 sind viel zu dunkel im Spiel.... bitte anpassen“
 - **Ursache (gemessen):** Das Rheinspiel gibt sein Bild ohne Gamma aus (kein `outputEncoding`, anders als Pazifik und Hangar). Der GLTFLoader rechnet die Lacktextur aber in lineares Licht um. Heller Lack (P-47) verträgt das, dunkle Tarnfarbe wird fast schwarz.
@@ -7,7 +15,7 @@ Nutzer: „Die spitfire und p38 sind viel zu dunkel im Spiel.... bitte anpassen�
 - **Mittlere Helligkeit der Flugzeugpixel (0–255), von hinten / von der Seite:** P-38 24/15 → 106/67, Spitfire 35/24 → 123/76 (Bf 109 75/85, P-47 101/56). Nachts bleibt die P-38 dunkel (15).
 - **Tests:** neu `aircraft-paint.cjs`, `aircraft-brightness-browser.cjs` (→ `app/release/aircraft-brightness-browser.json`, Bilder `test-visuals/build327-*.png`). Grün außerdem: Syntax (14 Dateien), Okinawa-Unit, Gelände, App-Paket, Browser `p38`, `spitfire`, `duel`, `classic-pages`, `europe-start`.
 - Kennungen 327 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, Tests, iPad-Anleitung, `menu-layout.css`, `aircraft-finish.js`), unveränderte Module behalten `?v=326`.
-**Offen:** Nicht am iPad gesehen. Die Ju 87 hat denselben Effekt (27/18) und ist nicht geändert, weil nicht gemeldet.
+**Offen:** Nicht am iPad gesehen. (Die Ju 87 folgte in Build 328.)
 
 **24.12.2026, Build 326: Spitfire, Val, Kate und Ohka im Spiel; der Pazifik wird öfter von der japanischen Seite geflogen, zwei neue Spitfire-Einsätze am Rhein.**
 Nutzer: lud vier Modellpakete hoch (D3A2 Val, B5N2 Kate, Spitfire Mk IXc, Ohka Model 11). „Von instinct für mich gebaut. Pazifik ist bisher sehr Amerika lastig. Und für die spitfire kannst du dir ja etwas einfallen lassen....“
@@ -2119,7 +2127,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 327 · Thunderbolt Squadron BUILD 327 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 328 · Thunderbolt Squadron BUILD 328 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des
