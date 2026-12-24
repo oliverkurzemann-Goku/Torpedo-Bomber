@@ -4,16 +4,16 @@
   "build": 325,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 151411436,
+    "bytes": 151411493,
     "fileCount": 412,
     "modelCount": 63,
-    "manifestSha256": "d6aa250c77811f0a4fe3c3eb779d43caea421766ae7b7244a501f1be4bab27f6"
+    "manifestSha256": "d38f88921eb75b5781e4ef532306ee5b25aea4bf0a652acf5206949365c70eab"
   },
   "files": [
     {
       "path": "ASSET-CREDITS.md",
-      "bytes": 42573,
-      "sha256": "2d617a73bbf14010c539f1ecd9f73141ea3472ba3fb3047eb28322c0ed6cc6ab",
+      "bytes": 42594,
+      "sha256": "0de9824de6c106d4ba4997fb2392e07c88da4c3e058a4fc9e1a3f0b460124f6e",
       "kind": "code-or-notice"
     },
     {
@@ -750,8 +750,8 @@
     },
     {
       "path": "credits.html",
-      "bytes": 6470,
-      "sha256": "f0da6be26223bbf8206f3f76398ba1ae75396f1467e49b90f37ab94dafb4765c",
+      "bytes": 6506,
+      "sha256": "b34bd911537e5fbc41e72deaecbe908df3778d5d8eac8e8f55fed0bb4cffe67c",
       "kind": "code-or-notice"
     },
     {
@@ -2861,13 +2861,13 @@
       "bytes": 13404516,
       "sha256": "6aaa6bdb50c5b660a3cd37a5caa9fe1b7c4ef3d981e59651e90e3629b56deb72",
       "title": "P-38L Lightning \"Night Jackal\" (v4) — commissioned model",
-      "uploader": "Supplied by the project owner Oliver Kurzemann on 2026-12-24 (package p38l-night-jackal-v4); taken as another ChatGPT build like his earlier packages, not separately confirmed",
+      "uploader": "Built for the project owner Oliver Kurzemann by Instinct (package p38l-night-jackal-v4, supplied 2026-12-24)",
       "originalRightsholder": null,
       "sourceUrl": "assets/aircraft/source/p38l-night-jackal-v4/p38l-night-jackal-v4.glb",
       "acquiredOn": null,
-      "declaredLicense": "commissioned by project owner (ChatGPT build); no licence file or third-party notice in the package",
+      "declaredLicense": "commissioned by project owner (Instinct build); no licence file or third-party notice in the package",
       "licenseUrl": null,
-      "licenseEvidence": "The three unmodified supplied GLB files are kept in assets/aircraft/source/p38l-night-jackal-v4/. Their metadata name no author and no third-party mesh or texture.",
+      "licenseEvidence": "The three unmodified supplied GLB files are kept in assets/aircraft/source/p38l-night-jackal-v4/. Their metadata name no author and no third-party mesh or texture. Owner statement 2026-12-24 that Instinct built it for him; Instinct's terms for commercial use are not on file.",
       "sourceCheck": null,
       "embeddedImageCount": 32,
       "externalImages": [],

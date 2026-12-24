@@ -14,7 +14,7 @@ Legende: 🟢 erledigt bzw. unkritisch · 🟡 Nachweis oder Entscheidung fehlt 
 | 🟢 | Alte Fremdmodelle (War Thunder, Arma-B-17, B-24, alte Avenger, Baumpaket) | **Build 324: aus dem Repository entfernt** | Ältere Git-Stände enthalten sie noch, siehe Abschnitt 6 |
 | 🟢 | P-47D | Basis CC0 (mgg8 / Aviation Gazetteer), eigene Lackierung | — |
 | 🟢 | Me 262 „Noel", Corsair F4U-1D, Geheimer Jet | laut Nutzer (11.12.2026) von ChatGPT für ihn gebaut; Me-262-Paket nennt zusätzlich eine CC0-Basis (mgg8 / Aviation Gazetteer) | Originaldateien liegen im Repo. Rest-Risiko siehe „KI-gebaute Modelle" unten |
-| 🟢 | P-38L „Night Jackal" | am 24.12.2026 vom Nutzer geliefert, wie seine früheren Pakete als ChatGPT-Bau eingeordnet (von ihm für dieses Paket nicht eigens bestätigt); keine Lizenz- oder Autorangabe in den Dateien | Eine kurze Bestätigung des Nutzers festhalten. Originale liegen im Repo |
+| 🟡 | P-38L „Night Jackal" | laut Nutzer (24.12.2026) von „Instinct" für ihn gebaut (nicht ChatGPT); keine Lizenz- oder Autorangabe in den Dateien | Originale liegen im Repo. Vor einem Verkauf klären, was Instinct zur kommerziellen Nutzung sagt (Nutzungsbedingungen bzw. kurze schriftliche Zusage) |
 | 🟡 | B-17 (helijah), Dauntless (HappySunpore), Zero (Waroxed) | CC BY 4.0 | CC BY erlaubt Verkauf mit Namensnennung (seit Build 317 auf der Credits-Seite). Rest-Risiko: ob der Hochlader die Rechte hatte. Ersetzen nur nötig für volle Unabhängigkeit |
 
 **KI-gebaute Modelle (Me 262, Corsair, Geheimer Jet):** Die Nutzungsbedingungen von OpenAI übertragen

@@ -6,7 +6,7 @@
 on 2026-12-24 (`assets/aircraft/source/p38l-night-jackal-v4/`: aircraft, bombs, drop tanks; unmodified, not in the app).
 The delivered model was a static display mesh. The script cuts flaps, ailerons, elevator and rudders out of its skins,
 makes the landing gear and the six bay doors move, merges the materials and adds the stores. The files name no author and
-no third-party source; the package is treated as another ChatGPT build for the owner, which he has not separately confirmed.
+no third-party source; the owner states (2026-12-24) that Instinct built it for the project. Instinct's terms for commercial use are not on file.
 
 ## Build 324 — third-party files removed
 

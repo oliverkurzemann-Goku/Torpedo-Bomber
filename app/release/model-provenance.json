@@ -48,12 +48,12 @@
     },
     "assets/aircraft/p38l-night-jackal.glb": {
       "title": "P-38L Lightning \"Night Jackal\" (v4) — commissioned model",
-      "author": "Supplied by the project owner Oliver Kurzemann on 2026-12-24 (package p38l-night-jackal-v4); taken as another ChatGPT build like his earlier packages, not separately confirmed",
-      "license": "commissioned by project owner (ChatGPT build); no licence file or third-party notice in the package",
+      "author": "Built for the project owner Oliver Kurzemann by Instinct (package p38l-night-jackal-v4, supplied 2026-12-24)",
+      "license": "commissioned by project owner (Instinct build); no licence file or third-party notice in the package",
       "source": "assets/aircraft/source/p38l-night-jackal-v4/p38l-night-jackal-v4.glb",
       "originalFile": "assets/aircraft/source/p38l-night-jackal-v4/p38l-night-jackal-v4.glb",
       "originalSha256": "021bec4835de070620f7587e7863a9485c9d67ada7e8c18ad659b707f1bf888f",
-      "evidence": "The three unmodified supplied GLB files are kept in assets/aircraft/source/p38l-night-jackal-v4/. Their metadata name no author and no third-party mesh or texture.",
+      "evidence": "The three unmodified supplied GLB files are kept in assets/aircraft/source/p38l-night-jackal-v4/. Their metadata name no author and no third-party mesh or texture. Owner statement 2026-12-24 that Instinct built it for him; Instinct's terms for commercial use are not on file.",
       "changes": "scripts/prepare-p38.cjs: hinged flaps, ailerons, elevator and rudders cut from the delivered skins, moving landing gear and bay doors, merged materials, bombs and drop tanks added from the supplied store files, wing star and red lamp put on the correct side. Shape and paint otherwise as delivered."
     },
     "assets/aircraft/geheimer-jet.glb": {
