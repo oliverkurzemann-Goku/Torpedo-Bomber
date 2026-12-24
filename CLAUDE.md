@@ -1,5 +1,14 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**24.12.2026, Build 327: P-38 und Spitfire im Rheinspiel nicht mehr fast schwarz.**
+Nutzer: „Die spitfire und p38 sind viel zu dunkel im Spiel.... bitte anpassen“
+- **Ursache (gemessen):** Das Rheinspiel gibt sein Bild ohne Gamma aus (kein `outputEncoding`, anders als Pazifik und Hangar). Der GLTFLoader rechnet die Lacktextur aber in lineares Licht um. Heller Lack (P-47) verträgt das, dunkle Tarnfarbe wird fast schwarz.
+- **Fix:** `aircraft-finish.js` `paint(src)` schaltet die Farbtexturen dieser zwei Modelle auf `LinearEncoding`, der Lack erscheint also so, wie er gemalt ist. Dazu die Himmelsspiegelung wie bei den übrigen (`reflect`, .35). Einbau im Modell-Lader von `remagen-mission.html`. GLBs unverändert, Pazifik und Hangar unberührt.
+- **Mittlere Helligkeit der Flugzeugpixel (0–255), von hinten / von der Seite:** P-38 24/15 → 106/67, Spitfire 35/24 → 123/76 (Bf 109 75/85, P-47 101/56). Nachts bleibt die P-38 dunkel (15).
+- **Tests:** neu `aircraft-paint.cjs`, `aircraft-brightness-browser.cjs` (→ `app/release/aircraft-brightness-browser.json`, Bilder `test-visuals/build327-*.png`). Grün außerdem: Syntax (14 Dateien), Okinawa-Unit, Gelände, App-Paket, Browser `p38`, `spitfire`, `duel`, `classic-pages`, `europe-start`.
+- Kennungen 327 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, Tests, iPad-Anleitung, `menu-layout.css`, `aircraft-finish.js`), unveränderte Module behalten `?v=326`.
+**Offen:** Nicht am iPad gesehen. Die Ju 87 hat denselben Effekt (27/18) und ist nicht geändert, weil nicht gemeldet.
+
 **24.12.2026, Build 326: Spitfire, Val, Kate und Ohka im Spiel; der Pazifik wird öfter von der japanischen Seite geflogen, zwei neue Spitfire-Einsätze am Rhein.**
 Nutzer: lud vier Modellpakete hoch (D3A2 Val, B5N2 Kate, Spitfire Mk IXc, Ohka Model 11). „Von instinct für mich gebaut. Pazifik ist bisher sehr Amerika lastig. Und für die spitfire kannst du dir ja etwas einfallen lassen....“
 - **Modelle:** `scripts/prepare-instinct-1944.cjs` macht aus den unveränderten Lieferungen (`assets/aircraft/source/instinct-1944/`, nicht in der App) vier Spielmodelle: `d3a2-val.glb`, `b5n2-kate.glb`, `spitfire-mk9c.glb`, `ohka-model11.glb`. Formen bleiben, dazu kommen Gelenknamen nach Vertrag, je Reifen ein Knoten, Heck-MG, Fanghaken, Mündungen, Bomben/Torpedo und zwei Bierfässer für die Spitfire. Zwei Läufe ergeben dieselben Bytes.
@@ -2110,7 +2119,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 326 · Thunderbolt Squadron BUILD 326 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 327 · Thunderbolt Squadron BUILD 327 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

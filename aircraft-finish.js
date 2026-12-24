@@ -53,7 +53,14 @@
     materials.add(n);clones.set(m,n);return n;
    });o.material=array?mats:mats[0];});
   }
-  return {decorate,reflect,setNight(night){for(const m of materials)m.envMapIntensity=night?.075:(m.userData.dayEnvMap??(m.transparent?.72:.75));},get materials(){return materials;},dispose(){target?.dispose();materials.clear();}};
+  // Build 327: the Rhine frame goes out without a display gamma, so a dark camouflage that the loader decodes to
+  // linear light ends up almost black (measured from the chase camera: P-38 24, Spitfire 35, P-47 101 of 255).
+  // These skins are lit with the colour as it was painted instead. Shared textures are switched once, not copied.
+  function paint(src){
+   src.traverse(o=>{if(!o.isMesh)return;for(const m of [].concat(o.material)){
+    if(!m?.map||m.map.encoding===THREE.LinearEncoding)continue;m.map.encoding=THREE.LinearEncoding;m.map.needsUpdate=true;m.needsUpdate=true;}});
+  }
+  return {decorate,reflect,paint,setNight(night){for(const m of materials)m.envMapIntensity=night?.075:(m.userData.dayEnvMap??(m.transparent?.72:.75));},get materials(){return materials;},dispose(){target?.dispose();materials.clear();}};
  }
  root.AircraftFinish={create};if(typeof module==='object'&&module.exports)module.exports=root.AircraftFinish;
 })(typeof window==='undefined'?globalThis:window);

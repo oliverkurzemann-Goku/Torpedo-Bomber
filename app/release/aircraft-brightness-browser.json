@@ -1,0 +1,15 @@
+{
+ "bf109": {
+  "chase": 75,
+  "side": 85
+ },
+ "p38": {
+  "chase": 106,
+  "side": 67,
+  "night": 15
+ },
+ "spitfire": {
+  "chase": 123,
+  "side": 76
+ }
+}

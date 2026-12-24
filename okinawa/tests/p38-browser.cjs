@@ -24,7 +24,7 @@ const shots=path.join(root,'test-visuals');fs.mkdirSync(shots,{recursive:true});
   const page=await browser.newPage({viewport:{width:1194,height:660},hasTouch:true,deviceScaleFactor:1}),errors=[],missing=[];
   page.setDefaultTimeout(600000);page.on('pageerror',e=>errors.push(e.message+' '+(e.stack||'').split('\n')[1]));page.on('response',r=>{if(r.status()===404)missing.push(r.url());});
   await page.addInitScript(()=>{window.requestAnimationFrame=()=>0;try{localStorage.setItem('graphicsQuality','low');}catch{}});
-  await page.goto('http://127.0.0.1:'+server.address().port+'/remagen-mission.html?v=326&surprises=off');
+  await page.goto('http://127.0.0.1:'+server.address().port+'/remagen-mission.html?v=327&surprises=off');
   await page.waitForFunction(()=>state===ST.MENU&&realWorldReady,null,{polling:200});
   await page.evaluate(async()=>{await Promise.all(['p38','bf109','me262'].map(ensureModel));await loadMissionSites({jackal:true,radar:true});
    renderer.setPixelRatio(.5);if(typeof flightQuality!=='undefined')flightQuality.enabled=false;

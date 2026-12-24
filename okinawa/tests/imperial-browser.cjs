@@ -38,7 +38,7 @@ const shots=path.join(root,'test-visuals');fs.mkdirSync(shots,{recursive:true});
      inputRoll=Math.abs(e)<.02?0:Math.max(-lim,Math.min(lim,-e*1.6));const c=Math.max(-14,Math.min(9,(alt-P.pos.y)*.12));inputPitch=Math.max(-.7,Math.min(.6,(c-P.vSpeed)*.05+Math.abs(P.roll)*.12));P.throttle=thr;setThrottleUI(thr);};
     window.fault=()=>runtimeFault?runtimeFault.message+' '+runtimeFault.stack.slice(0,300):null;});};
   const shot=async name=>{await page.evaluate(()=>{window.draw=true;simDt=1e-4;animateFrame();});await page.screenshot({path:path.join(shots,'build326-'+name+'.png')});await page.evaluate(()=>{window.draw=false;});};
-  await page.goto('http://127.0.0.1:'+server.address().port+'/torpedo-carrier.html?v=326&surprises=off');await ready();
+  await page.goto('http://127.0.0.1:'+server.address().port+'/torpedo-carrier.html?v=327&surprises=off');await ready();
 
   if(want(1)){
    const A=await page.evaluate(async()=>{await begin('Sortie 28');const g=playerSBD,d={kind:pacificKind(),ijn:isIJN(),contract:AircraftContract.isContract(g)||!!g.getObjectByName('ArrestorHook'),gearBtn:getComputedStyle(document.getElementById('gearBtn')).display,hull:P.hull,torps:P.torps,foes:zeros.map(z=>z.kind||z.type||'')};
