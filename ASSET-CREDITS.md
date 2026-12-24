@@ -140,8 +140,8 @@ Neither drawing is embedded or copied into the model: outlines become a measured
 (app/model-candidates/references/bf109f2/shape.json), the paint is drawn procedurally from
 measured positions and colours. Whether that makes the model an adaptation of the drawings
 (attribution / share-alike) is an open rights question, not decided here.
-Swastika on the fin deliberately omitted. 71,162 triangles; 2048 px albedo, 1024 px normal map.
-Output SHA256: efb76f22bf5057a1f24feab3f450787f1bc5decad8a76f79cbbac16698981f1f
+Swastika on the fin deliberately omitted. 71,182 triangles; 2048 px albedo, 1024 px normal map.
+Output SHA256: 70d7142b5389bb60b2e47adf8905a7b81c72a6caddab9d5c75fae2bf7977fda5
 
 ## SBD Dauntless (Build 201)
 

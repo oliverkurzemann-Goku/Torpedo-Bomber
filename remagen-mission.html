@@ -2801,7 +2801,7 @@ function tryLoad(L,k,i,onReady,onFailed,lastError){
     return;
   }
   const url=list[i];
-  L.load(url+(k==='p47'?'?v=276':k==='p38'?'?v=325':k==='spitfire'?'?v=326':(['me262','ju87','fw190','me163'].includes(k))?'?v=218':'?v=3'), gl=>{   // Build 276: P-47 textures 4096 -> 2048 (scripts/reduce-p47-textures.cjs)
+  L.load(url+(k==='p47'?'?v=276':k==='p38'?'?v=325':['spitfire','bf109','fw190'].includes(k)?'?v=326':(['me262','ju87','me163'].includes(k))?'?v=218':'?v=3'), gl=>{   // Build 276: P-47 textures 4096 -> 2048 (scripts/reduce-p47-textures.cjs)
     try{
     const src=gl.scene||gl.scenes[0]; if(!src){ tryLoad(L,k,i+1,onReady,onFailed,new Error('empty GLB')); return; }
     const fix=savedFix(url) || knownFix(url);

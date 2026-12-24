@@ -1,0 +1,371 @@
+{
+ "val": {
+  "kind": "val",
+  "ijn": true,
+  "contract": true,
+  "gearBtn": "flex",
+  "hull": 100,
+  "torps": 3,
+  "foes": [
+   "corsair",
+   "corsair"
+  ],
+  "deck": 8.766666666666667,
+  "state": true,
+  "leg": 1.364000070095063,
+  "leg2": 1.364000070095063,
+  "crew": true,
+  "hp": 3,
+  "before": "111",
+  "dive": {
+   "deg": -40.109999999999985,
+   "spd": 79.25082492956636,
+   "brake": true
+  },
+  "cue": false,
+  "release": {
+   "y": 327.83060636758654,
+   "r": 137.30816180959374
+  },
+  "after": "110",
+  "empty": 1,
+  "up": 1,
+  "low": 310.26629417455916,
+  "hpAfter": 2,
+  "fault": null,
+  "alive": true
+ },
+ "kate": {
+  "kind": "kate",
+  "torps": 1,
+  "guns": false,
+  "wing": [],
+  "fired": 0,
+  "shots": 0,
+  "torpedo": [
+   true,
+   false
+  ],
+  "hp": 3,
+  "drop": {
+   "r": 758.1483055117927,
+   "y": 44.327151666713675,
+   "spd": 65.08878415085307,
+   "fish": 1
+  },
+  "hpAfter": 2,
+  "report": [
+   {
+    "result": "hit",
+    "angle": 45,
+    "part": "midships",
+    "run": 580
+   }
+  ],
+  "fault": null,
+  "said": [
+   "WING TANK HIT — FUEL LEAK WORSENING",
+   "TWO'S IN — LINING UP THE USS ENTERPRISE",
+   "SPLASH ONE CORSAIR!",
+   "USS ENTERPRISE HAS SEEN THE FISH — SHE'S COMBING THE TRACKS",
+   "FUEL LEAK — RETURN TO BASE",
+   "HIT AMIDSHIPS — ENGINE ROOM FLOODING, SHE'S LISTING"
+  ],
+  "five": [
+   "kate",
+   1,
+   "night"
+  ]
+ },
+ "escort": {
+  "kind": "zero",
+  "group": [],
+  "lead": false,
+  "foes": 3,
+  "drop": "none",
+  "hp": 3,
+  "at60": 4517,
+  "cleared": true,
+  "t": 148.08333333333277,
+  "hpAfter": 0,
+  "sunk": true,
+  "rtb": true,
+  "left": 4,
+  "fault": null,
+  "said": [
+   "VAL 3'S IN — ROLLING IN ON THE USS ENTERPRISE",
+   "LEFT FLAP JAMMED — EXPECT ASYMMETRIC LIFT",
+   "BOMB GONE!",
+   "KATE 4'S IN — LINING UP THE USS ENTERPRISE",
+   "STRIKE GROUP — TARGET FINISHED. WE ARE GOING HOME",
+   "CONTROL — ATTACK COMPLETE, RECOVER YOUR AIRCRAFT"
+  ]
+ },
+ "ohka": {
+  "ignored": {
+   "kind": "corsair",
+   "hp": 100,
+   "ohka": 2,
+   "loads": 2,
+   "release": 4596,
+   "top": 238.00000000000009,
+   "hit": 30.066666666664972,
+   "hpAfter": 50,
+   "fault": null,
+   "said": [
+    "OHKA RELEASED — ROCKET INBOUND, 1 O'CLOCK. CUT IT OFF, YOU CANNOT CATCH IT",
+    "OHKA RELEASED — ROCKET INBOUND, 10 O'CLOCK. CUT IT OFF, YOU CANNOT CATCH IT",
+    "OHKA HIT ON THE FLIGHT DECK — SHE WILL NOT TAKE ANOTHER"
+   ]
+  },
+  "early": {
+   "kind": "corsair",
+   "hp": 100,
+   "ohka": 0,
+   "loads": 2,
+   "hpAfter": 100,
+   "fault": null,
+   "said": []
+  }
+ },
+ "checkpoint": {
+  "Sortie 30": {
+   "save": {
+    "ok": true,
+    "sum": {
+     "title": "Sortie 30",
+     "kind": "zero",
+     "pos": [
+      -7246.398402895446,
+      700,
+      0
+     ],
+     "wing": [
+      [
+       "kate",
+       true,
+       1,
+       0
+      ],
+      [
+       "val",
+       true,
+       0,
+       1
+      ],
+      [
+       "val",
+       true,
+       0,
+       1
+      ],
+      [
+       "kate",
+       true,
+       1,
+       0
+      ],
+      [
+       "val",
+       true,
+       0,
+       1
+      ]
+     ],
+     "lead": [
+      -5816.879000710525,
+      457.1407466886487,
+      726.9575429379618
+     ],
+     "raiders": [],
+     "ships": [
+      [
+       3,
+       true
+      ],
+      [
+       1,
+       true
+      ]
+     ]
+    }
+   },
+   "after": {
+    "s": {
+     "title": "Sortie 30",
+     "kind": "zero",
+     "pos": [
+      -7246.398402895446,
+      700,
+      0
+     ],
+     "wing": [
+      [
+       "kate",
+       true,
+       1,
+       0
+      ],
+      [
+       "val",
+       true,
+       0,
+       1
+      ],
+      [
+       "val",
+       true,
+       0,
+       1
+      ],
+      [
+       "kate",
+       true,
+       1,
+       0
+      ],
+      [
+       "val",
+       true,
+       0,
+       1
+      ]
+     ],
+     "lead": [
+      -5816.879000710525,
+      457.1407466886487,
+      726.9575429379618
+     ],
+     "raiders": [],
+     "ships": [
+      [
+       3,
+       true
+      ],
+      [
+       1,
+       true
+      ]
+     ]
+    },
+    "fault": null,
+    "flying": true
+   }
+  },
+  "Sortie 31": {
+   "save": {
+    "ok": true,
+    "sum": {
+     "title": "Sortie 31",
+     "kind": "corsair",
+     "pos": [
+      766.4115365614123,
+      700,
+      0
+     ],
+     "wing": [],
+     "lead": null,
+     "raiders": [
+      [
+       false,
+       true,
+       true,
+       true,
+       true,
+       false,
+       [
+        10303,
+        760,
+        5846
+       ]
+      ],
+      [
+       false,
+       true,
+       true,
+       true,
+       true,
+       false,
+       [
+        10684,
+        777,
+        6143
+       ]
+      ],
+      [
+       true,
+       false,
+       false,
+       false,
+       true,
+       true,
+       [
+        10303,
+        760,
+        5846
+       ]
+      ]
+     ],
+     "ships": []
+    }
+   },
+   "after": {
+    "s": {
+     "title": "Sortie 31",
+     "kind": "corsair",
+     "pos": [
+      766.4115365614123,
+      700,
+      0
+     ],
+     "wing": [],
+     "lead": null,
+     "raiders": [
+      [
+       false,
+       true,
+       true,
+       true,
+       true,
+       false,
+       [
+        10303,
+        760,
+        5846
+       ]
+      ],
+      [
+       false,
+       true,
+       true,
+       true,
+       true,
+       false,
+       [
+        10684,
+        777,
+        6143
+       ]
+      ],
+      [
+       true,
+       false,
+       false,
+       false,
+       true,
+       true,
+       [
+        10303,
+        760,
+        5846
+       ]
+      ]
+     ],
+     "ships": []
+    },
+    "fault": null,
+    "flying": true
+   }
+  }
+ }
+}

@@ -256,7 +256,7 @@
   upper.rotation.set(0,0,0);head.rotation.set(0,0,0);
   for(let i=0;i<2;i++){
    const side=i?1:-1;
-   arms[i].rotation.set(.03,0,side*.10);forearms[i].rotation.x=-.14;
+   arms[i].rotation.set(.03,0,side*.10);forearms[i].rotation.set(-.14,0,0);
    legs[i].rotation.set(0,0,side*.035);shins[i].rotation.x=0;
    if(mode==='chute'){
     arms[i].rotation.set(-1.17,0,side*(.17+variant*.023));forearms[i].rotation.x=-1.48;
@@ -272,12 +272,13 @@
     // (or, for 'seatGun', raised to a flexible gun). Hip pivot sits ~.11 m above the cushion.
     const gun=mode==='seatGun';
     upper.rotation.x=gun?.05:-.10;head.rotation.x=gun?-.05:.08;
-    arms[i].rotation.set(gun?-1.15:-.42,0,side*(gun?.05:.16));forearms[i].rotation.x=gun?-.75:-1.05+i*.18;
+    // Elbows against the ribs, hands together in front: held wide, they went through the cockpit side (crew-inside.cjs).
+    arms[i].rotation.set(gun?-1.15:-.42,0,-side*.10);forearms[i].rotation.set(gun?-.75:-1.05+i*.18,0,-side*.45);
     legs[i].rotation.set(-1.42,0,side*.07);shins[i].rotation.x=1.18+i*.08;
    }else if(mode==='turret'){
     // Gunner kneeling on both knees in a small bow turret, hands up on the gun; feet trail aft.
     upper.rotation.x=.12;head.rotation.x=-.08;
-    arms[i].rotation.set(-1.2,0,side*.06);forearms[i].rotation.x=-.55;
+    arms[i].rotation.set(-1.2,0,side*.06);forearms[i].rotation.set(-.55,0,-side*.40);
     legs[i].rotation.set(.05,0,side*.06);shins[i].rotation.x=1.55;
    }else if(mode==='kneel'){
     upper.rotation.x=.27;head.rotation.x=-.19;

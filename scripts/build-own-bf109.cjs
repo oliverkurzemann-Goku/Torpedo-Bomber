@@ -77,8 +77,17 @@ const ff=fuse.f;
 // Measured layout (side view): windscreen up to the first frame, the hinged hood between the first and
 // last frame (one mid frame), and the triangular fixed rear glazing whose lower edge is the decking
 // diagonal, ending at the mast. The stations carry that diagonal as their base.
-const cst=[...S.canopy.stations].sort((a,b)=>a.z-b.z);
-const cf=G.table(cst,'z',['top','base','half','roofHalf']);
+const raw=[...S.canopy.stations].sort((a,b)=>a.z-b.z);
+// Build 326: the traced points carry one or two centimetres of pixel noise, which put kinks into the windscreen frames. The panes of
+// the real canopy are flat, so only the corner points are used and everything between them is straight.
+const roofLine=[...raw].map(q=>q.top).sort((a,b)=>a-b)[raw.length>>1],zNose=raw.at(-1).z,zRoof=raw.filter(q=>q.top>=roofLine).at(-1).z,zHoodRear=S.canopy.frames.reduce((a,b)=>a.z<b.z?a:b).z;
+const near=(z,k)=>{const q=raw.filter(r=>Math.abs(r.z-z)<=.15);return q.reduce((t,r)=>t+r[k],0)/q.length;},broken=(pts,z)=>{let j=0;while(j<pts.length-2&&z>pts[j+1][0])j++;const [a,b]=[pts[j],pts[j+1]];return G.lerp(a[1],b[1],G.clamp((z-a[0])/(b[0]-a[0]),0,1));};
+const [[zDeck,yDeck],[zSill,ySill]]=S.canopy.windscreenGlazing.base,[[zRear,],[zEnd,yEnd]]=S.canopy.rearGlazing.base,at=z=>raw.reduce((a,b)=>Math.abs(b.z-z)<Math.abs(a.z-z)?b:a);
+const lines={top:[[raw[0].z,at(raw[0].z).top],[.453,at(.453).top],[.522,at(.522).top],[zHoodRear,roofLine],[zRoof,roofLine],[zNose,raw.at(-1).top]],
+  base:[[zEnd,yEnd],[zRear,ySill],[zSill,ySill],[zDeck,yDeck],[zNose,yDeck]],
+  half:[[raw[0].z,near(raw[0].z,'half')],[zHoodRear,near(zHoodRear,'half')],[zSill,near(zSill,'half')],[zNose,raw[0].roofHalf+.012]],roofHalf:[[0,raw[0].roofHalf],[2,raw[0].roofHalf]]};
+const cst=[...new Set([...Object.values(lines).flatMap(l=>l.map(q=>q[0])),...S.canopy.frames.map(q=>q.z)])].filter(z=>z>=raw[0].z&&z<=zNose).sort((a,b)=>a-b).map(z=>({z}));
+const cf=Object.fromEntries(Object.entries(lines).map(([k,l])=>[k,z=>broken(l,z)]));
 const frames=[...S.canopy.frames].sort((a,b)=>b.z-a.z),fHood=frames[0].z,fRear=frames[frames.length-1].z,midFrames=frames.slice(1,-1);
 const cz0=cst[0].z,cz1=cst[cst.length-1].z;
 // open section from the starboard sill over the roof to the port sill; the roof edges are rounded
@@ -98,18 +107,22 @@ function glassBetween(name,za,zb,capA,capB){
 }
 const glassFixed=glassBetween('windscreen',fHood,cz1,false,true).append(glassBetween('rearGlazing',cz0,fRear,true,false));
 const glassHood=glassBetween('hood',fRear,fHood,false,false);
-function frameBand(z,w,s){const a=canopySection(z-w/2,.008),b=canopySection(z+w/2,.008),t0=s.triangles();s.grid([a,b]);s.orient(t0,outward);return s;}
-function frameRail(za,zb,k,s){const zs=P.samples(za,zb,.03),rows=zs.map(z=>{const sec=canopySection(z,.008),p=sec[k],q=sec[Math.min(sec.length-1,k+1)],o=sec[Math.max(0,k-1)],d=G.norm(G.sub(q,o));return [G.add(p,G.scale(d,-FRAME/2)),G.add(p,G.scale(d,FRAME/2))];});
-  const t0=s.triangles();s.grid(rows);s.orient(t0,outward);return s;}
-const framesFixed=new G.Surface('framesFixed'),framesHood=new G.Surface('framesHood'),nSec=canopySection(1).length;
+const framesFixed=new G.Surface('framesFixed'),framesHood=new G.Surface('framesHood');
 // frame widths as drawn: the windscreen's rear frame and the hood's front frame share the first line,
 // the hood's rear frame and the rear glazing's front frame share the last (drawn 8 cm wide)
 const FRAME=.035;// three-view draws thin frames 1 px (2 cm); the profile's bars read 2-5 px at 1.1 cm/px: built 3.5 cm (ASSUMED.canopyFrames)
 const fw=k=>Math.max(FRAME,frames[k].width);
-frameBand(fHood+fw(0)/4,fw(0)/2,framesFixed);frameBand(fHood-fw(0)/4,fw(0)/2,framesHood);
-for(const m of midFrames)frameBand(m.z,Math.max(.015,m.width),framesHood);// thin unriveted line across the hood side in the three-view (not on the profile): a thin bar
-frameBand(fRear+fw(frames.length-1)/4,fw(frames.length-1)/2,framesHood);frameBand(fRear-fw(frames.length-1)/4,fw(frames.length-1)/2,framesFixed);
-for(const k of [0,ROOF,nSec-1-ROOF,nSec-1]){frameRail(fRear,fHood,k,framesHood);frameRail(fHood,cz1,k,framesFixed);frameRail(cz0,fRear,k,framesFixed);}
+// Flat strips of real thickness, straight from corner to corner.
+const strip=(s,from,to,width,out,deep=.016)=>{if(G.len(G.sub(to,from))>1e-3)s.append(P.bar('canopyFrame',from,to,width,deep,out));};
+const eave=(side,z)=>[side*cf.roofHalf(z),cf.top(z)-.004,z],sillAt=(side,z)=>[side*cf.half(z),cf.base(z)-.004,z];
+function arch(z,width,s){for(const side of [-1,1])strip(s,sillAt(side,z),eave(side,z),width,[side,.13,0]);strip(s,eave(-1,z),eave(1,z),width,[0,1,0]);}
+function edges(za,zb,s,width=FRAME){const cut=[za,...cst.map(q=>q.z).filter(z=>z>za+1e-6&&z<zb-1e-6),zb];for(const side of [-1,1])for(let i=0;i<cut.length-1;i++){
+  strip(s,sillAt(side,cut[i]),sillAt(side,cut[i+1]),width,[side,.15,0]);const steep=cut[i]>=zRoof-1e-6;strip(s,eave(side,cut[i]),eave(side,cut[i+1]),steep?width:width*.7,steep?[side*.6,.7,.6]:[side*.7,.7,0]);}}
+arch(fHood+fw(0)/4,fw(0)/2,framesFixed);arch(fHood-fw(0)/4,fw(0)/2,framesHood);
+for(const m of midFrames)arch(m.z,Math.max(.015,m.width),framesHood);// thin unriveted line across the hood side in the three-view (not on the profile): a thin bar
+arch(fRear+fw(frames.length-1)/4,fw(frames.length-1)/2,framesHood);arch(fRear-fw(frames.length-1)/4,fw(frames.length-1)/2,framesFixed);
+edges(fRear,fHood,framesHood);edges(fHood,cz1,framesFixed);edges(cz0,fRear,framesFixed);
+strip(framesFixed,eave(-1,zRoof),eave(1,zRoof),FRAME,[0,.9,.5]);strip(framesFixed,[-cf.half(cz1),cf.top(cz1)+.004,cz1],[cf.half(cz1),cf.top(cz1)+.004,cz1],FRAME*1.2,[0,.8,.6]);// head and foot of the armoured front pane
 const hoodZ=(fRear+fHood)/2,canopyPivot=[-cf.half(hoodZ),cf.base(hoodZ)-.02,hoodZ];// PDF: "die rechts angeschlagene Kabinenhaube"
 
 // ---------------------------------------------------------------- rotor
@@ -226,6 +239,8 @@ flat.grey.append(P.bar('mast',D.mast.from,D.mast.to,.018,.065,[0,0,1]));
   leather.append(P.lathe('head',[[-.11,0],[-.105,.04],[-.08,.085],[-.03,.105],[.03,.105],[.08,.085],[.105,.04],[.11,0]],{axis:'z',origin:[0,0,0],ring:16}).transform(p=>[p[0],p[2]+sill+.27,p[1]*.95+zh+.02]));
   flat.pilot=leather;
   flat.grey.append(P.bar('headArmour',[0,sill-.02,zh-.2],[0,roof-.04,zh-.24],cf.half(zh-.2)*1.4,.03,[0,0,1]));}
+flat.dark.append(P.bar('instrumentPanel',[0,ySill-.03,zSill+.03],[0,ySill+.13,zSill+.05],.38,.05,[0,0,1])).append(P.bar('gunsight',[0,ySill+.12,zSill+.03],[0,ySill+.20,zSill+.03],.05,.06,[0,0,1]));
+{const deck=new G.Surface('coaming'),x=raw[0].roofHalf-.012;deck.grid(P.samples(zSill-.02,zNose-.02,.02).map(z=>[[-x,ff.top(z)+.007,z],[0,ff.top(z)+.008,z],[x,ff.top(z)+.007,z]]));deck.orient(0,()=>[0,1,0]);flat.dark.append(deck);}// dark anti-glare cover on the deck under the windscreen;// dashboard and Revi behind the front pane (not from the drawings)
 flat.steel.append(P.cylinder('pitot',D.pitot.from,D.pitot.to,.012,.008,8));
 
 // ---------------------------------------------------------------- paint: Moelders, Stab/JG 51, June 1941 (PDF Abb. 53)
@@ -326,7 +341,7 @@ const lin=v=>Math.pow(v/255,2.2),rgb=(c,a=1)=>[lin(c[0]),lin(c[1]),lin(c[2]),a];
 const mat=(name,c,m=0,r=.78,extra={})=>w.material({name,pbrMetallicRoughness:{baseColorFactor:c,metallicFactor:m,roughnessFactor:r},...extra});
 const M={
   paint:w.material({name:'Bf109 F-2 Moelders finish',pbrMetallicRoughness:{baseColorTexture:{index:tAlb},metallicFactor:0,roughnessFactor:.74},normalTexture:{index:tNrm,scale:.7}}),
-  glass:mat('Canopy glass',[.62,.68,.70,.18],0,.05,{alphaMode:'BLEND',doubleSided:true}),
+  glass:mat('Canopy glass',[.46,.58,.62,.24],0,.05,{alphaMode:'BLEND',doubleSided:true}),
   frame:mat('Canopy frames',rgb(C.canopyFrame||C.mottleDark)),// measured on the profile's frame bars
   grey:mat('Fittings RLM 76',rgb(C.rlm76Base)),
   yellow:mat('Fittings yellow',rgb(C.yellow)),

@@ -5,25 +5,26 @@
  * Coordinates are in the glTF scene frame, i.e. the parent of the named root node, so the game's own
  * scaling/rotation wrappers carry the crew along. y is the hip pivot (~.11 m above the cushion); where a
  * model's canopy is low the figure sits deeper so its helmet stays ~6 cm under the glass.
+ * `slim` narrows a figure for a tight German canopy; okinawa/tests/crew-inside.cjs checks every seat against the real skin.
  * All crew of one aircraft are merged into at most three meshes (matte, satin leather/rubber, glass). */
 (function(root){
  'use strict';
  const H=-Math.PI/2,AFT=Math.PI;   // Avenger GLB: nose along -X; AFT: gunner faces the tail
  const SEATS={
   p47:{anchor:'P47D_Independent_v2',service:'usaaf',crew:[{x:0,y:-.42,z:.42}]},
-  p38:{anchor:'P38L_Night_Jackal',service:'usaaf',crew:[{x:0,y:.15,z:.92,scale:.8}]},
+  p38:{anchor:'P38L_Night_Jackal',service:'usaaf',crew:[{x:0,y:.15,z:.92,scale:.8,slim:.94}]},
   // Build 326 (Instinct's models): the canopies are low, so the figures sit deep in the closed fuselage and only heads and shoulders show
   spitfire:{anchor:'Spitfire_MkIXc_Rig',service:'raf',crew:[{x:0,y:.47,z:-.98,scale:.62}]},
-  val:{anchor:'D3A2_Val_Model22',service:'ijn',crew:[{x:0,y:.36,z:.45,scale:.8},{x:0,y:.36,z:-.78,scale:.8,yaw:AFT,pose:'seatGun'}]},
+  val:{anchor:'D3A2_Val_Model22',service:'ijn',crew:[{x:0,y:.36,z:.45,scale:.8},{x:0,y:.36,z:-.78,scale:.8,slim:.9,yaw:AFT,pose:'seatGun'}]},
   kate:{anchor:'B5N2_Kate_Rig',service:'ijn',crew:[{x:0,y:.40,z:1.22,scale:.9},{x:0,y:.36,z:.25,scale:.88},{x:0,y:.30,z:-.62,scale:.85,yaw:AFT,pose:'seatGun'}]},
-  me262:{anchor:'Me262_Noel',service:'luftwaffe',crew:[{x:0,y:1.82,z:.50}]},
-  bf109:{anchor:'Bf109F2_Own',service:'luftwaffe',hide:['Pilot'],crew:[{x:0,y:.20,z:.70,scale:.9}]},
-  fw190:{anchor:'Fw190A8_Original',service:'luftwaffe',hide:['PilotBody','PilotHead','PilotFace'],crew:[{x:0,y:.18,z:.08,scale:.9}]},
+  me262:{anchor:'Me262_Noel',service:'luftwaffe',crew:[{x:0,y:1.81,z:.50}]},
+  bf109:{anchor:'Bf109F2_Own',service:'luftwaffe',hide:['Pilot'],crew:[{x:0,y:.195,z:.70,scale:.8,slim:.89}]},
+  fw190:{anchor:'Fw190A8_Original',service:'luftwaffe',hide:['PilotBody','PilotHead','PilotFace'],crew:[{x:0,y:.27,z:.08,scale:.78,slim:.88}]},
   me163:{anchor:'Me163B_Original',service:'luftwaffe',hide:['PilotBody','PilotHead','PilotFace'],crew:[{x:0,y:0,z:1.03,scale:.9}]},
   ju87:{anchor:'Ju87B2_Original',service:'luftwaffe',hide:['CrewBody1.45','CrewHead1.45','CrewBody0.12','CrewHead0.12','CrewSeat0.12'],
    crew:[{x:0,y:.32,z:1.42,scale:.9},{x:0,y:.32,z:.12,scale:.9,yaw:AFT,pose:'seatGun'}]},
   sbd:{anchor:'SBD_HappySunpore_v1',service:'usnavy',hide:['Pilot','Gunner'],
-   crew:[{x:0,y:.11,z:1.70,scale:.9},{x:0,y:.11,z:.32,scale:.9,yaw:AFT,pose:'seatGun'}]},
+   crew:[{x:0,y:.075,z:1.70,scale:.9},{x:0,y:.11,z:.32,scale:.9,yaw:AFT,pose:'seatGun'}]},
   corsair:{anchor:'CorsairF4U1D_Original',service:'usnavy',crew:[{x:0,y:.39,z:-.80}]},
   avenger:{anchor:'Sketchfab_model',service:'usnavy',crew:[
    {x:-2.42,y:.42,z:0,yaw:H},                                   // pilot under the forward canopy
@@ -35,11 +36,11 @@
     {x:0,y:.36,z:2.18,scale:.9},                                 // pilot on the measured seat (cushion z 2.0-2.4)
     {x:0,y:.36,z:.95,scale:.9,yaw:AFT,pose:'seatGun'},           // radioman in the middle canopy, facing aft
     {x:0,y:.18,z:-.56,scale:.9,yaw:AFT,pose:'seatGun',mount:'Turret_Yaw'}]}},  // turret gunner on the turret's own seat: turns with the turret
-  ar234:{anchor:'ar234b2-own',service:'luftwaffe',crew:[{x:0,y:.09,z:3.55,scale:.92}]},
+  ar234:{anchor:'ar234b2-own',service:'luftwaffe',crew:[{x:0,y:.065,z:3.55,scale:.92}]},
   // Storch: low and slow, no oxygen - goggles pushed up, faces visible
   fi156:{anchor:'Storch',service:'luftwaffe',crew:[{x:0,y:.32,z:.60,scale:.8,open:true},{x:0,y:.32,z:-.08,scale:.8,open:true}]},
   pby:{anchor:'pby5a-own',service:'usnavy',crew:[{x:-.41,y:1.23,z:5.62},{x:.41,y:1.23,z:5.62,open:true},
-   {x:0,y:.92,z:8.68,scale:.93,pose:'turret'}]}   // bow gunner kneels: head and shoulders in the small dome, feet trail aft inside the hull
+   {x:0,y:.79,z:8.60,scale:.93,pose:'turret'}]}   // bow gunner kneels: head and shoulders in the small dome, feet trail aft inside the hull
  };
  SEATS.pbyn=SEATS.pby;
  const shared=new Map();
@@ -91,7 +92,7 @@
     const s=seat.scale||1;
     const figure=root.CrewFigures.create(T,{service:spec.service,role:'pilot',variant:i+(kind.length%3),srgbOutput:api.srgbOutput,cockpit:!seat.open});
     root.CrewFigures.pose(figure,seat.pose||'seat');
-    figure.scale.multiplyScalar(s);figure.position.set(seat.x,seat.y-.87*s,seat.z);figure.rotation.y=seat.yaw||0;
+    figure.scale.multiplyScalar(s);figure.scale.x*=seat.slim||1;figure.position.set(seat.x,seat.y-.87*s,seat.z);figure.rotation.y=seat.yaw||0;
     const mount=seat.mount&&host.getObjectByName(seat.mount);
     if(mount){if(!mounted.has(mount)){const g=new T.Group();g.name='cockpitCrewTurret';mounted.set(mount,g);}mounted.get(mount).add(figure);}
     else group.add(figure);

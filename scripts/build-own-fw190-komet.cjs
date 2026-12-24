@@ -88,11 +88,39 @@ function build(id){
  const cf=Object.fromEntries(['base','top','half'].map(k=>[k,linear(k)])),zs=P.samples(cs[0].z,cs.at(-1).z,.035,cs.map(c=>c.z));
  const profile=fw?[[1,0],[.90,.76],[.52,1],[0,1],[-.52,1],[-.90,.76],[-1,0]]:Array.from({length:25},(_,i)=>[Math.cos(Math.PI*i/24),Math.sin(Math.PI*i/24)]);
  const curve=z=>profile.map(([x,y])=>[cf.half(z)*x,cf.base(z)+(cf.top(z)-cf.base(z))*y,z]);
- const glass=new G.Surface('Glazing');glass.grid(zs.map(curve));glass.orient(0,p=>[p[0],p[1]-.5,0]);node('CanopyGlass',glass,M.glass);
- for(const z of S.canopyFrames){const c=curve(z);for(let i=0;i<c.length-1;i++)grey.append(P.cylinder('Canopy bow',c[i],c[i+1],fw?.018:.012,fw?.018:.012,8));}
- for(const side of [-1,1])for(let i=0;i<zs.length-1;i++)grey.append(P.cylinder('Canopy sill',[side*cf.half(zs[i]),cf.base(zs[i]),zs[i]],[side*cf.half(zs[i+1]),cf.base(zs[i+1]),zs[i+1]],.023,.023,8));
- for(const j of fw?[2,4]:[6,18]){const start=fw?S.canopyFrames[0]:S.canopyFrames[1],end=cs.at(-1).z;grey.append(P.cylinder('Windscreen frame',curve(start)[j],curve(end)[j],.014,.014,8));}
- if(fw)for(const j of [2,4])for(let i=0;i<zs.length-1;i++)if(zs[i+1]<=S.canopyFrames[0])grey.append(P.cylinder('Sliding hood roof rail',curve(zs[i])[j],curve(zs[i+1])[j],.009,.009,8));
+ const glass=new G.Surface('Glazing');
+ if(fw){
+  // Build 326: flat windscreen panes in flat frame strips that meet at the corners and stand on the real skin. The first version lofted
+  // the glazing to a 48 cm wide edge above the cowling and ended its round sill tubes in the air (owner: "sieht im vorderen Bereich noch komisch aus").
+  const z0=cs.at(-1).z,z1=S.canopyFrames[0],hoodZs=zs.filter(z=>z<=z1+1e-9),bow=curve(z1),W0=.15;
+  const skin=(x,z)=>{let best=-9;const q=body.p;for(let k=0;k<body.i.length;k+=3){const [i,j,m]=[body.i[k]*3,body.i[k+1]*3,body.i[k+2]*3],d=(q[j]-q[i])*(q[m+2]-q[i+2])-(q[m]-q[i])*(q[j+2]-q[i+2]);if(Math.abs(d)<1e-12)continue;
+   const u=((x-q[i])*(q[m+2]-q[i+2])-(q[m]-q[i])*(z-q[i+2]))/d,v=((q[j]-q[i])*(z-q[i+2])-(x-q[i])*(q[j+2]-q[i+2]))/d;if(u>=-1e-6&&v>=-1e-6&&u+v<=1.000001)best=Math.max(best,q[i+1]+u*(q[j+1]-q[i+1])+v*(q[m+1]-q[i+1]));}return best;};
+  const strip=(from,to,width,out,deep=.02)=>{if(G.len(G.sub(to,from))>1e-3)grey.append(P.bar('Canopy frame',from,to,width,deep,out));},chain=(pts,width,out,deep)=>{for(let i=0;i<pts.length-1;i++)strip(pts[i],pts[i+1],width,typeof out==='function'?out(i):out,deep);};
+  const corner=side=>[side*W0,skin(W0,z0)+.006,z0],pane=(pts,out)=>{const from=glass.triangles(),ids=pts.map(q=>glass.vertex(q));for(let i=1;i<ids.length-1;i++)glass.tri(ids[0],ids[i],ids[i+1]);glass.orient(from,()=>out);};
+  glass.grid(hoodZs.map(curve));glass.orient(0,p=>[p[0],p[1]-.5,0]);
+  pane([corner(1),corner(-1),bow[4],bow[2]],[0,1,1]);
+  const bend=c=>i=>{const d=G.sub(c[i+1],c[i]);return [d[1],-d[0],0].map(v=>v*(c[i][0]*d[1]-(c[i][1]-.5)*d[0]<0?-1:1));};
+  for(const side of [1,-1]){
+   const c=k=>bow[side>0?k:6-k],sill=z=>[side*cf.half(z),cf.base(z),z];
+   pane([corner(side),c(0),c(1),c(2)],[side,.3,.2]);
+   strip(G.add(corner(side),[0,-.012,.01]),c(2),.034,[side*.45,.8,.55]);         // edge of the front pane
+   strip(corner(side),c(0),.034,[side,.35,.1]);                                   // windscreen sill
+   const rim=[...cs].reverse().map(q=>q.z).filter(z=>z<=z1+1e-9);chain(rim.map(sill),.034,[side,.2,0]);
+   for(const j of [2,4])if((j===2)===(side>0))chain(rim.map(z=>curve(z)[j]),.016,[side*.4,1,0],.012);
+   // coaming: closes the gap between the canopy rim and the fuselage side
+   const edge=[...Array.from({length:9},(_,i)=>{const t=i/8,q=G.add(corner(side),G.scale(G.sub(c(0),corner(side)),t));return q;}),...hoodZs.slice().reverse().filter(z=>z<z1-1e-6).map(sill)],from=grey.triangles();
+   grey.grid(edge.map(q=>{const x=Math.abs(q[0])+.022;return [[q[0]+side*.004,q[1]+.004,q[2]],[side*x,Math.min(q[1],skin(x,q[2])-.006),q[2]]];}));grey.orient(from,()=>[side,.4,0]);
+  }
+  chain(Array.from({length:9},(_,i)=>{const x=W0*(i/4-1);return [x,skin(x,z0)+.008,z0];}),.034,[0,.75,.65]);   // foot of the front pane follows the cowling
+  for(const z of S.canopyFrames.slice(0,2)){const c=curve(z);chain(c,z===z1?.042:.034,bend(c),.024);}
+  dark.append(P.bar('Gunsight',[0,.60,.63],[0,.70,.64],.07,.07,[0,0,1]));
+ }else{
+  glass.grid(zs.map(curve));glass.orient(0,p=>[p[0],p[1]-.5,0]);
+  for(const z of S.canopyFrames){const c=curve(z);for(let i=0;i<c.length-1;i++)grey.append(P.cylinder('Canopy bow',c[i],c[i+1],.012,.012,8));}
+  for(const side of [-1,1])for(let i=0;i<zs.length-1;i++)grey.append(P.cylinder('Canopy sill',[side*cf.half(zs[i]),cf.base(zs[i]),zs[i]],[side*cf.half(zs[i+1]),cf.base(zs[i+1]),zs[i+1]],.023,.023,8));
+  for(const j of [6,18])grey.append(P.cylinder('Windscreen frame',curve(S.canopyFrames[1])[j],curve(cs.at(-1).z)[j],.014,.014,8));
+ }
+ node('CanopyGlass',glass,M.glass);
  const seatZ=S.canopySeat[2],seatY=S.canopySeat[1],headY=fw?.82:.64;
  dark.append(P.bar('Cockpit floor',[0,seatY,seatZ-.4],[0,seatY,seatZ+.38],.57,.06));
  node('PilotSeat',P.bar('Seat back',[0,seatY+.08,seatZ-.22],[0,headY-.10,seatZ-.26],.31,.06,[0,0,1]),M.leather);
@@ -176,4 +204,5 @@ function build(id){
  const bytes=w.glb();fs.writeFileSync(path.join(out,file),bytes);if(release)fs.writeFileSync(path.join(ROOT,'assets/aircraft',file),bytes);fs.writeFileSync(path.join(out,'albedo.png'),albedo);fs.writeFileSync(path.join(out,'normal.png'),normal);
  const stats={file,bytes:bytes.length,triangles,meshes:w.json.meshes.length,materials:w.json.materials.length,animations:w.json.animations.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};fs.writeFileSync(path.join(out,'build.json'),JSON.stringify(stats,null,2));console.log(JSON.stringify(stats));
 }
-for(const id of ['fw190a8','me163b'])build(id);
+const only=process.argv.slice(2).filter(a=>!a.startsWith('--'));
+for(const id of only.length?only:['fw190a8','me163b'])build(id);   // name one to rebuild it alone

@@ -1,0 +1,315 @@
+{
+ "takeoff": {
+  "kind": "spitfire",
+  "name": "Spitfire Mk IXc",
+  "bombs": 0,
+  "tank": true,
+  "ammo": 1640,
+  "kegs": [
+   false,
+   false
+  ],
+  "crew": true,
+  "spin": -0.3,
+  "tyre": [
+   -0.049025491729508985,
+   -0.041453868334372146,
+   -0.019524986293134816
+  ],
+  "t": 10.716666666666779,
+  "run": 247.9448534109406,
+  "v": 47.165044595574926,
+  "alive": true,
+  "climb": 16.1697502248696,
+  "gear": 0,
+  "gearShown": false,
+  "v2": 125.07950230900873,
+  "level": 168.12312245815355
+ },
+ "weapons": {
+  "ui": "1400/240",
+  "muzzles": [
+   [
+    -2.0499999999992724,
+    -0.18513423442846033,
+    3.5949999825952546
+   ],
+   [
+    2.0499999999992724,
+    -0.18513423442846033,
+    3.5949999825952546
+   ],
+   [
+    -3.0499999999992724,
+    -0.08513423442832391,
+    2.6349999825961277
+   ],
+   [
+    3.0499999999992724,
+    -0.08513423442832391,
+    2.6349999825961277
+   ],
+   [
+    -3.7600000000002183,
+    -0.015134234428387572,
+    2.5549999825962004
+   ],
+   [
+    3.7600000000002183,
+    -0.015134234428387572,
+    2.5549999825962004
+   ]
+  ],
+  "first": 6,
+  "off": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "empty": 18.133333333333585,
+  "left": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "duel": true,
+  "enemy": [
+   "spitfire",
+   "bf109",
+   "fw190"
+  ]
+ },
+ "diver": {
+  "brief": 1,
+  "kinds": [
+   "spitfire",
+   "bf109",
+   "fw190"
+  ],
+  "first": 22.000000000000252,
+  "y": 848.5815474778467,
+  "text": "FLYING BOMBS 1 — CLIMB AND WAIT, NEXT ONE IN 1 S",
+  "model": true,
+  "contact": "FLYING BOMB #1",
+  "clear": 488.26040911024995,
+  "far": {
+   "t": 0.6833333333333338,
+   "dist": 300.00852612094695,
+   "hull": 90,
+   "score": 450,
+   "v1": 1,
+   "rounds": [
+    113,
+    113,
+    336,
+    336,
+    336,
+    336
+   ]
+  },
+  "near": {
+   "hull": 29.493950071234295,
+   "v1": 2,
+   "alive": true
+  },
+  "escort": [
+   "fw190*"
+  ],
+  "track": [
+   [
+    -52.6,
+    8,
+    0,
+    175.2
+   ],
+   [
+    -45.7,
+    8,
+    0,
+    174.7
+   ],
+   [
+    -39.2,
+    8,
+    0,
+    174.3
+   ],
+   [
+    -33,
+    8,
+    0,
+    174
+   ],
+   [
+    -27.2,
+    8,
+    0,
+    173.7
+   ],
+   [
+    -21.7,
+    8,
+    0,
+    173.4
+   ],
+   [
+    -16.5,
+    8,
+    0,
+    173.1
+   ],
+   [
+    -11.5,
+    8,
+    0,
+    172.8
+   ],
+   [
+    -6.8,
+    8,
+    0,
+    172.6
+   ]
+  ],
+  "tip": {
+   "t": 9.600000000000056,
+   "hints": [
+    "FORWARD",
+    "WING UNDER HERS — HOLD IT"
+   ],
+   "tipped": 1,
+   "v1": 3,
+   "hull": 90,
+   "falling": 1,
+   "wob": 1.100000000000001
+  },
+  "crashed": true,
+  "crashT": 10.733333333333333,
+  "through": 1,
+  "cost": -100,
+  "chase": "FLYING BOMBS 1 — DIVE ON THEM, FIRE BEYOND 500 FT",
+  "end": {
+   "rtb": true,
+   "v1": 4,
+   "more": 0,
+   "title": "MISSION ACCOMPLISHED",
+   "html": "Four flying bombs fewer. <br>3 shot down, 1 tipped over, 1 got through.<br><br>This sortie: 4 v1<br>Hull 100% · 1 hits taken · fuel 100%<br>SCORE 2300 · BEST 23",
+   "said": [
+    "CONTROL — DIVER PATROL, CLIMB EAST OF THE FIELD. FIRST CONTACT EXPECTED IN HALF A MINUTE",
+    "DIVER, DIVER — FLYING BOMB 1 O'CLOCK LOW, 9.3 MI, HEADING WEST",
+    "FLYING BOMB DOWN — 3 MORE",
+    "DIVER, DIVER — FLYING BOMB 5 O'CLOCK LOW, 11.6 MI, HEADING WEST",
+    "ELEVATOR HIT — REDUCED PITCH AUTHORITY",
+    "FLYING BOMB DOWN — 2 MORE",
+    "FOCKE-WULFS COMING DOWN ON YOU — THEY WANT THE BOMBS TO GET THROUGH",
+    "DIVER, DIVER — FLYING BOMB 7 O'CLOCK LOW, 11.7 MI, HEADING WEST",
+    "SHE IS GOING OVER! WING-TIPPED — 1 MORE",
+    "DIVER, DIVER — FLYING BOMB 4 O'CLOCK LOW, 10.3 MI, HEADING WEST",
+    "DIVER, DIVER — FLYING BOMB 4 O'CLOCK LOW, 11.4 MI, HEADING WEST",
+    "DIVER, DIVER — FLYING BOMB 4 O'CLOCK LOW, 10.3 MI, HEADING WEST",
+    "DIVER, DIVER — FLYING BOMB 3 O'CLOCK LOW, 9.4 MI, HEADING WEST",
+    "DIVER, DIVER — FLYING BOMB 3 O'CLOCK LOW, 8.8 MI, HEADING WEST",
+    "DIVER, DIVER — FLYING BOMB 3 O'CLOCK LOW, 8.6 MI, HEADING WEST",
+    "DIVER, DIVER — FLYING BOMB 2 O'CLOCK LOW, 8.7 MI, HEADING WEST",
+    "DIVER, DIVER — FLYING BOMB 2 O'CLOCK LOW, 9.2 MI, HEADING WEST",
+    "DIVER, DIVER — FLYING BOMB 1 O'CLOCK LOW, 9.9 MI, HEADING WEST",
+    "ONE THROUGH TO THE WEST — 1 SO FAR. STAY ABOVE THEIR LANE",
+    "DIVER, DIVER — FLYING BOMB 5 O'CLOCK LOW, 9.5 MI, HEADING WEST",
+    "DIVER, DIVER — FLYING BOMB 4 O'CLOCK LOW, 8.2 MI, HEADING WEST",
+    "FLYING BOMB DOWN",
+    "FOUR DOWN — GOOD SHOW. PANCAKE AT BEAUFORT"
+   ],
+   "cleared": true
+  }
+ },
+ "kegs": {
+  "x": 5200,
+  "z": 2300,
+  "agl": 900.0000000000001,
+  "range": 13523.682930326338,
+  "kegs": [
+   true,
+   true
+  ],
+  "bombs": 0,
+  "tank": false,
+  "text": "BEER 8 °C — LAND GENTLY AT BEAUFORT   FOAM 0%",
+  "gear": 0,
+  "drop": "none",
+  "log": [
+   [
+    20,
+    1839,
+    13.5,
+    0
+   ],
+   [
+    40,
+    2312,
+    11.9,
+    0
+   ],
+   [
+    60,
+    2798,
+    10,
+    0
+   ],
+   [
+    80,
+    2900,
+    8.1,
+    0
+   ]
+  ],
+  "t": 81.43333333333128,
+  "cold": true,
+  "temp": 7.999356676691142,
+  "foam": 16.051049528185498,
+  "enemy": [
+   "bf109"
+  ],
+  "rtb": true,
+  "beer": 1,
+  "hard": 2.4000000000000012,
+  "kegsLeft": 1,
+  "shown": [
+   true,
+   false
+  ],
+  "land": {
+   "w": 61.3499999999978,
+   "sink": 0.6817650134803276,
+   "x": -90.47947167431266,
+   "v": 41.23377961996485,
+   "foam": 0,
+   "alive": true,
+   "why": "MISSION ACCOMPLISHED"
+  },
+  "title": "MISSION ACCOMPLISHED",
+  "html": "Two kegs of cold beer, 9 °C, and hardly any foam. <br><br>This sortie: 2 beer<br>Hull 100% · 0 hits taken · fuel 88%<br>SCORE 1300 · BEST 23",
+  "score": 1300,
+  "said": [
+   "MESSERSCHMITT ABOVE YOU — DO NOT LET HIM SHAKE THE BEER",
+   "COLD ENOUGH — NOW BRING IT DOWN TO BEAUFORT LIKE A TRAY OF GLASSES",
+   "YOU ARE TRAILING FOAM — EASY WITH THE STICK, ONE KEG LEFT"
+  ],
+  "warm": [
+   "RECOVERED — OBJECTIVE INCOMPLETE",
+   "The beer arrived warm (15 °C). Nobody said anything, which was worse. <br><br><b>Promoted "
+  ],
+  "none": [
+   0,
+   true,
+   "NO BEER LEFT — LAND AND FACE THE MESS"
+  ],
+  "noneTitle": "Both kegs burst on the way. The mess has asked for the pilot by name. <br><br>This sortie:",
+  "cleared": true
+ }
+}
