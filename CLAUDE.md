@@ -1,5 +1,9 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**25.12.2026, Nachtrag Build 330 (nur Vorgaben, kein Spielcode):** Nutzer: „Wieviele verschiedenen Häusertypen soll instinct erstellen? … auch wenn sich Dörfer unterscheiden“
+- `MODELL-VORGABEN-GEBAEUDE.md` neu gegliedert: 46 Gebäude (Rhein 26, Okinawa 20), 4 geliefert, 42 neu, sortiert nach Ortsarten (Rhein: Winzerdorf, Bauerndorf, Kleinstadt, Backsteinsiedlung; Okinawa: Ziegel-, Stroh-, Fischerdorf). Je Region bis zu drei Atlanten, der gelieferte ist voll und bleibt unverändert.
+- **Vor dem Einbau nötig, noch nicht gebaut:** (1) `prepare-instinct-houses.cjs` und `house-models.js` können nur einen Atlas je Region. (2) Orte brauchen eine Ortsart, aus der `addHouses`/`modelHouse` nur vier bis sechs Typen wählen; alle Typen je Kachel zu mischen kostet je Art und Kachel einen Draw. (3) Eigene Regeln für Stadthauszeilen, Scheunen, Hof, Kirchen, Mauern, Ziele und Ruinen.
+
 **25.12.2026, Build 330: Die vier Probehäuser von Instinct stehen in den Orten am Rhein und auf Okinawa.**
 Nutzer: lud `Build329_Testhaeuser.zip` hoch (vier Häuser nach `MODELL-VORGABEN-GEBAEUDE.md`), ohne Text. Ausgelegt wie die früheren Modellpakete: prüfen, dann einbauen.
 - **Prüfung:** Maße auf den Zentimeter wie bestellt, Fundament 1,5 m tief, Near 412–488 und Far 36–40 Dreiecke, keine verdrehten oder doppelten Flächen, je Region ein gleicher Atlas. Beiliegender Text erlaubt die kommerzielle Nutzung im Spiel, „soweit Instinct Rechte hat“.
