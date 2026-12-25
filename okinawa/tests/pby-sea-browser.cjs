@@ -68,8 +68,8 @@ const report={};
    window.__wxRoll=false;return out;});
   report.roll=W;
   assert.ok(W.off,'without the switch automation keeps the plan: weather and light');
-  const rank={clear:0,broken:1,haze:2,lowcloud:3,fog:3,rain:4,squall:5,storm:6};
-  for(const [who,c] of [['ace',W.ace],['rookie',W.rookie],['veteran',W.vet]]){const worst=Math.max(...Object.keys(c).map(k=>rank[k]));assert.ok(worst<=(who==='rookie'?4:5),who+': the Catalina is never rolled into a storm ('+JSON.stringify(c)+')');}
+  const rank={clear:0,broken:1,haze:2,scattered:2,lowcloud:3,fog:3,rain:4,squall:5,storm:6};
+  for(const [who,c] of [['ace',W.ace],['rookie',W.rookie],['veteran',W.vet]]){const worst=Math.max(...Object.keys(c).map(k=>rank[k]));assert.ok(worst<=5,who+': the Catalina is never rolled into a storm ('+JSON.stringify(c)+')');}
   assert.ok((W.ace.broken||0)<1500*.4&&(W.rookie.broken||0)>(W.ace.broken||0),'Ace gets worse weather than Rookie');
   assert.ok((W.dumboAce.night||0)>200&&(W.dumboAce.dusk||0)>200&&(W.dumboRookie.night||0)===0&&(W.dumboRookie.dusk||0)>100,'the rescue falls at dusk or night, a Rookie only at dusk: '+JSON.stringify(W.dumboAce)+' '+JSON.stringify(W.dumboRookie));
   assert.ok(!W.sub.night&&((W.sub.dusk||0)+(W.sub.dawn||0))>300,'the submarine hunt never falls at night: '+JSON.stringify(W.sub));

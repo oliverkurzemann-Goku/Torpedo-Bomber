@@ -60,7 +60,10 @@ function lathe(profile,mats,cx=0,cy=0,seg=14){const out=[],ring=(z,r)=>Array.fro
  return out;}
 const tilt=(tris,pivot,deg)=>{const c=Math.cos(deg*RAD),s=Math.sin(deg*RAD),r=v=>[v[0],v[1]*c-v[2]*s,v[1]*s+v[2]*c];return tris.map(t=>{const o=t.map(v=>{const p=r(sub(v.p,pivot));return {p:p.map((x,k)=>x+pivot[k]),n:r(v.n),t:v.t};});o.mat=t.mat;return o;});};
 const EXTRA={   // colours of the added parts, linear like glTF factors
- 'Gun steel':[[.030,.032,.034],.75,.42],'Hook steel':[[.20,.20,.19],.7,.5],'Beer keg oak':[[.235,.115,.045],0,.72],'Beer keg end':[[.155,.075,.030],0,.8],'Keg hoop':[[.11,.11,.115],.8,.45],'Rack grey':[[.202,.258,.283],.24,.64]};
+ 'Gun steel':[[.030,.032,.034],.75,.42],'Hook steel':[[.20,.20,.19],.7,.5],'Beer keg oak':[[.235,.115,.045],0,.72],'Beer keg end':[[.155,.075,.030],0,.8],'Keg hoop':[[.11,.11,.115],.8,.45],'Rack grey':[[.202,.258,.283],.24,.64],'Brake red':[[.46,.045,.03],0,.7]};
+// Build 329: the delivered dive-brake slats (.44 m deep) hang behind the wing for a pilot looking from behind. Drawn 1.8 x deeper and 1.2 x wider about their hinge
+// (C, a game decision), and the side that lies against the wing until they open is red, as on the Dauntless.
+const brakeSlat=(tris,pivot)=>tris.map(t=>{const o=t.map(v=>({p:[pivot[0]+(v.p[0]-pivot[0])*1.2,v.p[1],pivot[2]+(v.p[2]-pivot[2])*1.8],n:v.n,t:v.t}));const up=o[0].n[1]>.8;o.mat=up?'Brake red':t.mat;if(up)o.forEach(v=>v.t=null);return o;});
 // a drum-fed 7.7 mm flexible gun on its mount, barrel towards the tail
 const rearGun=p=>[...lathe([[p[2]-.84,.012],[p[2]-.80,.018],[p[2]-.30,.018],[p[2]-.30,.030],[p[2]-.02,.030]].sort((a,b)=>a[0]-b[0]),'Gun steel',p[0],p[1],8),...box('Gun steel',[p[0]-.03,p[1]-.05,p[2]-.03],[p[0]+.03,p[1]+.035,p[2]+.30]),
  ...lathe([[0,0],[0,.1],[.05,.1],[.05,0]],'Gun steel',0,0,12).map(t=>{const o=t.map(v=>({p:[p[0]+v.p[0],p[1]+.035+v.p[2],p[2]+.12+v.p[1]],n:[v.n[0],v.n[2],v.n[1]],t:null})).reverse();o.mat=t.mat;return o;})];
@@ -75,7 +78,7 @@ const lift=a=>{a=unit(a);return a[0]<0?scale(a,-1):a;};
 function surfaces(T,g,map){   // map: delivered name -> [contract name, drive, degrees]
  const flaps=T.node('flightFlaps',T.plane);
  for(const [from,to,drive,deg] of map){const a=drive==='yaw'?(x=>x[1]<0?scale(x,-1):x)(unit(g.axis(from))):lift(g.axis(from)),flap=/^flap/.test(drive);
-  T.node(to,flap?flaps:T.plane,{pivot:g.pivot(from),tris:g.soup(from),rig:flap||drive==='brake'?{drive,axis:a,range:[0,deg*RAD]}:{drive,axis:a,gain:deg*RAD}});}
+  T.node(to,flap?flaps:T.plane,{pivot:g.pivot(from),tris:drive==='brake'?brakeSlat(g.soup(from),g.pivot(from)):g.soup(from),rig:flap||drive==='brake'?{drive,axis:a,range:[0,deg*RAD]}:{drive,axis:a,gain:deg*RAD}});}
 }
 function propeller(T,g,blades){T.node('Propeller',T.plane,{pivot:g.pivot('Propeller'),tris:g.soup('Propeller'),rig:{drive:'prop',axis:[0,0,1],blades}});}
 function leg(T,gear,name,tris,pivot,rig,isTyre){const n=T.node(name,gear,{pivot,tris:tris.filter(t=>!isTyre(t)),rig});T.node(name.replace('Gear','')+'Tyre',n,{pivot,tris:tris.filter(isTyre),extras:{groundWheel:true}});return n;}

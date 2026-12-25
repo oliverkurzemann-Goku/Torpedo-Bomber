@@ -15,7 +15,7 @@
  // Build 320, Avenger V5: the GLB has its own hinged doors (BombBayDoor_L/R) and its own closed dark-green bay liner
  // (x +-0.68, y -1.29..-0.43, z -0.82..4.22). Nothing is cut or added except the torpedo. (Build 319 built walls and a
  // roof for the V4, which had none; inside the V5 liner they would double up and flicker.) glTF scene frame, nose +Z.
- const nativeBay={halfWidth:.68,front:4.22,rear:-.82,top:-.43,bottom:-1.29,torpedo:[0,-.88,1.66],scale:.82};   // a 3.8 m Mk 13 that clears the closed doors
+ const nativeBay={halfWidth:.68,front:4.22,rear:-.82,top:-.43,bottom:-1.29,torpedo:[0,-.88,1.66],scale:1};   // Build 329: the Mark 13 at its real size, 4.09 m x .57 m, clears the closed doors
  function installNative(model){
   const host=model.getObjectByName(root.AvengerRig.ROOT).parent;
   const frame=new T.Group();frame.name='avengerBombBay';frame.userData.articulationPart=true;host.add(frame);

@@ -19,8 +19,8 @@ const profiles={
  sbd:{max:113,power:425,induced:.68,turnDrag:2.0,corner:70,spool:1.05,stiff:120,floor:.72,ground:9.4,stall:32,reference:40,character:'Balanced dive bomber · steady dive and gentle recovery'},
  corsair:{max:172,power:690,induced:.80,turnDrag:2.7,corner:100,spool:1.10,stiff:170,floor:.76,ground:10.8,stall:36,reference:45,character:'Powerful fast fighter · strong climb, keep your speed'},
  zero:{max:147,power:525,induced:.55,turnDrag:1.65,corner:78,spool:.65,stiff:108,floor:.46,ground:10.2,stall:29,reference:37,character:'Light turn fighter · agile when slow, stiff at high speed'},
- val:{max:119,power:455,induced:.70,turnDrag:1.9,corner:68,spool:1.0,stiff:118,floor:.74,ground:9.6,stall:31,reference:39,character:'Fixed-gear dive bomber · very steady dive, turns better than it looks'},
- kate:{max:105,power:355,induced:.72,turnDrag:2.3,corner:66,spool:1.2,stiff:112,floor:.68,ground:9.2,stall:29.5,reference:38,character:'Torpedo bomber · light on the wing, gentle and slow'}
+ val:{max:119,power:455,induced:.70,turnDrag:1.9,corner:68,spool:1.0,stiff:118,floor:.74,ground:9.6,stall:31,reference:39,character:'Fixed-gear dive bomber · very steady dive, unhurried in a turn'},
+ kate:{max:105,power:355,induced:.72,turnDrag:2.3,corner:66,spool:1.2,stiff:112,floor:.68,ground:9.2,stall:29.5,reference:38,character:'Torpedo bomber · large light wing, gentle, slow to roll'}
 };
 for(const p of Object.values(profiles))Object.freeze(p);
 Object.freeze(profiles);

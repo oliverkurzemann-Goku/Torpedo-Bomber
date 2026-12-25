@@ -56,11 +56,13 @@ const SHEETS={
   roll:{peak:100,at:130,fall:.8},pitchClass:1,tag:{m:'A',S:'A',kW:'A',vs:'C',nLimit:'C',roll:'B'}},
  zero:{name:'A6M2 Zero',m:2410,S:22.44,b:12.0,kW:700,propD:2.9,clmax:1.4,nLimit:6.0,
   roll:{peak:115,at:85,fall:1.5},pitchClass:1,tag:{m:'A',S:'A',kW:'A',vs:'C',nLimit:'C',roll:'B'}},
- // Build 326: FlightCore SOURCES.val / SOURCES.kate
- val:{name:'D3A2 Model 22',m:3800,S:34.9,b:14.37,kW:969,propD:3.2,clmax:1.4,nLimit:6.0,
-  roll:{peak:75,at:80,fall:1},pitchClass:.95,tag:{m:'B',S:'B',kW:'B',vs:'C',nLimit:'C',roll:'C'}},
- kate:{name:'B5N2',m:3800,S:37.7,b:15.52,kW:746,propD:3.2,clmax:1.4,nLimit:4.5,
-  roll:{peak:55,at:80,fall:1},pitchClass:.8,tag:{m:'B',S:'B',kW:'B',vs:'C',nLimit:'C',roll:'C'}}
+ // Build 326: FlightCore SOURCES.val / SOURCES.kate. Build 329: their light wing loading alone (109 / 101 kg/m2, the Zero has 107) let two loaded bombers turn
+ // like the Zero (full circle at 70 m/s: Val 5.8 s, Kate 5.6, Zero 4.8, SBD 8.4). `pull` = the share of the lift a crew uses in a manoeuvre with that load, and
+ // slower ailerons (both C, game decisions): now beside the SBD and the Avenger.
+ val:{name:'D3A2 Model 22',m:3800,S:34.9,b:14.37,kW:969,propD:3.2,clmax:1.4,nLimit:5.0,pull:.70,
+  roll:{peak:56,at:80,fall:1},pitchClass:.80,tag:{m:'B',S:'B',kW:'B',vs:'C',nLimit:'C',roll:'C'}},
+ kate:{name:'B5N2',m:3800,S:37.7,b:15.52,kW:746,propD:3.2,clmax:1.4,nLimit:4.0,pull:.60,
+  roll:{peak:40,at:80,fall:1},pitchClass:.70,tag:{m:'B',S:'B',kW:'B',vs:'C',nLimit:'C',roll:'C'}}
 };
 
 /* The only arcade knobs. Real physics for every aircraft, then the same scaling for all of them. */
@@ -81,8 +83,8 @@ function derive(kind){
  const wl=s.m/s.S,ar=s.b*s.b/s.S;
  const clmax=s.clmax||2*s.m*G/(RHO*s.S*s.vs*s.vs);
  const vs=s.vs||Math.sqrt(2*s.m*G/(RHO*s.S*clmax));
- const corner=vs*Math.sqrt(s.nLimit);
- return Object.freeze({kind,name:s.name,m:s.m,S:s.S,b:s.b,wl,ar,clmax,vs,corner,nLimit:s.nLimit,
+ const corner=vs*Math.sqrt(s.nLimit/(s.pull||1));
+ return Object.freeze({kind,name:s.name,m:s.m,S:s.S,b:s.b,wl,ar,clmax,vs,corner,nLimit:s.nLimit,pull:s.pull||1,
   discArea:s.propD?Math.PI*(s.propD/2)**2:0,roll:s.roll,pitchClass:s.pitchClass});
 }
 const derived={};for(const kind of Object.keys(SHEETS))derived[kind]=derive(kind);
@@ -94,7 +96,7 @@ function sheet(kind){return derived[kind]||derived.p47;}
 function stallSpeed(kind,ctx={}){return sheet(kind).vs*(ctx.loadSpeed??1)*(1-.155*clamp(ctx.flaps||0,0,1))+(ctx.stallPenalty||0);}
 // Load factor the airframe can deliver at speed V: lift-limited below the corner speed, structure above.
 function loadLimit(kind,v,ctx={}){
- const d=sheet(kind),vs=stallSpeed(kind,ctx),lift=(v/Math.max(1,vs))**2;
+ const d=sheet(kind),vs=stallSpeed(kind,ctx),lift=(v/Math.max(1,vs))**2*d.pull;
  // Arcade assist: even at the stall the wings can still be banked a little (n never below 1.15).
  return Math.max(1.15,Math.min(d.nLimit*(ctx.gFactor??1),lift));
 }

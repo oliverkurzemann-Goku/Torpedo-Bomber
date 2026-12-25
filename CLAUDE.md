@@ -1,5 +1,24 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**25.12.2026, Build 329: Val mit sichtbaren Sturzflugbremsen und fallenden Bomben, echte Torpedoformen, Rettungsinsel mit Boden, Val und Kate weniger wendig; Vorgaben für Gebäude-Modelle.**
+Nutzer: „Der japanische Bomber hat keine sichtbaren dive brakes, und es werden keine Bomben abgeworfen. Die Torpedos im Spiel sehen aus wie Bomben. Beim japanischen Flugzeug ist der Torpedo schwarz, beim Abwurf weiß … ist auch zu wendig. Finde auch die spitfire sehr wendig, passt das in Relation zur me109? … Crews … Rettungsinsel … keinen Boden … Würde es … nützen, wenn instinct verschiedene Häuser … erstellt? Wenn ja, Vorgaben?“
+- **Sturzflugbremsen der Val:** Sie klappten schon aus, lagen aber von hinten gesehen hinter dem Flügel. `scripts/prepare-instinct-1944.cjs` (`brakeSlat`) macht sie 1,8 × tiefer und 1,2 × breiter, die Rückseite ist rot wie bei der Dauntless (Spielentscheidung C). Unterkante offen −1,40 m, Sichtlinie der Verfolgerkamera −0,90 m.
+- **Bomben der Val:** Der Abwurf ging, war aber nicht zu sehen: dunkle Bombe aus der Flugzeugmitte, und im flachen Flug wurde er abgelehnt.
+  - Sie lösen sich jetzt am Träger (`Ordnance.hungAt`), sind heller und werden ab 45 m Entfernung bis 3,2 × größer gezeichnet (`Ordnance.follow`, nur Anzeige).
+  - Val und Kate dürfen auch im Geradeausflug werfen, bis 900 m Höhe (`bombLimits`). SBD und Corsair wie bisher. Ablehnungen nennen die fehlende Zahl.
+  - Meldung mit Restzahl, bei einem Fehlwurf „BOMB MISSED BY n M“ und ein großer Einschlag. Bomben leben 12 statt 8 s.
+- **Torpedos (`ordnance.js`, `FISH`):** Mark 13 (4,09 × 0,57 m, Leitring) und Type 91 (5,27 × 0,45 m, Holzplatten am Heck, die im Wasser abfallen): lang, stumpfe Nase, zwei Schrauben.
+  - Weiß nach dem Abwurf: Es war ein anderes Modell, und im Pazifik (sRGB-Ausgabe) fehlte die Farbumrechnung (`Ordnance.configure({srgb:true})`). Jetzt hängt und fällt dieselbe Form (`Ordnance.replace`), auch in der Hangar-Vorschau.
+  - Laufende Torpedos folgen den Wellen knapp unter der Oberfläche (`fishDepth`). Gegner werfen die Form ihrer Seite. Checkpoints merken sich die Art.
+- **Rettungsinsel (`pilot-bailout.js` `raft`/`seat`):** kleines Schlauchboot mit geschlossenem Boden, Paddel und Packsack. Der Pilot sitzt auf dem Boden an den Wulst gelehnt (Haltung `raft` in `crew-figures.js`). Gilt in beiden Spielen, auch für den Dumbo-Einsatz.
+- **Wendigkeit Val/Kate:** Ursache ist die geringe Flächenbelastung, sie kreisten fast wie die Zero. Neues Feld `pull` in `flight-envelope.js` (genutzter Anteil des Auftriebs, C), langsamere Querruder, niedrigere Lastgrenze, `pullMax` in REALISTIC. Vollkreis bei 70 m/s im Spiel (ARCADE): Val 5,8 → 7,9 s (SBD 8,4), Kate 5,6 → 9,1 s (Avenger 7,6), Zero 4,8. Bis 60° Querlage: Val 0,70 → 0,83 s, Kate 1,0 → 1,23 s.
+- **Spitfire gegen Bf 109 gemessen, nicht geändert:** Vollkreis bei 90/120/150 m/s 5,2/5,4/6,6 s gegen 6,5/5,7/7,1 s, also 5–20 % enger. Sowjetische Messungen (aus Forensammlungen): Spitfire IX rund 18 s, Bf 109 F-4/G-2 rund 20–21 s, also 10–15 %.
+- **Gebäude:** `MODELL-VORGABEN-GEBAEUDE.md` mit zwei kopierbaren Aufträgen (Rhein, Okinawa) für Instinct: Einzelhäuser statt Dörfer, je `Near`/`Far`/`Wreck`, ein Atlas pro Region.
+- **Tests:** neu `okinawa/tests/raft-torpedo-brake.cjs`. Angepasst `ordnance`, `ditch-safety`, `flight-envelope`. Vier Tests waren unabhängig davon veraltet und sind nachgezogen: `bomb-cue-browser` (wartete auf die SBD, Sortie 8 fliegt seit 326 die Val), `pby-pacific-browser` (Black Cat ist nicht mehr der letzte Einsatz), `pby-sea-browser` (Wetter aus 301/302), `water-ditching-browser` (Handhaltung in der Insel).
+- **Läufe am Endstand:** Syntax, Gelände 39, Okinawa-Unit grün. 38 Browsertests grün, darunter `imperial` (alle fünf Teile), `torpedo-attack`, `avenger-v5`, `carrier-start`, `carrier-recovery`, `checkpoint`, `catalina-missions`, `ship-contact`, `sortie-preview`, `duel`. Bild `test-visuals/build329-overview.png` (nicht im Repo).
+- Kennungen 329 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, Tests, iPad-Anleitung, `menu-layout.css`, geänderte Module `?v=329`). Register neu.
+**Offen:** Nicht am iPad gesehen oder geflogen. `pull`, Bremsengröße und Bombenvergrößerung sind Schätzungen zum Nachstellen.
+
 **24.12.2026, Build 328: Ju 87 genauso aufgehellt wie P-38 und Spitfire.**
 Nutzer: „Ja bitte“ (auf „Soll ich die Ju 87 genauso aufhellen?“).
 - Gleiche Ursache und gleicher Fix wie Build 327: `paint` + `reflect` im Modell-Lader von `remagen-mission.html` gelten jetzt auch für `ju87`. GLB unverändert.
@@ -2127,7 +2146,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 328 · Thunderbolt Squadron BUILD 328 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 329 · Thunderbolt Squadron BUILD 329 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

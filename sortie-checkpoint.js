@@ -50,10 +50,11 @@
  function applyTransform(object,saved){object.position.fromArray(saved.pos);object.quaternion.fromArray(saved.q);object.scale.fromArray(saved.scale);object.visible=saved.visible;object.updateMatrixWorld(true);}
  function entity(record,object=record.group||record.mesh){return {state:capture(record,referenceKeys),transform:object?transform(object):null};}
  function applyEntity(record,saved,object=record.group||record.mesh){restore(record,saved.state);if(object&&saved.transform)applyTransform(object,saved.transform);return record;}
- function projectiles(list){return list.map(p=>({...entity(p,p.mesh),roundKind:p.mesh?.userData.roundKind,litTracer:p.mesh?.userData.litTracer}));}
+ function projectiles(list){return list.map(p=>({...entity(p,p.mesh),roundKind:p.mesh?.userData.roundKind,litTracer:p.mesh?.userData.litTracer,ordnance:p.mesh?.userData.ordnance}));}
  function restoreProjectiles(saved,kind,scene){return saved.map(s=>{
   const mesh=typeof kind==='function'?kind(s):kind==='round'||kind==='aa'?global.CombatFX.round(s.roundKind||(kind==='aa'?'aa':s.state.weapon||'rifle'),s.litTracer?0:1):kind==='rocket'?
-   global.GameRuntime.own(new global.THREE.Mesh(new global.THREE.CylinderGeometry(.16,.2,1.6,8),new global.THREE.MeshLambertMaterial({color:0x5a5040}))):global.Ordnance.create(kind==='bomb'&&s.state.rocket?'rocket':kind);
+   global.GameRuntime.own(new global.THREE.Mesh(new global.THREE.CylinderGeometry(.16,.2,1.6,8),new global.THREE.MeshLambertMaterial({color:0x5a5040}))):global.Ordnance.create(kind==='bomb'&&s.state.rocket?'rocket':s.ordnance||kind);
+  if(s.state?.phase!=='air')global.Ordnance?.enterWater?.(mesh);   // Build 329
   // Round/ordnance resources belong to shared pools, not to this checkpoint.
   scene.add(mesh);const p=applyEntity({mesh},s,mesh);return p;
  });}

@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const THREE=require('three');global.THREE=THREE;require('../../game-runtime.js');require('../../ordnance.js');const AvengerBay=require('../../avenger-bay.js');
-for(const kind of ['bomb','torpedo','rocket']){
+for(const kind of ['bomb','torpedo','type91','rocket']){
  const scene=new THREE.Scene(),a=Ordnance.create(kind),b=Ordnance.create(kind);scene.add(a,b);
  assert.equal(a.getObjectByName('ogiveBody').geometry,b.getObjectByName('ogiveBody').geometry);
  assert.equal(a.children.filter(c=>c.name==='tailFin').length,4);
@@ -15,7 +15,7 @@ for(const kind of ['bomb','torpedo','rocket']){
  const v=new THREE.Vector3(40,-32,18).normalize();b.lookAt(b.position.clone().add(v));b.updateMatrixWorld(true);
  assert(new THREE.Vector3(0,0,1).transformDirection(b.matrixWorld).dot(v)>.99999,'rounded nose follows velocity');
  let triangles=0;b.traverse(c=>{if(c.isMesh)triangles+=(c.geometry.index?.count||c.geometry.attributes.position.count)/3;});
- assert(triangles<450,'small geometry budget for iPad');
+ assert(triangles<(Ordnance.FISH[kind]?900:450),'small geometry budget for iPad: '+kind+' '+triangles);   // Build 329: a torpedo has screws, a ring and tail plates; a few are in the air at once
  console.log(kind+': four tail fins, nose aligned to velocity, '+triangles+' triangles, shared resources survive 100 drops');
 }
 const html=fs.readFileSync(require.resolve('../../torpedo-carrier.html'),'utf8');

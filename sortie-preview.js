@@ -3,7 +3,7 @@
 (function(root){
  'use strict';
  const T=root.THREE;
- const assets={secretjet:'assets/aircraft/geheimer-jet.glb?v=1',p47:'assets/aircraft/p47-independent.glb?v=276',p38:'assets/aircraft/p38l-night-jackal.glb?v=325',spitfire:'assets/aircraft/spitfire-mk9c.glb?v=326',val:'assets/aircraft/d3a2-val.glb?v=326',kate:'assets/aircraft/b5n2-kate.glb?v=326',bf109:'assets/aircraft/bf109f2-own.glb?v=326',fw190:'assets/aircraft/fw190a8-own.glb?v=326',ju87:'assets/aircraft/ju87b2-own.glb',me262:'assets/aircraft/me262-noel.glb',me163:'assets/aircraft/me163b-own.glb',fi156:'assets/aircraft/fi156c2-player.glb',pby:'assets/aircraft/pby5a-own.glb?v=256',ar234:'assets/aircraft/ar234b2-own.glb',avenger:'assets/aircraft/avenger-v5.glb?v=321',sbd:'assets/aircraft/sbd-dauntless.glb',corsair:'assets/aircraft/corsair-f4u1d-own.glb?v=234.1',zero:'zero.glb'};
+ const assets={secretjet:'assets/aircraft/geheimer-jet.glb?v=1',p47:'assets/aircraft/p47-independent.glb?v=276',p38:'assets/aircraft/p38l-night-jackal.glb?v=325',spitfire:'assets/aircraft/spitfire-mk9c.glb?v=326',val:'assets/aircraft/d3a2-val.glb?v=329',kate:'assets/aircraft/b5n2-kate.glb?v=326',bf109:'assets/aircraft/bf109f2-own.glb?v=326',fw190:'assets/aircraft/fw190a8-own.glb?v=326',ju87:'assets/aircraft/ju87b2-own.glb',me262:'assets/aircraft/me262-noel.glb',me163:'assets/aircraft/me163b-own.glb',fi156:'assets/aircraft/fi156c2-player.glb',pby:'assets/aircraft/pby5a-own.glb?v=256',ar234:'assets/aircraft/ar234b2-own.glb',avenger:'assets/aircraft/avenger-v5.glb?v=321',sbd:'assets/aircraft/sbd-dauntless.glb',corsair:'assets/aircraft/corsair-f4u1d-own.glb?v=234.1',zero:'zero.glb'};
  function dispose(model){const geo=new Set(),mat=new Set(),textures=new Set();model?.traverse(o=>{if(o.geometry)geo.add(o.geometry);for(const m of [].concat(o.material||[])){mat.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v);}});geo.forEach(g=>g.dispose());mat.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}
  function prepare(model,ac){
   const frame=new T.Group();frame.name='previewAircraft';
@@ -95,6 +95,7 @@
   if(ac==='corsair'){root.CorsairRig.update(frame,{gear:1,...s});return;}
   if(ac==='sbd')root.SBDRig.update(frame,{gear:1,bombs:s.bombs});
   if(ac==='p38'){root.AircraftContract.stores(frame,{bombs:s.bombs,tanks:s.tank>0});return;}   // Build 325: the P-38's bombs and drop tanks are part of its own model
+  if(ac==='kate')root.Ordnance.replace(frame.getObjectByName('Torpedo'),'type91');   // Build 329: the same Type 91 as in the game
   if(ac==='val'||ac==='kate'){root.AircraftContract.stores(frame,{bombs:s.bombs,torpedo:!!s.torpedoes});return;}   // Build 326: their own racks
   if(ac==='ar234'){const b=frame.getObjectByName('Bomb');if(b)b.visible=s.bombs>0;return;}   // Build 294: the Ar 234's SC 500 is part of its own model
   function store(kind,x,y,z,scale,parent=group){
@@ -155,7 +156,7 @@
   }
   const draw=()=>{if(!frameRequest)frameRequest=requestAnimationFrame(render);};
   function init(){if(renderer)return true;try{
-   renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+   root.Ordnance.configure({srgb:true});renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
    renderer.domElement.setAttribute('aria-hidden','true');host.prepend(renderer.domElement);scene=new T.Scene();camera=new T.PerspectiveCamera(35,1,.1,180);
    scene.add(new T.HemisphereLight(0xe8f1ff,0x595848,1.5));const sun=new T.DirectionalLight(0xffe8c6,2.1);sun.position.set(-12,18,14);scene.add(sun);const rim=new T.DirectionalLight(0xc4dbff,.9);rim.position.set(10,4,-12);scene.add(rim);
    renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();failed=true;renderer.domElement.hidden=true;message('3D preview unavailable. Your mission can still launch.');retry.hidden=false;});return true;

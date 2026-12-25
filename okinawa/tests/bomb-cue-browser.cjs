@@ -22,11 +22,11 @@ const server=http.createServer((req,res)=>{
   const out=path.join(root,'test-visuals');fs.mkdirSync(out,{recursive:true});
   await page.goto('http://127.0.0.1:'+server.address().port+'/torpedo-carrier.html?v=191');
   await page.waitForFunction(()=>state===ST.MENU,null,{polling:200});
-  await page.evaluate(async()=>{const m=MISSIONS.find(m=>m.loadout==='divebomb');await prepareOkinawa();await preparePacificModels(m);renderer.setPixelRatio(.6);renderer.shadowMap.enabled=false;});
+  await page.evaluate(async()=>{const m=MISSIONS.find(m=>m.loadout==='divebomb'&&!m.ijn);await prepareOkinawa();await preparePacificModels(m);renderer.setPixelRatio(.6);renderer.shadowMap.enabled=false;});
   await page.waitForFunction(()=>sbdTemplate,null,{polling:200});
   for(const fps of [20,60,120]){
    const proof=await page.evaluate(fps=>{
-    startMission(MISSIONS.findIndex(m=>m.loadout==='divebomb'));finishCarrierIntro();hideOverlays();state=ST.FLIGHT;DIFF='ace';
+    startMission(MISSIONS.findIndex(m=>m.loadout==='divebomb'&&!m.ijn));finishCarrierIntro();hideOverlays();state=ST.FLIGHT;DIFF='ace';
     ships.forEach(s=>s.alive=false);shoreTargets=[];loadout='divebomb';
     P.alive=true;P.onDeck=false;P.pos.set(-6000,150,-3500);P.heading=P.pitch=P.roll=0;P.spd=90;P.torps=2;shakeT=0;
     const nd=noseDir(),start=P.pos.clone(),old=[],smooth=[];

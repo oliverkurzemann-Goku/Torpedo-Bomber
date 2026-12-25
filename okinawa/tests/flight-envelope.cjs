@@ -22,7 +22,7 @@ for(const kind of kinds){
  const q=d[kind];
  assert(q.vs>30&&q.vs<65,kind+' clean stall in a plausible range');
  assert(q.clmax>1&&q.clmax<(kind==='p38'?1.85:1.6),kind+' CLmax plausible');   // Build 325: the P-38 figure is the indicated 108 mph of the pilot manual taken as true airspeed
- assert(q.corner>q.vs&&Math.abs(q.corner-q.vs*Math.sqrt(q.nLimit))<1e-9,kind+' corner speed = Vs*sqrt(n)');
+ assert(q.corner>q.vs&&Math.abs(q.corner-q.vs*Math.sqrt(q.nLimit/q.pull))<1e-9,kind+' corner speed = Vs*sqrt(n)');
 }
 
 {const s=E.SHEETS.fi156,q=d.fi156;assert(s&&q,'Build 249: the Storch has a data sheet');

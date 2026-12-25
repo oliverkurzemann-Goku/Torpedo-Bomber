@@ -80,7 +80,7 @@
       "originalFile": "assets/aircraft/source/instinct-1944/D3A2_Val_Base.glb",
       "originalSha256": "f3b3efbc7290ef26fc6e6f14cc65702d66ee159ad612cd9037d5ea51103a5543",
       "evidence": "The unmodified supplied GLB files and their README are kept in assets/aircraft/source/instinct-1944/. The READMEs describe the model as independently made and list drawings and photographs as visual references; the files name no third-party mesh or texture. Owner statement 2026-12-24 that Instinct built it for him; Instinct's terms for commercial use are not on file.",
-      "changes": "scripts/prepare-instinct-1944.cjs: rig-contract node names and hinges, one node per tyre, parts merged by material, roughness maps halved, stores as nodes, muzzle markers, flexible rear gun, hinged arrester hook. No delivered surface changes its shape."
+      "changes": "scripts/prepare-instinct-1944.cjs: rig-contract node names and hinges, one node per tyre, parts merged by material, roughness maps halved, stores as nodes, muzzle markers, flexible rear gun, hinged arrester hook. Build 329: the two dive-brake slats are drawn 1.8 times deeper and 1.2 times wider, with a red rear face. No other delivered surface changes its shape."
     },
     "assets/aircraft/b5n2-kate.glb": {
       "title": "Nakajima B5N2 \"Kate\" — commissioned model",

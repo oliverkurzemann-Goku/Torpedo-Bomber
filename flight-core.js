@@ -236,7 +236,7 @@ const SOURCES={
   perf:[row('speed',6200,430*KMH,'B1','430 km/h @ 6 200 m'),row('climb',0,1869*FPM,'B2','1 869 ft/min @ SL')],
   stores:{refBombs:3},fuel:{kg:1079*AVGAS,ref:'C',text:'1 079 l (C)'},
   diveBrake:{speed:444*KMH,angle:60*DEG,ref:'C',text:'240 kt in a 60 deg dive (C)'},
-  roll:{peak:75,at:80,fall:1,ref:'C'}},
+  roll:{peak:56,at:80,fall:1,ref:'C'}},
  kate:{name:'Nakajima B5N2 (Sakae 11)',
   refs:{B1:'378 km/h, Sakae 11 1 000 hp (970 hp at 3 000 m), 37.7 m2, 3 800 kg (Wikipedia, j-aircraft.com, tracesofwar.com)',
    B2:'3 000 m in 7 min 40 s (j-aircraft.com)',B3:'Span 15.52 m (as delivered with the model)'},
@@ -244,7 +244,7 @@ const SOURCES={
   engine:{kind:'piston',power:1000*HP,count:1,fth:3600,ref:'B1',text:'Sakae 11 1 000 hp; full-throttle height 3 600 m (C)'},
   perf:[row('speed',3600,378*KMH,'B1','378 km/h @ 3 600 m (altitude C)'),row('time',0,460,'B2','3 000 m in 7 min 40 s','max',3000)],
   stores:{refTorps:1},fuel:{kg:1150*AVGAS,ref:'C',text:'1 150 l (C)'},
-  roll:{peak:55,at:80,fall:1,ref:'C'}},
+  roll:{peak:40,at:80,fall:1,ref:'C'}},
  zero:{name:'A6M2 Model 21 Zero (Sakae 12)',
   refs:{B1:'Japanese data via j-aircraft / Francillon / Dunn: 2 410 kg, 533 km/h @ 4 550 m, 945 m/min, Sakae 12 940 hp',
    A1:'22.44 m2, 12.0 m span (FLIGHT-ENVELOPE.md)',B2:'Roll rate: Navy Akutan tests, light controls to 200 mph, stiff above (FLIGHT-ENVELOPE.md)'},
@@ -312,8 +312,8 @@ const ASSUMED={
  corsair:A_({nLimit:7.0,mcrit:.70,mlimit:.73,vne:450*KT,stores:{bomb:454,bombArea:.03,rocket:64,rocketArea:.005}}),
  zero:A_({nLimit:6.0,mcrit:.68,mlimit:.72,vne:340*KT,severity:.15,stores:{bomb:60,bombArea:.008,tankFuel:330*AVGAS,tankShell:25}}),
  // Build 326: bomb = a third of the Val's 250 + 2 x 60 kg load; the Type 91 torpedo weighed about 838 kg
- val:A_({nLimit:6.0,mcrit:.64,mlimit:.68,vne:300*KT,gearCD:0,severity:.2,stores:{bomb:123,bombArea:.015}}),   // fixed gear: in the measured drag
- kate:A_({nLimit:4.5,mcrit:.64,mlimit:.68,vne:280*KT,severity:.2,stores:{torpedo:838,torpedoArea:.06,bomb:250,bombArea:.02}}),
+ val:A_({nLimit:5.0,mcrit:.64,mlimit:.68,vne:300*KT,gearCD:0,severity:.2,stores:{bomb:123,bombArea:.015}}),   // fixed gear: in the measured drag
+ kate:A_({nLimit:4.0,mcrit:.64,mlimit:.68,vne:280*KT,severity:.2,stores:{torpedo:838,torpedoArea:.06,bomb:250,bombArea:.02}}),
  b17:A_({nLimit:3.0,nNegative:1.0,mcrit:.62,mlimit:.68,severity:.1}),
  b24:A_({nLimit:3.0,nNegative:1.0,mcrit:.62,mlimit:.68,severity:.1})
 };

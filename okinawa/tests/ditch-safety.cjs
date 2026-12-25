@@ -16,7 +16,7 @@ for(const water of [false,true]){
  assert(arms.every((_,i)=>gripHeight(i)<-.25),'free fall starts with lowered hands');
  for(let i=0;i<60;i++)chute.update(1/60);assert(chute.deployed);
  assert(arms.every((_,i)=>gripHeight(i)>.10),'hanging pilot raises both hands to the risers');
- chute.settle(water);assert(arms.every((_,i)=>gripHeight(i)<-.25),'landed pilot lowers both hands');
+ chute.settle(water);assert(arms.every((_,i)=>gripHeight(i)<(water?-.15:-.25)),'landed pilot lowers both hands');   // Build 329: in the dinghy one hand rests on the tube
  if(water)assert(pilot.userData.legs.every(a=>a.rotation.x<-.9),'survivor sits in dinghy');
  chute.settle(water);assert.equal(chute.group.children.filter(o=>o.name==='pilotDinghy').length,water?1:0,'settle is idempotent');
  chute.dispose();assert.equal(scene.children.length,0);

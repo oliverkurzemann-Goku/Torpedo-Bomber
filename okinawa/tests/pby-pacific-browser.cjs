@@ -177,7 +177,7 @@ const report={};
   report.blackcat=K;
   assert.equal(K.night,'night');assert.ok(K.flares);assert.equal(K.ships,3);assert.ok(K.foundAt<=16000&&K.foundAt>=10000,'the radar shows the convoy at about 8 miles, measured to the leader ('+K.foundAt+' m)');
   assert.match(K.said.join(' '),/RADAR CONTACT/);assert.ok(K.sunk1&&!K.rtb1,'one freighter is not enough');assert.ok(K.sunk2&&K.rtb2&&K.phase==='home','both freighters end the task');assert.equal(K.bombsLeft,2);
-  assert.ok(K.finished&&/WAR CRUISE COMPLETE/.test(K.title),'the last combat sortie closes the cruise: '+K.title);
+  assert.ok(K.finished&&/SORTIE COMPLETE/.test(K.title),'the night strike ends as a completed sortie: '+K.title);   // since Build 326 sortie 31, not Black Cat, closes the cruise
   // ---- Build 259: the flap panels of the Catalina follow the lever in the Pacific game too ----
   const FL=await page.evaluate(async()=>{await begin('Sortie 25');const hs=[];playerPBY.userData.inner.traverse(n=>{if(n.userData.flapHinge)hs.push(n);});
    const st=a=>{P.flap=P.flapTgt=a;pbyPoseModel(1/60);return {vis:hs.filter(h=>h.visible).length,rot:+hs[0].rotation.x.toFixed(3)};};return {n:hs.length,up:st(0),to:st(.5),dn:st(1)};});

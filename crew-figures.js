@@ -267,6 +267,11 @@
     head.rotation.x=lying?.64:.1;head.rotation.y=mode==='wounded'?-.23:0;
     arms[i].rotation.set(lying?-.18:-.62,0,side*.11);forearms[i].rotation.x=-.34;
     legs[i].rotation.x=lying?-1.55:i?-1.36:-1.93;shins[i].rotation.x=lying?.10:i?.20:1.25;
+   }else if(mode==='raft'){
+    // Build 329: sitting on the floor of a rubber dinghy: back upright, one leg stretched, one drawn up, heels on the same floor as the seat, hands on the knees.
+    upper.rotation.x=-.06;head.rotation.x=.08;head.rotation.y=variant%2?.3:-.22;
+    arms[i].rotation.set(i?-.50:-.78,0,side*.16);forearms[i].rotation.set(i?-.42:-.62,0,-side*.10);
+    legs[i].rotation.set(i?-1.66:-2.14,0,side*.10);shins[i].rotation.x=i?.30:1.18;
    }else if(mode==='seat'||mode==='seatGun'){
     // Seated aircrew: thighs forward, shins down to the pedals, hands forward on the stick/throttle
     // (or, for 'seatGun', raised to a flexible gun). Hip pivot sits ~.11 m above the cushion.

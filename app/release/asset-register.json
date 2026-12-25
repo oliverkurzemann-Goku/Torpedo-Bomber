@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 328,
+  "build": 329,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 169103803,
+    "bytes": 169115202,
     "fileCount": 418,
     "modelCount": 67,
-    "manifestSha256": "49f4e11245cc8bfb04fed0200ef53fc8cd6dc5a89c6a84a7aedc8c96b094bdc2"
+    "manifestSha256": "33b57291f3c246f2168bdecb5e50332baeee6b905a4bd0f3abd3ba5b4d97c12e"
   },
   "files": [
     {
@@ -144,8 +144,8 @@
     },
     {
       "path": "assets/aircraft/d3a2-val.glb",
-      "bytes": 2670928,
-      "sha256": "c2717ac224540a2f8237b8241138fa4f4e8c24e6b34d18dc3af36c71ba00f8c4",
+      "bytes": 2671184,
+      "sha256": "b30d72d63c7939cb607d80406209a79c90080f7aca3c7a4f63016e78f3e1c1b1",
       "kind": "model"
     },
     {
@@ -702,8 +702,8 @@
     },
     {
       "path": "avenger-bay.js",
-      "bytes": 7712,
-      "sha256": "4d6dfd4780d082a3acf394bb0bd29726b00a749be0e8e631371693dfe5036529",
+      "bytes": 7748,
+      "sha256": "1b998720c0cfd598c2fe89e0626e4c834d7a04690af2c8513ea5d5d6a8c60db7",
       "kind": "code-or-notice"
     },
     {
@@ -775,13 +775,13 @@
     {
       "path": "credits.html",
       "bytes": 6562,
-      "sha256": "274a6a82e80d6dfff65f9bd1211e72c96e291a73f24f572bf5532a30710f6acb",
+      "sha256": "e6f1cfc81d68a99f041977f9980ec41f436bca7bbad62bf6e1c8bd20fe190b55",
       "kind": "code-or-notice"
     },
     {
       "path": "crew-figures.js",
-      "bytes": 22002,
-      "sha256": "92c610f4f0e31500edaea0e02e97cb33588597b83a09ece52040fcf85bfa1ca6",
+      "bytes": 22457,
+      "sha256": "69a46a749687238698887d350b66c2829a8927835ed11ca719b36e4d6884ea6b",
       "kind": "code-or-notice"
     },
     {
@@ -847,19 +847,19 @@
     {
       "path": "flight-core.js",
       "bytes": 54652,
-      "sha256": "ec51001e93f9649e55aaac25eb291ca5af2d85ef9d60bb0b1e8cdc1721aaa71e",
+      "sha256": "769e05c82c5c690860c5768e71635f7e375655f6e8d21944f18017e37fb7d5c6",
       "kind": "code-or-notice"
     },
     {
       "path": "flight-dynamics.js",
-      "bytes": 7012,
-      "sha256": "be73a9413cb8406857f415d3d1ce6e51b798af876012ccc61b2bcc806caf11ca",
+      "bytes": 7009,
+      "sha256": "2838ebd6e7c765eed5d95552a12866d2526fa1b1731aa23bc844422b2884eaa6",
       "kind": "code-or-notice"
     },
     {
       "path": "flight-envelope.js",
-      "bytes": 12285,
-      "sha256": "5040d6a35de157fa72f897465de052e0526aa10785e6228c108bc33161e6ecb6",
+      "bytes": 12688,
+      "sha256": "d77db9e48314b1cb9eaeccf7ca182d4a38d4516bf4bf4eb18e7c009394abf97c",
       "kind": "code-or-notice"
     },
     {
@@ -943,7 +943,7 @@
     {
       "path": "hangar.html",
       "bytes": 5134,
-      "sha256": "487da23824b25814efc8de72204a8e4aeabe4ca252c02039c565959f2ca99390",
+      "sha256": "2ac9f30fe34334a2e1262d13d84aa7e62b38622ae427423cff627b2526e6ce57",
       "kind": "code-or-notice"
     },
     {
@@ -961,7 +961,7 @@
     {
       "path": "index.html",
       "bytes": 8122,
-      "sha256": "de2a786579672754d732c2773aa4fa30a7d78dd29fd35916aa6af1e82a2003bc",
+      "sha256": "6a3cd35ff987f15f7e6c6b96317ff8113df8f66d071c34c2429066f56055dd0c",
       "kind": "code-or-notice"
     },
     {
@@ -1074,8 +1074,8 @@
     },
     {
       "path": "ordnance.js",
-      "bytes": 4013,
-      "sha256": "be4afe66e677f8c4029fd4d741ec0a38bd1fad39d775bbf6171dcafd5973f5be",
+      "bytes": 9364,
+      "sha256": "e0ec76270c16104d6035b1b6d97ef9d1cc374505161eeea48f539fcb552a4b3f",
       "kind": "code-or-notice"
     },
     {
@@ -1122,8 +1122,8 @@
     },
     {
       "path": "pilot-bailout.js",
-      "bytes": 5172,
-      "sha256": "97f196e91a0bc3327d502904ec585dc324b84e39724f46bb61a82677f87dc89e",
+      "bytes": 7605,
+      "sha256": "d9942c3e13926196b908a1995bbfe2bcc0d2d2c7a03f2264806462482cb52dff",
       "kind": "code-or-notice"
     },
     {
@@ -1146,8 +1146,8 @@
     },
     {
       "path": "remagen-mission.html",
-      "bytes": 706991,
-      "sha256": "ca587ca533af6334d5c3696d38819b503424ae3ff48128a60ce3d81f13564663",
+      "bytes": 706990,
+      "sha256": "9075800ded975c3dc56ae8b35edaa8cc214708a68ce651d3b3e7f3a298f365ee",
       "kind": "code-or-notice"
     },
     {
@@ -1200,8 +1200,8 @@
     },
     {
       "path": "sortie-checkpoint.js",
-      "bytes": 10490,
-      "sha256": "f41a3262781a29b6b09c3e801ea740a20fdcdd8a9d2cc08efd15c31231090743",
+      "bytes": 10617,
+      "sha256": "4b70085a7029cf9c604cdde76c211a96e22872ed1df1d0e23c5cc3b95e0a77f9",
       "kind": "code-or-notice"
     },
     {
@@ -1218,8 +1218,8 @@
     },
     {
       "path": "sortie-preview.js",
-      "bytes": 15206,
-      "sha256": "5c596a93fdd232756dc45970900bc371c834271ea716fb1a388fcff9f4e57189",
+      "bytes": 15374,
+      "sha256": "448e451424faf0acf025c77df65463732223d7d48039628a9f5406410ec9f98a",
       "kind": "code-or-notice"
     },
     {
@@ -2442,8 +2442,8 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 642766,
-      "sha256": "7e568373c0672e4f60a11ffb9679ddc0eea007de5dc7bc631b6d5eca0761e972",
+      "bytes": 644940,
+      "sha256": "284f3edae85829e97e9c2930071ea223e05eabaaccab9013f3f498dc7410071e",
       "kind": "code-or-notice"
     },
     {
@@ -2702,8 +2702,8 @@
     },
     {
       "path": "assets/aircraft/d3a2-val.glb",
-      "bytes": 2670928,
-      "sha256": "c2717ac224540a2f8237b8241138fa4f4e8c24e6b34d18dc3af36c71ba00f8c4",
+      "bytes": 2671184,
+      "sha256": "b30d72d63c7939cb607d80406209a79c90080f7aca3c7a4f63016e78f3e1c1b1",
       "title": "Aichi D3A2 Model 22 \"Val\" — commissioned model",
       "uploader": "Built for the project owner Oliver Kurzemann by Instinct (package Aichi-D3A2-Val-Model22, supplied 2026-12-24)",
       "originalRightsholder": null,
@@ -2717,7 +2717,7 @@
       "externalImages": [],
       "originalFile": "assets/aircraft/source/instinct-1944/D3A2_Val_Base.glb",
       "originalSha256": "f3b3efbc7290ef26fc6e6f14cc65702d66ee159ad612cd9037d5ea51103a5543",
-      "changes": "scripts/prepare-instinct-1944.cjs: rig-contract node names and hinges, one node per tyre, parts merged by material, roughness maps halved, stores as nodes, muzzle markers, flexible rear gun, hinged arrester hook. No delivered surface changes its shape.",
+      "changes": "scripts/prepare-instinct-1944.cjs: rig-contract node names and hinges, one node per tyre, parts merged by material, roughness maps halved, stores as nodes, muzzle markers, flexible rear gun, hinged arrester hook. Build 329: the two dive-brake slats are drawn 1.8 times deeper and 1.2 times wider, with a red rear face. No other delivered surface changes its shape.",
       "issue": "owner-commissioned-build",
       "commercialPermissionDocument": null,
       "bundleRedistributionGrant": null,
