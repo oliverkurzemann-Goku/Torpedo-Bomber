@@ -1,0 +1,33 @@
+VIER TESTHÄUSER FÜR BUILD 329
+
+Modell                   Breite × Tiefe × Firsthöhe   Near   Far
+rhine_fachwerk_a.glb      10 × 9 × 10 m                 412    36
+rhine_putzhaus_a.glb      11 × 10 × 10 m                488    36
+oki_minka_ziegel_a.glb    11 × 9 × 5,5 m                484    40
+oki_minka_stroh_a.glb     9 × 7 × 5 m                   484    40
+
+Import
+• GLB (glTF 2.0), ohne Draco, Meshopt oder KTX2. Koordinaten: 1 Einheit = 1 m,
+  Y nach oben, Haupttür bzw. Veranda nach +Z. Ursprung X/Z mittig auf Y=0.
+  Das Fundament reicht bei beiden LODs bis Y=-1,5 m.
+• Die Standardszene enthält die beiden Knoten Near und Far. Für jeden
+  platzierten Satz immer nur einen der beiden Knoten zeichnen; in einem
+  generischen GLB-Viewer können sonst beide gleichzeitig sichtbar sein.
+  Für die Test-Wohnhäuser ist kein Wreck vorgesehen.
+• Je Modell genau ein mattes, opakes Material mit eingebettetem JPEG.
+  Die JPEG-Bytes sind innerhalb einer Region identisch. Die zusätzlich
+  beigelegten Atlas-JPEGs sind die gleichen Dateien, keine GLB-Abhängigkeit.
+  Wenn die Engine Ressourcen pro GLB neu anlegt, die Textur und das Material
+  pro Region im Importer wiederverwenden (rhein_Atlas / okinawa_Atlas).
+• Near enthält modellierte Dachüberstände, Schornsteine bei den Rheinhäusern,
+  zwei Gauben auf dem Putzhaus und die Veranden bei den Minka. Far reduziert
+  diese Details, ohne Außenmaße oder Farbpalette zu ändern.
+• Vorschaubilder zeigen die tatsächlichen exportierten GLBs bei gleicher
+  Kamera und gleichem Maßstab innerhalb der Übersichtsreihe.
+
+Prüfung
+• Khronos glTF Validator: alle vier GLBs mit 0 Fehlern und 0 Warnungen.
+• Three.js r188: alle vier GLBs mit Near und Far separat geladen und gerendert.
+• In Build 329 noch nicht getestet. Bitte Maßstab am Hang, Farben im
+  Spiellicht, LOD-Wechsel und Bildrate bei vielen Instanzen prüfen.
+  Die restlichen Gebäude sind bewusst nicht Teil dieses Pakets.

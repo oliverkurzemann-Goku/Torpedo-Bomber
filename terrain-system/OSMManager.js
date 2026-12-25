@@ -122,6 +122,13 @@ class OSMManager {
     for(const mat of [this.coniferMat,this.deciduousMat,this.poplarMat,this.willowMat])osmCanopyTerrain(mat,this.rhineForestStyle);
   }
 
+  // Build 330: the modelled houses, loaded before the tiles are built (without them every building keeps its old form).
+  useHouses(pack, share=.76){
+    this.houses=new HouseModels.Field(THREE,this.scene,pack,{name:'osmBuildingHouses'});
+    this.houseKinds=Object.keys(pack.kinds).sort();this.houseShare=share;
+    osmFadeScenery(pack.material);
+  }
+
   _key(tx, tz){ return tx + ',' + tz; }
 
   // Read every source before placing anything: a roof/crown near a seam can
@@ -234,6 +241,7 @@ class OSMManager {
     const key = this._key(tx, tz);
     const t = this.tiles.get(key);
     if(t){
+      this.houses?.drop(t.group);
       this.scene.remove(t.group);
       t.group.traverse(o => {
         this.surfaceMeshes.delete(o);
@@ -1002,6 +1010,34 @@ class OSMManager {
     }).filter(Boolean);
 
     const wallParts=[],roofParts=[],chimneys=[],spires=[],dormers=[];
+    // Build 330: ordinary dwellings become modelled houses (house-models.js) where the plot suits one: a long plot
+    // takes a row with the gables to the street, a slope beyond the foundation's reach keeps the old walls.
+    const houses=[];
+    const addHouses=(d,lx,lz,w,depth)=>{
+      if(!this.houses||d.church||d.barn||d.industrial||d.cottage||this.houseShare<=0)return false;
+      const short=Math.min(w,depth),long=Math.max(w,depth);
+      if(short<7||short>24||long>50)return false;
+      const c=Math.cos(d.b.rotY),s=Math.sin(d.b.rotY),cx=d.x+lx*c+lz*s,cz=d.z-lx*s+lz*c;
+      if(osmHash(cx,cz,330)>=this.houseShare)return false;
+      const n=Math.max(1,Math.round(long/15.5)),row=[];
+      const half=osmValueNoise(cx/210,cz/210,331);   // a street leans to one kind of house
+      for(let i=0;i<n;i++){
+        const at=n>1?-long/2+long/n*(i+.5):0,ux=lx+(w>=depth?at:0),uz=lz+(w>=depth?0:at);
+        const x=d.x+ux*c+uz*s,z=d.z-ux*s+uz*c,r1=osmHash(x,z,332),r2=osmHash(x,z,333),r3=osmHash(x,z,334);
+        const names=this.houseKinds,kind=names[Math.min(names.length-1,Math.floor(Math.max(0,Math.min(.999,half*.55+r1*.72-.14))*names.length))];
+        const size=this.houses.pack.kinds[kind].size;
+        // The ridge runs along the model's Z: along a single house's long side, across a row.
+        const ridgeAlongX=n>1?w<depth:w>depth;
+        const slotX=(w>=depth?long/n:short),slotZ=(w>=depth?short:long/n);
+        const [sx,sz]=HouseModels.fit(size,(ridgeAlongX?slotZ:slotX)*.95,(ridgeAlongX?slotX:slotZ)*.95);
+        const sy=Math.max(.80,Math.min(1.12,Math.sqrt(sx*sz)))*(.93+r2*.15);
+        const rot=d.b.rotY+(ridgeAlongX?Math.PI/2:0)+(r3>.5?Math.PI:0);
+        const ground=this._buildingGroundRange({w:sx*size[0],d:sz*size[2],rotY:rot},x,z,ox,oz);
+        if(ground.maxY-ground.minY>2.4)return false;
+        row.push({kind,x,z,y:Math.min(ground.maxY+.02,ground.minY+1.4*sy),rot,sx,sy,sz,...osmHouseTints(kind,x,z)});
+      }
+      houses.push(...row);return true;
+    };
     const addPart=(d,lx,lz,w,depth,top=d.wallTop,roof=true,style={})=>{
       const c=Math.cos(d.b.rotY),s=Math.sin(d.b.rotY);
       const part={...d,...style,x:d.x+lx*c+lz*s,z:d.z-lx*s+lz*c,w,depth,wallTop:top,rotY:d.b.rotY};
@@ -1025,12 +1061,15 @@ class OSMManager {
           const lx=-d.b.w/2+slotW*(rx+.5);
           const rowCentre=-d.b.d/2+slotD*(rz+.5);
           const spare=slotD-depth,lz=rowCentre+(seed-.5)*spare*.72;
+          if(addHouses(d,lx,lz,w,depth))continue;
           const top=d.wallTop+(osmHash(d.x+rx,d.z+rz,129)-.5)*1.5;
           houseParts.push(addPart(d,lx,lz,w,depth,top,true,{
             palette:(d.palette+(seed>.82?1:0))%4,
             roofTone:(d.roofTone+Math.floor(seed*2.4))%3
           }));
         }
+      }else if(addHouses(d,0,0,d.b.w,d.b.d)){
+        continue;
       }else if(d.annex){
         houseParts.push(addPart(d,-d.b.w*.14,0,d.b.w*.72,d.b.d));
         const side=osmHash(d.x,d.z,126)>.5?1:-1;
@@ -1051,6 +1090,10 @@ class OSMManager {
       }
     }
 
+    for(const kind of this.houses?this.houseKinds:[]){
+      const mesh=this.houses.batch(kind,houses.filter(h=>h.kind===kind),'osmBuildingHouses '+kind);
+      if(mesh)group.add(mesh);
+    }
     for(const d of roofParts)if(!d.church&&!d.barn&&d.pitched&&d.w>10&&d.depth>8&&osmHash(d.x,d.z,163)>.78){
       const roofH=osmRoofHeight(d),c=Math.cos(d.rotY),ss=Math.sin(d.rotY),lz=d.depth*.19;
       dormers.push({x:d.x+lz*ss,z:d.z+lz*c,y:d.wallTop+roofH*.62,rot:d.rotY,width:Math.min(2.4,d.w*.16)});
@@ -1158,6 +1201,18 @@ function osmValueNoise(x,z,salt){
   const a=osmHash(ix,iz,salt),b=osmHash(ix+1,iz,salt);
   const c=osmHash(ix,iz+1,salt),d=osmHash(ix+1,iz+1,salt);
   return (a+(b-a)*fx)*(1-fz)+(c+(d-c)*fx)*fz;
+}
+
+// Plaster and roof tones: a few regional colours, weathered differently from house to house. Multiplied onto the atlas.
+function osmHouseTints(kind,x,z){
+  const pick=(list,salt)=>list[Math.min(list.length-1,Math.floor(osmHash(x,z,salt)*list.length))];
+  const timber=/fachwerk/.test(kind);
+  const wall=pick(timber?[[1.16,1.16,1.18],[1.05,1.07,1.12],[1.18,1.08,.94],[1.02,.98,.90],[1.10,1.14,1.06]]
+    :[[1.18,1.15,1.08],[1.02,1.03,1.05],[1.20,1.05,.80],[1.12,.98,.86],[1.04,1.08,.98],[1.14,1.12,1.10]],335);
+  const roof=pick(timber?[[.80,.74,.70],[.66,.68,.70],[.90,.88,.80],[.46,.66,.74],[.56,.68,.68]]
+    :[[.98,.88,.78],[1.14,1.02,.90],[.82,.74,.66],[1.62,.96,.70],[1.42,.98,.74]],336);
+  const light=.90+osmHash(x,z,337)*.20,age=.88+osmHash(x,z,338)*.24;
+  return {wall:wall.map(v=>v*light),roof:roof.map(v=>v*age)};
 }
 
 function osmRoofHeight(d){

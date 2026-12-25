@@ -1,5 +1,13 @@
 ## Pacific aircraft details (Build 220)
 
+## Village houses for the Rhine and Okinawa (Build 330)
+
+`assets/buildings/houses-rhine.glb` and `houses-okinawa.glb` are packed by `scripts/prepare-instinct-houses.cjs` from the four houses
+the project owner supplied on 2026-12-25 (`assets/buildings/source/instinct-houses/`, unmodified, not in the app). Instinct built them for
+the project after `MODELL-VORGABEN-GEBAEUDE.md`. Shapes and atlases are unchanged; the game adds tints and snow. The usage note in the
+package allows editing, commercial use in the game and shipping with it, as far as Instinct holds rights in the files. It names four web
+pages (Rathausverein Oberwinter, Freilichtmuseum Rheinland-Pfalz, Nakamura House, Visit Okinawa Japan) as building-type references only.
+
 ## Val, Kate, Spitfire and Ohka (Build 326)
 
 `assets/aircraft/d3a2-val.glb`, `b5n2-kate.glb`, `spitfire-mk9c.glb` and `ohka-model11.glb` are built by `scripts/prepare-instinct-1944.cjs`

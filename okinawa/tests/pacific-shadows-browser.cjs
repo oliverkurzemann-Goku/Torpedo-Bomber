@@ -37,7 +37,7 @@ const pageFile=process.env.OLD_PAGE||'torpedo-carrier.html',tag=process.env.OLD_
     return {W,H,a,jpg:renderer.domElement.toDataURL('image/jpeg',.85)};})`;
   // 1) shadows: a village 300 m ahead at 120 m, the real chase camera, with and without the island's casters
   res.shadows=await page.evaluate(src=>{const grab=eval(src);
-   const homes=[];okinawaWorld.root.traverse(o=>{if(o.isInstancedMesh&&o.name==='Coral homes')homes.push(o);});
+   const homes=[];okinawaWorld.root.traverse(o=>{if(o.isInstancedMesh&&(o.name==='Coral homes'||/^Village houses oki_/.test(o.name)))homes.push(o);});
    // the house with the most neighbours within 150 m (a village, not a lone farm)
    const m=new THREE.Matrix4(),pts=[];
    for(const cell of homes)for(let i=0;i<cell.count;i++){cell.getMatrixAt(i,m);pts.push(new THREE.Vector3().setFromMatrixPosition(m));}

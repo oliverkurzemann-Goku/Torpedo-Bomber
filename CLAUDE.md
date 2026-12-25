@@ -1,5 +1,20 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**25.12.2026, Build 330: Die vier Probehäuser von Instinct stehen in den Orten am Rhein und auf Okinawa.**
+Nutzer: lud `Build329_Testhaeuser.zip` hoch (vier Häuser nach `MODELL-VORGABEN-GEBAEUDE.md`), ohne Text. Ausgelegt wie die früheren Modellpakete: prüfen, dann einbauen.
+- **Prüfung:** Maße auf den Zentimeter wie bestellt, Fundament 1,5 m tief, Near 412–488 und Far 36–40 Dreiecke, keine verdrehten oder doppelten Flächen, je Region ein gleicher Atlas. Beiliegender Text erlaubt die kommerzielle Nutzung im Spiel, „soweit Instinct Rechte hat“.
+- **Paket:** `scripts/prepare-instinct-houses.cjs` packt die unveränderten Lieferungen (`assets/buildings/source/instinct-houses/`, nicht in der App) je Region in eine Datei: `houses-rhine.glb`, `houses-okinawa.glb` (je 1,1 MB). Zwei Läufe ergeben dieselben Bytes. **Weitere Häuser:** GLB in den Quellordner legen, Skript laufen lassen, fertig; am Rhein kommt jede Art im Paket sofort als Wohnhaus vor, Okinawa unterscheidet nur Ziegel und Stroh (`/stroh/` im Namen). Scheune, Kirche, Hof und Ziele brauchen deshalb vorher eigene Regeln (`houseKinds` filtern).
+- **`house-models.js` (`HouseModels.Field`), beide Spiele:** Jede Kachel zeichnet ihre Häuser gesammelt in der Fernform. Die nächsten (Rhein 430 m, Okinawa 380 m) werden dort ausgeblendet und in der Nahform gezeichnet. Je Haus eigene Tönung für Wand und Dach, Schnee auf den Dächern im Winter.
+- **Rhein (`OSMManager.addHouses`):** 18 301 Häuser auf den echten Grundstücken, lange Grundstücke als Zeile mit Giebel zur Straße. Alte Häuser bleiben, wo das Grundstück nicht passt oder zu steil ist, dazu Kirchen, Scheunen, Fabriken und rund ein Viertel der übrigen. Bodenschatten (`RhineUltra`) und beleuchtete Fenster in Nachteinsätzen gelten auch für die neuen.
+- **Okinawa (`world.js` `modelHouse`):** 580 von 692 Häusern, Ziegeldach für Wohnhäuser, Stroh für Speicher und arme Höfe.
+- Fehlt eine Datei, stehen wie bisher die alten Häuser (geprüft).
+- **Gemessen:** Rhein Ultra/High tief über dem Ort 312 Draws, 0,66 Mio. Dreiecke. Okinawa Draws vorher → nachher: tief 371 → 347, 436 → 377, Weiler 758 → 699, hoch 503 → 447, Dreiecke gleich.
+- **Dabei gefunden, nicht geändert:** three.js r128 kennt den Shader-Baustein `output_fragment` nicht. Mehrere Ultra-Effekte in `RhineUltra.js` (`styleScenery`, Straße, Wasser) und einer in `OSMManager.js` (Baumkronen) hängen daran und wirken deshalb **nie**: beleuchtete Fenster der alten Häuser, Mauerwerk und Alterung, Wolkenschatten auf Gebäuden und Bäumen. Der richtige Anker ist `gl_FragColor = vec4( outgoingLight, diffuseColor.a );`. Einschalten würde das ganze Ultra-Bild ändern, deshalb erst nach Zustimmung des Nutzers.
+- **Tests:** neu `house-models.cjs` (Paket reproduzierbar, Maße, jedes Haus genau einmal gezeichnet) und `houses-browser.cjs` (beide Spiele mit und ohne Datei, Fundamente im Boden, Winter, Nacht; Teile `HOUSE_PART=1..4`). Angepasst: `mission-regressions-browser`, `pacific-shadows-browser`, `app-payload`, `scripts/audit-app-assets.mjs` (Pakete aus mehreren Originalen), `ship-assets` (war seit Build 329 rot: Stub für `fishDepth` fehlte).
+- **Läufe am Endstand:** Syntax, Gelände 39, Okinawa-Unit grün. 22 Browsertests grün, darunter `houses` (alle vier Teile), `browser-smoke`, `render-budget`, `rhine-village`, `season-tracks`, `static-matrices`, `pacific-ultra-land`, `graphics-light`, `carrier-start`, `europe-start`, `checkpoint`, `duel`. Bilder `test-visuals/build330-*.png` (nicht im Repo).
+- Kennungen 330 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, Tests, iPad-Anleitung, `menu-layout.css`, geänderte Module `?v=330`). Register neu.
+**Offen:** Nicht am iPad gesehen. Die verbliebenen alten Häuser am Rhein (teils kräftig orange) fallen neben den neuen stärker auf; sie verschwinden mit den nächsten Modellen. Reihenfolge und Hinweise für Instinct stehen in `MODELL-VORGABEN-GEBAEUDE.md`.
+
 **25.12.2026, Build 329: Val mit sichtbaren Sturzflugbremsen und fallenden Bomben, echte Torpedoformen, Rettungsinsel mit Boden, Val und Kate weniger wendig; Vorgaben für Gebäude-Modelle.**
 Nutzer: „Der japanische Bomber hat keine sichtbaren dive brakes, und es werden keine Bomben abgeworfen. Die Torpedos im Spiel sehen aus wie Bomben. Beim japanischen Flugzeug ist der Torpedo schwarz, beim Abwurf weiß … ist auch zu wendig. Finde auch die spitfire sehr wendig, passt das in Relation zur me109? … Crews … Rettungsinsel … keinen Boden … Würde es … nützen, wenn instinct verschiedene Häuser … erstellt? Wenn ja, Vorgaben?“
 - **Sturzflugbremsen der Val:** Sie klappten schon aus, lagen aber von hinten gesehen hinter dem Flügel. `scripts/prepare-instinct-1944.cjs` (`brakeSlat`) macht sie 1,8 × tiefer und 1,2 × breiter, die Rückseite ist rot wie bei der Dauntless (Spielentscheidung C). Unterkante offen −1,40 m, Sichtlinie der Verfolgerkamera −0,90 m.
@@ -2146,7 +2161,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 329 · Thunderbolt Squadron BUILD 329 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 330 · Thunderbolt Squadron BUILD 330 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

@@ -292,7 +292,7 @@
 .nhMark svg{display:block;width:20px;height:20px;margin:0 auto;fill:rgba(255,122,82,.5);stroke:#ff7a52;stroke-width:1.5;stroke-linejoin:round;opacity:.85;filter:drop-shadow(0 0 2px #000);}
 .nhMark[hidden]{display:none;}
 </style>
-<link rel="stylesheet" href="menu-layout.css?v=329">
+<link rel="stylesheet" href="menu-layout.css?v=330">
 <link rel="stylesheet" href="duel.css?v=267">
 </head>
 <body>
@@ -315,7 +315,7 @@
   <div style="width:100%;height:4px;background:repeating-linear-gradient(45deg,#ffd400,#ffd400 8px,#111 8px,#111 16px);"></div>
   <span id="testVersionBannerText" style="background:#111;color:#ffd400;font-family:monospace;font-weight:800;font-size:11px;letter-spacing:.5px;padding:3px 10px;border:1px solid #ffd400;border-top:none;border-radius:0 0 6px 6px;"></span>
 </div>
-<script>document.getElementById('testVersionBannerText').textContent='TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 329';</script>
+<script>document.getElementById('testVersionBannerText').textContent='TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 330';</script>
 <!-- ===== END TEMP TEST-ONLY VERSION BANNER ===== -->
 <div id="app"></div>
 <style>
@@ -357,7 +357,7 @@
   <div id="gunsight"></div>
   <div id="radio"></div>
   <div id="rhinePerfHud" hidden></div>
-  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">THUNDERBOLT BUILD 329 · REAL RHINE</div>
+  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">THUNDERBOLT BUILD 330 · REAL RHINE</div>
 
   <div id="apr">
     <div id="aprCall"></div>
@@ -412,7 +412,7 @@
 </div>
 
 <div class="overlay hidden" id="menu" data-campaign="europe">
-  <div class="menuTop"><a id="selBtn" href="index.html?v=329">&#9664; Change Game</a><span class="menuMeta">RHINE OPERATIONS<br>BUILD 329</span></div>
+  <div class="menuTop"><a id="selBtn" href="index.html?v=330">&#9664; Change Game</a><span class="menuMeta">RHINE OPERATIONS<br>BUILD 330</span></div>
   <div class="card menuCard">
     <aside class="menuOverview" aria-label="Campaign and pilot options">
     <div class="campaignArt" aria-hidden="true"></div>
@@ -443,13 +443,13 @@
       rivers, forests and buildings, not an invented valley.<br>
       Combat sorties, bonus missions and training with the P-47D, P-38L, Spitfire, Bf 109, Fw 190, Me 262, Me 163, Ju 87, Ar 234, Storch and Catalina.
       <br>Bomber: B-17 by helijah (sketchfab.com), CC BY 4.0 ·
-      <a href="credits.html?v=329" style="color:inherit">All credits &amp; licences</a>
+      <a href="credits.html?v=330" style="color:inherit">All credits &amp; licences</a>
     </div>
     </div></details>
     </aside>
     <section class="missionPanel" aria-label="Mission selection">
       <div class="secLbl">Choose your sortie · missions, bonus sorties &amp; training</div>
-      <a class="hangarLink" href="hangar.html?theatre=europe&amp;v=329">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
+      <a class="hangarLink" href="hangar.html?theatre=europe&amp;v=330">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
 <div id="missionSel" role="group" aria-label="European missions"></div>
       <div id="missionBlurb" class="missionBlurb" aria-live="polite"></div>
       <div class="menuConfig">
@@ -589,7 +589,8 @@
 <script src="terrain-system/HeightProvider.js?v=remagen-21"></script>
 <script src="terrain-system/TerrainTile.js?v=198"></script>
 <script src="terrain-system/TerrainManager.js?v=301"></script>
-<script src="terrain-system/OSMManager.js?v=297"></script>
+<script src="house-models.js?v=330"></script>
+<script src="terrain-system/OSMManager.js?v=330"></script>
 <script src="terrain-system/PeriodBuildings.js?v=268"></script>
 <script src="terrain-system/HistoricalObjectManager.js?v=173"></script>
 <script src="terrain-system/AirfieldDetails.js?v=169"></script>
@@ -601,7 +602,7 @@
 <script src="terrain-system/RhineVillage.js?v=275"></script>
 <script src="terrain-system/RhineScenery.js?v=275"></script>
 <script src="terrain-system/RhineRiverLife.js?v=278"></script>
-<script src="terrain-system/RhineUltra.js?v=301"></script>
+<script src="terrain-system/RhineUltra.js?v=330"></script>
 <script src="terrain-system/LivingWorld.js?v=268"></script>
 <script src="campaign.js?v=1"></script>
 <script src="game-runtime.js?v=316"></script>
@@ -1084,7 +1085,7 @@ async function loadRealWorld(){
 
   if(OSMManager.BUILD!==23||HistoricalObjectManager.BUILD!==21||LivingWorld.BUILD!==22||WorldVehicles.BUILD!==24) throw new Error('Terrain version mismatch. Reload Remagen.');
   document.getElementById('testVersionBannerText').textContent=
-    'TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 329 · MODULE 23';
+    'TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 330 · MODULE 23';
   heightProvider=new DEMHeightProvider(RTILE,'terrain-system/real/data/dem/');
   terrain=new TerrainManager(scene,RTILE,heightProvider);
   osmMgr=new OSMManager(scene,RTILE,terrain,'terrain-system/real/data/osm/');
@@ -1114,6 +1115,10 @@ async function loadRealWorld(){
   periodBuildings=new PeriodBuildings(scene,terrain,osmMgr);
   await periodBuildings.load([[ALLIED_AF_X,ALLIED_AF_Z],[GERMAN_AF_X,GERMAN_AF_Z],[13805,15770]]);
   osmMgr.periodBuildings=periodBuildings;
+
+  // Build 330: the modelled houses. Optional: without the file every building keeps its previous form.
+  if(typeof HouseModels!=='undefined')try{osmMgr.useHouses(await HouseModels.load(THREE,'rhine',{srgb:false}));}
+  catch(e){console.warn('Modelled houses unavailable:',e.message);}
 
   // Phase 3: real roads/rail/river/forest/farmland/buildings (OSMManager) and the historical
   // layer (bridge/flak/factory/airfield) — both need a real TERRAIN TILE already built at their
@@ -8573,6 +8578,7 @@ function applySeason(next){
     if(mat.map!==map){mat.map=map;mat.needsUpdate=true;}
     mat.opacity=Season.OPACITY[season]?.[key]??base.opacity;
   }
+  if(osmMgr?.houses)osmMgr.houses.pack.snow.value=ground.snow;   // Build 330: snow on the modelled roofs
   // hedges and orchard leaves of the rural details
   for(const key of ['hedge','leaf']){const mat=livingWorld?.mat?.[key];if(!mat)continue;const base=seasonBase(mat);mat.color.setHex(Season.foliage(season,base.color));}
   groundTracks?.style(Season.TRACKS[season]);
@@ -10138,7 +10144,7 @@ function init(){
   // menu wiring
   document.getElementById('startBtn').onclick=()=>showBrief(selectedMission);
   duelInit();
-  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenuFromPause(true);window.location.href='index.html?v=329';};
+  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenuFromPause(true);window.location.href='index.html?v=330';};
   document.getElementById('logBtn').onclick=()=>{ show('menu',false); showLogbook(); };
   document.getElementById('skipLaunchPreview').onclick=()=>finishLaunchIntro();
   document.getElementById('brBack').onclick=()=>{ show('brief',false); show('menu',true);if(navigation){navigation.reset();navigation.button.style.display='none';} state=ST.MENU; };
@@ -10257,7 +10263,8 @@ function animate(){
     if(detailedScenery)rhineScenery.update(raw,focusX,focusZ,sceneryAltitude,flightQuality.tier,!!rhineUltra);
     rhineUltra?.update(raw,focusX,focusZ,sceneryAltitude,state===ST.FLIGHT?spawnSmoke:null);
     contentVisT-=raw; if(contentVisT<=0){ contentVisT=0.5; updateContentVisibility(focusX,focusZ); }
-    treeLodT-=raw; if(treeLodT<=0&&osmMgr.updateTreeLOD){ treeLodT=0.2; osmMgr.updateTreeLOD(camera.position.x,camera.position.z,camera.position.y,graphicsSettings().treeRange); }
+    treeLodT-=raw; if(treeLodT<=0&&osmMgr.updateTreeLOD){ treeLodT=0.2; osmMgr.updateTreeLOD(camera.position.x,camera.position.z,camera.position.y,graphicsSettings().treeRange);
+      osmMgr.houses?.update(camera.position.x,camera.position.y,camera.position.z,Math.min(1.25,graphicsSettings().treeRange)); }
     // Build 277 (phase 4): young trees near the aircraft in Ultra High, one cell per frame.
     osmMgr.updateNearForest?.(focusX,focusZ,rhineUltra?graphicsSettings().nearTrees:0);
     programWarmer?.tick(raw);

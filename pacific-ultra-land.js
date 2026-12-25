@@ -62,7 +62,7 @@ float pacCloudLight(vec3 w){
    if(!m?.isMeshStandardMaterial)return '';
    if(/^(deckPaint|woodDeck|flightDeck)$/i.test(m.name))return 'deck';
    if(/^(hullPaint|boot|redLead)$/i.test(m.name))return 'hull';
-   if(/roofs|gables|coral gravel|tyre tracks|earth roads|farm tracks|coral garden walls|cultivated field rows/i.test(o.name))return 'island';
+   if(/roofs|gables|coral gravel|tyre tracks|earth roads|farm tracks|coral garden walls|cultivated field rows|village houses/i.test(o.name))return 'island';
    return '';
   }
   function patch(m,relief=false,finish=''){

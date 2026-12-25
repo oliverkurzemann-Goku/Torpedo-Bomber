@@ -1,6 +1,6 @@
-# Offline app asset register — Build 329
+# Offline app asset register — Build 330
 
-Checked 2026-10-23. 418 payload files, 67 model files, 161.3 MiB.
+Checked 2026-10-23. 421 payload files, 69 model files, 163.4 MiB.
 
 Generated from the actual dist-app payload by npm run app:assets. Hashes cover embedded textures too. This is an evidence inventory; no row is automatically approved for distribution. Acquisition dates remain unknown where not recorded.
 
@@ -34,6 +34,8 @@ Generated from the actual dist-app payload by npm run app:assets. Hashes cover e
 | assets/buildings/farm-ruin.glb | [Torpedo Carrier project](GROUND-MODELS.md) | project-own | own-build-reference-review-open | f2bfb1c697455f249a6aed74c26107d4a0a2a721b139fc2f701f55294f8d1c8f |
 | assets/buildings/hangar.glb | [Torpedo Carrier project](GROUND-MODELS.md) | project-own | own-build-reference-review-open | 5f199f3296e579515fcd629f2a635bc13dc356cd261ba1d92b2c5b14b01f354c |
 | assets/buildings/house.glb | [Torpedo Carrier project](GROUND-MODELS.md) | project-own | own-build-reference-review-open | 11b061f23c938ae056599ddf3309c79b837f568039f07fb0cde4c1e5e5181533 |
+| assets/buildings/houses-okinawa.glb | [Built for the project owner Oliver Kurzemann by Instinct (package Build329_Testhaeuser, supplied 2026-12-25)](assets/buildings/source/instinct-houses/oki_minka_ziegel_a.glb) | commissioned by project owner (Instinct build); usage note in the package: may be edited, used commercially in the game and shipped with it, as far as Instinct holds rights in the files | owner-commissioned-build | df2f1768e03a16e0bc537009b75e7abf66d7ed28397403feb710194f2600df48 |
+| assets/buildings/houses-rhine.glb | [Built for the project owner Oliver Kurzemann by Instinct (package Build329_Testhaeuser, supplied 2026-12-25)](assets/buildings/source/instinct-houses/rhine_fachwerk_a.glb) | commissioned by project owner (Instinct build); usage note in the package: may be edited, used commercially in the game and shipped with it, as far as Instinct holds rights in the files | owner-commissioned-build | 0be031a4bac1775944b0f19511dab72333ba592c468c9709ab2aa3fb1dede4e4 |
 | assets/buildings/observation-post.glb | [Torpedo Carrier project](GROUND-MODELS.md) | project-own | own-build-reference-review-open | 5d61d3a346b4599ec3c14bf0d5c690225beb85bf0bcc086307d014ba2df29f24 |
 | assets/buildings/town-ruin.glb | [Torpedo Carrier project](GROUND-MODELS.md) | project-own | own-build-reference-review-open | ccae1f103b26cfad98bf2e3b0a4b971e06f25f1d7f54fa29e25974b48c9ef30a |
 | assets/ground-vehicles/drb-01-10.glb | [Torpedo Carrier project](GROUND-MODELS.md) | project-own | own-build-reference-review-open | 69f0b9912ac38a0536c58b5cfa5dee6852b01898a8e9cce0adf7f0dcce16e31c |

@@ -1,0 +1,25 @@
+BUILD 329 · RHEIN UND OKINAWA · TESTPAKET
+
+Erstellt mit Instinct für Oliver Kurzemann. Die vier Modelle und beide
+Texturatlanten wurden für dieses Paket neu erzeugt. Sie zeigen Gebäudetypen,
+keine vermessenen Nachbauten; es wurden keine externen Bilder, Modelle
+oder Texturen eingebaut.
+
+Nutzung: Soweit Instinct Rechte an den Modell- und Texturdateien hat,
+darfst du sie bearbeiten, in deinem Spiel auch kommerziell verwenden und
+mit dem Spiel ausliefern. Dieser Hinweis betrifft die Dateien in diesem
+Paket, nicht die Inhalte der unten verlinkten Webseiten.
+
+Bauformreferenzen (keine übernommenen Assets):
+• Rathausverein Oberwinter, „Historische Bauten 1“: Fachwerkhäuser in
+  Oberwinter (Raum Remagen).
+  https://www.rathausverein.de/aktuelles/ausstellungen/historische-bauten-1
+• Rheinland-Pfälzisches Freilichtmuseum, „Baugruppen & Häuser“:
+  historische regionale Haustypen. Schieferdach und zwei Gauben für das
+  Putzhaus nach Vorgabe, kein Nachbau eines bestimmten Hauses.
+  https://www.freilichtmuseum-rlp.de/willkommen/das-museum/baugruppen-h%C3%A4user/
+• Nakamura House, englische Hausbeschreibung: traditionelle Tonziegel,
+  Putz und historische Schilf-/Bambusdeckung als Vorläufer.
+  https://www.nakamurahouse.jp/the-nakamura-house-english/
+• Visit Okinawa Japan, „Traditional Okinawan Houses“: regionale Bauformen.
+  https://visitokinawajapan.com/discover/traditional-culture/traditional-okinawan-houses/

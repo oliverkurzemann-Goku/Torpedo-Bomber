@@ -111,6 +111,26 @@
       "originalSha256": "c2d2b969f52679335e73d3831b17fe53f64fcaa9b640cba97660b85de6457e17",
       "evidence": "The unmodified supplied GLB files and their README are kept in assets/aircraft/source/instinct-1944/. The READMEs describe the model as independently made and list drawings and photographs as visual references; the files name no third-party mesh or texture. Owner statement 2026-12-24 that Instinct built it for him; Instinct's terms for commercial use are not on file.",
       "changes": "scripts/prepare-instinct-1944.cjs: rig-contract node names and hinges, one node per tyre, parts merged by material, roughness maps halved, stores as nodes, muzzle markers. No delivered surface changes its shape."
+    },
+    "assets/buildings/houses-rhine.glb": {
+      "title": "Village houses Rhine — commissioned models (half-timbered house and plastered house)",
+      "author": "Built for the project owner Oliver Kurzemann by Instinct (package Build329_Testhaeuser, supplied 2026-12-25)",
+      "license": "commissioned by project owner (Instinct build); usage note in the package: may be edited, used commercially in the game and shipped with it, as far as Instinct holds rights in the files",
+      "source": "assets/buildings/source/instinct-houses/rhine_fachwerk_a.glb",
+      "originalFile": "assets/buildings/source/instinct-houses/rhine_fachwerk_a.glb",
+      "originalSha256": "3d0dd889e7484e7414796447d4dfe353b88830ededfe20be5d58bdf9845dba3b",
+      "evidence": "The unmodified supplied GLB files and the two text files are kept in assets/buildings/source/instinct-houses/. URHEBER_UND_NUTZUNG.txt states that models and atlases were made new for this package, that no external pictures, models or textures went in, and names four web pages as building-type references only.",
+      "changes": "scripts/prepare-instinct-houses.cjs: the houses of one region in one file with their shared atlas once, nodes renamed <house>_Near/_Far. Vertex data and atlas byte for byte as supplied; tints and snow are added by the game at run time."
+    },
+    "assets/buildings/houses-okinawa.glb": {
+      "title": "Village houses Okinawa — commissioned models (tiled and thatched farmhouse)",
+      "author": "Built for the project owner Oliver Kurzemann by Instinct (package Build329_Testhaeuser, supplied 2026-12-25)",
+      "license": "commissioned by project owner (Instinct build); usage note in the package: may be edited, used commercially in the game and shipped with it, as far as Instinct holds rights in the files",
+      "source": "assets/buildings/source/instinct-houses/oki_minka_ziegel_a.glb",
+      "originalFile": "assets/buildings/source/instinct-houses/oki_minka_ziegel_a.glb",
+      "originalSha256": "3f92a14b34932de4688c706f8ae960e288dca513370d72c982ee5f913fffd9a2",
+      "evidence": "The unmodified supplied GLB files and the two text files are kept in assets/buildings/source/instinct-houses/. URHEBER_UND_NUTZUNG.txt states that models and atlases were made new for this package, that no external pictures, models or textures went in, and names four web pages as building-type references only.",
+      "changes": "scripts/prepare-instinct-houses.cjs: the houses of one region in one file with their shared atlas once, nodes renamed <house>_Near/_Far. Vertex data and atlas byte for byte as supplied; tints and snow are added by the game at run time."
     }
   }
 }

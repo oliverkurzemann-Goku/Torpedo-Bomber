@@ -188,6 +188,7 @@ class RhineUltra {
     for(const material of [osm.buildingWarmMat,osm.buildingCoolMat,osm.buildingOchreMat,osm.buildingBrickMat]){
       this.extend(material,'wall',shader=>this.styleScenery(shader,'wall'));
     }
+    if(osm.houses)this.extend(osm.houses.pack.material,'house',shader=>this.styleScenery(shader,'house'));   // Build 330
     for(const material of [osm.forestFloorMat,osm.shrubMat,osm.trunkMat,
       osm.flatRoofMat,osm.chimneyMat])this.extend(material,'landscape',shader=>this.styleScenery(shader));
   }
@@ -465,14 +466,15 @@ class RhineUltra {
       const group=this.osm.tiles.get(nx+','+nz)?.farGroup;
       for(const mesh of group?.children||[]){
         const tree=mesh.name.startsWith('osmForest')&&!mesh.name.includes('Trunk');
-        const wall=mesh.name.startsWith('osmBuildingWalls');
+        const house=mesh.userData.houses,wall=mesh.name.startsWith('osmBuildingWalls')||!!house;
         if(!mesh.isInstancedMesh||(!tree&&!wall))continue;
-        const m=mesh.instanceMatrix.array;
+        // Modelled houses: the full set (near ones are drawn elsewhere), scaled by the size of the model.
+        const m=house?house.matrices:mesh.instanceMatrix.array,[bw,bh,bd]=house?house.size:[1,1,1];
         for(let i=0;i<mesh.count*16;i+=16){
           const x=m[i+12]-ox,z=m[i+14]-oz;
           if(m[i+5]<=0||x< -75||z< -75||x>size+75||z>size+75)continue;
           if(tree)trees.push(x,z,Math.min(26,m[i+5]*17),Math.hypot(m[i],m[i+2]));
-          else walls.push(m[i],m[i+2],m[i+8],m[i+10],x,z,Math.min(26,m[i+5]*.75));
+          else walls.push(m[i]*bw,m[i+2]*bw,m[i+8]*bd,m[i+10]*bd,x,z,Math.min(26,m[i+5]*bh*.75));
         }
       }
     }
@@ -751,6 +753,20 @@ class RhineUltra {
         outgoingLight+=vec3(1.0,.70,.34)*pane*step(.66,room)*upper*ultraNight*.85*flicker;
       }
     `:'';
+    // Build 330: the modelled houses. Their windows are painted (dark, bluish panes in the facade cells of the
+    // atlas); at dusk and night about a quarter of the rooms are lit. Rooms are counted in atlas space per house.
+    const rooms=kind==='house'?/* glsl */`
+      if(ultraNight>.01){
+        vec2 cell=floor(vUv*4.0),inCell=fract(vUv*4.0);
+        float facade=step(cell.x,2.5)*step(mod(cell.y,2.0),.5);
+        float pane=facade*(1.0-smoothstep(.17,.24,max(houseTexel.r,houseTexel.g)))*(1.0-smoothstep(.02,.06,houseTexel.r-houseTexel.b));
+        vec2 roomId=vec2(floor(inCell.x*(cell.y<1.5?4.0:3.0))+cell.x*5.0,step(.4,inCell.y));
+        float room=fract(sin(dot(roomId+vHouseSeed*37.0,vec2(12.9898,78.233)))*43758.5453);
+        outgoingLight+=vec3(1.0,.70,.34)*pane*step(.74,room)*ultraNight*.7*(.85+.15*sin(ultraWind.x*.7+room*30.0));
+      }
+    `:'';
+    // (r128 has no output_fragment chunk: the replacement below finds nothing there, see CLAUDE.md Build 330.)
+    if(rooms)shader.fragmentShader=shader.fragmentShader.replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );',rooms+'gl_FragColor = vec4( outgoingLight, diffuseColor.a );');
     shader.fragmentShader=shader.fragmentShader.replace('#include <output_fragment>', /* glsl */`
       vec2 patina=texture2D(ultraNoise,ultraPosition.xz*.019+ultraPosition.y*vec2(.011,-.008)).gb;
       outgoingLight *= (.82+.28*patina.x+.12*patina.y)*rhineCloudShadow(ultraPosition.xz,ultraPosition.y);

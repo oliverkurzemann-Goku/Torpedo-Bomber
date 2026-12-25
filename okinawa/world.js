@@ -400,7 +400,7 @@ class OkinawaWorld{
     }
     g.computeBoundingSphere();const m=new THREE.Mesh(g,material);m.name='Terrain_'+col+'_'+row;m.receiveShadow=true;this.terrain.add(m);
   }
-  onProgress(.58,'Growing the coastal landscape…');await pause();this.buildSettlements();await this.loadFortifications();this.buildVillageDetails();this.buildRoads();this.paintRoadTexture();this.buildVegetation();
+  onProgress(.58,'Growing the coastal landscape…');await pause();await this.loadHouses();this.buildSettlements();await this.loadFortifications();this.buildVillageDetails();this.buildRoads();this.paintRoadTexture();this.buildVegetation();
   if(this.coastalOptions?.carrierDeparture)this.buildKitchenGardens();
   if(this.coastalOptions!==false&&scope.OkinawaCoastalScenery){
    this.coastalScenery=scope.OkinawaCoastalScenery.load(this,this.coastalOptions);
@@ -586,21 +586,52 @@ class OkinawaWorld{
   }
   return towns;
  }
+ // Build 330: the modelled minka (house-models.js). Without the file the villages keep their previous houses.
+ async loadHouses(){
+  if(!this.islandDetail||typeof HouseModels==='undefined')return;
+  try{
+   const pack=await HouseModels.load(THREE,'okinawa');
+   this.houseModels=new HouseModels.Field(THREE,this.root,pack,{name:'Village houses',radius:380,cap:140});
+  }catch(e){console.warn('Modelled houses unavailable:',e.message);}
+ }
+ // A tiled or thatched house in place of a drawn one: the tiled minka for the houses and most halls, thatch for the
+ // storehouses and the poorer half. Returns null where the ground falls away more than the foundation reaches.
+ modelHouse(x,z,w,depth,rot,style){
+  if(!this.houseModels||w<(style===2?4:6.4)||depth<4)return null;
+  const h1=hash(Math.round(x*3)+41,Math.round(z*3)+7),h2=hash(Math.round(z*5)+3,Math.round(x*5)+29),h3=hash(Math.round(x*2+z),Math.round(z*2-x)+11);
+  if((style===1||style===4)&&h1<.45)return null;   // the big timber workshops and halls keep part of the picture
+  const thatch=style===2||(style===3&&h1<.62),names=Object.keys(this.houseModels.pack.kinds).sort().filter(n=>/stroh/.test(n)===thatch);
+  if(!names.length)return null;
+  const kind=names[Math.floor(h2*names.length)%names.length],size=this.houseModels.pack.kinds[kind].size;
+  const [sx,sz]=HouseModels.fit(size,w,depth,{min:thatch?.52:.70,max:1.36}),sy=clamp(Math.sqrt(sx*sz),thatch?.66:.84,1.12)*(.95+h3*.12);
+  const cs=Math.cos(rot),sn=Math.sin(rot);let lo=Infinity,hi=-Infinity;
+  for(const [u,v] of [[0,0],[-1,-1],[1,-1],[1,1],[-1,1]]){
+   const lx=u*sx*size[0]/2,lz=v*sz*size[2]/2,g=this.getSurfaceHeight(x+lx*cs+lz*sn,z-lx*sn+lz*cs);lo=Math.min(lo,g);hi=Math.max(hi,g);
+  }
+  if(hi-lo>2.2)return null;
+  // sun-bleached, mossy, patched or fresh; thatch from straw yellow to grey
+  const roofs=thatch?[[1,1,1],[.86,.88,.92],[1.16,1.08,.92],[.76,.78,.80]]:[[1,1,1],[.84,.84,.86],[1.10,1.04,.96],[.80,.92,.82],[.92,.80,.76],[1.02,1.06,1.06]];
+  const light=1.12+h1*.40,age=1.20+h2*.32,tone=roofs[Math.floor(h3*roofs.length)%roofs.length];
+  return {kind,x,z,y:Math.min(hi+.02,lo+1.4*sy),rot,sx,sy,sz,wall:[light*(1.02+h3*.08),light,light*(.98-h3*.06)],roof:tone.map(v=>v*age)};
+ }
  buildSettlements(){
   // Illustrative rural hamlets, not today's Overture buildings. Mix compact red-roofed
   // houses, timber workshops and low thatched storehouses, grouped into courtyards.
   const rand=rng(9831),walls=Array.from({length:5},()=>[]),roofs=Array.from({length:5},()=>[]);
+  const modelled=[];
   const dark=[],gardenWalls=[],doors=[],windows=[],shutters=[],posts=[],foundations=[],tracks=[],locations=[],yards=[],yardPalms=[],yardCisterns=[];
   const addHouse=(x,z,w,depth,rot,y,style,annex=false,base=y)=>{
     const h=[3.4,4.5,2.65,3.15,4.1][style];
     const hitReg=(Math.hypot((x+4015)*1.05,(z+750)*1.36)<130||Math.hypot((x+3270)*.9,(z-345)*1.3)<100);
     const damaged=this.islandDetail&&scope.OkinawaIslandDetail&&hitReg&&hash(Math.floor(x/4),Math.floor(z/4))>.69;
-    this.houseSites.push({x,z,y,w,depth,rot,h,style,damaged});
+    const model=damaged?null:this.modelHouse(x,z,w,depth,rot,style);
+    this.houseSites.push({x,z,y,w,depth,rot,h,style,damaged,modelled:!!model});
     const roofH=(style===2||style===3)?w*.42:w*.72;
     const key=Math.floor(x/64)+','+Math.floor(z/64);
     if(!this.houseGrid.has(key))this.houseGrid.set(key,[]);
     this.houseGrid.get(key).push({x,z,radius:Math.hypot(w,depth)*.6});
     if(damaged)return;
+    if(model)modelled.push(model);else{
     // plaster that has weathered differently, sun-bleached or fresh tiles, mossy or patched roofs
     const t1=hash(Math.round(x*7),Math.round(z*5)),t2=hash(Math.round(z*3)+17,Math.round(x*11)),t3=hash(Math.round(x+z),Math.round(x-z)+5);
     const light=.80+t1*.36,warm=(t2-.5)*.16;
@@ -621,6 +652,7 @@ class OkinawaWorld{
         z:frontZ-Math.sin(rot)*side*w*.48+Math.cos(rot)*1.2,y:y+h*.48,sx:.21,sy:h*.96,sz:.21,r:rot});
     }
     foundations.push({x,z,y:(base+y+.36)/2,sx:w+.18,sy:y+.36-base,sz:depth+.18,r:rot});
+    }
     if(annex){
       const ax=x+Math.cos(rot)*(w*.68),az=z-Math.sin(rot)*(w*.68);
       const ay=this.getHeight(ax,az);
@@ -737,7 +769,16 @@ class OkinawaWorld{
   this.batch(new THREE.CylinderGeometry(.12,.24,9,7).translate(0,4.5,0),new THREE.MeshStandardMaterial({color:0x51422f,roughness:1}),yardPalms,'Village palm trunks');
   this.batch(frondGeometry(),new THREE.MeshStandardMaterial({color:0x172913,roughness:1,side:THREE.DoubleSide}),yardPalms,'Village palm fronds');
   this.batch(new THREE.CylinderGeometry(1,1,1.8,9).translate(0,.9,0),new THREE.MeshStandardMaterial({color:0x4b382a,roughness:1}),yardCisterns,'Village water jars');
-  this.batch(detail,new THREE.MeshStandardMaterial({color:0x8e8c77,roughness:1}),gardenWalls,'Coral garden walls');this.houses=walls.reduce((n,a)=>n+a.length,0);
+  this.batch(detail,new THREE.MeshStandardMaterial({color:0x8e8c77,roughness:1}),gardenWalls,'Coral garden walls');this.houses=walls.reduce((n,a)=>n+a.length,0)+modelled.length;
+  this.placeHouses(modelled);
+ }
+ placeHouses(items){
+  const cells=new Map(),size=2200;
+  for(const h of items){const k=h.kind+'|'+Math.floor(h.x/size)+','+Math.floor(h.z/size);if(!cells.has(k))cells.set(k,[]);cells.get(k).push(h);}
+  for(const [key,list] of cells){
+   const mesh=this.houseModels.batch(list[0].kind,list,'Village houses '+list[0].kind);
+   mesh.userData.cell=key;this.root.add(mesh);this.decorations.push(mesh);this.objectCount+=list.length;
+  }
  }
  // Shared close-range architecture adds depth without hundreds of detailed houses
  // drawing at once. The instanced silhouettes remain for distant villages.
@@ -796,7 +837,7 @@ class OkinawaWorld{
   this.batch(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0x3c4928,roughness:1}),rows,'Cultivated field rows');
  }
  updateVillageDetails(x,z){
-  const closest=this.houseSites.filter(p=>!p.damaged&&Math.hypot(p.x-x,p.z-z)<1100).sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z)).slice(0,this.nearBuildings.length);
+  const closest=this.houseSites.filter(p=>!p.damaged&&!p.modelled&&Math.hypot(p.x-x,p.z-z)<1100).sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z)).slice(0,this.nearBuildings.length);
   const wanted=new Set(closest),assigned=new Set();
   for(const slot of this.nearBuildings){
    slot.visible=wanted.has(slot.userData.site);
@@ -879,7 +920,7 @@ class OkinawaWorld{
  update(dt,x=0,z=0,y=0){
   this.time.value+=Math.min(dt,.1);this.detailTimer=(this.detailTimer||0)-dt;
   if(this.detailTimer<=0){
-   this.detailTimer=.35;this.updateVillageDetails(x,z);this.updateFortifications(x,z);this.updateTreeLOD(x,z,y);
+   this.detailTimer=.35;this.updateVillageDetails(x,z);this.houseModels?.update(x,y,z,Math.min(1.25,this.treeRange||1));this.updateFortifications(x,z);this.updateTreeLOD(x,z,y);
    for(const mesh of this.kitchenGardens||[]){
     const s=mesh.geometry.boundingSphere;
     mesh.visible=this.ultraGardens&&Math.hypot(x-s.center.x,z-s.center.z,y*.8)-s.radius<1250;

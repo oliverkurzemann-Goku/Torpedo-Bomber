@@ -89,7 +89,8 @@ const server=http.createServer((req,res)=>{
    if(!NavalAssets.label({type:'cruiser'}).includes('carrier')||!NavalAssets.label({type:'freighter',model:'submarine'}).includes('Ko-hyoteki'))throw Error('Incorrect radio type');
    const t=ships[0],p=t.group.position;const hull=shipBulletHit(t,new THREE.Vector3(p.x,p.y+4,p.z-250),new THREE.Vector3(p.x,p.y+4,p.z+250));
    if(!hull||shipBulletHit(t,new THREE.Vector3(p.x+100,4,p.z-250),new THREE.Vector3(p.x+100,4,p.z+250)))throw Error('Ship hit box incorrect');
-   const w=okinawaWorld,site=w.houseSites.find(p=>p.style===0);w.updateVillageDetails(site.x,site.z);
+   const w=okinawaWorld,site=w.houseSites.find(p=>!p.modelled&&!p.damaged);if(!w.houseModels||w.houseSites.filter(p=>p.modelled).length<300)throw Error('Modelled village houses missing');   // Build 330: the drawn houses that remain keep the detail slots
+   w.updateVillageDetails(site.x,site.z);
    if(w.nearBuildings.filter(o=>o.visible).length>(w.islandDetail?16:12)||!w.nearBuildings.some(o=>o.visible))throw Error('Village detail budget');
    renderer.setPixelRatio(.7);renderer.shadowMap.enabled=false;camera.position.set(10000+site.x+40,site.y+20,site.z+42);camera.lookAt(10000+site.x,site.y+3,site.z);scene.updateMatrixWorld(true);renderer.render(scene,camera);window.villageProof=renderer.domElement.toDataURL('image/png');
    return {distance,hull,nearHouses:w.nearBuildings.filter(o=>o.visible).length,objects:w.objectCount};

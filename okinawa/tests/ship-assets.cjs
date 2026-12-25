@@ -13,7 +13,7 @@ for(const name of ['assets/ships/japanese-cargo.glb','assets/ships/samidare.glb'
  assert.equal(data.readUInt32LE(8),data.length);
 }
 const scene=new THREE.Scene(),ships=[],wingShots=[];let hits=0;
-const ctx=vm.createContext({AvengerBay,GameRuntime,THREE,Ordnance,scene,ships,wingShots,Math,
+const ctx=vm.createContext({fishDepth:()=>-.1,AvengerBay,GameRuntime,THREE,Ordnance,scene,ships,wingShots,Math,
  destroyerTemplate:null,freighterTemplate:null,cruiserTemplate:null,
  DEST_TARGET_LEN:60,FRT_TARGET_LEN:72,CRU_TARGET_LEN:105,
  hitShip:()=>hits++,spawnSplash:()=>{},carrierOutfitting:{install(){}}});

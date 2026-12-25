@@ -1,0 +1,123 @@
+{
+  "rhine": {
+    "near": {
+      "total": 18301,
+      "probed": 125,
+      "wrong": 0,
+      "floating": 0,
+      "buried": 0,
+      "worst": 0.83,
+      "houses": 18301,
+      "batches": 112,
+      "near": 107,
+      "radius": 430
+    },
+    "picture": {
+      "draws": 316,
+      "triangles": 656802,
+      "errors": [],
+      "lum": 107.21760443632392,
+      "lit": 175290
+    },
+    "moved": {
+      "total": 18301,
+      "probed": 118,
+      "wrong": 0,
+      "floating": 0,
+      "buried": 0,
+      "worst": 0.83,
+      "houses": 18301,
+      "batches": 112,
+      "near": 61,
+      "radius": 430
+    },
+    "high": {
+      "total": 18301,
+      "probed": 124,
+      "wrong": 0,
+      "floating": 0,
+      "buried": 0,
+      "worst": 0.83,
+      "houses": 18301,
+      "batches": 112,
+      "near": 0,
+      "radius": 430
+    },
+    "winter": {
+      "snow": 1,
+      "draws": 316,
+      "triangles": 656802,
+      "errors": [],
+      "lum": 196.55090816030855,
+      "lit": 9361
+    },
+    "night": {
+      "snow": 0,
+      "lit": 696,
+      "dark": 0,
+      "errors": []
+    }
+  },
+  "rhineWithout": {
+    "houses": false,
+    "walls": 90035,
+    "draws": 316,
+    "triangles": 580318,
+    "errors": [],
+    "lum": 102.77859457218106,
+    "lit": 160325
+  },
+  "okinawa": {
+    "near": {
+      "total": 580,
+      "probed": 580,
+      "wrong": 0,
+      "floating": 0,
+      "buried": 0,
+      "worst": 1,
+      "houses": 580,
+      "batches": 41,
+      "near": 72,
+      "radius": 380
+    },
+    "modelled": 580,
+    "slots": 0,
+    "moved": {
+      "total": 580,
+      "probed": 580,
+      "wrong": 0,
+      "floating": 0,
+      "buried": 0,
+      "worst": 1,
+      "houses": 580,
+      "batches": 41,
+      "near": 71,
+      "radius": 380
+    },
+    "high": {
+      "total": 580,
+      "probed": 580,
+      "wrong": 0,
+      "floating": 0,
+      "buried": 0,
+      "worst": 1,
+      "houses": 580,
+      "batches": 41,
+      "near": 0,
+      "radius": 380
+    },
+    "picture": {
+      "draws": 392,
+      "triangles": 1111266,
+      "errors": []
+    }
+  },
+  "okinawaWithout": {
+    "models": false,
+    "houses": 692,
+    "modelled": 0,
+    "draws": 440,
+    "triangles": 1098418,
+    "errors": []
+  }
+}

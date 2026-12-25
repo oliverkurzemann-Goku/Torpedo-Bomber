@@ -1,6 +1,6 @@
 # Vorgaben für Gebäude-Modelle (Rhein und Okinawa)
 
-Stand: Build 329. Zum Weitergeben an Instinct. Die beiden Blöcke unten kann man einzeln kopieren.
+Stand: Build 330. Zum Weitergeben an Instinct. Die beiden Blöcke unten kann man einzeln kopieren.
 
 ## Warum einzelne Häuser und keine fertigen Dörfer
 
@@ -92,7 +92,19 @@ Wände: dunkles, verwittertes Holz. Mauern: hellgrauer Korallenstein mit Moos.
 Keine typisch festlandjapanischen Häuser (kein dunkelgraues Schwungdach, keine Burgen, keine Pagoden).
 ```
 
-## Reihenfolge
+## Stand der Lieferung
 
-Zuerst reichen vier Häuser als Probe: `rhine_fachwerk_a`, `rhine_putzhaus_a`, `oki_minka_ziegel_a`, `oki_minka_stroh_a`, je mit `Near` und `Far`.
-Passen Maßstab, Farben und Bildrate im Spiel, folgt der Rest.
+Die vier Probehäuser `rhine_fachwerk_a`, `rhine_putzhaus_a`, `oki_minka_ziegel_a` und `oki_minka_stroh_a` sind geprüft und seit Build 330 im Spiel. Maßstab, Farben, Dreieckszahl und Atlas passen, bitte genau so weiterbauen.
+
+Der Rest in dieser Reihenfolge, nach Wirkung im Spiel:
+
+1. Rhein: `rhine_putzhaus_b`, `rhine_scheune`, `rhine_stadthaus`, `rhine_kirche`. Damit verschwinden die meisten der alten, einfachen Häuser und Scheunen.
+2. Okinawa: `oki_minka_ziegel_b`, `oki_minka_stroh_b`, `oki_hof`, `oki_speicher`, `oki_mauer`.
+3. Ziele mit `Wreck`: `rhine_bahnhof`, `rhine_fabrik`, `oki_schule`, `oki_zuckermuehle`, `oki_hafenschuppen`.
+4. Alles Übrige.
+
+Wichtig für die nächsten Pakete:
+
+- Denselben Atlas je Region weiterverwenden, Bild für Bild gleich. Neue Flächen nur in freie Felder malen und dann **alle** Häuser der Region mit dem neuen Atlas noch einmal liefern.
+- Dachflächen liegen in der linken Spalte des Atlas (Feld 2 und 4 von oben). Das Spiel färbt genau diese Felder als Dach um. Neue Dächer bitte auch dort ablegen oder die Lage der Felder nennen.
+- Knoten weiter `Near`, `Far` und `Wreck` nennen, ohne Verschiebung, Drehung oder Skalierung.

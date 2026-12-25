@@ -30,7 +30,10 @@ for(const entry of manifest.files){
  const embedded=json?.asset?.extras||{},extra=supplemental[entry.path]||{};
  if(extra.originalFile){
   const original=await fs.readFile(path.join(root,extra.originalFile));
-  if(digest(original)!==extra.originalSha256||embedded.sourceSha256!==extra.originalSha256)throw Error('Original source mismatch: '+entry.path);
+  // a pack of several deliveries names each one: {file: sha256}, all in the folder of originalFile
+  const parts=embedded.sourceSha256&&typeof embedded.sourceSha256==='object'?embedded.sourceSha256:null;
+  if(parts)for(const [name,sha] of Object.entries(parts))if(digest(await fs.readFile(path.join(root,path.dirname(extra.originalFile),name)))!==sha)throw Error('Original source mismatch: '+entry.path+' / '+name);
+  if(digest(original)!==extra.originalSha256||(parts?parts[path.basename(extra.originalFile)]:embedded.sourceSha256)!==extra.originalSha256)throw Error('Original source mismatch: '+entry.path);
  }
  const meta={...embedded,...extra},source=sourceMap.get(meta.source)||null;
  const title=meta.title||entry.path,license=meta.license||null;
