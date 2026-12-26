@@ -1,0 +1,30 @@
+OKINAWA-GEBÄUDE, BUILD 330
+25. Dezember 2026
+
+Erstellung der Modelle, Texturen und Vorschaubilder: Instinct, im
+Auftrag von Oliver Kurzemann. Modellgeometrie und Texturen wurden
+für diesen Auftrag neu erstellt. Die beiden Probe-GLBs und ihr
+gemeinsamer Atlas sind unveränderte frühere Arbeiten für denselben
+Auftrag. Keine fremden Modelle, Bilddateien oder Texturen übernommen.
+
+Nutzung: Das Paket darf von Oliver Kurzemann für sein Spiel bearbeitet,
+in das Spiel eingebunden und mit dem Spiel in kommerziellen und nicht
+kommerziellen Fassungen verbreitet werden. Dies umfasst Meshes, Atlanten
+und Varianten im Spiel. Die folgenden externen Quellen dienten allein
+als Anschauung und sind nicht Teil des Pakets; für ihre eigenen Bilder
+und Texte gilt diese Nutzungsfreigabe nicht.
+
+Form- und Sachreferenzen
+- Nakamura House: Vorkriegsanlage, Hochspeicher, Dach und Mauerwerk.
+  https://www.nakamurahouse.jp/the-nakamura-house-english/
+- VISIT OKINAWA JAPAN: rote Dachziegel mit hellen Fugen, Korallenstein,
+  Hinpun und Veranda.
+  https://visitokinawajapan.com/discover/traditional-culture/traditional-okinawan-houses/
+- Dorf Yomitan / Yuntanza Museum: Schildkrötengrab und Alltagskultur.
+  https://www.vill.yomitan.okinawa.jp/section/yomitan-handbook/traditional-culture/cultural-property.html
+  https://www.tsunagaru-map.com/yuntanza-museum/map.html?point=660
+- Briefing des Auftraggebers nach Build 330: Maße, Typen und Spielregeln.
+
+Die Modelle sind Spieltypen und keine behaupteten maßgenauen Abbilder
+bestimmter historischer Gebäude. Form- und Texturentscheidungen für
+Schule, Mühle und Schuppen sind für das Spiel getroffen.

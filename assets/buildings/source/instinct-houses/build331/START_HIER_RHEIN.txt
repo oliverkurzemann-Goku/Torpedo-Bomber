@@ -1,0 +1,27 @@
+RHEIN · BUILD 330 · MÄRZ 1945
+
+GLB/                  24 neue Gebäudetypen, je eine unkomprimierte GLB-Datei.
+Atlanten/             Atlas 2 und 3 zur Wiederverwendung beim Import.
+Vorschau/             Near/Far aller 24, Wreck der zwei Ziele und Details.
+modelle.csv           Name, Ortsart, Maße, Atlas und Dreieckszahlen.
+modelle.json          Dieselbe Zuordnung mit Bounding Boxes und Atlas-Hashes.
+Pruefberichte/        Khronos-Validator und Three.js-Ladeliste.
+URHEBER_UND_NUTZUNG.txt Quellen und Erlaubnis zur kommerziellen Spielnutzung.
+
+Beim Import
+• 1 Einheit = 1 m, Y oben, Gebäudefront nach +Z. Ursprung mittig am Boden,
+  Fundament bis Y = -1,5 m. Maße sind Breite × Tiefe × Firsthöhe.
+• Jedes Modell enthält Near und Far, der Bahnhof und die Fabrik auch Wreck.
+  Immer genau einen dieser Knoten pro Instanz anzeigen. Wreck ersetzt das
+  ganze Ziel, nicht zusätzlich darüber rendern.
+• Ein opakes Material und ein eingebetteter 2048 × 2048 JPEG-Atlas je GLB.
+  Die Bytes sind je Atlas identisch. Die Dachfelder sind links oben gezählt
+  in Zeile 2 und 4 (beginnend bei 1). Alle anderen Felder sind Nicht-Dach.
+• Die zwei schon in Build 330 enthaltenen Rhein-Probehäuser rhine_fachwerk_a
+  und rhine_putzhaus_a sowie ihr Atlas 1 gehören weiter zum vorhandenen
+  Bestand. Dieses Paket ersetzt keine dieser Dateien.
+
+Geprüft: Alle 24 GLBs haben im Khronos glTF Validator 0 Fehler und 0 Warnungen;
+Near, Far und Wreck wurden in Three.js r188 aus den exportierten Dateien
+geladen und gerendert. Nicht in Build 330 geprüft. Beim ersten Durchgang
+vor allem die Ortsarten, den LOD-Wechsel, Wreck und die Dachumfärbung testen.

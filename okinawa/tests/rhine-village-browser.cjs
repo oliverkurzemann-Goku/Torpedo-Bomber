@@ -217,7 +217,8 @@ const server=http.createServer((req,res)=>{
    assert(ultra.lots>0,'Ultra properties must cover this route: '+JSON.stringify(ultra));
    if(ultra.name==='settlement')assert(ultra.lots>=15&&ultra.lotPixels>=100,JSON.stringify(ultra));
    assert(ultra.calls-detailed.calls<40&&ultra.triangles-detailed.triangles<90000,JSON.stringify(Object.entries(ultra.names).map(([k,v])=>[k,v-(detailed.names[k]||0)]).filter(e=>e[1]).concat(Object.keys(detailed.names).filter(k=>!(k in ultra.names)).map(k=>[k,-detailed.names[k]]))));
-   assert(ultra.roofTrim>0&&ultra.roofTrim<=576&&detailed.roofTrim===0);
+   // Build 331: the modelled houses bring their own ridges and eaves; the drawn trim is for the old roofs only.
+   assert(ultra.roofTrim===0&&detailed.roofTrim===0);
   }
   console.log('Rhine level camera:',JSON.stringify(levelViews));
   const detail=await page.evaluate(()=>{
@@ -254,7 +255,7 @@ const server=http.createServer((req,res)=>{
     fs.writeFileSync(path.join(out,'rhine-close-details-'+mode+'.png'),Buffer.from(png.split(',')[1],'base64'));
   delete detail.captures;
   assert([64,128,191,255].every(style=>detail.styles.includes(style)),JSON.stringify(detail));
-  assert(detail.roadVertices>5000&&detail.roofTrim>=24&&detail.roofTrim<=576,JSON.stringify(detail));
+  assert(detail.roadVertices>5000&&detail.roofTrim===0,JSON.stringify(detail));
   console.log('Rhine surface detail:',JSON.stringify(detail));
   const wildlife=await page.evaluate(()=>{
    configureRhineScenery('detailed');

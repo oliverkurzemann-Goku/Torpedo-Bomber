@@ -1,12 +1,14 @@
 ## Pacific aircraft details (Build 220)
 
-## Village houses for the Rhine and Okinawa (Build 330)
+## Village houses for the Rhine and Okinawa (Builds 330 and 331)
 
-`assets/buildings/houses-rhine.glb` and `houses-okinawa.glb` are packed by `scripts/prepare-instinct-houses.cjs` from the four houses
-the project owner supplied on 2026-12-25 (`assets/buildings/source/instinct-houses/`, unmodified, not in the app). Instinct built them for
-the project after `MODELL-VORGABEN-GEBAEUDE.md`. Shapes and atlases are unchanged; the game adds tints and snow. The usage note in the
-package allows editing, commercial use in the game and shipping with it, as far as Instinct holds rights in the files. It names four web
-pages (Rathausverein Oberwinter, Freilichtmuseum Rheinland-Pfalz, Nakamura House, Visit Okinawa Japan) as building-type references only.
+`assets/buildings/houses-rhine.glb` and `houses-okinawa.glb` are packed by `scripts/prepare-instinct-houses.cjs` from the 46
+buildings the project owner supplied on 2026-12-25 (`assets/buildings/source/instinct-houses/`, unmodified, not in the app). Instinct built them for
+the project after `MODELL-VORGABEN-GEBAEUDE.md`. Shapes and atlases are unchanged; in five Rhine buildings
+a few texture coordinates that reached across two atlas fields are folded back into one. The game adds tints, snow and lit windows. The usage note in the
+package allows editing, commercial use in the game and shipping with it, as far as Instinct holds rights in the files. The texts
+name web pages (Rathausverein Oberwinter, Freilichtmuseum Rheinland-Pfalz, LVR-Freilichtmuseum Kommern, Stadt Remagen, Nakamura House,
+Visit Okinawa Japan, Yomitan village / Yuntanza Museum) as building-type references only.
 
 ## Val, Kate, Spitfire and Ohka (Build 326)
 

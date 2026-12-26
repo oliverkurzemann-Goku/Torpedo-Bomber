@@ -1,0 +1,40 @@
+OKINAWA / RAUM YOMITAN / APRIL 1945
+Gebäude für Build 330
+
+20 einzelne GLBs: 18 neue Modelle und die beiden schon geprüften
+Okinawa-Modelle. Die beiden Probe-GLBs und Atlas 1 sind unveränderte
+Kopien der früheren Lieferung. Sie müssen in Build 330 nicht erneut
+importiert werden. Rhein ist nicht Bestandteil dieses ZIP.
+
+Import
+- GLB (glTF 2.0), 1 Einheit = 1 m, Y oben, Vorderseite +Z.
+- Dreh- und Skalierpunkt ist (0, 0, 0) mittig auf Bodenhöhe.
+  Alle Detailstufen haben das Fundament bis Y = -1,5 m.
+- Pro platziertem Objekt genau einen gleichnamigen Knoten anzeigen:
+  Near oder Far (beide in der Standardszene für Namenssuche). Wreck
+  ersetzt das ganze Platzierungsobjekt nur bei Schule, Zuckermühle
+  und Hafenschuppen. Wreck ist kein Anbau und keine Überlagerung.
+- oki_ruine_a und oki_ruine_b sind eigenständige Modelle. Ihr Near
+  bzw. Far zeigt bereits die Ruine.
+- Das Schildkrötengrab mit seiner Rückseite in den Hang setzen,
+  Vorplatz nach +Z belassen. Beim Bootsschuppen ist +Z offen.
+- Jeder GLB enthält einen 2048 × 2048 JPEG-Atlas, ein mattes Material,
+  kein Draco, Meshopt oder KTX2, keine Lichter, Kameras oder Animation.
+- Atlas 1: Atlas aus den Probehäusern, unverändert. Atlas 2: neue Minka,
+  Korallenstein und Schule, Ziegel (Zeile 2, Spalte 1) und Stroh
+  (Zeile 4, Spalte 1). Atlas 3: Fischerdorf, Mühle und Hafenschuppen,
+  Holzschindel (Zeile 2, Spalte 1) und Wellblech (Zeile 4, Spalte 1).
+  Jeweils von oben gezählt. Die 16 Felder messen 512 × 512 Pixel.
+  Zuordnung und SHA-256 sind in modelle.json; einzelne Atlas-JPEGs
+  liegen für optionale Deduplizierung im Importer bei.
+
+Nachschlagen
+- MODELLLISTE.csv: Typ, Ortsart, Sollmaße, GLB-Dreieckszahlen,
+  Atlas-Zuordnung. Semikolon-getrennt, UTF-8 mit BOM.
+- modelle.json: Gleiche Daten plus Zahlenformate, AABB aller LODs und Atlas-Hash.
+- Vorschau_Near.jpg, Vorschau_Far.jpg, Vorschau_Wreck.jpg: gerendert
+  aus den abgelegten GLBs. Ansichten einzeln eingepasst, kein gemeinsamer Maßstab.
+- In pruefberichte/ stehen je GLB null Khronos-Fehler und -Warnungen
+  sowie der Three.js-r188-Ladetest. Build 330 selbst stand für
+  diese Prüfung nicht zur Verfügung. Hangkontakt, Darstellung des
+  Materials im Spiel und Bildrate bitte im Spiel kontrollieren.

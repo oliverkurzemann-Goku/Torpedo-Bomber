@@ -122,11 +122,14 @@ class OSMManager {
     for(const mat of [this.coniferMat,this.deciduousMat,this.poplarMat,this.willowMat])osmCanopyTerrain(mat,this.rhineForestStyle);
   }
 
-  // Build 330: the modelled houses, loaded before the tiles are built (without them every building keeps its old form).
-  useHouses(pack, share=.76){
+  // Build 330/331: the modelled houses, loaded before the tiles are built (without them every building keeps its old
+  // form). RhineHouses decides which kinds a village has. Circles {x,z,r}: ruined, where the war has left shells; clear,
+  // where something else stands (the works).
+  useHouses(pack, {ruined=[],clear=[]}={}){
     this.houses=new HouseModels.Field(THREE,this.scene,pack,{name:'osmBuildingHouses'});
-    this.houseKinds=Object.keys(pack.kinds).sort();this.houseShare=share;
-    osmFadeScenery(pack.material);
+    this.houseKinds=Object.keys(pack.kinds).sort();this.ruined=ruined;this.keptClear=clear;
+    this.villages=new RhineHouses.Villages([...this.sourceTiles].map(([key,data])=>{const [tx,tz]=key.split(',').map(Number);return {tx,tz,data};}),this.tileSize);
+    for(const material of pack.materials)osmFadeScenery(material);
   }
 
   _key(tx, tz){ return tx + ',' + tz; }
@@ -1010,33 +1013,60 @@ class OSMManager {
     }).filter(Boolean);
 
     const wallParts=[],roofParts=[],chimneys=[],spires=[],dormers=[];
-    // Build 330: ordinary dwellings become modelled houses (house-models.js) where the plot suits one: a long plot
-    // takes a row with the gables to the street, a slope beyond the foundation's reach keeps the old walls.
-    const houses=[];
-    const addHouses=(d,lx,lz,w,depth)=>{
-      if(!this.houses||d.church||d.barn||d.industrial||d.cottage||this.houseShare<=0)return false;
-      const short=Math.min(w,depth),long=Math.max(w,depth);
-      if(short<7||short>24||long>50)return false;
-      const c=Math.cos(d.b.rotY),s=Math.sin(d.b.rotY),cx=d.x+lx*c+lz*s,cz=d.z-lx*s+lz*c;
-      if(osmHash(cx,cz,330)>=this.houseShare)return false;
-      const n=Math.max(1,Math.round(long/15.5)),row=[];
-      const half=osmValueNoise(cx/210,cz/210,331);   // a street leans to one kind of house
-      for(let i=0;i<n;i++){
-        const at=n>1?-long/2+long/n*(i+.5):0,ux=lx+(w>=depth?at:0),uz=lz+(w>=depth?0:at);
-        const x=d.x+ux*c+uz*s,z=d.z-ux*s+uz*c,r1=osmHash(x,z,332),r2=osmHash(x,z,333),r3=osmHash(x,z,334);
-        const names=this.houseKinds,kind=names[Math.min(names.length-1,Math.floor(Math.max(0,Math.min(.999,half*.55+r1*.72-.14))*names.length))];
-        const size=this.houses.pack.kinds[kind].size;
-        // The ridge runs along the model's Z: along a single house's long side, across a row.
-        const ridgeAlongX=n>1?w<depth:w>depth;
-        const slotX=(w>=depth?long/n:short),slotZ=(w>=depth?short:long/n);
-        const [sx,sz]=HouseModels.fit(size,(ridgeAlongX?slotZ:slotX)*.95,(ridgeAlongX?slotX:slotZ)*.95);
-        const sy=Math.max(.80,Math.min(1.12,Math.sqrt(sx*sz)))*(.93+r2*.15);
-        const rot=d.b.rotY+(ridgeAlongX?Math.PI/2:0)+(r3>.5?Math.PI:0);
-        const ground=this._buildingGroundRange({w:sx*size[0],d:sz*size[2],rotY:rot},x,z,ox,oz);
-        if(ground.maxY-ground.minY>2.4)return false;
-        row.push({kind,x,z,y:Math.min(ground.maxY+.02,ground.minY+1.4*sy),rot,sx,sy,sz,...osmHouseTints(kind,x,z)});
+    // Build 330/331: with the modelled houses loaded (house-models.js) every building of the map is one of them: single
+    // houses with their long side along the plot, long plots as a row facing the street, churches, barns and works.
+    // Uphill the ground may hide up to a quarter of the house; a plot too steep even for that stays empty.
+    const houses=[],kinds=this.houses?.pack.kinds,taken=new Map();
+    const roadside=(x,z)=>{   // distance to the nearest road, at most 40 m
+      const cs=exclusion?.cellSize;if(!cs)return 40;let best=1600;
+      for(let i=Math.floor((x-40)/cs);i<=Math.floor((x+40)/cs);i++)for(let j=Math.floor((z-40)/cs);j<=Math.floor((z+40)/cs);j++)
+        for(const f of exclusion.cells.get(i+','+j)||[])if(f.source==='road'&&f.kind==='segment')best=Math.min(best,pointSegmentDistanceSq(x,z,f.ax,f.az,f.bx,f.bz));
+      return Math.sqrt(best);
+    };
+    const putHouse=(kind,x,z,rot,sx,sz,{turn=true,deep=0}={})=>{
+      const size=kinds[kind].size,sy=Math.max(.82,Math.min(1.12,Math.sqrt(sx*sz)))*(.95+osmHash(x,z,333)*.12);
+      if(turn){   // the front (+Z of the model) looks at the nearer road
+        const reach=sz*size[2]/2+7,dx=Math.sin(rot)*reach,dz=Math.cos(rot)*reach,a=roadside(x+dx,z+dz),b=roadside(x-dx,z-dz);
+        if(b<a-.5||(Math.abs(a-b)<=.5&&osmHash(x,z,334)>.5))rot+=Math.PI;
       }
-      houses.push(...row);return true;
+      const ground=this._buildingGroundRange({w:sx*size[0],d:sz*size[2],rotY:rot},x,z,ox,oz);
+      if(ground.maxY-ground.minY>(deep||1.4+.24*Math.min(16,size[1])*sy)||this.keptClear.some(q=>Math.hypot(q.x-x,q.z-z)<q.r+sx*size[0]/2))return false;
+      // Mapped plots overlap here and there, and a row may run into its neighbour: no house stands inside another.
+      const hw=sx*size[0]*.42,hd=sz*size[2]*.42,c=Math.cos(rot),s=Math.sin(rot),ring=[[-hw,-hd],[hw,-hd],[hw,hd],[-hw,hd]].map(([u,v])=>[x+c*u+s*v,z-s*u+c*v]),cell=[];
+      for(let i=Math.floor((x-40)/40);i<=Math.floor((x+40)/40);i++)for(let j=Math.floor((z-40)/40);j<=Math.floor((z+40)/40);j++)
+        for(const q of taken.get(i+','+j)||[]){if(Math.hypot(q.x-x,q.z-z)<q.r+Math.hypot(hw,hd)&&osmRingsOverlap(ring,q.ring))return false;}
+      const key=Math.floor(x/40)+','+Math.floor(z/40);if(!taken.has(key))taken.set(key,cell);taken.get(key).push({x,z,r:Math.hypot(hw,hd),ring});
+      houses.push({kind,x,z,y:Math.min(ground.maxY+.02,ground.minY+1.4*sy),rot,sx,sy,sz,...RhineHouses.tints(kind,x,z)});return true;
+    };
+    const addHouses=(d,lx,lz,w,depth)=>{
+      if(!kinds)return false;
+      const alongX=w>=depth,long=Math.max(w,depth),short=Math.min(w,depth),c=Math.cos(d.b.rotY),s=Math.sin(d.b.rotY);
+      const at=(u,v)=>[d.x+u*c+v*s,d.z-u*s+v*c],[cx,cz]=at(lx,lz),rot=d.b.rotY+(alongX?0:Math.PI/2);
+      const clamp=(v,min,max)=>Math.max(min,Math.min(max,v)),one=(kind,min=.72,max=1.3,options)=>{const size=kinds[kind].size,sx=clamp(long*.96/size[0],min,max),sz=clamp(short*.96/size[2],min,max);
+        return putHouse(kind,cx,cz,rot,Math.min(sx,sz*1.3),Math.min(sz,sx*1.3),options);};
+      if(d.church){one(d.area<330?'rhine_kirche_b':'rhine_kirche_a',.82,1.08,{deep:7});return true;}
+      if(d.industrial){one('rhine_fabrik',.7,1.15);return true;}
+      if(this.villages.stations.has(this.villages.key(cx,cz))){one('rhine_bahnhof',.8,1.15,{turn:false});return true;}
+      if(w*depth<45)return true;   // today's garages and garden sheds
+      const character=this.villages.at(cx,cz),extra={};
+      if(character==='wine'&&this.villages.riverDistance(cx,cz)<900)extra.rhine_villa=.10;
+      if(this.ruined.some(q=>Math.hypot(q.x-cx,q.z-cz)<q.r)){extra.rhine_ruine_a=.45;extra.rhine_ruine_b=.4;}
+      // the long side of a single house lies along the long side of its plot
+      const sizes={};for(const kind in kinds)sizes[kind]=kinds[kind].size;
+      const slot=character==='town'?9.6:character==='farm'?15:11.5,n=long>19&&long>short*1.35?Math.max(2,Math.round(long/slot)):1;
+      if(n===1){
+        const turned=k=>sizes[k][0]<sizes[k][2],flip={};for(const k in sizes)flip[k]=turned(k)?[sizes[k][2],0,sizes[k][0]]:sizes[k];
+        const kind=RhineHouses.choose(character,flip,long,short,cx,cz,{extra});if(!kind)return true;
+        const across=turned(kind),size=sizes[kind],sx=clamp((across?short:long)*.96/size[0],.72,1.3),sz=clamp((across?long:short)*.96/size[2],.72,1.3);
+        putHouse(kind,cx,cz,rot+(across?Math.PI/2:0),Math.min(sx,sz*1.3),Math.min(sz,sx*1.3));return true;
+      }
+      for(let i=0;i<n;i++){
+        const u=-long/2+long/n*(i+.5),[x,z]=alongX?at(lx+u,lz):at(lx,lz+u);
+        const kind=RhineHouses.choose(character,sizes,long/n,Math.min(short,15),x,z,{extra,row:true});if(!kind)continue;
+        const size=sizes[kind],gap=character==='town'?1.0:.93,sx=clamp(long/n*gap/size[0],.7,1.25),sz=clamp(short*.96/size[2],.72,1.2);
+        putHouse(kind,x,z,rot,sx,sz);
+      }
+      return true;
     };
     const addPart=(d,lx,lz,w,depth,top=d.wallTop,roof=true,style={})=>{
       const c=Math.cos(d.b.rotY),s=Math.sin(d.b.rotY);
@@ -1203,18 +1233,6 @@ function osmValueNoise(x,z,salt){
   return (a+(b-a)*fx)*(1-fz)+(c+(d-c)*fx)*fz;
 }
 
-// Plaster and roof tones: a few regional colours, weathered differently from house to house. Multiplied onto the atlas.
-function osmHouseTints(kind,x,z){
-  const pick=(list,salt)=>list[Math.min(list.length-1,Math.floor(osmHash(x,z,salt)*list.length))];
-  const timber=/fachwerk/.test(kind);
-  const wall=pick(timber?[[1.16,1.16,1.18],[1.05,1.07,1.12],[1.18,1.08,.94],[1.02,.98,.90],[1.10,1.14,1.06]]
-    :[[1.18,1.15,1.08],[1.02,1.03,1.05],[1.20,1.05,.80],[1.12,.98,.86],[1.04,1.08,.98],[1.14,1.12,1.10]],335);
-  const roof=pick(timber?[[.80,.74,.70],[.66,.68,.70],[.90,.88,.80],[.46,.66,.74],[.56,.68,.68]]
-    :[[.98,.88,.78],[1.14,1.02,.90],[.82,.74,.66],[1.62,.96,.70],[1.42,.98,.74]],336);
-  const light=.90+osmHash(x,z,337)*.20,age=.88+osmHash(x,z,338)*.24;
-  return {wall:wall.map(v=>v*light),roof:roof.map(v=>v*age)};
-}
-
 function osmRoofHeight(d){
   if(d.church) return Math.min(6.5,Math.max(3.2,d.depth*.30));
   if(d.barn) return Math.min(4.8,Math.max(2.1,d.depth*.24));
@@ -1293,14 +1311,14 @@ function osmWaterShading(material,uniforms){
    vec2 slope=vec2(.12,.28)*cos(w1)*.22*rippleAA.x + vec2(-.39,.17)*cos(w2)*.11*rippleAA.y
      + vec2(.71,.43)*cos(w3)*.035*rippleAA.z*nearRipple;
    normal=normalize(mat3(viewMatrix)*vec3(-slope.x*waterDetail,1.0,-slope.y*waterDetail));`);
-  shader.fragmentShader=shader.fragmentShader.replace('#include <output_fragment>',`
+  shader.fragmentShader=shader.fragmentShader.replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );',`
    vec3 eye=normalize(cameraPosition-waterWorld);
    vec3 surfaceNormal=normalize(vec3(-slope.x*waterDetail,1.0,-slope.y*waterDetail));
    vec3 reflected=reflect(-eye,surfaceNormal);
    float fresnel=.12+.65*pow(1.0-max(0.0,dot(eye,surfaceNormal)),3.0);
    float cloud=.82+.10*sin(reflected.x*13.0+reflected.z*7.0)+.06*sin(reflected.z*21.0-reflected.x*9.0);
    outgoingLight=mix(outgoingLight,waterSky*cloud,fresnel*waterDetail);
-   #include <output_fragment>`);
+   gl_FragColor = vec4( outgoingLight, diffuseColor.a );`);
  };
  material.customProgramCacheKey=()=> 'rhine-ripple-reflection-181';
 }
@@ -1400,6 +1418,17 @@ function osmSegmentsIntersect(a,b,c,d){
   if(((u>0&&v<0)||(u<0&&v>0))&&((w>0&&t<0)||(w<0&&t>0))) return true;
   const on=(p,q,r)=>Math.abs(cross(p,q,r))<1e-7&&r[0]>=Math.min(p[0],q[0])-1e-7&&r[0]<=Math.max(p[0],q[0])+1e-7&&r[1]>=Math.min(p[1],q[1])-1e-7&&r[1]<=Math.max(p[1],q[1])+1e-7;
   return on(a,b,c)||on(a,b,d)||on(c,d,a)||on(c,d,b);
+}
+
+// Two convex rings: separating axis.
+function osmRingsOverlap(a,b){
+  for(const [p,q] of [[a,b],[b,a]])for(let i=0;i<p.length;i++){
+    const n=p[(i+1)%p.length],ax=n[1]-p[i][1],az=p[i][0]-n[0];let pMax=-Infinity,qMin=Infinity,pMin=Infinity,qMax=-Infinity;
+    for(const v of p){const d=v[0]*ax+v[1]*az;pMax=Math.max(pMax,d);pMin=Math.min(pMin,d);}
+    for(const v of q){const d=v[0]*ax+v[1]*az;qMax=Math.max(qMax,d);qMin=Math.min(qMin,d);}
+    if(pMax<=qMin||qMax<=pMin)return false;
+  }
+  return true;
 }
 
 function osmWaterOverlaps(footprint,margin,index){

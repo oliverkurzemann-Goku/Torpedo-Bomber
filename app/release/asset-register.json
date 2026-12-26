@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 330,
+  "build": 331,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 171322773,
-    "fileCount": 421,
+    "bytes": 176165262,
+    "fileCount": 423,
     "modelCount": 69,
-    "manifestSha256": "fb516d96fd76061d3390581d5a0da1ad1d7de3c4729d60b56fa0dcd86be1f18d"
+    "manifestSha256": "7e31f9da1052593a8fdca41776214e3ec85838a29d33e36a3bf69336296385b9"
   },
   "files": [
     {
       "path": "ASSET-CREDITS.md",
-      "bytes": 44148,
-      "sha256": "363c5ebac01d6c2e2db2198ce2338532d52cc24188fd7960425ec5153c80ff70",
+      "bytes": 44364,
+      "sha256": "e45b10b32d8c00a376bf0a511be2d35d2a9c1771ec193e723b89215239d6138e",
       "kind": "code-or-notice"
     },
     {
@@ -288,14 +288,14 @@
     },
     {
       "path": "assets/buildings/houses-okinawa.glb",
-      "bytes": 1121352,
-      "sha256": "df2f1768e03a16e0bc537009b75e7abf66d7ed28397403feb710194f2600df48",
+      "bytes": 3697824,
+      "sha256": "7f075c898edecc4728b8107a2e441d169d2eeaebeb723ce89469cbb2ced5bba9",
       "kind": "model"
     },
     {
       "path": "assets/buildings/houses-rhine.glb",
-      "bytes": 1068488,
-      "sha256": "0be031a4bac1775944b0f19511dab72333ba592c468c9709ab2aa3fb1dede4e4",
+      "bytes": 3306808,
+      "sha256": "ff6cf74866fc02c6d73b3631139a044e690888c9a946408c14f6d51a4bfc1822",
       "kind": "model"
     },
     {
@@ -756,14 +756,14 @@
     },
     {
       "path": "checkpoint-pacific.js",
-      "bytes": 8291,
-      "sha256": "182648a931ba6aca6d58f910bcd95f17317448ab9f0298f5cf8b8e1cdfe078eb",
+      "bytes": 8364,
+      "sha256": "c7e8cae582504e7dbad29c5945d1c70fbe24f55ddb516ca477e4dd9cd8d72cf6",
       "kind": "code-or-notice"
     },
     {
       "path": "checkpoint-rhine.js",
-      "bytes": 7190,
-      "sha256": "4759c303ea9d6a3d7b11a1676bac2f35677b6335ae6737d15eec52c1b9672412",
+      "bytes": 6928,
+      "sha256": "32ca005adb20cc0db52ca5363d9b8e9453e0d3e21d58d112dce608053e37ee33",
       "kind": "code-or-notice"
     },
     {
@@ -787,7 +787,7 @@
     {
       "path": "credits.html",
       "bytes": 6645,
-      "sha256": "74a605c133406e336c80e22584a92647f615c0b8ac5c33061621c98a5a76da0b",
+      "sha256": "09ad84f56f0c359dc19bdaa2c7466661347f90ab8d1f5ed10da7e36f2cd6ae3e",
       "kind": "code-or-notice"
     },
     {
@@ -955,7 +955,7 @@
     {
       "path": "hangar.html",
       "bytes": 5134,
-      "sha256": "ebfa8e723e2a0e3331318f2a8a4fe214049ae847f164a6fa93cf0ce41bda340f",
+      "sha256": "be9c5446ecc0d38c6cbb66a5135ee332ad415039bddbd6df7a4161349a1cf941",
       "kind": "code-or-notice"
     },
     {
@@ -966,8 +966,8 @@
     },
     {
       "path": "house-models.js",
-      "bytes": 8288,
-      "sha256": "50d8cc0c5c5db43db420c55da4b76a0126f1334211ffba952f8ffaf56dd742d9",
+      "bytes": 11359,
+      "sha256": "27308aacb710876e1403c3b5500a6703fa8cbaeee5071d72a9fc528557727138",
       "kind": "code-or-notice"
     },
     {
@@ -979,7 +979,7 @@
     {
       "path": "index.html",
       "bytes": 8122,
-      "sha256": "af3957a65b79931bf87eb53740b4b16e07849ff739681c442300c4f56a3309b0",
+      "sha256": "2af73f4b064e6c565957567880878bbf6d047f08bae4e30a4849f83b06d02ace",
       "kind": "code-or-notice"
     },
     {
@@ -1062,8 +1062,8 @@
     },
     {
       "path": "okinawa/island-detail.js",
-      "bytes": 21254,
-      "sha256": "300682bdaecedf0a6c013ee87b2e592a3f4df3c3797ba40be01a14c0d4afc786",
+      "bytes": 21277,
+      "sha256": "3b3d565866f9171ab3c7de2c54a2f1b4b67909695dd80dc58cdb09d4c7c0ab38",
       "kind": "code-or-notice"
     },
     {
@@ -1079,9 +1079,15 @@
       "kind": "code-or-notice"
     },
     {
+      "path": "okinawa/village-houses.js",
+      "bytes": 2870,
+      "sha256": "afd51ff91b8392fb1d3e55476e43151f1fe9dfa5b5e58b6c075d3bddba09ae10",
+      "kind": "code-or-notice"
+    },
+    {
       "path": "okinawa/world.js",
-      "bytes": 68985,
-      "sha256": "45cc90fb85444c4f33f080f65eaf1810b1bda323e5f245c72d5f67c7f632fb87",
+      "bytes": 75878,
+      "sha256": "37dc4e7b98cfc610c4646f68e6ab55b97a2dbf6c288a30e5ab3785adfe20278c",
       "kind": "code-or-notice"
     },
     {
@@ -1110,8 +1116,8 @@
     },
     {
       "path": "pacific-theater.js",
-      "bytes": 21110,
-      "sha256": "13084f15872eee8dce756e9a262c29dc18d071cae2d9e88a536a3c4226b89aaa",
+      "bytes": 22268,
+      "sha256": "7407df5ae39760fbced524148a387857fbc500bfdb77899e101d8f55b1f5c692",
       "kind": "code-or-notice"
     },
     {
@@ -1164,8 +1170,8 @@
     },
     {
       "path": "remagen-mission.html",
-      "bytes": 707556,
-      "sha256": "b267f7642c6d7e860ccd434aaff8c554080380c13981a9fb509b683999950558",
+      "bytes": 708248,
+      "sha256": "26348418b3d2d877a3320362eabd0b7db336461e82d19903fad400dd8a80ee51",
       "kind": "code-or-notice"
     },
     {
@@ -1338,26 +1344,32 @@
     },
     {
       "path": "terrain-system/HistoricalObjectManager.js",
-      "bytes": 11846,
-      "sha256": "e602750b5e337446b013c213f0ec67ce4cf6c0f2ac0d37339bdceb3b22012af4",
+      "bytes": 13108,
+      "sha256": "98cc899f66d4e271d83a71f5ace2a2906aa5b210296a8162b71fc956d3337d17",
       "kind": "code-or-notice"
     },
     {
       "path": "terrain-system/LivingWorld.js",
-      "bytes": 39052,
-      "sha256": "7a573ede0f3118f49e302ff7293cfa459384b343753876a25091ab9bfbb07761",
+      "bytes": 39566,
+      "sha256": "e90ac1c5861dc32aa584b0069dc5607287ffb2c39edc3a0183769cf93334f389",
       "kind": "code-or-notice"
     },
     {
       "path": "terrain-system/OSMManager.js",
-      "bytes": 101823,
-      "sha256": "e643812e2aa16d06b308f8b5a0764fc54a18c6f7b1ca87c4ff73e407e20bc299",
+      "bytes": 104801,
+      "sha256": "007256c29a34c0e99e705e8ca4992dc9e11ce8ebe53ebcf8ade59adc4326d80a",
       "kind": "code-or-notice"
     },
     {
       "path": "terrain-system/PeriodBuildings.js",
       "bytes": 11276,
       "sha256": "fc040b68af654e933f8b994b49511fd7e8210e1c6db40d954f15a0c1061c907b",
+      "kind": "code-or-notice"
+    },
+    {
+      "path": "terrain-system/RhineHouses.js",
+      "bytes": 7354,
+      "sha256": "681210a3e9b7a488283aff313b3b4a99aede8459f156762ded582cf8feef095e",
       "kind": "code-or-notice"
     },
     {
@@ -1374,8 +1386,8 @@
     },
     {
       "path": "terrain-system/RhineUltra.js",
-      "bytes": 44198,
-      "sha256": "1eb281e7a1a9b4fbc744bdd054d47f7aff21d870eb63742d54e70a8d4756288f",
+      "bytes": 44906,
+      "sha256": "0f978fb905588a9733532f204184afabcd1b1a22209b869072810e52a2c2d966",
       "kind": "code-or-notice"
     },
     {
@@ -2460,8 +2472,8 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 644986,
-      "sha256": "7e21debc00ad0a0ae9d31431cb305fd0910e3919d65b1812db9adcd36aca0e47",
+      "bytes": 645133,
+      "sha256": "bd770da05c0c4a01c89b691bb0b40297ad8280bfcbc2c209b781ddef0c313729",
       "kind": "code-or-notice"
     },
     {
@@ -3230,22 +3242,22 @@
     },
     {
       "path": "assets/buildings/houses-okinawa.glb",
-      "bytes": 1121352,
-      "sha256": "df2f1768e03a16e0bc537009b75e7abf66d7ed28397403feb710194f2600df48",
-      "title": "Village houses Okinawa — commissioned models (tiled and thatched farmhouse)",
-      "uploader": "Built for the project owner Oliver Kurzemann by Instinct (package Build329_Testhaeuser, supplied 2026-12-25)",
+      "bytes": 3697824,
+      "sha256": "7f075c898edecc4728b8107a2e441d169d2eeaebeb723ce89469cbb2ced5bba9",
+      "title": "Village houses Okinawa — commissioned models (20 building types)",
+      "uploader": "Built for the project owner Oliver Kurzemann by Instinct (packages Build329_Testhaeuser and Build330_Okinawa, supplied 2026-12-25)",
       "originalRightsholder": null,
       "sourceUrl": "assets/buildings/source/instinct-houses/oki_minka_ziegel_a.glb",
       "acquiredOn": null,
-      "declaredLicense": "commissioned by project owner (Instinct build); usage note in the package: may be edited, used commercially in the game and shipped with it, as far as Instinct holds rights in the files",
+      "declaredLicense": "commissioned by project owner (Instinct build); usage note in the packages: may be edited, used commercially in the game and shipped with it",
       "licenseUrl": null,
-      "licenseEvidence": "The unmodified supplied GLB files and the two text files are kept in assets/buildings/source/instinct-houses/. URHEBER_UND_NUTZUNG.txt states that models and atlases were made new for this package, that no external pictures, models or textures went in, and names four web pages as building-type references only.",
+      "licenseEvidence": "The unmodified supplied GLB files and their text files are kept in assets/buildings/source/instinct-houses/ (second delivery: folder build331). The URHEBER_UND_NUTZUNG texts state that models and atlases were made new for these packages, that no external pictures, models or textures went in, and name web pages as building-type references only.",
       "sourceCheck": null,
-      "embeddedImageCount": 1,
+      "embeddedImageCount": 3,
       "externalImages": [],
       "originalFile": "assets/buildings/source/instinct-houses/oki_minka_ziegel_a.glb",
       "originalSha256": "3f92a14b34932de4688c706f8ae960e288dca513370d72c982ee5f913fffd9a2",
-      "changes": "scripts/prepare-instinct-houses.cjs: the houses of one region in one file with their shared atlas once, nodes renamed <house>_Near/_Far. Vertex data and atlas byte for byte as supplied; tints and snow are added by the game at run time.",
+      "changes": "scripts/prepare-instinct-houses.cjs: the houses of one region in one file with their three atlases once each, nodes renamed <house>_Near/_Far/_Wreck. Everything else byte for byte as supplied; tints, snow and lit windows are added by the game at run time.",
       "issue": "owner-commissioned-build",
       "commercialPermissionDocument": null,
       "bundleRedistributionGrant": null,
@@ -3254,22 +3266,22 @@
     },
     {
       "path": "assets/buildings/houses-rhine.glb",
-      "bytes": 1068488,
-      "sha256": "0be031a4bac1775944b0f19511dab72333ba592c468c9709ab2aa3fb1dede4e4",
-      "title": "Village houses Rhine — commissioned models (half-timbered house and plastered house)",
-      "uploader": "Built for the project owner Oliver Kurzemann by Instinct (package Build329_Testhaeuser, supplied 2026-12-25)",
+      "bytes": 3306808,
+      "sha256": "ff6cf74866fc02c6d73b3631139a044e690888c9a946408c14f6d51a4bfc1822",
+      "title": "Village houses Rhine — commissioned models (26 building types)",
+      "uploader": "Built for the project owner Oliver Kurzemann by Instinct (packages Build329_Testhaeuser and Build330_Rhein, supplied 2026-12-25)",
       "originalRightsholder": null,
       "sourceUrl": "assets/buildings/source/instinct-houses/rhine_fachwerk_a.glb",
       "acquiredOn": null,
-      "declaredLicense": "commissioned by project owner (Instinct build); usage note in the package: may be edited, used commercially in the game and shipped with it, as far as Instinct holds rights in the files",
+      "declaredLicense": "commissioned by project owner (Instinct build); usage note in the packages: may be edited, used commercially in the game and shipped with it, as far as Instinct holds rights in the files",
       "licenseUrl": null,
-      "licenseEvidence": "The unmodified supplied GLB files and the two text files are kept in assets/buildings/source/instinct-houses/. URHEBER_UND_NUTZUNG.txt states that models and atlases were made new for this package, that no external pictures, models or textures went in, and names four web pages as building-type references only.",
+      "licenseEvidence": "The unmodified supplied GLB files and their text files are kept in assets/buildings/source/instinct-houses/ (second delivery: folder build331). The URHEBER_UND_NUTZUNG texts state that models and atlases were made new for these packages, that no external pictures, models or textures went in, and name web pages as building-type references only.",
       "sourceCheck": null,
-      "embeddedImageCount": 1,
+      "embeddedImageCount": 3,
       "externalImages": [],
       "originalFile": "assets/buildings/source/instinct-houses/rhine_fachwerk_a.glb",
       "originalSha256": "3d0dd889e7484e7414796447d4dfe353b88830ededfe20be5d58bdf9845dba3b",
-      "changes": "scripts/prepare-instinct-houses.cjs: the houses of one region in one file with their shared atlas once, nodes renamed <house>_Near/_Far. Vertex data and atlas byte for byte as supplied; tints and snow are added by the game at run time.",
+      "changes": "scripts/prepare-instinct-houses.cjs: the houses of one region in one file with their three atlases once each, nodes renamed <house>_Near/_Far/_Wreck. In five houses the few triangles whose texture coordinates reached across two atlas fields are folded back into one field; everything else byte for byte as supplied; tints, snow and lit windows are added by the game at run time.",
       "issue": "owner-commissioned-build",
       "commercialPermissionDocument": null,
       "bundleRedistributionGrant": null,

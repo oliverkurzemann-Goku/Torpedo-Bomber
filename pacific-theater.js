@@ -99,10 +99,10 @@ function shipTactics(s,dt,player,fish,all,emit,performance={steering:1}){
 }
 // Lightweight authored port. Shared materials/geometry; decorations never enter combat AI.
 class Scenery{
- constructor(THREE,scene,m,heightAt){this.THREE=THREE;this.root=new THREE.Group();this.root.name='PacificOperationalScenery';this.root.userData.theater=m.theater;scene.add(this.root);this.geometries=[];this.materials=[];this.trucks=[];this.cranes=[];this.foundations=new Map();this.time=0;
+ constructor(THREE,scene,m,heightAt,houses=null){this.THREE=THREE;this.houses=houses?.kinds.oki_hafenschuppen?.wreck?houses:null;this.sheds=[];this.root=new THREE.Group();this.root.name='PacificOperationalScenery';this.root.userData.theater=m.theater;scene.add(this.root);this.geometries=[];this.materials=[];this.trucks=[];this.cranes=[];this.foundations=new Map();this.time=0;
   this.box=this.geo(new THREE.BoxGeometry(1,1,1));this.cylinder=this.geo(new THREE.CylinderGeometry(1,1,1,16));
   this.steel=this.mat(0x62686a);this.concrete=this.mat(0x837e70);this.wall=this.mat(0xada58c);this.roof=this.mat(0x504c44);this.rust=this.mat(0x6f5140);this.road=this.mat(0x635e50);this.green=this.mat(0x4e6341);this.charred=this.mat(0x252621);
-  if(m.theater==='harbor'){this.harbor(heightAt);for(const t of this.trucks)this.batch(t.group);this.batch(this.root,new Set([...this.trucks.map(t=>t.group),...this.cranes]));}if(m.theater==='escort')this.islands();
+  if(m.theater==='harbor'){this.harbor(heightAt);for(const t of this.trucks)this.batch(t.group);this.batch(this.root,new Set([...this.trucks.map(t=>t.group),...this.cranes]));if(this.sheds.length)this.root.add(this.shedRow('near',this.sheds));}if(m.theater==='escort')this.islands();
  }
  geo(v){this.geometries.push(v);return v;}mat(color){const m=new this.THREE.MeshStandardMaterial({color,roughness:.94});m.color.convertSRGBToLinear();this.materials.push(m);return m;}
  mesh(parent,geo,mat,x,y,z,sx,sy,sz){const m=new this.THREE.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=m.receiveShadow=true;parent.add(m);return m;}
@@ -116,7 +116,10 @@ class Scenery{
   for(const [mat,b]of buckets){const geo=this.geo(new T.BufferGeometry());for(const key of ['position','normal','uv'])if(b[key].length)geo.setAttribute(key,new T.Float32BufferAttribute(b[key],key==='uv'?2:3));geo.computeBoundingSphere();const mesh=new T.Mesh(geo,mat);mesh.castShadow=mesh.receiveShadow=true;root.add(mesh);for(const o of b.meshes)o.parent.remove(o);}
  }
  foundation(x,z,w,d,heightAt){const corners=[[-w/2,-d/2],[-w/2,d/2],[w/2,-d/2],[w/2,d/2]];const y=Math.max(...corners.map(p=>heightAt(x+p[0],z+p[1])));this.mesh(this.root,this.box,this.concrete,x,y/2,z,w,Math.max(1,y),d);this.foundations.set(x+','+z,y);return y;}
- warehouse(x,z,heightAt,w=58,d=34){const T=this.THREE,y=this.foundation(x,z,w,d,heightAt),group=new T.Group();group.position.set(x,y,z);this.root.add(group);
+ // Build 331: the modelled harbour shed, four to a foundation, in place of one large drawn hall.
+ shedRow(form,items){const mesh=g.HouseModels.cluster(this.THREE,this.houses,'oki_hafenschuppen',form,items);this.geometries.push(mesh.geometry);return mesh;}
+ four(x,y,z,seed=0){return [[-14.6,-8.6],[14.6,-8.6],[-14.6,8.6],[14.6,8.6]].map(([a,b],i)=>{const t=((seed+i)*.37)%1,l=1.05+t*.3;return {x:x+a,y,z:z+b,rot:b<0?Math.PI:0,sx:1.24,sy:1.22,sz:1.45,wall:[l,l*.98,l*.94],roof:[1.05+t*.2,1.02,1-t*.1]};});}
+ warehouse(x,z,heightAt,w=58,d=34){const T=this.THREE,y=this.foundation(x,z,w,d,heightAt);if(this.houses){this.sheds.push(...this.four(x,y,z,this.sheds.length));return null;}const group=new T.Group();group.position.set(x,y,z);this.root.add(group);
   this.mesh(group,this.box,this.wall,0,5,0,w,10,d);
   const roof=new T.BufferGeometry(),p=[];
   const v=[[-w/2-2,10,-d/2-2],[-w/2-2,10,d/2+2],[0,17,-d/2-2],[0,17,d/2+2],[w/2+2,10,-d/2-2],[w/2+2,10,d/2+2]];for(const f of [[0,3,2],[0,1,3],[2,5,4],[2,3,5],[0,2,4],[1,5,3]])for(const i of f)p.push(...v[i]);roof.setAttribute('position',new T.Float32BufferAttribute(p,3));roof.computeVertexNormals();this.geo(roof);group.add(new T.Mesh(roof,this.roof));
@@ -131,7 +134,7 @@ class Scenery{
    this.beam(c,[-7,0,-7],[4,30,-4],.7,this.rust);this.mesh(c,this.box,this.steel,0,30,0,12,4,12);
    const boom=new T.Group();boom.position.y=32;c.add(boom);this.beam(boom,[8,0,0],[-62,7,0],1.6,this.steel);this.beam(boom,[0,10,0],[-60,7,0],.5,this.steel);this.beam(boom,[-55,6,0],[-55,-14,0],.35,this.rust);this.cranes.push(boom);
   }
-  for(let i=0;i<5;i++)this.warehouse(5070+(i%2)*125,-4750+i*125,heightAt);
+  for(let i=0;i<5;i++)this.warehouse(i===2?5030:5070+(i%2)*125,-4750+i*125,heightAt);
   for(const def of harborTargets.filter(t=>t.kind==='fuel')){
    const y=this.foundation(def.x,def.z,85,70,heightAt);this.mesh(this.root,this.box,this.road,def.x,y+.2,def.z,83,.4,68);
    // Primary fuel meshes live in shoreTargets, not duplicated as scenery.
@@ -143,8 +146,11 @@ class Scenery{
  }
  target(def,heightAt){const T=this.THREE,group=new T.Group();group.position.set(def.x,this.foundations.get(def.x+','+def.z)??heightAt(def.x,def.z),def.z);this.root.add(group);
   if(def.kind==='fuel'){for(const x of [-16,16]){this.mesh(group,this.cylinder,this.steel,x,7,0,13,14,13);this.mesh(group,this.cylinder,this.roof,x,14.15,0,13.4,.3,13.4);this.beam(group,[x+13,1,0],[x+13,14,0],.5,this.rust);}}
+  else if(this.houses){group.add(this.shedRow('near',this.four(0,0,0,9)));const lies=this.shedRow('wreck',this.four(0,0,0,9));lies.visible=false;group.add(lies);group.userData.wreck=lies;}
   else this.mesh(group,this.box,this.wall,0,7,0,58,14,34);return group;
  }
+ // The bombed sheds stay as a burnt-out ruin.
+ static ruin(group){const lies=group?.userData.wreck;if(!lies)return false;group.visible=true;for(const c of group.children)c.visible=c===lies;return true;}
  islands(){const T=this.THREE;for(const a of islets){const geo=new T.PlaneGeometry(a.r*2,a.r*2,24,24);geo.rotateX(-Math.PI/2);const p=geo.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,islandHeight(p.getX(i)+a.x,p.getZ(i)+a.z)-.15);geo.computeVertexNormals();this.geo(geo);const m=new T.Mesh(geo,this.green);m.position.set(a.x,0,a.z);m.name='ChannelIslet';m.receiveShadow=true;this.root.add(m);}
   // Anchorage entrance markers, not attack targets.
   for(const x of [-2310,-1350]){this.mesh(this.root,this.cylinder,this.rust,x,2,4480,3,4,3);this.mesh(this.root,this.box,this.wall,x,6,4480,2,5,2);}

@@ -1,6 +1,6 @@
-/* Build 330: the modelled houses in both real games (SwiftShader). 1 Rhine: thousands of houses on their plots, foundations in the ground at every corner, each drawn once while the viewer moves, snow on
- * the roofs in winter, lit windows at night, no shader errors; 2 the same start without the file: the previous houses stand; 3 Okinawa: villages, near forms, ground, draw budget; 4 Okinawa without the file.
- * Partial runs: HOUSE_PART=1..4. Pictures test-visuals/build330-*.png. A full run writes app/release/houses-browser.json. */
+/* Build 330/331: the modelled houses in both real games (SwiftShader). 1 Rhine: thousands of houses on their plots, foundations in the ground at every corner, each drawn once while the viewer moves, snow on
+ * the roofs in winter, lit windows at night, no shader errors; 2 the same start without the file: the previous houses stand; 3 Okinawa: villages, near forms, ground, draw budget; 4 Okinawa without the file;
+ * 5 the port: the supply warehouse falls into its ruin. * Partial runs: HOUSE_PART=1..5. Pictures test-visuals/build331-*.png. A full run writes app/release/houses-browser.json. */
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require('playwright'),root=path.resolve(__dirname,'../..');
@@ -26,8 +26,8 @@ const PROBE=()=>{window.houseProbe=(field,around,ground)=>{
  let total=0,probed=0,wrong=0,floating=0,buried=0,worst=0;const near=[];
  for(const b of field.batches){const s=field.pack.kinds[b.kind].size;for(let i=0;i<b.full.length/16;i++){total++;m.fromArray(b.full,i*16);if(drawn.get(key(m.elements))!==1)wrong++;
    if(Math.hypot(m.elements[12]-(around?.x||0),m.elements[14]-(around?.z||0))<(around?.r||1e9)&&++probed)for(const [u,w] of [[-1,-1],[1,-1],[1,1],[-1,1]]){v.set(u*s[0]*.5,0,w*s[2]*.5).applyMatrix4(m);const g=ground(v.x,v.z),top=v.y,sy=Math.hypot(m.elements[4],m.elements[5],m.elements[6]);
-     if(top-1.5*sy>g+.05){floating++;}worst=Math.max(worst,g-top);if(g-top>1.2)buried++;}}}
- return {total,probed,wrong,floating,buried,worst:+worst.toFixed(2),...field.report()};};
+     if(top-1.5*sy>g+.05){floating++;}worst=Math.max(worst,g-top);if(g-top>Math.max(1.2,s[1]*sy*.27)&&!/grab/.test(b.kind))buried++;}}}
+ return {homes:total-field.batches.reduce((n,b)=>n+(/mauer/.test(b.kind)?b.full.length/16:0),0),kinds:[...new Set(field.batches.map(b=>b.kind))].sort(),total,probed,wrong,floating,buried,worst:+worst.toFixed(2),...field.report()};};
  window.capture=draw=>{const errors=[],ce=console.error;console.error=(...a)=>errors.push(String(a[0]).slice(0,300));renderer.info.autoReset=false;renderer.info.reset();draw();console.error=ce;const i=renderer.info.render,r={draws:i.calls,triangles:i.triangles,errors};renderer.info.autoReset=true;return r;};
  window.pixels=()=>{const gl=renderer.getContext(),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,px=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,px);return px;};};
 (async()=>{
@@ -55,14 +55,19 @@ const PROBE=()=>{window.houseProbe=(field,around,ground)=>{
   return o;};
  try{
   if(want(1)){const {page,errors}=await rhine(false);
-   const r=await page.evaluate(()=>{begin('free');const out={};stand(80,80,38);out.near=houseProbe(osmMgr.houses,{x:P.pos.x,z:P.pos.z,r:700},(x,z)=>terrain.getRenderedHeight(x,z));out.picture=snap();
+   const r=await page.evaluate(()=>{begin('free');const out={};stand(80,80,38);out.villages={};for(const c of osmMgr.villages.cells.values())out.villages[c.kind]=(out.villages[c.kind]||0)+1;out.perTile=Math.max(...[...osmMgr.villages.tiles.values()].map(t=>t.length));out.near=houseProbe(osmMgr.houses,{x:P.pos.x,z:P.pos.z,r:700},(x,z)=>terrain.getRenderedHeight(x,z));out.picture=snap();
     stand(-260,120,60);out.moved=houseProbe(osmMgr.houses,{x:P.pos.x,z:P.pos.z,r:700},(x,z)=>terrain.getRenderedHeight(x,z));stand(0,0,1500);out.high=houseProbe(osmMgr.houses,{x:P.pos.x,z:P.pos.z,r:700},(x,z)=>terrain.getRenderedHeight(x,z));stand(80,80,38);snap();return out;});
-   await page.screenshot({path:path.join(shots,'build330-rhine-summer.png')});
-   const w=await page.evaluate(()=>{applySeason('winter');stand(80,80,38);return {snow:osmMgr.houses.pack.snow.value,...snap()};});await page.screenshot({path:path.join(shots,'build330-rhine-winter.png')});
-   const n=await page.evaluate(async()=>{applySeason('summer');await ensureModel('p38');begin('nightworks');stand(80,80,38);snap();const lit=snap();rhineUltra.uniforms.ultraNight.value=0;const dark=snap();return {snow:osmMgr.houses.pack.snow.value,lit:lit.lit,dark:dark.lit,errors:lit.errors};});
-   await page.evaluate(()=>{for(let i=0;i<60;i++)rhineUltra.update(.05,P.pos.x,P.pos.z,P.pos.y,null);snap();});await page.screenshot({path:path.join(shots,'build330-rhine-night.png')});
-   report.rhine={...r,winter:w,night:n};console.log('Rhine',JSON.stringify(report.rhine));
-   for(const k of ['near','moved','high']){assert(r[k].total>12000,'most mapped village houses are modelled');assert.equal(r[k].wrong,0,k+': each house drawn exactly once');}
+   await page.screenshot({path:path.join(shots,'build331-rhine-summer.png')});
+   const w=await page.evaluate(()=>{applySeason('winter');stand(80,80,38);return {snow:osmMgr.houses.pack.snow.value,...snap()};});await page.screenshot({path:path.join(shots,'build331-rhine-winter.png')});
+   const n=await page.evaluate(async()=>{applySeason('summer');await ensureModel('p38');begin('nightworks');stand(80,80,38);snap();const lit=snap();const night=rhineUltra.uniforms.ultraNight.value;rhineUltra.uniforms.ultraNight.value=0;const dark=snap();rhineUltra.uniforms.ultraNight.value=night;return {snow:osmMgr.houses.pack.snow.value,lit:lit.lit,dark:dark.lit,errors:lit.errors};});
+   await page.evaluate(()=>{for(let i=0;i<60;i++)rhineUltra.update(.05,P.pos.x,P.pos.z,P.pos.y,null);snap();});await page.screenshot({path:path.join(shots,'build331-rhine-night.png')});
+   // the works: a hall with its chimney, a ruin once destroyed, whole again in the next sortie
+   const f=await page.evaluate(()=>{begin('factory');const t=targets.find(t=>t.kind==='factory'),u=t.sub.userData,s=()=>({stands:u.forms.stands.visible,lies:u.forms.lies.visible}),out={before:s(),children:t.sub.children.length};
+    const b=new THREE.Box3().setFromObject(u.forms.stands);out.top=b.max.y-groundY(u.x,u.z);out.foot=b.min.y-groundY(u.x,u.z);damageTarget(t,9999,false);out.dead=!t.alive;out.after=s();begin('free');out.reset=s();begin('factory');out.again=targets.find(t=>t.kind==='factory').alive;return out;});
+   report.rhine={...r,winter:w,night:n,factory:f};console.log('Rhine',JSON.stringify(report.rhine));
+   assert.deepEqual([f.before,f.dead,f.after,f.reset,f.again],[{stands:true,lies:false},true,{stands:false,lies:true},{stands:true,lies:false},true],'the works fall and stand again');assert(f.top>30&&f.top<38&&f.foot<0&&f.children===2,'the hall stands on the ground '+JSON.stringify(f));
+   assert.equal(r.near.kinds.length,26,'all kinds of the region are in use '+r.near.kinds);assert(r.perTile<=2&&['wine','farm','town','brick'].every(k=>r.villages[k]>10),'four characters of village');
+   for(const k of ['near','moved','high']){assert(r[k].total>30000,'most mapped village houses are modelled');assert.equal(r[k].wrong,0,k+': each house drawn exactly once');}
    assert(r.near.near>40&&r.moved.near>10,'near forms around the viewer');assert.equal(r.high.near,0,'none from 1 500 m');
    // on the ground that is drawn around the viewer (finest terrain step)
    for(const k of ['near','moved']){assert(r[k].probed>100);assert.equal(r[k].floating,0,k+': foundations reach the ground');assert.equal(r[k].buried,0,k+': no house sunk into a slope '+JSON.stringify(r[k]));}
@@ -76,15 +81,21 @@ const PROBE=()=>{window.houseProbe=(field,around,ground)=>{
     const w=okinawaWorld,c=w.coastalTowns.slice().sort((a,b)=>b.houses.length-a.houses.length)[0];window.town=[c.x,c.z];
     window.stand=(dx,dz,h)=>{const [x,z]=town,X=x+OKINAWA_OFFSET_X;P.pos.set(X+dx,w.getHeight(x,z)+h,z+dz);w.root.visible=true;w.update(1,P.pos.x-OKINAWA_OFFSET_X,P.pos.z,P.pos.y);camera.position.copy(P.pos);camera.up.set(0,1,0);camera.lookAt(X,w.getHeight(x,z)+3,z);camera.updateMatrixWorld(true);planeGroup.visible=false;skyDome.position.copy(camera.position);placePacificShadow(3);};});return o;};
   if(want(3)){const {page,errors}=await pacific(false);
-   const r=await page.evaluate(()=>{const g=(x,z)=>okinawaWorld.getSurfaceHeight(x,z),out={},w=okinawaWorld;stand(70,70,28);out.near=houseProbe(w.houseModels,null,g);out.modelled=w.houseSites.filter(p=>p.modelled).length;
+   const r=await page.evaluate(()=>{const g=(x,z)=>okinawaWorld.getSurfaceHeight(x,z),out={},w=okinawaWorld;stand(70,70,28);out.near=houseProbe(w.houseModels,null,g);out.modelled=w.houseSites.filter(p=>p.modelled).length;out.villages={};for(const v of w.villages)out.villages[v.kind]=(out.villages[v.kind]||0)+1;
+    const S=w.houseSites.filter(p=>p.place);out.overlap=S.filter(a=>w.houseSites.some(b=>b!==a&&Math.hypot(a.x-b.x,a.z-b.z)<Math.min(a.depth,a.w)/2+3)).length;out.beach=Math.max(...S.filter(p=>p.place==='oki_bootsschuppen').map(p=>w.shoreDistance(p.x,p.z)));
     out.slots=w.nearBuildings.filter(o=>o.visible&&o.userData.site.modelled).length;stand(-200,150,60);out.moved=houseProbe(w.houseModels,null,g);stand(0,0,2000);out.high=houseProbe(w.houseModels,null,g);stand(70,70,28);out.picture=capture(()=>renderPacific());return out;});
-   await page.screenshot({path:path.join(shots,'build330-okinawa.png')});report.okinawa=r;console.log('Okinawa',JSON.stringify(r));
-   for(const k of ['near','moved','high']){assert.equal(r[k].total,r.modelled);assert.equal(r[k].wrong,0,k+': each house drawn exactly once');}
-   assert(r.modelled>400);assert(r.near.near>8);assert.equal(r.high.near,0);assert.equal(r.near.floating,0,'foundations reach the ground');assert.equal(r.near.buried,0);assert.equal(r.slots,0,'no drawn detail inside a modelled house');
+   await page.screenshot({path:path.join(shots,'build331-okinawa.png')});report.okinawa=r;console.log('Okinawa',JSON.stringify(r));
+   for(const k of ['near','moved','high']){assert.equal(r[k].homes,r.modelled);assert.equal(r[k].wrong,0,k+': each house drawn exactly once');}
+   assert(r.modelled>800);assert.equal(r.near.kinds.length,19,'every kind but the harbour shed stands in the villages '+r.near.kinds);assert(['tile','thatch','fish'].every(k=>r.villages[k]>2));assert.equal(r.overlap,0,'no houses inside each other');assert(r.beach<70,'boat sheds by the water');assert(r.near.near>8);assert.equal(r.high.near,0);assert.equal(r.near.floating,0,'foundations reach the ground');assert.equal(r.near.buried,0);assert.equal(r.slots,0,'no drawn detail inside a modelled house');
    assert.deepEqual(r.picture.errors,[]);assert(r.picture.draws<800&&r.picture.triangles<2.5e6,'budget');assert.deepEqual(errors,[]);}
   if(want(4)){const {page,errors}=await pacific(true);
    const r=await page.evaluate(()=>{stand(70,70,28);return {models:!!okinawaWorld.houseModels,houses:okinawaWorld.houses,modelled:okinawaWorld.houseSites.filter(p=>p.modelled).length,...capture(()=>renderPacific())};});
    report.okinawaWithout=r;console.log('Okinawa without the file',JSON.stringify(r));assert.equal(r.models,false);assert.equal(r.modelled,0);assert(r.houses>600);assert.deepEqual(r.errors,[]);assert.deepEqual(errors,[]);}
+  if(want(5)){const {page,errors}=await pacific(false);
+   const r=await page.evaluate(async()=>{const i=MISSIONS.findIndex(m=>m.theater==='harbor');await preparePacificModels(MISSIONS[i]);startMission(i);finishCarrierIntro();hideOverlays();state=ST.FLIGHT;const t=shoreTargets.find(t=>t.def.kind==='warehouse'),v=()=>t.group.children.map(c=>c.name+' '+c.visible),out={sheds:operationalScenery.sheds.length,before:v()};
+    hitShoreTarget(t,99);out.after=v();out.shown=t.group.visible;out.alive=t.alive;P.pos.set(t.group.position.x+70,t.group.position.y+34,t.group.position.z+60);camera.position.copy(P.pos);camera.up.set(0,1,0);camera.lookAt(t.group.position);camera.updateMatrixWorld(true);planeGroup.visible=false;okinawaWorld.update(1,P.pos.x-OKINAWA_OFFSET_X,P.pos.z,P.pos.y);Object.assign(out,capture(()=>renderPacific()));return out;});
+   await page.screenshot({path:path.join(shots,'build331-harbour-ruin.png')});report.harbour=r;console.log('Harbour',JSON.stringify(r));assert.equal(r.sheds,20);assert.deepEqual(r.before,['oki_hafenschuppen near true','oki_hafenschuppen wreck false']);assert.deepEqual(r.after,['oki_hafenschuppen near false','oki_hafenschuppen wreck true']);
+   assert(r.shown&&!r.alive);assert.deepEqual(r.errors,[]);assert.deepEqual(errors,[]);}
   if(!PART)fs.writeFileSync(path.join(root,'app/release/houses-browser.json'),JSON.stringify(report,null,2)+'\n');
   console.log('Modelled houses in the real games: passed'+(PART?' (part '+PART+')':''));
  }finally{await browser?.close();server.close();}

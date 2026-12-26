@@ -45,6 +45,7 @@
   shoreTargets.forEach((t,i)=>{C.applyEntity(t,saved.shore[i]);
    // Shore GLBs may finish later. Reinstall skin, not the old loaded flag.
    if(!t.group.children.length)t.loaded=false;
+   if(!t.alive&&operationalScenery)PacificTheater.Scenery.ruin(t.group);
    if(!t.alive&&t.def.kind==='fuel'&&operationalScenery)t.group.traverse(o=>{if(o.isMesh)o.material=operationalScenery.charred;});
   });
   for(const z of zeros)GameRuntime.release(z.mesh);zeros=[];

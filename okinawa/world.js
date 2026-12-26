@@ -164,7 +164,7 @@ class OkinawaWorld{
   this.polygons('fields',ring=>{if(ring.length<3||routes.filter(r=>r.kind==='track').length>=28)return;const c=ring.reduce((a,p)=>[a[0]+p[0]/ring.length,a[1]+p[1]/ring.length],[0,0]),end=nearest(c);if(end<0)return;
    let start=-1,d=Infinity;for(const k of nodes){const p=point(k),dist=Math.hypot(p[0]-c[0],p[1]-c[1]);if(dist<d){d=dist;start=k;}}if(start<0||d>2200||d<200)return;const path=route(start,end);if(path)routes.push({path,width:2.6,kind:'track'});
   });
-  this.connectTownRoads(routes);
+  this.connectTownRoads(routes);routes.push(...this.villageLanes||[]);
   if(this.islandDetail)scope.OkinawaIslandDetail?.connect(this,routes,airfieldSite);
   this.roadRoutes=routes;this.roadGrid=new Map();const buckets={road:[],track:[]};
   const clip=(poly,a,b)=>{const side=p=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]),out=[];for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length],sp=side(p),sq=side(q);if(sp>=-1e-7)out.push(p);if((sp>=0)!==(sq>=0)){const f=sp/(sp-sq);out.push([p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f]);}}return out;};
@@ -441,6 +441,7 @@ class OkinawaWorld{
   const crops=[[],[]];
   const plots=[],span=5.5;
   for(const home of this.houseSites){
+   if(home.place)continue;
    const variety=hash(home.x,home.z);
    if(variety<.34)continue;
    const bearing=home.rot+Math.PI*(variety>.68?1:0);
@@ -545,9 +546,10 @@ class OkinawaWorld{
   for(let i=0;i<Math.round(18000*this.vegetationDensity);i++){const x=rand()*15500-7750,z=rand()*15500-7750,d=this.shoreDistance(x,z);if(d>3&&d<42&&rand()>.35)rocks.push({x,z,y:this.getHeight(x,z)-1,sx:2+rand()*5,sy:1+rand()*2,sz:2+rand()*4,r:rand()*6.28});}
   this.batch(new THREE.DodecahedronGeometry(1,0),new THREE.MeshStandardMaterial({color:0x898879,roughness:1}),rocks,'Coastal limestone');
  }
- buildCoastalTowns(addHouse,locations){
+ buildCoastalTowns(addHouse,locations,begin=()=>{}){
   const towns=[];
   for(const [index,plan] of townPlans.entries()){
+   begin(index,plan);
    const {x,z,angle,bend}=plan,rand=rng(25217+index*733),cs=Math.cos(angle),sn=Math.sin(angle);
    const point=(dx,dz)=>{const u=dx+bend*Math.sin(dz/48);return [x+u*cs+dz*sn,z-u*sn+dz*cs];};
    const onLand=([x,z])=>this.shoreDistance(x,z)>28&&this.biome(x,z)[2]<.08;
@@ -586,33 +588,85 @@ class OkinawaWorld{
   }
   return towns;
  }
- // Build 330: the modelled minka (house-models.js). Without the file the villages keep their previous houses.
+ // Build 330/331: the modelled houses (house-models.js, rules in village-houses.js). Without them the villages keep their previous houses.
  async loadHouses(){
-  if(!this.islandDetail||typeof HouseModels==='undefined')return;
+  if(!this.islandDetail||typeof HouseModels==='undefined'||typeof OkinawaHouses==='undefined')return;
   try{
    const pack=await HouseModels.load(THREE,'okinawa');
-   this.houseModels=new HouseModels.Field(THREE,this.root,pack,{name:'Village houses',radius:380,cap:140});
+   this.houseModels=new HouseModels.Field(THREE,this.root,pack,{name:'Village houses',radius:380,cap:240});
   }catch(e){console.warn('Modelled houses unavailable:',e.message);}
  }
- // A tiled or thatched house in place of a drawn one: the tiled minka for the houses and most halls, thatch for the
- // storehouses and the poorer half. Returns null where the ground falls away more than the foundation reaches.
- modelHouse(x,z,w,depth,rot,style){
-  if(!this.houseModels||w<(style===2?4:6.4)||depth<4)return null;
-  const h1=hash(Math.round(x*3)+41,Math.round(z*3)+7),h2=hash(Math.round(z*5)+3,Math.round(x*5)+29),h3=hash(Math.round(x*2+z),Math.round(z*2-x)+11);
-  if((style===1||style===4)&&h1<.45)return null;   // the big timber workshops and halls keep part of the picture
-  const thatch=style===2||(style===3&&h1<.62),names=Object.keys(this.houseModels.pack.kinds).sort().filter(n=>/stroh/.test(n)===thatch);
-  if(!names.length)return null;
-  const kind=names[Math.floor(h2*names.length)%names.length],size=this.houseModels.pack.kinds[kind].size;
-  const [sx,sz]=HouseModels.fit(size,w,depth,{min:thatch?.52:.70,max:1.36}),sy=clamp(Math.sqrt(sx*sz),thatch?.66:.84,1.12)*(.95+h3*.12);
+ // Lowest and highest ground under a w x d metre footprint.
+ groundRange(x,z,rot,w,d){
   const cs=Math.cos(rot),sn=Math.sin(rot);let lo=Infinity,hi=-Infinity;
   for(const [u,v] of [[0,0],[-1,-1],[1,-1],[1,1],[-1,1]]){
-   const lx=u*sx*size[0]/2,lz=v*sz*size[2]/2,g=this.getSurfaceHeight(x+lx*cs+lz*sn,z-lx*sn+lz*cs);lo=Math.min(lo,g);hi=Math.max(hi,g);
+   const lx=u*w/2,lz=v*d/2,g=this.getSurfaceHeight(x+lx*cs+lz*sn,z-lx*sn+lz*cs);lo=Math.min(lo,g);hi=Math.max(hi,g);
   }
-  if(hi-lo>2.2)return null;
-  // sun-bleached, mossy, patched or fresh; thatch from straw yellow to grey
-  const roofs=thatch?[[1,1,1],[.86,.88,.92],[1.16,1.08,.92],[.76,.78,.80]]:[[1,1,1],[.84,.84,.86],[1.10,1.04,.96],[.80,.92,.82],[.92,.80,.76],[1.02,1.06,1.06]];
-  const light=1.12+h1*.40,age=1.20+h2*.32,tone=roofs[Math.floor(h3*roofs.length)%roofs.length];
-  return {kind,x,z,y:Math.min(hi+.02,lo+1.4*sy),rot,sx,sy,sz,wall:[light*(1.02+h3*.08),light,light*(.98-h3*.06)],roof:tone.map(v=>v*age)};
+  return [lo,hi];
+ }
+ modelItem(kind,x,z,rot,sx=1,sz=1,sy=1,y=null){
+  const size=this.houseModels.pack.kinds[kind].size,h=(k,l)=>hash(Math.round(x*k)+41,Math.round(z*l)+7);
+  if(y===null){const [lo,hi]=this.groundRange(x,z,rot,sx*size[0],sz*size[2]);if(hi-lo>2.2)return null;y=Math.min(hi+.02,lo+1.4*sy);}
+  return {kind,x,z,y,rot,sx,sy,sz,...OkinawaHouses.tints(kind,h(3,3),h(5,7),h(2,9))};
+ }
+ // The village's own kind of house on a planned plot. A smaller one is tried where the ground falls away too far.
+ modelHouse(x,z,w,depth,rot,style,village){
+  if(!this.houseModels)return null;
+  const kinds=this.houseModels.pack.kinds,v=hash(Math.round(z*5)+3,Math.round(x*5)+29),h3=hash(Math.round(x*2+z),Math.round(z*2-x)+11);
+  if(village==='fish'){w=Math.min(w,10.5);depth=Math.min(depth,7);}
+  for(const [cw,cd,cs] of [[w,depth,style],[Math.min(w,8),Math.min(depth,6),style],[4,4,2]]){
+   const kind=OkinawaHouses.choose(village,cs,cw,cd,v,kinds);if(!kind)continue;
+   const small=cs===2,[sx,sz]=HouseModels.fit(kinds[kind].size,cw,cd,{min:small?.9:.78,max:small?1.3:1.30});
+   const item=this.modelItem(kind,x,z,rot,sx,sz,clamp(Math.sqrt(sx*sz),.88,1.12)*(.95+h3*.10));
+   if(item)return item;
+  }
+  return null;
+ }
+ // Shrines, tombs, boat sheds, farmsteads, schools and sugar mills: searched for on the finished village plan, each on
+ // ground that suits it. A separate random sequence, so the plan itself does not move.
+ buildVillagePlaces(modelled,locations){
+  const rand=rng(51331),kinds=this.houseModels.pack.kinds,count={};
+  const free=(x,z,r)=>!locations.some(p=>Math.hypot(p.x-x,p.z-z)<r+(p.r||11));
+  const put=(kind,x,z,rot,{y=null,range=1.6,shore=40}={})=>{
+   const [w,h,d]=kinds[kind].size,r=Math.hypot(w,d)/2;
+   if(Math.max(Math.abs(x),Math.abs(z))>7700||!free(x,z,r+2)||(this.serviceArea&&inServiceArea(x,z))||this.biome(x,z)[2]>.12)return false;
+   for(let i=0;i<8;i++)if(this.shoreDistance(x+Math.cos(i*.785)*r,z+Math.sin(i*.785)*r)<shore)return false;
+   if(this.villageLanes.some(l=>l.path.some(p=>Math.hypot(p[0]-x,p[1]-z)<r+3)))return false;
+   if(this.coastalTowns.some(t=>t.streets.some(s=>s.path.some(p=>Math.hypot(p[0]-x,p[1]-z)<r+7))||Math.hypot(t.x-x,t.z-z)<r+26))return false;
+   if(y===null){const [lo,hi]=this.groundRange(x,z,rot,w,d);if(hi-lo>range)return false;}
+   const item=this.modelItem(kind,x,z,rot,1,1,1,y);if(!item)return false;
+   modelled.push(item);locations.push({x,z,r});count[kind]=(count[kind]||0)+1;
+   this.houseSites.push({x,z,y:item.y,w,depth:d,rot,h,style:0,damaged:false,modelled:true,place:kind});
+   const key=Math.floor(x/64)+','+Math.floor(z/64);
+   if(!this.houseGrid.has(key))this.houseGrid.set(key,[]);
+   this.houseGrid.get(key).push({x,z,radius:r});
+   return true;
+  };
+  const downhill=(x,z,f)=>{const e=9;return Math.atan2(f(x-e,z)-f(x+e,z),f(x,z-e)-f(x,z+e));};
+  const ground=(x,z)=>this.getSurfaceHeight(x,z),shore=(x,z)=>this.shoreDistance(x,z);
+  const around=(v,tries,r0,r1,place)=>{for(let i=0;i<tries;i++){const a=rand()*6.283,r=r0+rand()*(r1-r0);if(place(v.x+Math.sin(a)*r,v.z+Math.cos(a)*r))return true;}return false;};
+  for(const v of this.villages){
+   around(v,24,v.town?150:50,v.town?230:260,(x,z)=>put('oki_schrein',x,z,downhill(x,z,ground)));
+   if(v.kind==='tile')for(let n=0;n<(v.town?1:2);n++)around(v,30,v.town?155:60,v.town?260:330,(x,z)=>put('oki_hof',x,z,Math.round(rand()*4)*Math.PI/2+(rand()-.5)*.5,{range:1.9}));
+   if(v.kind==='fish')for(let n=0;n<4;n++)around(v,40,60,430,(x,z)=>{const d=shore(x,z);return d>22&&d<62&&put('oki_bootsschuppen',x,z,downhill(x,z,shore),{range:1.9,shore:15});});
+   // Family tombs are dug into the slope: the forecourt level with the ground below, the back in the hillside.
+   for(let n=0;n<3;n++)around(v,40,v.town?200:120,520,(x,z)=>{
+    const rot=downhill(x,z,ground),s=Math.sin(rot),c=Math.cos(rot),low=ground(x+s*7,z+c*7),rise=ground(x-s*7,z-c*7)-low;
+    if(rise<1.5||rise>4.6||Math.abs(ground(x+c*6,z-s*6)-ground(x-c*6,z+s*6))>1.6||this.biome(x,z)[0]>.7)return false;
+    if([[-6,-7],[6,-7],[6,7],[-6,7]].some(([u,w])=>ground(x+u*c+w*s,z-u*s+w*c)<low-1.1))return false;
+    return put('oki_grab',x,z,rot,{y:low+.12});
+   });
+  }
+  const spread=(kind,n,gap,ok)=>{const got=[];for(let i=0;i<4000&&got.length<n;i++){
+   const v=this.villages[Math.floor(rand()*this.villages.length)],a=rand()*6.283,r=90+rand()*330,x=v.x+Math.sin(a)*r,z=v.z+Math.cos(a)*r;
+   if(got.some(p=>Math.hypot(p.x-x,p.z-z)<gap)||!ok(x,z))continue;
+   if(put(kind,x,z,downhill(x,z,ground),{range:1.7}))got.push({x,z});}};
+  // The first of each near the towns of the western shore, where most sorties cross the coast.
+  const west=this.coastalTowns[0]||this.villages[0];
+  for(const [kind,ok] of [['oki_schule',()=>true],['oki_zuckermuehle',(x,z)=>this.biome(x,z)[1]>.04||rand()<.1]]){
+   around(west,400,170,900,(x,z)=>ok(x,z)&&put(kind,x,z,downhill(x,z,ground),{range:1.7}));spread(kind,2,2600,ok);
+  }
+  this.villagePlaces=count;
  }
  buildSettlements(){
   // Illustrative rural hamlets, not today's Overture buildings. Mix compact red-roofed
@@ -620,18 +674,20 @@ class OkinawaWorld{
   const rand=rng(9831),walls=Array.from({length:5},()=>[]),roofs=Array.from({length:5},()=>[]);
   const modelled=[];
   const dark=[],gardenWalls=[],doors=[],windows=[],shutters=[],posts=[],foundations=[],tracks=[],locations=[],yards=[],yardPalms=[],yardCisterns=[];
+  let village='tile';this.villages=[];this.villageLanes=[];const coral=[];
   const addHouse=(x,z,w,depth,rot,y,style,annex=false,base=y)=>{
     const h=[3.4,4.5,2.65,3.15,4.1][style];
     const hitReg=(Math.hypot((x+4015)*1.05,(z+750)*1.36)<130||Math.hypot((x+3270)*.9,(z-345)*1.3)<100);
     const damaged=this.islandDetail&&scope.OkinawaIslandDetail&&hitReg&&hash(Math.floor(x/4),Math.floor(z/4))>.69;
-    const model=damaged?null:this.modelHouse(x,z,w,depth,rot,style);
+    const model=damaged?this.houseModels&&this.modelItem(hash(Math.round(x),Math.round(z))<.5?'oki_ruine_a':'oki_ruine_b',x,z,rot):this.modelHouse(x,z,w,depth,rot,style,village);
     this.houseSites.push({x,z,y,w,depth,rot,h,style,damaged,modelled:!!model});
     const roofH=(style===2||style===3)?w*.42:w*.72;
     const key=Math.floor(x/64)+','+Math.floor(z/64);
     if(!this.houseGrid.has(key))this.houseGrid.set(key,[]);
     this.houseGrid.get(key).push({x,z,radius:Math.hypot(w,depth)*.6});
+    if(model)modelled.push(model);
     if(damaged)return;
-    if(model)modelled.push(model);else{
+    if(!model){
     // plaster that has weathered differently, sun-bleached or fresh tiles, mossy or patched roofs
     const t1=hash(Math.round(x*7),Math.round(z*5)),t2=hash(Math.round(z*3)+17,Math.round(x*11)),t3=hash(Math.round(x+z),Math.round(x-z)+5);
     const light=.80+t1*.36,warm=(t2-.5)*.16;
@@ -682,22 +738,33 @@ class OkinawaWorld{
   }
   this.hamletCenters=hamletCenters;
   for(const c of hamletCenters){
-   for(let i=0;i<46;i++){
-    const angle=rand()*6.28,r=40+Math.sqrt(rand())*330,x=c[0]+Math.cos(angle)*r,z=c[1]+Math.sin(angle)*r;
+   village=typeof OkinawaHouses==='undefined'?'tile':OkinawaHouses.character(this.shoreDistance(c[0],c[1]),hash(Math.round(c[0]),Math.round(c[1])));
+   this.villages.push({x:c[0],z:c[1],kind:village});
+   // Modelled villages are nucleated: houses face the same way on both sides of two crossing lanes, 30 to 190 m from the middle.
+   const close=!!this.houseModels,turn=(hash(Math.round(c[1]),Math.round(c[0]))-.5)*.9,lane=(x,z)=>{const u=x-c[0],v=z-c[1];return Math.min(Math.abs(u*Math.cos(turn)-v*Math.sin(turn)),Math.abs(u*Math.sin(turn)+v*Math.cos(turn)));};
+   if(close)for(const a of [0,Math.PI/2])for(const side of [-1,1]){
+    const path=[[c[0],c[1]]];
+    for(let j=1;j<=17;j++){const x=c[0]+Math.sin(turn+a)*side*j*11,z=c[1]+Math.cos(turn+a)*side*j*11;if(Math.abs(x)>7850||Math.abs(z)>7850||this.shoreDistance(x,z)<30||(this.serviceArea&&inServiceArea(x,z)))break;path.push([x,z]);}
+    if(path.length>2)this.villageLanes.push({path,width:5,kind:'track',paintOnly:true});
+   }
+   for(let i=0;i<(close?90:46);i++){
+    const angle=rand()*6.28,r=close?14+Math.sqrt(rand())*178:40+Math.sqrt(rand())*330,x=c[0]+Math.cos(angle)*r,z=c[1]+Math.sin(angle)*r;
     const y=this.getHeight(x,z),d=this.shoreDistance(x,z);if(d<100||this.biome(x,z)[0]>.3||(this.serviceArea&&inServiceArea(x,z)))continue;
     const style=Math.min(4,Math.floor(rand()*5));
     const w=(style===1||style===4?11:7.5)+rand()*(style===1||style===4?7:6);
-    const depth=(style===1||style===4?9:6)+rand()*5,rot=(rand()-.5)*.9;
+    const depth=(style===1||style===4?9:6)+rand()*5,rot=close?turn+(rand()-.5)*.16+(rand()<.22?Math.PI/2:0):(rand()-.5)*.9;
+    if(close&&lane(x,z)<Math.max(w,depth)*.5+3.5)continue;
     if(Math.max(Math.abs(this.getHeight(x+w,z)-y),Math.abs(this.getHeight(x,z+depth)-y))>1.4)continue;
-    if(locations.some(p=>Math.hypot(p.x-x,p.z-z)<30))continue;locations.push({x,z});
+    if(locations.some(p=>Math.hypot(p.x-x,p.z-z)<(close?25:30)))continue;locations.push({x,z});
     const annex=rand()>.72;
     if(hash(Math.round(x),Math.round(z))<.10||townPlans.some(t=>Math.hypot(t.x-x,t.z-z)<218)||this.biome(x,z)[1]>.6)continue;
     addHouse(x,z,w,depth,rot,y,style,annex);yards.push({x,z});
+    if(this.houseModels){coral.push({x,z,w,depth,rot,village});continue;}
     for(let side=-1;side<=1;side+=2){const gx=x+side*(w*.7+3),gz=z;gardenWalls.push({x:gx,z:gz,y:this.getHeight(gx,gz)+.55,sx:.65,sy:1.1,sz:depth+10,r:0});}
    }
    // Two short dirt approaches give each hamlet a visible route through its
    // courtyards. Sample every strip against the actual terrain and coast.
-   for(const angle of [rand()*6.28,rand()*6.28])for(let j=0;j<32;j++){
+   if(!close)for(const angle of [rand()*6.28,rand()*6.28])for(let j=0;j<32;j++){
     const x=c[0]+Math.sin(angle)*j*6,z=c[1]+Math.cos(angle)*j*6;
     if(Math.abs(x)>7850||Math.abs(z)>7850||this.shoreDistance(x,z)<35||(this.serviceArea&&inServiceArea(x,z)))break;
     const h=this.getHeight(x,z),h2=this.getHeight(x+Math.sin(angle)*4,z+Math.cos(angle)*4);
@@ -707,6 +774,7 @@ class OkinawaWorld{
   }
   // A small coastal village near the eastern strike route remains readable from low
   // altitude. Leave gaps and slight offsets so it follows the land rather than a grid.
+  village='fish';this.villages.push({x:-4753,z:-2542,kind:'fish'});
   for(let row=0;row<5;row++)for(let col=0;col<7;col++){
    const x=-4840+col*29+(rand()-.5)*18,z=-2610+row*34+(rand()-.5)*22;
    const y=this.getHeight(x,z),d=this.shoreDistance(x,z),w=7+rand()*7,depth=6+rand()*6,rot=(rand()-.5)*.55;
@@ -714,7 +782,8 @@ class OkinawaWorld{
    if(locations.some(p=>Math.hypot(p.x-x,p.z-z)<20))continue;locations.push({x,z});
    addHouse(x,z,w,depth,rot,y,Math.min(4,Math.floor(rand()*5)),rand()>.8);yards.push({x,z});
   }
-  this.coastalTowns=this.buildCoastalTowns(addHouse,locations);
+  this.coastalTowns=this.buildCoastalTowns(addHouse,locations,(index,plan)=>{village=index?'thatch':'tile';this.villages.push({x:plan.x,z:plan.z,kind:village,town:true});});
+  if(this.houseModels){this.buildVillagePlaces(modelled,locations);this.buildCoralWalls(coral,modelled);}
   // Small planted courtyards break up the empty gaps between buildings. Keep the
   // individual clusters clear of walls and use the measured ground at each yard.
   for(let i=0;i<yards.length;i+=this.islandDetail?2:4){
@@ -769,8 +838,34 @@ class OkinawaWorld{
   this.batch(new THREE.CylinderGeometry(.12,.24,9,7).translate(0,4.5,0),new THREE.MeshStandardMaterial({color:0x51422f,roughness:1}),yardPalms,'Village palm trunks');
   this.batch(frondGeometry(),new THREE.MeshStandardMaterial({color:0x172913,roughness:1,side:THREE.DoubleSide}),yardPalms,'Village palm fronds');
   this.batch(new THREE.CylinderGeometry(1,1,1.8,9).translate(0,.9,0),new THREE.MeshStandardMaterial({color:0x4b382a,roughness:1}),yardCisterns,'Village water jars');
-  this.batch(detail,new THREE.MeshStandardMaterial({color:0x8e8c77,roughness:1}),gardenWalls,'Coral garden walls');this.houses=walls.reduce((n,a)=>n+a.length,0)+modelled.length;
+  this.batch(detail,new THREE.MeshStandardMaterial({color:0x8e8c77,roughness:1}),gardenWalls,'Coral garden walls');this.houses=walls.reduce((n,a)=>n+a.length,0)+modelled.filter(h=>h.kind!=='oki_mauer').length;
   this.placeHouses(modelled);
+ }
+ // Coral stone walls around part of the yards: two or three sides, in pieces that follow the ground.
+ buildCoralWalls(homes,modelled){
+  const kind='oki_mauer';if(!this.houseModels.pack.kinds[kind])return;
+  for(const h of homes){
+   const chance=hash(Math.round(h.x*3)+5,Math.round(h.z*3)+19),plan=OkinawaHouses.VILLAGE[h.village];
+   if(chance>plan.walls)continue;
+   const cs=Math.cos(h.rot),sn=Math.sin(h.rot),W=h.w/2+3.6,D=h.depth/2+3.4;
+   const runs=[[-W,-D,W,-D],[-W,-D,-W,D],[W,-D,W,D]];if(chance<plan.walls*.4)runs.pop();
+   for(const [ax,az,bx,bz] of runs){
+    const length=Math.hypot(bx-ax,bz-az),n=Math.max(1,Math.round(length/7.6)),turn=ax===bx?Math.PI/2:0;
+    for(let i=0;i<n;i++){
+     const t=(i+.5)/n,u=ax+(bx-ax)*t,v=az+(bz-az)*t,x=h.x+u*cs+v*sn,z=h.z-u*sn+v*cs,half=length/n/2;
+     const [lo,hi]=this.groundRange(x,z,h.rot+turn,half*2,.8);
+     if(hi-lo>1.3||this.shoreDistance(x,z)<30||this.houseGridHit(x,z,half+.5))continue;
+     const item=this.modelItem(kind,x,z,h.rot+turn,length/n/8,1,.82+chance*.3,(lo+hi)/2);if(item)modelled.push(item);
+    }
+   }
+  }
+ }
+ // Is the point inside another house's circle (its own yard excepted: walls stand outside the footprint)?
+ houseGridHit(x,z,margin){
+  const gx=Math.floor(x/64),gz=Math.floor(z/64);
+  for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)for(const p of this.houseGrid.get((gx+dx)+','+(gz+dz))||[])
+   if(Math.hypot(x-p.x,z-p.z)<p.radius*.83*.72+margin*.35)return true;
+  return false;
  }
  placeHouses(items){
   const cells=new Map(),size=2200;

@@ -142,12 +142,14 @@ function build(world,airfield){
 
  for(const [i,p] of world.houseSites.filter(p=>p.damaged).entries()){
   const {x,z,w,depth,rot,y}=p;
+  if(!p.modelled){
   piece(box,0x645649,x,y+.13,z,w,.27,depth,rot);
   const cs=Math.cos(rot),sn=Math.sin(rot);
   for(const side of [-1,1]){
    const dx=side*w*.46;
    piece(box,0x8c7e65,x+dx*cs,y+1.1,z-dx*sn,.53,2.26,depth*.85,rot);
    piece(box,0x71614e,x+sn*side*depth*.43,y+.50,z+cs*side*depth*.43,w*.91,1.04,.55,rot);
+  }
   }
   for(let j=0;j<14;j++){
    const ax=x+(tint(i,j)-.5)*w,az=z+(tint(i+20,j)-.5)*depth;

@@ -1,5 +1,9 @@
 // Optional Rhine renderer: the existing terrain and object placements feed these
 // visual layers. All extra textures and material hooks are owned by this preset.
+// Build 331: the line of three r128's standard shader where the finished colour is written. Later versions of three call
+// it #include <output_fragment>; that chunk does not exist in r128, so until this build everything hooked there (cloud
+// and ground shadows, masonry, lit windows, leaf tones, river reflections, distance light) was silently left out.
+const RHINE_OUTPUT='gl_FragColor = vec4( outgoingLight, diffuseColor.a );';
 const RHINE_ULTRA_ATMOSPHERE = /* glsl */`
   uniform sampler2D ultraNoise;
   uniform vec3 ultraHorizon, ultraZenith, ultraSun;
@@ -188,7 +192,7 @@ class RhineUltra {
     for(const material of [osm.buildingWarmMat,osm.buildingCoolMat,osm.buildingOchreMat,osm.buildingBrickMat]){
       this.extend(material,'wall',shader=>this.styleScenery(shader,'wall'));
     }
-    if(osm.houses)this.extend(osm.houses.pack.material,'house',shader=>this.styleScenery(shader,'house'));   // Build 330
+    for(const material of osm.houses?.pack.materials||[])this.extend(material,'house',shader=>this.styleScenery(shader,'house'));   // Build 330/331
     for(const material of [osm.forestFloorMat,osm.shrubMat,osm.trunkMat,
       osm.flatRoofMat,osm.chimneyMat])this.extend(material,'landscape',shader=>this.styleScenery(shader));
   }
@@ -597,31 +601,31 @@ class RhineUltra {
         diffuseColor.rgb*=mix(vec3(1.0),detail,closeUp*.85);
       }
     `);
-    shader.fragmentShader=shader.fragmentShader.replace('#include <output_fragment>', /* glsl */`
+    shader.fragmentShader=shader.fragmentShader.replace(RHINE_OUTPUT, /* glsl */`
       outgoingLight *= rhineCloudShadow(rhineGround,ultraGroundHeight)*(1.0-ultraDaylight*.61*landMask.g*nearLand);
       outgoingLight *= mix(1.0,mix(.52,1.0,ultraReliefSample.a),ultraReliefOn*ultraDaylight);
       outgoingLight=rhineDistanceLight(outgoingLight,vec3(rhineGround.x,ultraGroundHeight,rhineGround.y));
-      #include <output_fragment>
+      ${RHINE_OUTPUT}
     `);
   }
 
   styleWater(shader) {
-    shader.fragmentShader=shader.fragmentShader.replace('#include <output_fragment>', /* glsl */`
+    shader.fragmentShader=shader.fragmentShader.replace(RHINE_OUTPUT, /* glsl */`
       vec2 rippleUV=mat2(.81,-.59,.59,.81)*waterWorld.xz*.021;
       vec2 rippleA=texture2D(ultraNoise,rippleUV+vec2(.027,-.018)*waterTime).gb-.5;
       vec2 rippleB=texture2D(ultraNoise,rippleUV.yx*1.93+vec2(-.018,.009)*waterTime).bg-.5;
       vec3 rippleNormal=normalize(surfaceNormal+vec3(.27*(rippleA.x+rippleB.x*.44),0.0,.27*(rippleA.y+rippleB.y*.44)));
       vec3 mirror=reflect(-eye,rippleNormal);
-      float waterFresnel=.15+.78*pow(1.0-max(0.0,dot(eye,rippleNormal)),4.0);
+      float waterFresnel=.22+.71*pow(1.0-max(0.0,dot(eye,rippleNormal)),4.0);
       vec3 reflectedSky=rhineSky(mirror,waterWorld);
       float glint=pow(max(0.0,dot(mirror,ultraSun)),185.0);
-      vec3 riverColour=vec3(.077,.14,.136)*(.94+rippleA.y*.27);
+      vec3 riverColour=vec3(.150,.225,.208)*(.94+rippleA.y*.27);
       if(ultraDaylight<.1)riverColour*=mix(.32,1.0,ultraDaylight/.1);
-      outgoingLight=mix(riverColour,reflectedSky*.70,waterFresnel);
+      outgoingLight=mix(riverColour,reflectedSky*.86,waterFresnel);
       outgoingLight+=vec3(.92,.77,.50)*glint*.56*ultraDaylight;
       outgoingLight*=rhineCloudShadow(waterWorld.xz,waterWorld.y);
       outgoingLight=rhineDistanceLight(outgoingLight,waterWorld);
-      #include <output_fragment>
+      ${RHINE_OUTPUT}
     `);
   }
 
@@ -707,13 +711,15 @@ class RhineUltra {
     `);
     shader.fragmentShader='varying vec3 ultraPosition;\n'+buildingVaryings+shader.fragmentShader;
     const foliage=canopy?/* glsl */`
-      vec2 leafUv=ultraPosition.xz*.089+ultraPosition.y*vec2(.033,-.052);
+      // Build 331 (first build in which this was ever drawn): project the leaves from the side the crown shows, else they smear.
+      vec3 facet=abs(cross(dFdx(ultraPosition),dFdy(ultraPosition)));
+      vec2 leafUv=(facet.y>max(facet.x,facet.z)?ultraPosition.xz:facet.x>facet.z?ultraPosition.zy:ultraPosition.xy)*.089;
       vec2 spray=texture2D(ultraNoise,leafUv).gb;
       float leafDetail=1.0-smoothstep(.45,2.8,length(fwidth(ultraPosition)));
       float edge=1.0-abs(dot(normal,normalize(vViewPosition)));
       if(forestStem<.5 && edge*leafDetail>.48 && spray.x<.37+.13*edge) discard;
-      vec3 leafTone=mix(vec3(.53,.68,.57),vec3(1.42,1.38,1.03),smoothstep(.30,.69,spray.x));
-      vec3 leafSpecies=mix(vec3(.79,1.06,1.0),vec3(1.14,1.03,.76),forestTint);
+      vec3 leafTone=mix(vec3(.70,.78,.72),vec3(1.17,1.15,1.02),smoothstep(.27,.72,spray.x));
+      vec3 leafSpecies=mix(vec3(.90,1.03,1.0),vec3(1.06,1.0,.88),forestTint);
       outgoingLight*=mix(vec3(1.0),leafSpecies*mix(vec3(1.0),leafTone,leafDetail),(1.0-forestStem));
     `:'';
     // Keep these visual roof breaks within the bridge and railway districts.
@@ -747,34 +753,35 @@ class RhineUltra {
         vec2 cellPos=vec2(facade.x*5.0,facade.y*3.2+.15);
         vec2 cellId=floor(cellPos),inCell=fract(cellPos);
         float pane=step(.28,inCell.x)*step(inCell.x,.72)*step(.30,inCell.y)*step(inCell.y,.78);
-        float room=fract(sin(dot(cellId+ultraBuilding.w*37.0,vec2(12.9898,78.233)))*43758.5453);
+        float room=fract(sin(dot(cellId+floor(ultraBuilding.w*97.0+.5)*.371,vec2(12.9898,78.233)))*43758.5453);
         float flicker=.85+.15*sin(ultraWind.x*.7+room*30.0);
         float upper=step(-.38,ultraBuilding.y);
-        outgoingLight+=vec3(1.0,.70,.34)*pane*step(.66,room)*upper*ultraNight*.85*flicker;
+        outgoingLight+=vec3(1.0,.70,.34)*pane*step(.76,room)*upper*ultraNight*.8*flicker;
       }
     `:'';
-    // Build 330: the modelled houses. Their windows are painted (dark, bluish panes in the facade cells of the
-    // atlas); at dusk and night about a quarter of the rooms are lit. Rooms are counted in atlas space per house.
+    // Build 330/331: the modelled houses. Their windows are painted (dark, bluish panes); vHouseLit says for the atlas
+    // field under this pixel whether it is a facade with rooms and how they are laid out (house-models.js, LIT): columns
+    // times ten plus floors. At dusk and night about a quarter of the rooms are lit, counted in atlas space per house.
+    // The per-house number is rounded: interpolation noise in it would be blown up by the hash into speckled panes.
     const rooms=kind==='house'?/* glsl */`
-      if(ultraNight>.01){
+      if(ultraNight>.01 && vHouseLit>.5){
         vec2 cell=floor(vUv*4.0),inCell=fract(vUv*4.0);
-        float facade=step(cell.x,2.5)*step(mod(cell.y,2.0),.5);
-        float pane=facade*(1.0-smoothstep(.17,.24,max(houseTexel.r,houseTexel.g)))*(1.0-smoothstep(.02,.06,houseTexel.r-houseTexel.b));
-        vec2 roomId=vec2(floor(inCell.x*(cell.y<1.5?4.0:3.0))+cell.x*5.0,step(.4,inCell.y));
-        float room=fract(sin(dot(roomId+vHouseSeed*37.0,vec2(12.9898,78.233)))*43758.5453);
+        float columns=floor(vHouseLit/10.0+.01),floors=vHouseLit-columns*10.0;
+        float pane=(1.0-smoothstep(.17,.24,max(houseTexel.r,houseTexel.g)))*(1.0-smoothstep(.02,.06,houseTexel.r-houseTexel.b));
+        vec2 roomId=vec2(floor(columns>5.5?(inCell.x-.075)*5.9:inCell.x*columns)+cell.x*7.0,floors<2.5?step(.45,inCell.y):floor(inCell.y*floors-.05));
+        float room=fract(sin(dot(roomId+floor(vHouseSeed*97.0+.5)*.371,vec2(12.9898,78.233)))*43758.5453);
         outgoingLight+=vec3(1.0,.70,.34)*pane*step(.74,room)*ultraNight*.7*(.85+.15*sin(ultraWind.x*.7+room*30.0));
       }
     `:'';
-    // (r128 has no output_fragment chunk: the replacement below finds nothing there, see CLAUDE.md Build 330.)
-    if(rooms)shader.fragmentShader=shader.fragmentShader.replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );',rooms+'gl_FragColor = vec4( outgoingLight, diffuseColor.a );');
-    shader.fragmentShader=shader.fragmentShader.replace('#include <output_fragment>', /* glsl */`
+    shader.fragmentShader=shader.fragmentShader.replace(RHINE_OUTPUT, /* glsl */`
       vec2 patina=texture2D(ultraNoise,ultraPosition.xz*.019+ultraPosition.y*vec2(.011,-.008)).gb;
       outgoingLight *= (.82+.28*patina.x+.12*patina.y)*rhineCloudShadow(ultraPosition.xz,ultraPosition.y);
       ${foliage}
       ${roofWear}
       ${masonry}
+      ${rooms}
       outgoingLight=rhineDistanceLight(outgoingLight,ultraPosition);
-      #include <output_fragment>
+      ${RHINE_OUTPUT}
     `);
   }
 

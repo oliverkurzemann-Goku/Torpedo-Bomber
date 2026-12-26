@@ -35,7 +35,7 @@ assert(fs.readFileSync(path.join(out,'torpedo-carrier.html'),'utf8').includes("P
 {const credits=fs.readFileSync(path.join(out,'credits.html'),'utf8');
  for(const name of ['helijah','HappySunpore','Waroxed','Fight2FlyPhoto','Copernicus','OpenStreetMap','three.js'])assert(credits.includes(name),'credits page names '+name);
  assert(/<script[^>]+app-native\.js/.test(credits),'credits page is an app entry');
- for(const page of ['index.html','torpedo-carrier.html','remagen-mission.html'])assert(fs.readFileSync(path.join(out,page),'utf8').includes('credits.html?v=330'),page+' links the credits page');}
+ for(const page of ['index.html','torpedo-carrier.html','remagen-mission.html'])assert(fs.readFileSync(path.join(out,page),'utf8').includes('credits.html?v=331'),page+' links the credits page');}
 for(const name of ['tiger-i','tiger-i-field-grey','jagdpanther','sherman-m4a1','m16-mgmc','flak37-halftrack','ford-v8','ford-v8-cream','drb-01-10']){
  assert(fs.existsSync(path.join(out,'assets/ground-vehicles',name+'.glb')),'Missing new ground vehicle '+name);
 }
@@ -47,7 +47,7 @@ for(const name of ['bunker','observation-post','house','farm-ruin','town-ruin','
  const glb=fs.readFileSync(path.join(out,'assets/buildings',name+'.glb'));
  assert.equal(JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12))).asset.extras.license,'project-own');
 }
-for(const name of ['house-models.js','assets/buildings/houses-rhine.glb','assets/buildings/houses-okinawa.glb'])assert(fs.existsSync(path.join(out,name)),'Build 330: the modelled houses ship: '+name);
+for(const name of ['house-models.js','terrain-system/RhineHouses.js','okinawa/village-houses.js','assets/buildings/houses-rhine.glb','assets/buildings/houses-okinawa.glb'])assert(fs.existsSync(path.join(out,name)),'Build 330: the modelled houses ship: '+name);
 for(const file of ['tiger.glb','m16_mgmc.glb','flak88_sfl.glb','jagdpanther.glb','sherman_m4a1.glb','maus.glb','assets/remagen/ford1940','assets/remagen/drb0110','assets/ground-vehicles/source','assets/buildings/source']){
  assert(!fs.existsSync(path.join(out,file)),'Retired or reserve model shipped: '+file);
 }

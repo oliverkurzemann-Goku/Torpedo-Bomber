@@ -126,6 +126,23 @@ class HistoricalObjectManager {
     return replaced;
   }
 
+  // Build 331: the works as the modelled factory hall with its 35 m chimney. The group stays (targets and checkpoints
+  // refer to it); its two forms replace the plain boxes: one that stands, one that lies in ruins.
+  installFactory(pack){
+    if(!pack?.kinds.rhine_fabrik?.wreck)return 0;
+    let replaced=0;
+    for(const group of this.tiles.values())for(const sub of group?.userData.objects||[]){
+      const u=sub.userData;if(u.kind!=='factory'||u.forms)continue;
+      while(sub.children.length)sub.remove(sub.children[0]);
+      const rot=u.data.rotY||0,[w,h,d]=pack.kinds.rhine_fabrik.size,c=Math.cos(rot),s=Math.sin(rot);
+      let lo=Infinity,hi=-Infinity;for(const [a,b] of [[0,0],[-1,-1],[1,-1],[1,1],[-1,1]]){const lx=a*w/2,lz=b*d/2,y=this.terrain.getRenderedHeight(u.x+lx*c+lz*s,u.z-lx*s+lz*c);lo=Math.min(lo,y);hi=Math.max(hi,y);}
+      const stands=HouseModels.single(THREE,pack,'rhine_fabrik','near'),lies=HouseModels.single(THREE,pack,'rhine_fabrik','wreck',{wall:[.62,.60,.58],roof:[.55,.53,.52]});
+      for(const mesh of [stands,lies]){mesh.position.set(u.x,Math.min(hi+.02,lo+1.4),u.z);mesh.rotation.y=rot;sub.add(mesh);}
+      lies.visible=false;u.forms={stands,lies};u.chimney=u.foundationY+h;replaced++;
+    }
+    return replaced;
+  }
+
   // Historical meshes bake world coordinates. Lift their wrapper by the change
   // in rendered terrain height when a DEM tile changes resolution or morphs.
   refresh(){

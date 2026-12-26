@@ -113,24 +113,24 @@
       "changes": "scripts/prepare-instinct-1944.cjs: rig-contract node names and hinges, one node per tyre, parts merged by material, roughness maps halved, stores as nodes, muzzle markers. No delivered surface changes its shape."
     },
     "assets/buildings/houses-rhine.glb": {
-      "title": "Village houses Rhine — commissioned models (half-timbered house and plastered house)",
-      "author": "Built for the project owner Oliver Kurzemann by Instinct (package Build329_Testhaeuser, supplied 2026-12-25)",
-      "license": "commissioned by project owner (Instinct build); usage note in the package: may be edited, used commercially in the game and shipped with it, as far as Instinct holds rights in the files",
+      "title": "Village houses Rhine — commissioned models (26 building types)",
+      "author": "Built for the project owner Oliver Kurzemann by Instinct (packages Build329_Testhaeuser and Build330_Rhein, supplied 2026-12-25)",
+      "license": "commissioned by project owner (Instinct build); usage note in the packages: may be edited, used commercially in the game and shipped with it, as far as Instinct holds rights in the files",
       "source": "assets/buildings/source/instinct-houses/rhine_fachwerk_a.glb",
       "originalFile": "assets/buildings/source/instinct-houses/rhine_fachwerk_a.glb",
       "originalSha256": "3d0dd889e7484e7414796447d4dfe353b88830ededfe20be5d58bdf9845dba3b",
-      "evidence": "The unmodified supplied GLB files and the two text files are kept in assets/buildings/source/instinct-houses/. URHEBER_UND_NUTZUNG.txt states that models and atlases were made new for this package, that no external pictures, models or textures went in, and names four web pages as building-type references only.",
-      "changes": "scripts/prepare-instinct-houses.cjs: the houses of one region in one file with their shared atlas once, nodes renamed <house>_Near/_Far. Vertex data and atlas byte for byte as supplied; tints and snow are added by the game at run time."
+      "evidence": "The unmodified supplied GLB files and their text files are kept in assets/buildings/source/instinct-houses/ (second delivery: folder build331). The URHEBER_UND_NUTZUNG texts state that models and atlases were made new for these packages, that no external pictures, models or textures went in, and name web pages as building-type references only.",
+      "changes": "scripts/prepare-instinct-houses.cjs: the houses of one region in one file with their three atlases once each, nodes renamed <house>_Near/_Far/_Wreck. In five houses the few triangles whose texture coordinates reached across two atlas fields are folded back into one field; everything else byte for byte as supplied; tints, snow and lit windows are added by the game at run time."
     },
     "assets/buildings/houses-okinawa.glb": {
-      "title": "Village houses Okinawa — commissioned models (tiled and thatched farmhouse)",
-      "author": "Built for the project owner Oliver Kurzemann by Instinct (package Build329_Testhaeuser, supplied 2026-12-25)",
-      "license": "commissioned by project owner (Instinct build); usage note in the package: may be edited, used commercially in the game and shipped with it, as far as Instinct holds rights in the files",
+      "title": "Village houses Okinawa — commissioned models (20 building types)",
+      "author": "Built for the project owner Oliver Kurzemann by Instinct (packages Build329_Testhaeuser and Build330_Okinawa, supplied 2026-12-25)",
+      "license": "commissioned by project owner (Instinct build); usage note in the packages: may be edited, used commercially in the game and shipped with it",
       "source": "assets/buildings/source/instinct-houses/oki_minka_ziegel_a.glb",
       "originalFile": "assets/buildings/source/instinct-houses/oki_minka_ziegel_a.glb",
       "originalSha256": "3f92a14b34932de4688c706f8ae960e288dca513370d72c982ee5f913fffd9a2",
-      "evidence": "The unmodified supplied GLB files and the two text files are kept in assets/buildings/source/instinct-houses/. URHEBER_UND_NUTZUNG.txt states that models and atlases were made new for this package, that no external pictures, models or textures went in, and names four web pages as building-type references only.",
-      "changes": "scripts/prepare-instinct-houses.cjs: the houses of one region in one file with their shared atlas once, nodes renamed <house>_Near/_Far. Vertex data and atlas byte for byte as supplied; tints and snow are added by the game at run time."
+      "evidence": "The unmodified supplied GLB files and their text files are kept in assets/buildings/source/instinct-houses/ (second delivery: folder build331). The URHEBER_UND_NUTZUNG texts state that models and atlases were made new for these packages, that no external pictures, models or textures went in, and name web pages as building-type references only.",
+      "changes": "scripts/prepare-instinct-houses.cjs: the houses of one region in one file with their three atlases once each, nodes renamed <house>_Near/_Far/_Wreck. Everything else byte for byte as supplied; tints, snow and lit windows are added by the game at run time."
     }
   }
 }

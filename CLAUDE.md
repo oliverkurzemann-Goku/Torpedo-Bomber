@@ -1,5 +1,18 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**25.12.2026, Build 331: Alle 46 Gebäude von Instinct stehen in den Spielen, die Orte unterscheiden sich; die nie gezeichneten Ultra-Effekte (Fensterlicht, Mauerwerk, Wolkenschatten auf Gebäuden) sind repariert.**
+Nutzer: lud `Build330_Okinawa.zip` und `Build330_Rhein.zip` hoch (42 neue Gebäude). „Und dann auch gleich die Fehler reparieren, die dir bei den gebäudeschatten, Lichter in den Fenstern etc vorhin aufgefallen sind..“
+- **Paket:** `prepare-instinct-houses.cjs` packt jetzt bis zu drei Atlanten je Region (Rhein 26, Okinawa 20 Gebäude). Fünf Lieferungen hatten Dreiecke über Atlasfelder hinweg (`rhine_fabrik`, `rhine_bahnhof`, `rhine_kirche_b`, `rhine_ruine_a`, `rhine_ruine_b`); das Skript faltet sie ins Feld zurück, die Originale bleiben unverändert.
+- **Rhein (`terrain-system/RhineHouses.js`, reine Regeln; Einbau `OSMManager.addHouses`):** Ortsarten Winzerdorf, Bauerndorf, Kleinstadt, Backsteinsiedlung, höchstens zwei je Kartenkachel. 40 723 Häuser, alle 26 Arten. Kirchen, Höfe, Scheunen, Bahnhöfe und Ruinen haben eigene Regeln. Das Fabrikziel ist das neue Werk, zerstört zeigt es seine Ruine (`wreckRealTarget`, auch nach „Continue“).
+- **Okinawa (`okinawa/village-houses.js`, `okinawa/world.js`):** 14 Stroh-, 7 Fischer-, 6 Ziegeldörfer um eine Wegkreuzung, 973 Gebäude und 1 065 Mauerstücke, dazu Schreine, Gräber, Bootsschuppen, Höfe, Schulen und Zuckermühlen. Hafenlager haben Ruinen (`pacific-theater.js`). Die grauen Zufahrtsstreifen entfallen.
+- **Ultra-Effekte:** Sie hingen an `output_fragment`, das es in three.js r128 nicht gibt. Neuer Anker `gl_FragColor = vec4( outgoingLight, diffuseColor.a );`. Damit sind zum ersten Mal zu sehen: Fensterlicht, Mauerwerk und Alterung, Wolkenschatten auf Gebäuden und Bäumen, Blattstruktur, Straßen- und Wassereffekte. Sie wurden dabei nachgestellt, weil sie nie jemand gesehen hatte (z. B. Blätter seitenrichtig projiziert).
+- **Fensterlicht:** Der Zufallswert je Haus wird im Shader gerundet. Ohne das machte die Hashfunktion aus dem Interpolationsrauschen löchrige Fenster.
+- **Gemessen (High):** Rhein höchstens 503 Draws / 1,39 Mio. Dreiecke / 151 MB Texturen, Pazifik 650 / 1,69 Mio. / 161 MB. Engste Okinawa-Dorfblicke bis 699 Draws, 2,29 Mio. Dreiecke. App-Paket 168 MiB.
+- **Tests:** neu `shader-chunks.cjs` (jeder Shader-Anker muss in r128 existieren). `houses-browser.cjs` jetzt fünf Teile. `rhine-village-browser` erwartet keine eigenen Traufleisten mehr, die Modelle bringen sie mit.
+- **Läufe:** Syntax, Gelände 39, Okinawa-Unit grün. Browser grün: `browser-smoke`, `carrier-start`, `checkpoint`, `combat-sorties`, `convoy`, `crew-smoke`, `escort`, `europe-start`, `feedback`, `field-landing`, `gpu-relief`, `graphics-light`, `houses`, `hunt`, `intel`, `mission-regressions`, `p38`, `pacific-shadows`, `pacific-theater`, `pacific-ultra`, `pacific-ultra-land`, `render-budget`, `resize-flash`, `sea-holes`, `season-tracks`, `sites`, `static-matrices`, `surprises`, `surprises-pacific`, `woodland-edge`, `rhine-village`, `squad` (einmal rot bei „they fired“, danach zweimal grün; der Luftkampf darin hängt vom Zufall ab). Bilder `test-visuals/build331-*.png` (nicht im Repo).
+- Kennungen 331 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, Tests, iPad-Anleitung, geänderte Module `?v=331`). Register neu. Die drei Voraussetzungen aus dem Nachtrag zu Build 330 sind damit erledigt.
+**Offen:** Nicht am iPad gesehen. Die Ultra-Effekte ändern das ganze Rheinbild und kosten Grafikleistung, die hier nicht messbar ist. Häuser am Hang stecken bergseitig bis 1,66 m im Boden.
+
 **25.12.2026, Nachtrag Build 330 (nur Vorgaben, kein Spielcode):** Nutzer: „Wieviele verschiedenen Häusertypen soll instinct erstellen? … auch wenn sich Dörfer unterscheiden“
 - `MODELL-VORGABEN-GEBAEUDE.md` neu gegliedert: 46 Gebäude (Rhein 26, Okinawa 20), 4 geliefert, 42 neu, sortiert nach Ortsarten (Rhein: Winzerdorf, Bauerndorf, Kleinstadt, Backsteinsiedlung; Okinawa: Ziegel-, Stroh-, Fischerdorf). Je Region bis zu drei Atlanten, der gelieferte ist voll und bleibt unverändert.
 - **Vor dem Einbau nötig, noch nicht gebaut:** (1) `prepare-instinct-houses.cjs` und `house-models.js` können nur einen Atlas je Region. (2) Orte brauchen eine Ortsart, aus der `addHouses`/`modelHouse` nur vier bis sechs Typen wählen; alle Typen je Kachel zu mischen kostet je Art und Kachel einen Draw. (3) Eigene Regeln für Stadthauszeilen, Scheunen, Hof, Kirchen, Mauern, Ziele und Ruinen.
@@ -2165,7 +2178,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 330 · Thunderbolt Squadron BUILD 330 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 331 · Thunderbolt Squadron BUILD 331 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

@@ -89,11 +89,12 @@ const server=http.createServer((req,res)=>{
    if(!NavalAssets.label({type:'cruiser'}).includes('carrier')||!NavalAssets.label({type:'freighter',model:'submarine'}).includes('Ko-hyoteki'))throw Error('Incorrect radio type');
    const t=ships[0],p=t.group.position;const hull=shipBulletHit(t,new THREE.Vector3(p.x,p.y+4,p.z-250),new THREE.Vector3(p.x,p.y+4,p.z+250));
    if(!hull||shipBulletHit(t,new THREE.Vector3(p.x+100,4,p.z-250),new THREE.Vector3(p.x+100,4,p.z+250)))throw Error('Ship hit box incorrect');
-   const w=okinawaWorld,site=w.houseSites.find(p=>!p.modelled&&!p.damaged);if(!w.houseModels||w.houseSites.filter(p=>p.modelled).length<300)throw Error('Modelled village houses missing');   // Build 330: the drawn houses that remain keep the detail slots
-   w.updateVillageDetails(site.x,site.z);
-   if(w.nearBuildings.filter(o=>o.visible).length>(w.islandDetail?16:12)||!w.nearBuildings.some(o=>o.visible))throw Error('Village detail budget');
+   // Build 331: every village house is modelled; the drawn detail slots stay empty and the nearest houses take their near form.
+   const w=okinawaWorld,site=w.coastalTowns[0].houses[0];if(!w.houseModels||w.houseSites.filter(p=>p.modelled).length<800)throw Error('Modelled village houses missing');
+   w.updateVillageDetails(site.x,site.z);w.houseModels.update(site.x,site.y+20,site.z);
+   if(w.nearBuildings.some(o=>o.visible&&o.userData.site.modelled)||w.houseModels.report().near<20)throw Error('Village detail');
    renderer.setPixelRatio(.7);renderer.shadowMap.enabled=false;camera.position.set(10000+site.x+40,site.y+20,site.z+42);camera.lookAt(10000+site.x,site.y+3,site.z);scene.updateMatrixWorld(true);renderer.render(scene,camera);window.villageProof=renderer.domElement.toDataURL('image/png');
-   return {distance,hull,nearHouses:w.nearBuildings.filter(o=>o.visible).length,objects:w.objectCount};
+   return {distance,hull,nearHouses:w.houseModels.report().near,objects:w.objectCount};
   });console.log('Pacific capabilities, target approach, damage and village details:',pacific);
   fs.writeFileSync(path.join(out,'build173-okinawa-village.png'),Buffer.from((await page.evaluate(()=>villageProof)).split(',')[1],'base64'));
   assert.deepEqual(errors,[]);console.log('Build 173 mission regression WebGL: passed');

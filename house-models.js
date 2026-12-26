@@ -1,23 +1,32 @@
-/* Build 330: the modelled houses (built by Instinct, packed by scripts/prepare-instinct-houses.cjs) for both games.
- * One region = one GLB = one atlas = one material. A HouseField draws them: every village cell/tile holds one instanced
+/* Build 330/331: the modelled houses (built by Instinct, packed by scripts/prepare-instinct-houses.cjs) for both games.
+ * One region = one GLB with up to three atlases = as many materials. A HouseField draws them: every village cell/tile holds one instanced
  * batch of the Far form per house type (36-40 triangles), and the nearest houses are taken out of their batch and drawn
  * in the Near form (400-500 triangles) by one more instanced mesh per type. A house is always in exactly one of the two.
  * Per instance: matrix, a tint for walls and one for the roof (the roof is told apart by its place in the atlas), so a few
  * models give streets that do not repeat. Snow lies on everything that faces up (Rhine winter). */
 (function(root){
  'use strict';
- const FILES={rhine:'assets/buildings/houses-rhine.glb',okinawa:'assets/buildings/houses-okinawa.glb'},VERSION='330',cache=new Map();
+ const FILES={rhine:'assets/buildings/houses-rhine.glb',okinawa:'assets/buildings/houses-okinawa.glb'},VERSION='331',cache=new Map();
+ // Facades with rooms behind their windows, per atlas (named by one of its houses): atlas field "column,row from the top" ->
+ // rooms side by side * 10 + floors. The Rhine's lit windows (RhineUltra) read it; church, glass roof and slate stay dark.
+ const LIT={rhine_fachwerk_a:{'0,0':42,'1,0':42,'2,0':42,'0,2':32,'1,2':32,'2,2':32},
+  rhine_fachwerk_b:{'1,0':32,'2,0':32,'3,0':32,'2,1':32,'0,2':32,'1,2':32},
+  rhine_stadthaus_a:{'1,0':33,'2,0':33,'3,0':34,'2,1':32,'3,1':32,'0,2':63,'2,2':32}};
  // three r128, both games: Standard material, fog, instancing. Later patches (distance fade, Ultra) hook on top of this one.
- function dress(material,snow){
+ function dress(material,snow,lit){
   material.onBeforeCompile=shader=>{
-   shader.uniforms.houseSnow=snow;
+   shader.uniforms.houseSnow=snow;shader.uniforms.houseLit={value:lit};
    shader.vertexShader=shader.vertexShader.replace('#include <common>',`#include <common>
+attribute vec2 houseField;
 attribute vec3 houseWall;
 attribute vec3 houseRoof;
 varying vec3 vHouseTint;
 varying float vHouseTop;
-varying float vHouseSeed;`).replace('#include <begin_vertex>',`#include <begin_vertex>
-vec2 houseCell=floor(uv*4.0);
+varying float vHouseSeed;
+varying float vHouseLit;
+uniform float houseLit[16];`).replace('#include <begin_vertex>',`#include <begin_vertex>
+vec2 houseCell=floor(houseField*4.0);
+vHouseLit=houseLit[int(houseCell.x+houseCell.y*4.0+.5)];
 float houseTiles=step(houseCell.x,.5)*step(.5,mod(houseCell.y,2.0));
 vHouseTint=mix(houseWall,houseRoof,houseTiles);
 vHouseTop=smoothstep(.30,.55,normal.y);
@@ -27,6 +36,7 @@ vHouseSeed=fract(sin(dot(floor(instanceMatrix[3].xz*2.0),vec2(.0491,.1373)))*437
 #endif`);
    shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
 uniform float houseSnow;
+varying float vHouseLit;
 varying vec3 vHouseTint;
 varying float vHouseTop;
 varying float vHouseSeed;`).replace('#include <map_fragment>',`#include <map_fragment>
@@ -34,23 +44,35 @@ vec3 houseTexel=diffuseColor.rgb;
 diffuseColor.rgb*=vHouseTint;
 diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.76,.79,.82)+houseTexel*.12,vHouseTop*houseSnow);`);
   };
-  material.customProgramCacheKey=()=>'instinct-houses-330';
+  material.customProgramCacheKey=()=>'instinct-houses-331';
+ }
+ // The atlas field of each face, as the middle of its three texture coordinates: a corner on the edge between two fields
+ // would otherwise be told apart by rounding.
+ function field(THREE,geometry){
+  const g=geometry,uv=g.attributes.uv,at=new Float32Array(uv.count*2),index=g.index;
+  for(let t=0;t<index.count;t+=3){let u=0,v=0;for(let k=0;k<3;k++){u+=uv.getX(index.getX(t+k))/3;v+=uv.getY(index.getX(t+k))/3;}
+   for(let k=0;k<3;k++){const i=index.getX(t+k);at[i*2]=u;at[i*2+1]=v;}}
+  g.setAttribute('houseField',new THREE.BufferAttribute(at,2));return g;
  }
  function load(THREE,region,{srgb=true}={}){
   if(cache.has(region))return cache.get(region);
   const job=new Promise((yes,no)=>new THREE.GLTFLoader().load(FILES[region]+'?v='+VERSION,yes,undefined,no)).then(gltf=>{
-   const kinds={};let material=null;
+   const kinds={},materials=[],snow={value:0};
    gltf.scene.traverse(o=>{if(!o.isMesh)return;const m=/^(.*)_(Near|Far|Wreck)$/.exec(o.name);if(!m)return;
-    material??=o.material;(kinds[m[1]]??={})[m[2].toLowerCase()]=o.geometry;});
+    if(!materials.includes(o.material))materials.push(o.material);const k=kinds[m[1]]??={};k.material=o.material;k[m[2].toLowerCase()]=field(THREE,o.geometry);});
    for(const [name,k] of Object.entries(kinds)){
     if(!k.near||!k.far)throw Error(name+' lacks a Near or Far form');
     k.far.computeBoundingBox();const b=k.far.boundingBox;k.size=[b.max.x-b.min.x,b.max.y,b.max.z-b.min.z];k.name=name;
    }
-   if(!material||!Object.keys(kinds).length)throw Error('no houses in '+FILES[region]);
+   if(!materials.length)throw Error('no houses in '+FILES[region]);
    // The Rhine picture is written without output encoding: its colours must stay as painted (see Build 327).
-   if(material.map){if(!srgb)material.map.encoding=THREE.LinearEncoding;material.map.anisotropy=4;}
-   const snow={value:0};dress(material,snow);
-   return {region,kinds,material,snow};
+   for(const material of materials){
+    if(material.map){if(!srgb)material.map.encoding=THREE.LinearEncoding;material.map.anisotropy=4;}
+    const lit=new Float32Array(16),fields=LIT[Object.keys(LIT).find(kind=>kinds[kind]?.material===material)]||{};
+    for(const at in fields){const [x,y]=at.split(',').map(Number);lit[x+y*4]=fields[at];}
+    dress(material,snow,lit);
+   }
+   return {region,kinds,materials,snow};
   });
   cache.set(region,job);job.catch(()=>cache.delete(region));return job;
  }
@@ -60,7 +82,7 @@ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.76,.79,.82)+houseTexel*.12,vHouseTop
    for(const [kind,k] of Object.entries(pack.kinds)){
     const geometry=k.near.clone();
     for(const key of ['houseWall','houseRoof']){const a=new THREE.InstancedBufferAttribute(new Float32Array(cap*3),3);a.setUsage(THREE.DynamicDrawUsage);geometry.setAttribute(key,a);}
-    const mesh=new THREE.InstancedMesh(geometry,pack.material,cap);
+    const mesh=new THREE.InstancedMesh(geometry,k.material,cap);
     mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);mesh.name=name+' near '+kind;mesh.count=0;mesh.visible=false;
     mesh.frustumCulled=false;mesh.castShadow=true;mesh.receiveShadow=true;mesh.matrixAutoUpdate=false;parent.add(mesh);this.near[kind]=mesh;
    }
@@ -71,7 +93,7 @@ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.76,.79,.82)+houseTexel*.12,vHouseTop
    const THREE=this.THREE,k=this.pack.kinds[kind],n=items.length,geometry=k.far.clone();
    const wall=new Float32Array(n*3),roof=new Float32Array(n*3),m=new THREE.Matrix4(),q=new THREE.Quaternion(),p=new THREE.Vector3(),s=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
    geometry.setAttribute('houseWall',new THREE.InstancedBufferAttribute(wall,3));geometry.setAttribute('houseRoof',new THREE.InstancedBufferAttribute(roof,3));
-   const mesh=new THREE.InstancedMesh(geometry,this.pack.material,n),box=new THREE.Box3();mesh.name=name;
+   const mesh=new THREE.InstancedMesh(geometry,k.material,n),box=new THREE.Box3();mesh.name=name;
    items.forEach((h,i)=>{q.setFromAxisAngle(up,h.rot);m.compose(p.set(h.x,h.y,h.z),q,s.set(h.sx,h.sy,h.sz));mesh.setMatrixAt(i,m);wall.set(h.wall,i*3);roof.set(h.roof,i*3);box.expandByPoint(p);});
    box.min.y-=3;box.max.y+=k.size[1]*1.5;
    geometry.boundingSphere=box.getBoundingSphere(new THREE.Sphere());geometry.boundingSphere.radius+=Math.hypot(k.size[0],k.size[2]);
@@ -114,6 +136,21 @@ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.76,.79,.82)+houseTexel*.12,vHouseTop
   const clamp=v=>Math.max(min,Math.min(max,v));let sx=clamp(w/size[0]),sz=clamp(d/size[2]);
   if(sx>sz*skew)sx=sz*skew;if(sz>sx*skew)sz=sx*skew;return [sx,sz];
  }
- const api={load,Field:HouseField,fit,FILES};
+ // One house as a mesh of its own (targets: Near while it stands, Wreck afterwards).
+ function single(THREE,pack,kind,form='near',{wall=[1,1,1],roof=[1,1,1]}={}){
+  const k=pack.kinds[kind];if(!k?.[form])throw Error(kind+' has no form '+form);
+  const geometry=k[form].clone(),n=geometry.attributes.position.count,fill=c=>{const a=new Float32Array(n*3);for(let i=0;i<n;i++)a.set(c,i*3);return new THREE.BufferAttribute(a,3);};
+  geometry.setAttribute('houseWall',fill(wall));geometry.setAttribute('houseRoof',fill(roof));
+  const mesh=new THREE.Mesh(geometry,k.material);mesh.name=kind+' '+form;mesh.castShadow=mesh.receiveShadow=true;return mesh;
+ }
+ // Several houses of one kind as one draw, outside any field: items {x,y,z,rot,sx,sy,sz,wall,roof}.
+ function cluster(THREE,pack,kind,form,items){
+  const k=pack.kinds[kind];if(!k?.[form])throw Error(kind+' has no form '+form);
+  const geometry=k[form].clone(),n=items.length,mesh=new THREE.InstancedMesh(geometry,k.material,n),o=new THREE.Object3D();
+  for(const [key,of] of [['houseWall','wall'],['houseRoof','roof']])geometry.setAttribute(key,new THREE.InstancedBufferAttribute(new Float32Array(items.flatMap(h=>h[of]||[1,1,1])),3));
+  items.forEach((h,i)=>{o.position.set(h.x,h.y,h.z);o.rotation.set(0,h.rot||0,0);o.scale.set(h.sx||1,h.sy||1,h.sz||1);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);});
+  mesh.name=kind+' '+form;mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=false;return mesh;
+ }
+ const api={load,Field:HouseField,fit,single,cluster,FILES};
  root.HouseModels=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

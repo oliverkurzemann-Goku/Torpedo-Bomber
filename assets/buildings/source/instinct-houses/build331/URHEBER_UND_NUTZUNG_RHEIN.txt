@@ -1,0 +1,19 @@
+RHEIN · BUILD 330 · URHEBER UND NUTZUNG
+
+Erstellt mit Instinct für Oliver Kurzemann. Die Modelle und Texturatlanten
+in diesem ZIP wurden für dieses Paket neu erzeugt. Sie sind frei entworfene
+Gebäudetypen für das Rheintal um Remagen im März 1945, keine vermessenen
+Nachbauten. Es wurden keine Modelle, Fotos oder Texturen Dritter eingebaut.
+
+Soweit Instinct Rechte an diesen Modell- und Texturdateien hat, darfst du
+sie bearbeiten, in deinem Spiel kommerziell verwenden und mit dem Spiel
+weitergeben. Diese Erlaubnis gilt für die Paketdateien, nicht für die
+verlinkten Inhalte Dritter.
+
+Formreferenzen (keine übernommenen Assets):
+• LVR-Freilichtmuseum Kommern: Fachwerk, Bauernhöfe, Stallungen und
+  dörfliche Bauformen im Rheinland, darunter Westerwald/Mittelrhein.
+  https://www.lvr.de/freilichtmuseum-kommern/ueber-das-museum/das-freilichtmuseum/
+• Stadt Remagen: Fachwerk in Unkelbach und Oberwinter, Kripper
+  Feldbrandziegel und die Sammlung regionaler Bauformen der Ortsteile.
+  https://www.remagen.de/tourismus-veranstaltungen/touristische-highlights/stadtrundgang/ortsteile/

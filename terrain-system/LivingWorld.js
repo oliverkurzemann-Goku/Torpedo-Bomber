@@ -658,10 +658,16 @@ class LivingWorld {
   _buildAtmosphere(){
     const factory=this.landmarks.factory||[13201,20490];
     const rail=this.routes.rail[0]&&this._sample(this.routes.rail[0],this.routes.rail[0].length*.62);
-    this.smokeSources.push({x:factory[0],z:factory[1],y:this.terrain.getRenderedHeight(factory[0],factory[1])+30,color:0x55514a,scale:.42,every:3,tick:0});
+    this.smokeSources.push({x:factory[0],z:factory[1],y:this.landmarks.factoryTop||this.terrain.getRenderedHeight(factory[0],factory[1])+30,color:0x55514a,scale:.42,every:3,tick:0});
     const matrix=new THREE.Matrix4();let count=0;
     for(const tile of this.osm.tiles.values()){
-      const chimneys=tile.farGroup?.children.find(m=>m.name==='osmBuildingChimneys');if(!chimneys)continue;
+      const chimneys=tile.farGroup?.children.find(m=>m.name==='osmBuildingChimneys');
+      if(!chimneys){   // Build 331: modelled houses bring their own chimneys: smoke above the ridge of every 29th
+        const homes=tile.farGroup?.children.find(m=>m.userData.houses&&/haus/.test(m.userData.houses.kind)),h=homes?.userData.houses;
+        for(let i=0;h&&i<h.matrices.length/16&&count<24;i+=29,count++){const o=i*16,m=h.matrices;
+          this.smokeSources.push({x:m[o+12],z:m[o+14],y:m[o+13]+m[o+5]*h.size[1]+.6,color:0x8c877a,scale:.16,every:11,tick:count%11});}
+        continue;
+      }
       for(let i=0;i<chimneys.count&&count<24;i++){
         if(i%29)continue;chimneys.getMatrixAt(i,matrix);const e=matrix.elements;
         this.smokeSources.push({x:e[12],z:e[14],y:e[13]+.9,color:0x8c877a,scale:.16,every:11,tick:count%11});count++;

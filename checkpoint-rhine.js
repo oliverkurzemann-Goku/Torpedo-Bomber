@@ -33,10 +33,7 @@
   core.forEach((t,i)=>{
    const s=saved.targets[i];C.applyEntity(t,s,t.sub);
    if(!t.alive&&!t.entity&&t.site&&typeof siteWreck==='function')siteWreck(t,true);
-   else if(!t.alive&&!t.entity){t.sub.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.color.multiplyScalar(.32);}});
-    if(t.kind==='bridge'){t.sub.children[0].visible=false;if(t.sub.children[2])t.sub.children[2].visible=false;}
-    t.sub.userData.wreckOffset=-(t.kind==='bridge'?2:1.2);
-   }
+   else if(!t.alive&&!t.entity)wreckRealTarget(t);
   });
   flakUnits=flakUnits.filter(t=>t.alive);
   // Build 296: what the pilot had already found (search areas, found and last-seen targets)

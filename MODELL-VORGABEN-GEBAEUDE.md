@@ -1,8 +1,6 @@
 # Vorgaben für Gebäude-Modelle (Rhein und Okinawa)
 
-Stand: 25.12.2026, nach Build 330. Zum Weitergeben an Instinct. Am besten die ganze Datei schicken; die Technischen Regeln gelten für beide Blöcke.
-
-**Umfang: 46 Gebäude, davon 4 schon geliefert, also 42 neue** (Rhein 24, Okinawa 18).
+Stand: 25.12.2026, Build 331. **Alle 46 Gebäude sind geliefert und im Spiel** (Rhein 26, Okinawa 20). Die Datei bleibt als Vorlage für weitere Pakete.
 
 ## Dörfer sollen sich unterscheiden
 
@@ -136,11 +134,6 @@ Keine typisch festlandjapanischen Häuser (kein dunkelgraues Schwungdach, keine 
 
 ## Stand der Lieferung
 
-Die vier Probehäuser `rhine_fachwerk_a`, `rhine_putzhaus_a`, `oki_minka_ziegel_a` und `oki_minka_stroh_a` sind geprüft und seit Build 330 im Spiel. Maßstab, Farben, Dreieckszahl und Atlas passen, bitte genau so weiterbauen.
+Alle 46 Gebäude sind geprüft und seit Build 331 im Spiel. Maße, Fundamente, Dreieckszahlen und Atlanten passen.
 
-Der Rest kann in einem Rutsch kommen. Falls lieber in Paketen, dann in dieser Reihenfolge nach Wirkung im Spiel:
-
-1. Rhein, alle vier Ortsarten (Nr. 1 bis 19) und `rhine_kirche_a`.
-2. Okinawa, alle drei Ortsarten (Nr. 1 bis 13).
-3. Ziele mit `Wreck`: `rhine_bahnhof`, `rhine_fabrik`, `oki_schule`, `oki_zuckermuehle`, `oki_hafenschuppen`.
-4. Alles Übrige.
+**Ein Fehler in der Lieferung, für weitere Pakete wichtig:** Bei fünf Gebäuden (`rhine_fabrik`, `rhine_bahnhof`, `rhine_kirche_b`, `rhine_ruine_a`, `rhine_ruine_b`) reichten einzelne Dreiecke in der Textur über die Grenze zwischen zwei Atlasfeldern. Man hätte dort Streifen fremder Fassaden gesehen. `scripts/prepare-instinct-houses.cjs` legt sie beim Packen in ein Feld zurück, die Originale sind unverändert. Regel für neue Modelle: Jedes Dreieck bleibt mit allen drei Ecken in **einem** Feld.
