@@ -1,5 +1,13 @@
 ## Pacific aircraft details (Build 220)
 
+## USS Enterprise CV-6, second model (Build 333)
+
+`assets/ships/enterprise-cv6-v2.glb`: built by Instinct for the project owner (package `Enterprise-CV6-v2`, supplied 2026-12-26). The enclosed text
+states that geometry, texture coordinates and textures were made new, that no other game, third-party model or archive picture is included, and that
+the model may be edited, built in and distributed commercially with the game "as far as rights in our contribution exist". Photographs of the U.S. Navy
+served as references for shape only. Unmodified delivery: `assets/ships/source/enterprise-cv6-v2/`; changes: `scripts/prepare-carrier-v2.cjs`.
+It replaces the Enterprise described under "Enterprise (CV-6) and Kaga (Build 240)".
+
 ## Vehicles, props, plants and craters (Build 332)
 
 `assets/props/props-rhine.glb` and `props-okinawa.glb` are packed by `scripts/prepare-instinct-props.cjs` from three packages the

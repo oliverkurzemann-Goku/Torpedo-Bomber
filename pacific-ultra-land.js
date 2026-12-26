@@ -29,13 +29,13 @@ float pacCloudLight(vec3 w){
    +(finish?'\nvarying vec3 vPacSurface;\nuniform float uPacWet;':'')
    +(relief?'\nvarying vec2 vPacLocal;\nuniform sampler2D uPacRelief;\nuniform float uPacReliefOn;':'')+NOISE);
   if(finish){
-   const grain=finish==='deck'?'vPacSurface.xz*vec2(3.0,0.15)':finish==='hull'?'vPacSurface.xy*vec2(0.43,2.6)':'vPacWorld.xz*0.71';
-   const shade=finish==='deck'?'0.22':finish==='hull'?'0.18':'0.27';
+   const grain=finish==='deck'||finish==='planks'?'vPacSurface.xz*vec2(3.0,0.15)':finish==='hull'?'vPacSurface.xy*vec2(0.43,2.6)':'vPacWorld.xz*0.71';
+   const shade=finish==='planks'?'0.0':finish==='deck'?'0.22':finish==='hull'?'0.18':'0.27';
    frag=frag.replace('#include <map_fragment>','#include <map_fragment>\n'+
     'float pacRange=1.0-smoothstep(45.0,600.0,distance(cameraPosition,vPacWorld));\n'+
     'float pacGrain=pacNoise('+grain+');\n'+
     'diffuseColor.rgb*=1.0+pacRange*(pacGrain-0.47)*'+shade+';');
-   if(finish==='deck'||finish==='hull')frag=frag.replace('#include <roughnessmap_fragment>',
+   if(finish==='deck'||finish==='planks'||finish==='hull')frag=frag.replace('#include <roughnessmap_fragment>',
     '#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,max(.22,roughnessFactor*.48),uPacWet*pacRange*smoothstep(.27,.68,pacGrain));');
   }
   if(relief){
@@ -61,6 +61,7 @@ float pacCloudLight(vec3 w){
   function finishFor(o,m){
    if(!m?.isMeshStandardMaterial)return '';
    if(/^(deckPaint|woodDeck|flightDeck)$/i.test(m.name))return 'deck';
+   if(m.name==='Flugdeck Holz')return 'planks';   // Build 333: painted planks of its own, only the wet sheen is added
    if(/^(hullPaint|boot|redLead)$/i.test(m.name))return 'hull';
    if(/roofs|gables|coral gravel|tyre tracks|earth roads|farm tracks|coral garden walls|cultivated field rows|village houses/i.test(o.name))return 'island';
    return '';

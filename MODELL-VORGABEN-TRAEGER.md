@@ -1,8 +1,8 @@
 # Vorgaben für neue Flugzeugträger (USS Enterprise und Kaga)
 
-Stand: 26.12.2026, Build 332. Die Datei enthält zwei fertige Aufträge zum Kopieren. **Zuerst nur Block A plus Block B (Enterprise) schicken.** Wenn die im Spiel passt, folgt Block A plus Block C (Kaga).
+Stand: 26.12.2026, Build 333. **Die Enterprise (Block B) ist geliefert und im Spiel.** Offen ist die Kaga: Block A plus Block C schicken, darunter den Nachtrag.
 
-## Was an den jetzigen Trägern stört
+## Was an den Trägern gestört hat (Stand Build 332)
 
 Im Spiel angesehen (Anflug, Seite, Insel, Deck):
 
@@ -141,6 +141,20 @@ Oberfläche des Flugdecks   Y = 21,20 genau
 - Farbe: dunkelgrauer Rumpf, Deck in der Mitte helles Holz, vorn und achtern Stahl in
   Grau. Rote Kreisfläche auf dem Vordeck, rot-weiße Streifen am Heck.
 - Die Kaga dient im Spiel als eigenes Schiff in den Zero-Einsätzen und als Ziel.
+```
+
+## Nachtrag für die Kaga (aus der Prüfung der Enterprise, bitte mitschicken)
+
+```
+Die Enterprise passt sehr gut. Bitte Aufbau, Knotennamen und Texturen genauso
+wie bei enterprise-cv6-v2.glb. Zwei Fehler nicht wiederholen:
+- Ziffern und Zeichen auf dem Deck waren spiegelverkehrt (die Textur der
+  Markierungen lief quer zum Schiff gespiegelt). Bitte von oben und von hinten
+  gesehen prüfen.
+- Zwei Schottwände standen im Schacht von Elevator_1 (Z = 77 bis 78). Alle drei
+  Schächte müssen unter der Plattform bis zum Hangarboden leer sein.
+Außerdem das Holz des Decks heller: Im Spiel wirkt es deutlich dunkler als im
+Modellbetrachter.
 ```
 
 ## Was ich nach der Lieferung mache

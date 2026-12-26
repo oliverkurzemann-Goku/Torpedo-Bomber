@@ -1,0 +1,119 @@
+{
+  "file": "enterprise-cv6-v2.glb",
+  "bytes": 4586992,
+  "sha256": "f9e29a262622275392ce7a6e55d6ba8a1c10f63762aae8f16a3da8b59ba20e8f",
+  "rootTransforms": "identity",
+  "sections": {
+    "Near": {
+      "triangles": 27554,
+      "materials": [
+        "Stahlatlas",
+        "Flugdeck Holz",
+        "Deckmarkierungen",
+        "Galerienetze"
+      ],
+      "drawPrimitives": 14
+    },
+    "Far": {
+      "triangles": 4336,
+      "materials": [
+        "Fernform Schiff",
+        "Fernform Flugdeck"
+      ],
+      "drawPrimitives": 2
+    },
+    "Collision": {
+      "triangles": 1072,
+      "materials": [
+        "Kollision"
+      ],
+      "drawPrimitives": 1
+    }
+  },
+  "textures": {
+    "steel.jpg": {
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB"
+    },
+    "normal.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    "deck.jpg": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    "marks.png": {
+      "size": [
+        2048,
+        512
+      ],
+      "mode": "RGBA"
+    },
+    "grate.png": {
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA"
+    }
+  },
+  "measurements": {
+    "hullLengthM": 246.74,
+    "waterlineLengthM": 234.7,
+    "waterlineBeamM": 25.37,
+    "keelY": -7.91,
+    "deckLengthM": 244.45,
+    "deckBeamM": 26.21,
+    "deckY": 16.85,
+    "markLayerYOnFlat": 16.89,
+    "colliderComponents": 1,
+    "colliderWatertight": true,
+    "colliderWindingConsistent": true
+  },
+  "checks": {
+    "nearTopSurfaceSamples": 51467,
+    "collisionTopSurfaceSamples": 47138,
+    "markLayerSamples": 51467,
+    "Elevator_1": {
+      "topY": 16.85,
+      "averageZ": 77.3
+    },
+    "Elevator_2": {
+      "topY": 16.85,
+      "averageZ": 3.5
+    },
+    "Elevator_3": {
+      "topY": 16.85,
+      "averageZ": -74.8
+    },
+    "colliderFacesIntrudingIntoRunwayAboveDeck": 0,
+    "physicalFacesIntrudingIntoRunwayAboveDeck": 0,
+    "physicalFacesRisingBehindFlightDeck": 0,
+    "engineBuild332": "Not tested",
+    "khronos": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  },
+  "emptyGameAnchors": {
+    "Gun_127": 8,
+    "Gun_28": 4,
+    "Gun_20": 32,
+    "Exhaust": 2,
+    "Prop": 4
+  }
+}

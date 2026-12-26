@@ -1,6 +1,6 @@
-# Offline app asset register — Build 332
+# Offline app asset register — Build 333
 
-Checked 2026-10-23. 428 payload files, 71 model files, 174.4 MiB.
+Checked 2026-10-23. 429 payload files, 71 model files, 172.5 MiB.
 
 Generated from the actual dist-app payload by npm run app:assets. Hashes cover embedded textures too. This is an evidence inventory; no row is automatically approved for distribution. Acquisition dates remain unknown where not recorded.
 
@@ -65,7 +65,7 @@ Generated from the actual dist-app payload by npm run app:assets. Hashes cover e
 | assets/remagen/sites/fi103-ramp-own.glb | [Torpedo-Bomber project](https://commons.wikimedia.org/wiki/File:V1_launch_ramp_IWM_duxford.JPG) | project-own (original mesh and paint) | own-build-reference-review-open | 77f08ee13cc6571d3d49836682b560f1388b2bac9d724344b35d15d0b6ad8c1c |
 | assets/remagen/sites/flak-searchlight-own.glb | [Torpedo-Bomber project](https://www.artillerymuseum.com/wwii-flakscheinwerfer) | project-own (original mesh and paint) | own-build-reference-review-open | b821132200c002bf163d066822b66c43ffc484cb737e1cb8d2ea3b1fe833e0d9 |
 | assets/remagen/sites/wuerzburg-riese-own.glb | [Torpedo-Bomber project](https://www.caenlamer-tourisme.fr/affaires-patrimoine-culturel/station-radar-44-musee-franco-allemand/) | project-own (original mesh and paint) | own-build-reference-review-open | 8739b8194ac98051c7bbce74fd30a01fa28aff3d393bdde261d5a3cb24c5f0ed |
-| assets/ships/enterprise-cv6-1942.glb | [Torpedo-Bomber project](https://www.navsource.net/archives/02/06.htm) | project-own (original mesh and paint) | own-build-reference-review-open | 9079bc14b74716668e0c31c1100414e17fb1c0d67d1a80dc9155ea08b3488772 |
+| assets/ships/enterprise-cv6-v2.glb | [Built for the project owner Oliver Kurzemann by Instinct (package Enterprise-CV6-v2, supplied 2026-12-26)](assets/ships/source/enterprise-cv6-v2/enterprise-cv6-v2.glb) | commissioned by project owner (Instinct build); the enclosed text states that model and textures were made new and may be edited, used commercially in the game and shipped with it, as far as rights in the contribution exist | owner-commissioned-build | 9d6173e7d6907f1978251485b86e6b9de9e8465342ecb8ae17027ce246b69fa2 |
 | assets/ships/fleet-oiler-own.glb | [Torpedo-Bomber project](https://patcosta.com/wp-content/uploads/2024/07/FM-30-58-Military-Intelligence-Identification-of-Japanese-Naval-Vessels-Dec-1941.pdf) | project-own (original mesh and paint) | own-build-reference-review-open | eccc70f7216eba815fe4dcc6f3fce0e1ba97d4fd774991d7c0760cd652f86f3c |
 | assets/ships/fletcher.glb | [Torpedo-Bomber project](https://www.history.navy.mil/browse-by-topic/ships/modern-ships/uss-fletcher.html) | project-own (original mesh and paint) | own-build-reference-review-open | e561a87c0521accc8292ad7ec62fdb6028e8676b8ae51e914a3da7fb99fca00b |
 | assets/ships/hospital-ship-own.glb | [Torpedo-Bomber project](https://hikawamaru.nyk.com/en/history.html) | project-own (original mesh and paint) | own-build-reference-review-open | f708d2d1aceda0bc206249651fdf7566bc021cdacbbe73bb5643825ed0443a4b |

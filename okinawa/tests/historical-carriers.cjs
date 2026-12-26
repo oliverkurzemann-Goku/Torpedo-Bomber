@@ -1,5 +1,6 @@
 'use strict';
 
+// Build 333: the Enterprise checked here is the retired own build (assets/ships/source/); the ship in the game is tested in carrier-ship.cjs.
 // Principal dimensions and handedness are checked from exported vertices.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const validator=require('gltf-validator');
@@ -23,7 +24,7 @@ function close(a,b,label) {assert(Math.abs(a-b)<.015,label+': '+a+' versus '+b);
 
 function checkOutfitting(name,deckY){
   const ship=new THREE.Group(),model=new THREE.Group();ship.add(model);
-  outfitting.install(ship,model,name.startsWith('enterprise')?'enterprise':'kaga');
+  outfitting.install(ship,model,'kaga');
   const structure=ship.getObjectByName('carrier-bridge-platforms');
   const equipment=ship.getObjectByName('carrier-deck-equipment');
   const work=ship.getObjectByName('carrier-work-areas');
@@ -39,16 +40,7 @@ function checkOutfitting(name,deckY){
   for(let i=0;i<vertices.count;i++)if(vertices.getY(i)>deckY){
     assert(Math.abs(vertices.getX(i))>8.65,name+' keeps the aircraft lane clear');
   }
-  if(name.startsWith('enterprise')){
-    const ray=new THREE.Raycaster(new THREE.Vector3(-14,22,-.6),new THREE.Vector3(0,-1,0));
-    const collar=ray.intersectObject(structure)[0];
-    assert(collar&&collar.point.y>20.7&&collar.point.y<21.1,'funnel base overlaps the island collar');
-    ray.set(new THREE.Vector3(-14,18,-.6),new THREE.Vector3(0,1,0));
-    const plinth=ray.intersectObject(structure)[0];
-    assert(plinth&&plinth.point.y<19.6,'collar overlaps the top of the original island');
-    ray.set(new THREE.Vector3(-14.1,27,-9.6),new THREE.Vector3(0,-1,0));
-    assert(ray.intersectObject(structure)[0]?.point.y>=26.6,'the aft mast rests on the deckhouse');
-  }else{
+  {
     const ray=new THREE.Raycaster(new THREE.Vector3(5.1,16,-116),new THREE.Vector3(0,-1,0));
     close(ray.intersectObject(structure)[0]?.point.y,14.31,'Kaga aircraft stand on the aft hangar floor');
   }
@@ -65,7 +57,7 @@ function checkOutfitting(name,deckY){
 (async()=>{
   const reports=[];
   for(const [name,spec] of Object.entries(expected)){
-    const bytes=fs.readFileSync(path.join(root,'assets/ships',name+'.glb'));
+    const bytes=fs.readFileSync(path.join(root,name.startsWith('enterprise')?'assets/ships/source':'assets/ships',name+'.glb'));
     const jsonLength=bytes.readUInt32LE(12),json=JSON.parse(bytes.subarray(20,20+jsonLength));
     const bin=bytes.subarray(28+jsonLength);
     const checked=await validator.validateBytes(new Uint8Array(bytes));
@@ -93,7 +85,7 @@ function checkOutfitting(name,deckY){
       measured:{hullLength:hull.max[2]-hull.min[2],waterlineLength:waterline.max[2]-waterline.min[2],
         waterlineBeam:waterline.max[0]-waterline.min[0],draft:-hull.min[1],
         flightDeckLength:deck.max[2]-deck.min[2],flightDeckBeam:deck.max[0]-deck.min[0]},
-      island:'starboard, checked from all island vertices',glTF:{errors:0,warnings:0},outfitting:checkOutfitting(name,deck.min[1])});
+      island:'starboard, checked from all island vertices',glTF:{errors:0,warnings:0},outfitting:name.startsWith('kaga')?checkOutfitting(name,deck.min[1]):'retired'});
   }
   console.log(JSON.stringify(reports,null,2));
 })().catch(error=>{console.error(error);process.exitCode=1;});

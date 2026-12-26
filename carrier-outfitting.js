@@ -154,7 +154,7 @@
     }
 
     const specifications={
-      enterprise:{deck:16.85,pole:[-13.1,35.6,18],hull:0x536171,gear:0x826a3e,
+      enterprise:{deck:16.85,pole:[-11.55,36.85,15.78],hull:0x536171,gear:0x826a3e,
         stations:[[11.74,-96],[11.82,-91],[-11.80,43],[-11.84,98]], flags:[[0x9d3d36,0xe3d8b0],[0x405f77,0xc4a552],[0xc4a552,0x36495b]]},
       kaga:{deck:21.2,pole:[-13.7,33.45,43.3],hull:0x717b7e,gear:0x646b54,
         stations:[[-13.45,-65],[13.65,-28],[13.48,-24],[13.78,87]], flags:[[0xc7c1a2,0xa43d34],[0x3d586b,0xd2bc72],[0x96362e,0xe0d4ac]]}
@@ -162,29 +162,8 @@
 
     function build(kind){
       const structure=batch(),detail=batch(),hangar=batch(),lights=batch(),moving=batch(),s=specifications[kind],d=s.deck;
-      if(kind==='enterprise'){
-        // The upper face of the island is Y=19.6 and the original funnel starts at 20.7.
-        // Both members overlap this collar so it has no exposed seam.
-        structure.add(box,0x4b5968,-14.4,20.19,-.6,5.38,1.50,15.38);
-        structure.add(box,0x566475,-14.35,19.72,-.6,5.68,.28,15.66);
-        // The aft mast stands on a deckhouse directly behind the funnel.
-        structure.add(box,s.hull,-14.1,23.04,-10.2,3.8,6.96,4.4);
-        structure.add(box,steel,-14.1,26.54,-10.2,4.0,.18,4.55);
-        structure.add(box,edge,-16.02,25.42,-10.65,.05,.42,1.80);
-        for(const z of [-6.7,-3.65,-.6,2.45,5.5]){
-          structure.add(box,steel,-17.15,20.23,z,.18,1.45,.17);
-        }
-        for(const z of [16,29])platform(structure,-17.6,24.1,z,1.75,4.25,s.hull);
-        bridgeFittings(structure,-16.90,18.15,10,32);
-        for(const z of [-76,-30,8,50,79]){
-          const folded=z!==-30&&z!==50;
-          parkedAircraft(hangar,z===79?-3.9:z===-76?3.8:-.8,7.80,z,{folded});
-          fixture(hangar,lights,-7.8,15.1,z,16.0);
-          fixture(hangar,lights,7.8,15.1,z,16.0);
-        }
-        for(const z of [-74,5,50])cart(hangar,8.15,7.80,z,s.gear,0,'hangar');
-
-      }else{
+      // Build 333: the Enterprise model brings her own island, platforms and hangar. Only deck equipment and flags are added.
+      if(kind==='kaga'){
         structure.add(box,s.hull,-13.7,24.78,43.35,2.7,3.5,3.55);
         structure.add(box,steel,-13.7,26.50,43.35,2.92,.18,3.75);
         for(const z of [44,52])platform(structure,-16.2,d+4.3,z,1.67,3.15,s.hull);
@@ -202,7 +181,7 @@
         for(const x of [-8,0,8])fixture(hangar,lights,x,20.25,-111,20.68);
       }
       s.stations.forEach(([x,z],i)=>serviceStation(detail,x,d,z,s.gear,i));
-      const parkX=kind==='enterprise'?-10.95:-12.18,parkZ=kind==='enterprise'?35:64;
+      const parkX=kind==='enterprise'?-10.95:-12.18,parkZ=kind==='enterprise'?54:64;
       // A folded-wing aircraft under maintenance at the deck edge. The launch lane is clear.
       const narrow={add:(shape,paint,px,y,pz,sx,sy,sz,...r)=>detail.add(shape,paint,parkX+px*.56,y,pz,sx*.56,sy,sz,...r),
         beam:(paint,a,b,r)=>detail.beam(paint,[parkX+a[0]*.56,a[1],a[2]],[parkX+b[0]*.56,b[1],b[2]],r)};
@@ -211,10 +190,12 @@
       detail.add(box,0x655d45,parkX+.47,d+.18,parkZ+3.38,.53,.33,.64,0,-.3);
       cart(moving,0,0,0,s.gear,0,'crates');
       const [x,y,z]=s.pole;
-      const anchor=kind==='enterprise'?[-14.2,36.01,z]:[x,33.67,z];
-      structure.beam(edge,anchor,[x,y,z],.045);
-      structure.beam(edge,[x,y,z],[x,y,z-1.3],.042);
-      structure.beam(steel,[x,y,z-.58],[x,y-3.6,z-.58],.019);
+      if(kind==='enterprise')structure.beam(steel,[x,y,z-.58],[x,29.6,z-.58],.025);   // halyard from the yard down to the bridge
+      else{
+        structure.beam(edge,[x,33.67,z],[x,y,z],.045);
+        structure.beam(edge,[x,y,z],[x,y,z-1.3],.042);
+        structure.beam(steel,[x,y,z-.58],[x,y-3.6,z-.58],.019);
+      }
       return {structure:structure.finish(),detail:detail.finish(),hangar:hangar.finish(),lights:lights.finish(),moving:moving.finish()};
     }
 
@@ -266,8 +247,8 @@
       }
       add(group,'carrier-bridge-platforms',geometry.structure,std,true);
       add(details,'carrier-deck-equipment',geometry.detail,std,true);
-      add(details,'carrier-hangar-equipment',geometry.hangar,std,true);
-      const fixtures=add(details,'carrier-hangar-lanterns',geometry.lights,lens);
+      if(geometry.hangar.attributes.position.count)add(details,'carrier-hangar-equipment',geometry.hangar,std,true);
+      const fixtures=geometry.lights.attributes.position.count?add(details,'carrier-hangar-lanterns',geometry.lights,lens):null;
       const cartMesh=add(details,'carrier-service-cart',geometry.moving,std,true);cartMesh.visible=false;
       add(details,'carrier-signal-flags',geometry.flag.geometry,cloth);
       group.add(details);model.add(group);parts.set(ship,{details,flag:geometry.flag,cartMesh,fixtures,deck:specifications[kind].deck});
@@ -279,7 +260,7 @@
       if(!data)return;
       data.details.visible=ship.position.distanceToSquared(cameraPosition)<1600*1600;
       if(!data.details.visible)return;
-      data.fixtures.visible=!dark;
+      if(data.fixtures)data.fixtures.visible=!dark;
       data.cartMesh.visible=!!crew;
       if(crew){
         // Player carriers point along +world X. A cart's handle trails toward the crew.

@@ -306,7 +306,7 @@
   padding:4px 10px;border-radius:8px;background:rgba(10,18,26,.66);color:#e8f0e0;font:600 11px/1.35 ui-monospace,Menlo,monospace;
   white-space:pre;text-align:center;pointer-events:none;z-index:30}
 </style>
-<link rel="stylesheet" href="menu-layout.css?v=332">
+<link rel="stylesheet" href="menu-layout.css?v=333">
 <style>
 #jetCrewControls{position:fixed;z-index:12;top:max(68px,calc(env(safe-area-inset-top) + 68px));left:50%;transform:translateX(-50%);gap:6px;display:flex;align-items:center}
 #jetCrewControls[hidden],#jetReticle[hidden]{display:none}
@@ -382,7 +382,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
   <div id="perfHud" hidden></div>
   <div id="ltn" style="position:fixed;inset:0;background:#e6ecff;opacity:0;pointer-events:none;z-index:40;"></div>
   <div id="radio"></div>
-  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">BUILD 332</div>
+  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">BUILD 333</div>
 
   <!-- Optical landing aid -->
   <div id="lso">
@@ -438,7 +438,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
 
 <!-- Menu -->
 <div class="overlay" id="menu" data-campaign="pacific">
-  <div class="menuTop"><a id="selBtn" href="index.html?v=332">&#9664; Change Game</a><span class="menuMeta">PACIFIC OPERATIONS<br>BUILD 332</span></div>
+  <div class="menuTop"><a id="selBtn" href="index.html?v=333">&#9664; Change Game</a><span class="menuMeta">PACIFIC OPERATIONS<br>BUILD 333</span></div>
   <div class="card menuCard">
     <aside class="menuOverview" aria-label="Campaign and pilot options">
     <div class="campaignArt" aria-hidden="true"></div>
@@ -468,13 +468,13 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
       <button type="button" id="resetPacificEffects" style="min-height:44px">Reset harbor / convoy campaign effects</button>
     <div class="credit">
       Aircraft: Avenger V5 built for this game with ChatGPT after &ldquo;Grumman Tbm Avenger&rdquo; by helijah, &ldquo;STB Dauntless&rdquo; by HappySunpore, &ldquo;A6M Zero Low Poly&rdquo; by Waroxed (sketchfab.com), CC&#8209;BY&#8209;4.0 ·
-      <a href="credits.html?v=332" style="color:inherit">All credits &amp; licences</a>
+      <a href="credits.html?v=333" style="color:inherit">All credits &amp; licences</a>
     </div>
     </div></details>
     </aside>
     <section class="missionPanel" aria-label="Mission selection">
       <div class="secLbl">Choose your sortie · Pacific operations</div>
-      <a class="hangarLink" href="hangar.html?theatre=pacific&amp;v=332">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
+      <a class="hangarLink" href="hangar.html?theatre=pacific&amp;v=333">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
 <div id="missionSel" role="group" aria-label="Pacific missions"></div>
       <div id="missionBlurb" class="missionBlurb" aria-live="polite"></div>
       <div class="menuConfig">
@@ -559,7 +559,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
 <script src="graphics-quality.js?v=298"></script>
 <script src="graphics-light.js?v=292"></script>
 <script src="graphics-post.js?v=295"></script>
-<script src="pacific-ultra-land.js?v=331"></script>
+<script src="pacific-ultra-land.js?v=333"></script>
 <script src="pacific-ultra-finish.js?v=287"></script>
 <script src="aircraft-finish.js?v=327"></script>
 <script src="sortie-checkpoint.js?v=329"></script>
@@ -571,12 +571,12 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
 <script src="zero-canopy.js?v=323"></script>
 <script src="avenger-bay.js?v=329"></script>
 <script src="corsair-native.js?v=218"></script>
-<script src="naval-assets.js?v=326"></script>
+<script src="naval-assets.js?v=333"></script>
 <script src="aircraft-rotors.js?v=172"></script>
 <script src="combat-fx.js?v=297"></script>
 <script src="aircraft-smoke.js?v=176"></script>
 <script src="aircraft-damage.js?v=325"></script>
-<script src="ship-damage.js?v=206"></script>
+<script src="ship-damage.js?v=333"></script>
 <script src="torpedo-attack.js?v=206"></script>
 <script src="ship-contact.js?v=own-fleet-4"></script>
 <script src="flight-support.js?v=316"></script>
@@ -584,7 +584,8 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
 <script src="crew-visuals.js?v=179"></script>
 <script src="deck-activity.js?v=289"></script>
 <script src="carrier-finish.js?v=289"></script>
-<script src="carrier-outfitting.js?v=289"></script>
+<script src="carrier-outfitting.js?v=333"></script>
+<script src="carrier-ship.js?v=333"></script>
 <script src="ship-wakes.js?v=287"></script>
 <script src="pilot-bailout.js?v=329"></script>
 <script src="enemy-bailouts.js?v=326"></script>
@@ -665,6 +666,9 @@ PacificAssets.configure('assets/aircraft/corsair-f4u1d-own.glb',pacificReflect, 
 PacificAssets.configure('zero.glb',pacificReflect);
 PacificAssets.configure('assets/aircraft/avenger-v5.glb',pacificReflect, {textureLimit:2048});
 for(const file of ['d3a2-val','b5n2-kate'])PacificAssets.configure('assets/aircraft/'+file+'.glb',pacificReflect,{textureLimit:2048});   // Build 326
+// Build 333: the carriers keep their full paint on the iPad too; planks and deck lines vanished at 512 px.
+PacificAssets.configure('assets/ships/enterprise-cv6-v2.glb',root=>CarrierShip.finish(root),{textureLimit:2048});
+PacificAssets.configure('assets/ships/kaga-1942.glb',()=>{},{textureLimit:2048});
 let MODEL_YAW = -Math.PI/2;
 let MODEL_SCALE = 1;
 let COCKPIT_EYE = [0, 0.70, -1.5];
@@ -784,7 +788,7 @@ const AIM_X       = -75;         // ideal touchdown point
 // Build 240: USS Enterprise (CV-6) and IJN Kaga, June 1942, modelled in metres with the flight deck at the
 // game's deck height (Enterprise 16.85 m above her waterline; Kaga 21.2 m, so she rides 4.35 m deeper here).
 // Both keep +Z = bow, -X = starboard and the deck markers/exhaust outlets used by the launch/recovery code.
-const CARRIER_MODEL_URL   = 'assets/ships/enterprise-cv6-1942.glb?v=240';
+const CARRIER_MODEL_URL   = 'assets/ships/enterprise-cv6-v2.glb?v=333';
 const IJN_CARRIER_URL     = 'assets/ships/kaga-1942.glb?v=240';
 const IJN_SCALE           = 1;
 const IJN_DECK_Y_MODEL    = 21.2;
@@ -4251,7 +4255,8 @@ function updateFlak(dt){
       intelReveal(s);
       s.flakTimer=(0.30+Math.random()*0.35)*(s.fleetAlertT>0?.85:1)*(s.flakEase||1)*(s.blindT>0?2.6:1)/Math.max(.25,shipDamage?.performance(s).aa??1);
       // 3-round tracer burst, aimed with lead + spread
-      const from=new THREE.Vector3(s.group.position.x,10,s.group.position.z);
+      // Build 333: the new Enterprise fires from her own gun positions on the side that bears.
+      const from=(s.def?.model==='enterprise'&&typeof CarrierShip!=='undefined'&&CarrierShip.muzzle(THREE,s.group,P.pos))||new THREE.Vector3(s.group.position.x,10,s.group.position.z);
       const lead=P.pos.clone().addScaledVector(noseDir(),P.spd*1.1);
       for(let k=0;k<3;k++){
         const to=lead.clone().add(new THREE.Vector3((Math.random()-0.5)*70,
@@ -7459,7 +7464,7 @@ function loadPlaneModel(){
       }
       window.__eyeDbg='EYE '+COCKPIT_EYE.map(v=>v.toFixed(2)).join('/');
       const btEl=document.getElementById('buildTag');
-      if(btEl) btEl.textContent='BUILD 332 · '+window.__eyeDbg;
+      if(btEl) btEl.textContent='BUILD 333 · '+window.__eyeDbg;
       let seat=null;
       model.traverse(function(o){
         if(!o.isMesh||!o.material) return;
@@ -7507,8 +7512,7 @@ function loadCarrierModel(){
                         CARRIER_DZ);
       model.traverse(function(o){
         if(o.isMesh){
-          o.castShadow=true; o.receiveShadow=true; o.frustumCulled=true;   // real bounding spheres: the 110k-triangle hull is skipped when off screen
-          if(o.material){ o.material.side=THREE.DoubleSide; }
+          o.castShadow=true; o.receiveShadow=true; o.frustumCulled=true;   // real bounding spheres: the hull is skipped when off screen
         }
       });
       scene.add(root);
@@ -9053,7 +9057,7 @@ function setupUIButtons(){
   if(dbgT2) dbgT2.onclick=()=>{
     dbgOn=!dbgOn; GameRuntime.storage.setItem('dbgOn',dbgOn?'1':'0');
     const db=document.getElementById('dbgBox'); if(db) db.textContent=dbgOn?'✓':'';
-    if(!dbgOn){ const bt=document.getElementById('buildTag'); if(bt) bt.textContent='BUILD 332'; }
+    if(!dbgOn){ const bt=document.getElementById('buildTag'); if(bt) bt.textContent='BUILD 333'; }
   };
   const lu=document.getElementById('lookUp'), ld=document.getElementById('lookDn');
   let _lookT=0;
@@ -9069,7 +9073,7 @@ function setupUIButtons(){
   if(pb) pb.addEventListener('pointerdown',e=>{ e.preventDefault(); togglePause(e.pointerId===991?'Paused — controller Menu button.':undefined); });
   const rb=document.getElementById('resumeBtn'); if(rb) rb.onclick=resumeGame;
   const mb=document.getElementById('menuBtn'); if(mb) mb.onclick=exitToMenu;
-  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenu(true);window.location.href='index.html?v=332';};
+  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenu(true);window.location.href='index.html?v=333';};
   document.getElementById('resultBtn').onclick=()=>{
     // the logbook borrows this screen from the menu — send the player straight back
     if(logbookOpen){ logbookOpen=false; showOverlay('menu'); return; }
@@ -9412,7 +9416,7 @@ function animate(){
     notice.style.cssText='position:fixed;inset:0;z-index:999998;background:rgba(15,20,15,.95);color:#e8ddbc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font:16px system-ui';
     const title=document.createElement('h2');title.textContent='Simulation interrupted';
     const detail=document.createElement('p');
-    detail.textContent='BUILD 332 · '+(MISSIONS[mission]?.sub||'Menu')+' · '+error.message;
+    detail.textContent='BUILD 333 · '+(MISSIONS[mission]?.sub||'Menu')+' · '+error.message;
     const reload=document.createElement('button');reload.textContent='Reload game';
     reload.style.cssText='padding:12px 24px;font:inherit';reload.onclick=()=>location.reload();
     notice.appendChild(title);notice.appendChild(detail);notice.appendChild(reload);document.body.appendChild(notice);
@@ -9786,10 +9790,21 @@ function pacificCloudShade(w){
   if(timeMode==='night')return 0;
   return w.cover>=.9?.12:.18+.5*(w.cover||0);
 }
+// Build 333: the platforms only move while nobody needs the flight deck. Gear or hook down, or close to the ship: all flush.
+function carrierElevators(){
+  if(state===ST.SERVICE)return 'forward';                        // the aircraft is parked aft of platform 1
+  if(state!==ST.FLIGHT||!P.alive||P.onDeck||P.deckRun||P.arrestRun)return 'up';
+  if(P.gear>.4||P.gearTgt>.5||P.pos.x-carrierX<-300&&Math.abs(P.pos.z)<250&&P.pos.y<250)return 'up';
+  return 'all';
+}
 function renderPacific(){
   const time=clock.elapsedTime,dark=timeMode==='night';
   carrierOutfitting.update(isIJN()?ijnCarrierModel:carrierModel,camera.position,time,dark,deckActivity?.crew[0]?.pose);
-  for(const ship of ships)if(ship.def.type==='cruiser')carrierOutfitting.update(ship.group,camera.position,time,dark);
+  if(!isIJN())CarrierShip.update(carrierModel,camera.position,Math.min(.05,frameIntervalForGraphics||0),{elevators:carrierElevators()});
+  for(const ship of ships)if(ship.def.type==='cruiser'){
+    carrierOutfitting.update(ship.group,camera.position,time,dark);
+    if(ship.def.model==='enterprise')CarrierShip.update(ship.group,camera.position,Math.min(.05,frameIntervalForGraphics||0));
+  }
   pacificLandTick(frameIntervalForGraphics||0);
   if(pacificUltra){
     const active=state!==ST.MENU&&state!==ST.RESULT;

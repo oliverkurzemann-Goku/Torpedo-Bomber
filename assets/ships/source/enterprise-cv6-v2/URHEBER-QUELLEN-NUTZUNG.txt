@@ -1,0 +1,34 @@
+USS ENTERPRISE (CV-6) | Modell und Texturen
+
+Erstellt von Instinct für Oliver, Dezember 2026. Geometrie, UVs und
+Texturdateien wurden neu für dieses Paket erstellt. Es sind keine anderen
+Spiele, 3D-Fremdmodelle oder Archivbilder als Assets oder Texturen enthalten.
+
+Nutzung: Das neu erstellte Modell und seine Texturen dürfen ohne zusätzliche
+Gebühr im Spiel bearbeitet, eingebaut und mit dem Spiel auch kommerziell
+veröffentlicht und vertrieben werden, soweit Rechte an unserem Beitrag
+bestehen und von uns eingeräumt werden können. Eine Namensnennung ist dafür
+nicht erforderlich. Die Erlaubnis erstreckt sich nicht auf die verlinkten
+Referenzfotos, etwaige Rechte Dritter oder Kennzeichen.
+
+Referenzen (nur für Form und Gestaltung):
+- Oliver, technische Vorgaben für Build 332, 26.12.2026, Blöcke A und B:
+  verbindliche Zielmaße, Achsen, Landefläche und Spielknoten.
+- U.S. Navy / Naval History and Heritage Command, 80-G-32225,
+  4. Juni 1942: Seitenprofil und Verhältnis von Rumpf, Deck und Insel.
+  https://www.history.navy.mil/our-collections/photography/wars-and-events/world-war-ii/midway/80-G-32225.html
+- Naval Historical Center / ibiblio, 80-G-7745, 4. Juni 1942: Planken,
+  metallische Zurrleisten und Abstandsstencil als sichtbare Vorbilder.
+  https://ibiblio.org/hyperwar/OnlineLibrary/photos/images/g00001/g07745.jpg
+- NavSource, Enterprise CV-6, Pearl Harbor/Midway 1942, u.a. 19-N-29691
+  (Insel und Radar) und 80-G-66121 (vor Midway).
+  https://navsource.org/archives/02/06a.htm
+- Naval History and Heritage Command, DANFS, Enterprise VII (CV-6):
+  Identität und Hintergrund; für Spielmaße (inkl. Tiefgang) gilt das Briefing.
+  https://www.history.navy.mil/research/histories/ship-histories/danfs/e/enterprise-cv-6-vii.html
+
+Form und Farben sind eine auf Juni 1942 bezogene Spielrekonstruktion,
+kein Vermessungsmodell. Die beschrifteten Deckstreifen sind vom Foto
+inspiriert. Die vollständige Linienführung, die Anordnung aller Ziffern und
+die grossen Decksechsen sind für das Spiel interpretiert und für den
+4. Juni 1942 nicht lückenlos belegt.

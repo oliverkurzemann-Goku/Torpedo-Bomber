@@ -151,6 +151,16 @@
       "originalSha256": "4dc1902a1f8a56f3f41b8edc7f8bc14ea0677d121205cf242df295e0b0b5114f",
       "evidence": "The unmodified supplied files with their text files are kept in assets/props/source/ (rhine, okinawa, landscape).",
       "changes": "scripts/prepare-instinct-props.cjs: one file per region with each atlas once; nodes renamed <name>_Near/_Far, ground marks Mark_<name>; identical vertices of the plants merged; surfaces, texture coordinates and pictures as supplied. Season tint and snow are added by the game at run time."
+    },
+    "assets/ships/enterprise-cv6-v2.glb": {
+      "title": "USS Enterprise CV-6, June 1942 — commissioned model",
+      "author": "Built for the project owner Oliver Kurzemann by Instinct (package Enterprise-CV6-v2, supplied 2026-12-26)",
+      "license": "commissioned by project owner (Instinct build); the enclosed text states that model and textures were made new and may be edited, used commercially in the game and shipped with it, as far as rights in the contribution exist",
+      "source": "assets/ships/source/enterprise-cv6-v2/enterprise-cv6-v2.glb",
+      "originalFile": "assets/ships/source/enterprise-cv6-v2/enterprise-cv6-v2.glb",
+      "originalSha256": "f9e29a262622275392ce7a6e55d6ba8a1c10f63762aae8f16a3da8b59ba20e8f",
+      "evidence": "The unmodified delivery with its text files is kept in assets/ships/source/enterprise-cv6-v2/.",
+      "changes": "scripts/prepare-carrier-v2.cjs: painted deck figures turned the right way round, two bulkhead pieces removed from the shaft of elevator 1; everything else as supplied."
     }
   }
 }

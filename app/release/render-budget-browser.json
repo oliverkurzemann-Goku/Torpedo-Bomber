@@ -8,43 +8,43 @@
   "views": [
    {
     "heading": 0,
-    "triangles": 1356965,
-    "calls": 386
+    "triangles": 1354193,
+    "calls": 398
    },
    {
     "heading": 45,
-    "triangles": 1340287,
-    "calls": 481
+    "triangles": 1322897,
+    "calls": 482
    },
    {
     "heading": 90,
-    "triangles": 1305385,
-    "calls": 504
+    "triangles": 1290976,
+    "calls": 511
    },
    {
     "heading": 135,
-    "triangles": 1286132,
+    "triangles": 1289144,
     "calls": 446
    },
    {
     "heading": 180,
-    "triangles": 1369235,
-    "calls": 469
+    "triangles": 1367050,
+    "calls": 449
    },
    {
     "heading": 225,
-    "triangles": 1276317,
-    "calls": 479
+    "triangles": 1245579,
+    "calls": 454
    },
    {
     "heading": 270,
-    "triangles": 1089707,
-    "calls": 420
+    "triangles": 1101515,
+    "calls": 415
    },
    {
     "heading": 315,
-    "triangles": 1260735,
-    "calls": 400
+    "triangles": 1260743,
+    "calls": 404
    }
   ],
   "textureMB": 174.22135416666677,
@@ -57,101 +57,101 @@
    {
     "where": "fleet",
     "heading": 0,
-    "triangles": 564098,
-    "calls": 358
+    "triangles": 454964,
+    "calls": 305
    },
    {
     "where": "fleet",
     "heading": 45,
-    "triangles": 437824,
-    "calls": 308
+    "triangles": 437754,
+    "calls": 274
    },
    {
     "where": "fleet",
     "heading": 90,
-    "triangles": 286129,
-    "calls": 183
+    "triangles": 286083,
+    "calls": 161
    },
    {
     "where": "fleet",
     "heading": 135,
-    "triangles": 253256,
-    "calls": 181
+    "triangles": 253206,
+    "calls": 163
    },
    {
     "where": "fleet",
     "heading": 180,
-    "triangles": 353994,
-    "calls": 243
+    "triangles": 244852,
+    "calls": 190
    },
    {
     "where": "fleet",
     "heading": 225,
-    "triangles": 253322,
-    "calls": 199
+    "triangles": 253248,
+    "calls": 164
    },
    {
     "where": "fleet",
     "heading": 270,
-    "triangles": 240488,
-    "calls": 178
+    "triangles": 240458,
+    "calls": 165
    },
    {
     "where": "fleet",
     "heading": 315,
-    "triangles": 856993,
-    "calls": 413
+    "triangles": 857027,
+    "calls": 435
    },
    {
     "where": "island",
     "heading": 0,
-    "triangles": 1643413,
-    "calls": 691
+    "triangles": 1643451,
+    "calls": 712
    },
    {
     "where": "island",
     "heading": 45,
-    "triangles": 1313794,
-    "calls": 413
+    "triangles": 1313860,
+    "calls": 450
    },
    {
     "where": "island",
     "heading": 90,
-    "triangles": 914344,
-    "calls": 298
+    "triangles": 914340,
+    "calls": 303
    },
    {
     "where": "island",
     "heading": 135,
-    "triangles": 871258,
-    "calls": 375
+    "triangles": 871032,
+    "calls": 357
    },
    {
     "where": "island",
     "heading": 180,
-    "triangles": 1112088,
-    "calls": 550
+    "triangles": 1002950,
+    "calls": 501
    },
    {
     "where": "island",
     "heading": 225,
-    "triangles": 806010,
-    "calls": 309
+    "triangles": 806022,
+    "calls": 319
    },
    {
     "where": "island",
     "heading": 270,
-    "triangles": 937017,
-    "calls": 390
+    "triangles": 937347,
+    "calls": 393
    },
    {
     "where": "island",
     "heading": 315,
-    "triangles": 1270089,
-    "calls": 500
+    "triangles": 1270085,
+    "calls": 502
    }
   ],
-  "textureMB": 185.66015625000009,
+  "textureMB": 232.41015625000014,
   "shadows": true,
   "tier": "high"
  }

@@ -27,7 +27,7 @@ const SPECS = {
       'https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/80-G-10000/80-G-10150.html',
       'https://mommtx.org/uss-enterprise-cv-6'
     ],
-    file:'enterprise-cv6-1942.glb'
+    file:'enterprise-cv6-1942.glb',folder:'source/'   // retired in Build 333: the game sails enterprise-cv6-v2.glb
   },
   kaga: {
     title:'IJN Kaga, June 1942',navy:'japan',hullLength:247.65,waterlineLength:240.30,
@@ -88,7 +88,7 @@ class Carrier extends Ship {
   marker(name,point,properties={}) {this.markers.push({name,point,properties});}
   finish() {
     const spec=this.spec;
-    this.save('assets/ships/'+spec.file,{paintFactory:createCarrierPaint,uvMapper:carrierUV,
+    this.save('assets/ships/'+(spec.folder||'')+spec.file,{paintFactory:createCarrierPaint,uvMapper:carrierUV,
       extras:{nativeNaval:'historical-carrier-1942-v1',units:'metres',bow:[0,0,1],starboard:[-1,0,0],
         dimensions:{hullLength:spec.hullLength,waterlineLength:spec.waterlineLength,waterlineBeam:spec.beam,
           flightDeckLength:spec.deckLength,flightDeckBeam:spec.deckBeam,draft:spec.draft},

@@ -1,0 +1,74 @@
+{
+ "loaded": {
+  "sizes": {
+   "Stahlatlas map": 2048,
+   "Stahlatlas normalMap": 1024,
+   "Flugdeck Holz map": 1024,
+   "Deckmarkierungen map": 2048,
+   "Galerienetze map": 128
+  },
+  "exhaust": 2,
+  "deck": [
+   16.87,
+   16.87,
+   16.87,
+   16.87,
+   16.87
+  ]
+ },
+ "approach": {
+  "near": true,
+  "far": false,
+  "solidDrawn": false,
+  "radar": 0.417,
+  "lifts": [
+   16.85,
+   16.85,
+   16.85
+  ]
+ },
+ "elevator": {
+  "near": true,
+  "far": false,
+  "solidDrawn": false,
+  "radar": 1.859,
+  "lifts": [
+   9.98,
+   12.36,
+   9.98
+  ]
+ },
+ "calledUp": [
+  16.85,
+  16.85,
+  16.85
+ ],
+ "far": {
+  "near": false,
+  "far": true,
+  "solidDrawn": false,
+  "radar": 4.209,
+  "lifts": [
+   16.85,
+   16.85,
+   16.85
+  ]
+ },
+ "target": {
+  "spread": 16,
+  "low": 15.413999328150721,
+  "high": 16.640499300845196,
+  "scale": 1
+ },
+ "targetView": {
+  "near": true,
+  "far": false,
+  "solidDrawn": false,
+  "radar": 0.083,
+  "lifts": [
+   16.85,
+   16.85,
+   16.85
+  ]
+ }
+}

@@ -1,5 +1,22 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**26.12.2026, Build 333: neue USS Enterprise von Instinct im Pazifikspiel, mit fahrenden Aufzügen, drehendem Radar und lesbarem Deck.**
+Nutzer: lud `Enterprise-CV6-v2.zip` hoch (gebaut nach `MODELL-VORGABEN-TRAEGER.md`), ohne Text. Ausgelegt wie die früheren Modellpakete: prüfen, dann einbauen.
+- **Prüfung:** Maße, Deckhöhe 16,85 m, freie Bahn |X| < 11, Knotennamen und Validator (0/0) wie bestellt. Nah 27 554, Fern 4 336 Dreiecke (alte Enterprise 111 612). Beiliegender Text erlaubt die kommerzielle Nutzung im Spiel, „soweit Rechte an unserem Beitrag bestehen“.
+- **Zwei Fehler der Lieferung, behoben in `scripts/prepare-carrier-v2.cjs`** (Original unverändert in `assets/ships/source/enterprise-cv6-v2/`): Die „6“ an Bug und Heck und die kleinen Entfernungszahlen waren spiegelverkehrt gemalt. Zwei Wandstücke standen im Schacht von Aufzug 1. Jetzt liest sich die hintere 6 im Anflug, die vordere von vorn, die Zahlen (20 bis 50) in Flugrichtung.
+- **`carrier-ship.js` (`CarrierShip`), für alle nach den Vorgaben gebauten Träger:**
+  - `finish` einmal am Quellmodell: Nur `Collision` ist fest, dazu Rauchauslässe (2) und ein hellerer Holzton (`DECK`, C), weil das Deck im Spiel fast schwarzblau wirkte.
+  - `update` je Bild: Fernform ab 1 300 m, zurück unter 1 180 m; Radar; Aufzüge. Die fahren nur bei freiem Deck. Fahrwerk, Haken oder Nähe zum Schiff holt sie in 4,5 s nach oben (`carrierElevators`).
+  - `muzzle`: Als Ziel (Kate, Rottenangriff) feuert sie aus ihren echten Geschützständen statt aus der Schiffsmitte.
+- **`carrier-outfitting.js`:** Insel- und Hangarteile nur noch für die Kaga. Auf der Enterprise bleiben Deckgerät, Flaggen und das abgestellte Flugzeug.
+- **Texturen in voller Größe auf dem iPad** für beide Träger (2 048 statt 512 px). Das betrifft auch die alte Kaga.
+- Die alte Enterprise liegt in `assets/ships/source/` und ist nicht mehr in der App.
+- **Gemessen (Ultra/High):** Pazifik höchstens 712 Draws / 1,64 Mio. Dreiecke, Texturen 186 → 232 MB (volle Trägertexturen, Budget 350), App-Paket 172,5 MiB.
+- **Tests:** neu `carrier-ship.cjs` und `carrier-ship-browser.cjs` (Bilder `test-visuals/build333-*.png`, nicht im Repo). Angepasst: `historical-carriers` (alte Enterprise nur noch als Archiv), `ship-contact-browser`, `browser-smoke`.
+- **Läufe:** Syntax, Gelände 39, alle Okinawa-Unit-Tests grün. Browser grün: `carrier-ship`, `carrier-start`, `carrier-recovery`, `carrier-weather-gear`, `ship-contact`, `torpedo-attack`, `imperial` (fünf Teile), `pacific-ultra`, `pacific-ultra-land`, `pacific-shadows`, `pacific-theater`, `checkpoint`, `render-budget`, `deck-night`, `takeoff-briefing`, `static-matrices`, `sortie-preview`, `browser-smoke`.
+- Kennungen 333 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, Tests, iPad-Anleitung, geänderte Module `?v=333`). Register neu.
+**Offen:** Nicht am iPad gesehen. Kaga noch die alte; Auftrag samt Nachtrag steht in `MODELL-VORGABEN-TRAEGER.md`. Die Aufzüge sind nur Optik (kein Flugzeug fährt mit), der feste Boden bleibt auch bei abgesenkter Plattform auf Deckhöhe.
+
 **26.12.2026, Nachtrag Build 332 (nur Vorgaben, kein Spielcode):** Nutzer: „Was wären die Vorgaben um den Carrier neu zu bauen?“
 - Neu `MODELL-VORGABEN-TRAEGER.md`: kopierbare Aufträge für Enterprise und Kaga (Knoten `Near`/`Far`/`Collision`, Deck eben auf Y 16,85 bzw. 21,20, Startbahn |X| < 11 frei, keine Fangseile, Aufzüge und Radar als eigene Knoten).
 - **Dabei gefunden, nicht geändert:** `pacific-assets.js` verkleinert die Trägertexturen auf Touch-Geräten auf 512 px (keine Ausnahme wie bei den Flugzeugen). Im Bildvergleich verschwinden dadurch Deckmarkierungen und Planken. Abhilfe: `PacificAssets.configure('assets/ships/enterprise-cv6-1942.glb',…,{textureLimit:2048})`, ebenso Kaga.
@@ -2198,7 +2215,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 332 · Thunderbolt Squadron BUILD 332 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 333 · Thunderbolt Squadron BUILD 333 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

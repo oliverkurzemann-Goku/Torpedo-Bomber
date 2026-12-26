@@ -15,7 +15,7 @@
   oiler:{propellers:2,file:'fleet-oiler-own',length:143.5,draft:8.08,yaw:0,name:'Fleet oiler'},
   yamato:{propellers:4,file:'yamato-1945-own',length:263,draft:10.4,yaw:0,name:'Battleship Yamato'},
   // Build 326: the target of the Japanese sorties - the same USS Enterprise the player lands on elsewhere (246.7 m, keel 7.91 m)
-  enterprise:{propellers:4,file:'enterprise-cv6-1942',length:246.7,draft:7.91,yaw:0,name:'USS Enterprise'}
+  enterprise:{propellers:4,file:'enterprise-cv6-v2',length:246.74,draft:7.91,yaw:0,cache:'333',name:'USS Enterprise'}
  };
  const tasks=new Map(),templates=new Map();
  function key(def){return def.model||(def.type==='destroyer'?'samidare':'cargo');}
@@ -34,7 +34,7 @@
  function load(name){
   if(tasks.has(name))return tasks.get(name);
   const spec=specs[name];if(!spec)return Promise.reject(Error('Unknown ship model: '+name));
-  const task=PacificAssets.loader().load('assets/ships/'+spec.file+'.glb?v=own-fleet-4',gltf=>{
+  const task=PacificAssets.loader().load('assets/ships/'+spec.file+'.glb?v='+(spec.cache||'own-fleet-4'),gltf=>{
    const template=normalize(gltf.scene,spec);templates.set(name,template);return template;
   }).then(()=>templates.get(name));
   tasks.set(name,task.catch(e=>{tasks.delete(name);throw e;}));return tasks.get(name);

@@ -1,5 +1,11 @@
 # Historical carriers: USS Enterprise (CV-6) and IJN Kaga (Build 240)
 
+> **Build 333:** the game sails a new Enterprise, `assets/ships/enterprise-cv6-v2.glb`, built by Instinct to `MODELL-VORGABEN-TRAEGER.md`.
+> The unmodified delivery is in `assets/ships/source/enterprise-cv6-v2/`; `scripts/prepare-carrier-v2.cjs` turns the mirrored deck figures
+> and removes two bulkheads from the shaft of elevator 1. `carrier-ship.js` drives near/far form, radar, elevators, smoke outlets (2) and gun
+> muzzles; only the node `Collision` is solid. Test: `okinawa/tests/carrier-ship.cjs`, `carrier-ship-browser.cjs`. Everything about the
+> Enterprise below describes the retired own build, kept in `assets/ships/source/enterprise-cv6-1942.glb` (not in the app). The Kaga is unchanged.
+
 Both carriers replace USS Midway and Zuihō in the Pacific game (`torpedo-carrier.html`). The text below is the package
 README delivered with the models; the section "In the game" at the end records how they are wired in.
 

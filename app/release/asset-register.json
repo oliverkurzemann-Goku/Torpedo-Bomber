@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 332,
+  "build": 333,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 182922017,
-    "fileCount": 428,
+    "bytes": 180845203,
+    "fileCount": 429,
     "modelCount": 71,
-    "manifestSha256": "b2782434a66f1e4690d5ac6e88d4114e90d8e02855457fd2f8c13c8f7212df9f"
+    "manifestSha256": "52ccbf794deb9e815da37f7a54c7ea57111518c2d87527b241335dfabb410dde"
   },
   "files": [
     {
       "path": "ASSET-CREDITS.md",
-      "bytes": 45101,
-      "sha256": "56b190592933b4a8c4bf30e66330420c7fbe6a4509a2591f34e16773ab107f28",
+      "bytes": 45829,
+      "sha256": "664686553bfe4331206528c0249e19f7307328b34ce5e85357c9bafa88eb2b51",
       "kind": "code-or-notice"
     },
     {
@@ -497,9 +497,9 @@
       "kind": "model"
     },
     {
-      "path": "assets/ships/enterprise-cv6-1942.glb",
-      "bytes": 6677032,
-      "sha256": "9079bc14b74716668e0c31c1100414e17fb1c0d67d1a80dc9155ea08b3488772",
+      "path": "assets/ships/enterprise-cv6-v2.glb",
+      "bytes": 4593800,
+      "sha256": "9d6173e7d6907f1978251485b86e6b9de9e8465342ecb8ae17027ce246b69fa2",
       "kind": "model"
     },
     {
@@ -756,14 +756,20 @@
     },
     {
       "path": "carrier-outfitting.js",
-      "bytes": 15806,
-      "sha256": "8e29dcda357c5f7cfaf19ef0f8af8ada8056d0392bc63f13f7ebd40e6cdecf47",
+      "bytes": 14939,
+      "sha256": "4e7e753a17e98b733b8443d768d022b796e099f611d7bdbfe57b74745510b23d",
       "kind": "code-or-notice"
     },
     {
       "path": "carrier-recovery.js",
       "bytes": 2662,
       "sha256": "d3e22151b060dd78149ba3632390ac4106c1a89ef5a8a288e7dd79c5ce9a7c41",
+      "kind": "code-or-notice"
+    },
+    {
+      "path": "carrier-ship.js",
+      "bytes": 5069,
+      "sha256": "ea5a315bad2c15574c7f26f8fb61d5e795582bad06692b1188bc90318b95938b",
       "kind": "code-or-notice"
     },
     {
@@ -798,8 +804,8 @@
     },
     {
       "path": "credits.html",
-      "bytes": 6745,
-      "sha256": "b34f8bd5ba07ca1f5867db22e3695ff9b5cf821ba8cee2dff6c9362b7d244d87",
+      "bytes": 6791,
+      "sha256": "d5b569f22c1c4c62580ef27440f6837bee0e473fbd345be82bd5a58c83328008",
       "kind": "code-or-notice"
     },
     {
@@ -967,7 +973,7 @@
     {
       "path": "hangar.html",
       "bytes": 5134,
-      "sha256": "4614775bccec43dbc38e05adb0bd5c68724c3a8754d7a5e4b1f6051305e860ae",
+      "sha256": "065bf5ba4f818ee86b18874ff8c0d852f20ed6202bb90b3765330840aa7b142c",
       "kind": "code-or-notice"
     },
     {
@@ -991,7 +997,7 @@
     {
       "path": "index.html",
       "bytes": 8122,
-      "sha256": "6d090e39f96765725a7faebd86f01b23d77cf23d6d0b863ae3497680a5fd63b3",
+      "sha256": "0e973ae5995b1d92e2ac0529ac3256f61488a248a444eedf1f29091479dd7e8b",
       "kind": "code-or-notice"
     },
     {
@@ -1044,8 +1050,8 @@
     },
     {
       "path": "naval-assets.js",
-      "bytes": 3509,
-      "sha256": "32be20234d361c73f2e33c9c099fd7dafb1068e9fedc98402e21af97d116b0d0",
+      "bytes": 3537,
+      "sha256": "b7f3685e228b865bb8c077154b1d36c1823f08b7d05afc1269bc6c50c64e4dfd",
       "kind": "code-or-notice"
     },
     {
@@ -1146,8 +1152,8 @@
     },
     {
       "path": "pacific-ultra-land.js",
-      "bytes": 11404,
-      "sha256": "a22e90e3084a1bf730be5acb40bef003e90b762eb60ccb176a8c303201f5f330",
+      "bytes": 11585,
+      "sha256": "9a039a939636f6727ebaef7da06dbf785521ab43d4ac0b92bb725a32f0c8977a",
       "kind": "code-or-notice"
     },
     {
@@ -1195,7 +1201,7 @@
     {
       "path": "remagen-mission.html",
       "bytes": 711699,
-      "sha256": "8ed5147e155fed87957a663183135ba6ac9ff69a9933ace034f91279ef69ff91",
+      "sha256": "84f6222655da2bb98fff42eba035ab83e2b9fbce5f6872635dde235920bea04e",
       "kind": "code-or-notice"
     },
     {
@@ -1236,8 +1242,8 @@
     },
     {
       "path": "ship-damage.js",
-      "bytes": 7401,
-      "sha256": "4897c697761576e2b52d32592c6d358a1500a3f96f236816816a17abad121d29",
+      "bytes": 7423,
+      "sha256": "86db2f523605b6bcffb9f4f84dbe5005dcc1fc8794ec7ff8b382ecf677e1140d",
       "kind": "code-or-notice"
     },
     {
@@ -2502,8 +2508,8 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 645646,
-      "sha256": "f94bbdd65e919c26defa7bd6a698bb288560a7abf209374248006a6c0f1125ad",
+      "bytes": 646857,
+      "sha256": "d1254b7e63a054bb22a573b82ff2319a6f0873de7e6a4b4fff87ae560c1b5ac9",
       "kind": "code-or-notice"
     },
     {
@@ -4015,28 +4021,28 @@
       "nextAction": "Own mesh and paint; review the recorded reference source and any applicable attribution/share-alike obligations; credits kept in ASSET-CREDITS.md."
     },
     {
-      "path": "assets/ships/enterprise-cv6-1942.glb",
-      "bytes": 6677032,
-      "sha256": "9079bc14b74716668e0c31c1100414e17fb1c0d67d1a80dc9155ea08b3488772",
-      "title": "USS Enterprise CV-6, June 1942",
-      "uploader": "Torpedo-Bomber project",
+      "path": "assets/ships/enterprise-cv6-v2.glb",
+      "bytes": 4593800,
+      "sha256": "9d6173e7d6907f1978251485b86e6b9de9e8465342ecb8ae17027ce246b69fa2",
+      "title": "USS Enterprise CV-6, June 1942 — commissioned model",
+      "uploader": "Built for the project owner Oliver Kurzemann by Instinct (package Enterprise-CV6-v2, supplied 2026-12-26)",
       "originalRightsholder": null,
-      "sourceUrl": "https://www.navsource.net/archives/02/06.htm",
+      "sourceUrl": "assets/ships/source/enterprise-cv6-v2/enterprise-cv6-v2.glb",
       "acquiredOn": null,
-      "declaredLicense": "project-own (original mesh and paint)",
+      "declaredLicense": "commissioned by project owner (Instinct build); the enclosed text states that model and textures were made new and may be edited, used commercially in the game and shipped with it, as far as rights in the contribution exist",
       "licenseUrl": null,
-      "licenseEvidence": "Exact runtime GLB asset.extras",
+      "licenseEvidence": "The unmodified delivery with its text files is kept in assets/ships/source/enterprise-cv6-v2/.",
       "sourceCheck": null,
-      "embeddedImageCount": 1,
+      "embeddedImageCount": 5,
       "externalImages": [],
-      "originalFile": null,
-      "originalSha256": null,
-      "changes": "Original geometry and procedural weathered paint. Historical photography informs the design; no photograph is embedded.",
-      "issue": "own-build-reference-review-open",
+      "originalFile": "assets/ships/source/enterprise-cv6-v2/enterprise-cv6-v2.glb",
+      "originalSha256": "f9e29a262622275392ce7a6e55d6ba8a1c10f63762aae8f16a3da8b59ba20e8f",
+      "changes": "scripts/prepare-carrier-v2.cjs: painted deck figures turned the right way round, two bulkhead pieces removed from the shaft of elevator 1; everything else as supplied.",
+      "issue": "owner-commissioned-build",
       "commercialPermissionDocument": null,
       "bundleRedistributionGrant": null,
       "releaseApproved": false,
-      "nextAction": "Own mesh and paint; review the recorded reference source and any applicable attribution/share-alike obligations; credits kept in ASSET-CREDITS.md."
+      "nextAction": "Commissioned for the owner (ChatGPT build); keep the owner statement and the original file; check that no third-party mesh or texture went into it."
     },
     {
       "path": "assets/ships/fleet-oiler-own.glb",
