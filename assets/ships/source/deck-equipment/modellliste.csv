@@ -1,0 +1,21 @@
+﻿Datei;Modell;Gruppe;Breite X (m);Höhe Y (m);Länge Z (m);Dreiecke;Materialien;Bytes
+schlepper-usn.glb;Schlepper US Navy;Fahrzeuge;1.4600;1.2565;2.6605;6122;1;856484
+schlepper-ijn.glb;Schlepper Kaga;Fahrzeuge;1.4600;1.2565;2.6605;6242;1;872324
+karren-kurz-leer.glb;Kurzer Transportwagen, leer;Fahrzeuge;0.9910;0.4904;1.9570;2432;1;369356
+karren-kurz-beladen.glb;Kurzer Transportwagen, beladen;Fahrzeuge;0.9910;0.7975;1.9570;3688;1;535156
+karren-lang-leer.glb;Langer Transportwagen, leer;Fahrzeuge;1.0110;0.4904;2.9270;3464;1;505588
+karren-lang-beladen.glb;Langer Transportwagen, beladen;Fahrzeuge;1.0110;0.7902;2.9270;4784;1;679828
+bombenattrappe.glb;Bombenattrappe;Ladung;0.4220;0.4220;1.4900;752;1;147584
+torpedoattrappe.glb;Torpedoattrappe;Ladung;0.3840;0.3840;2.4500;816;1;156036
+holzkiste-klein.glb;Holzkiste, klein;Ladung;0.6610;0.4083;1.0445;4128;1;593232
+holzkiste-gross.glb;Holzkiste, groß;Ladung;0.9410;0.6378;1.3345;4032;1;580564
+stahlfass-blaugrau.glb;Stahlfass, blaugrau;Ladung;0.5904;0.8900;0.5904;1532;1;250552
+stahlfass-rot.glb;Stahlfass, rot;Ladung;0.5904;0.8900;0.5904;1532;1;250544
+feuerloescher.glb;Feuerlöscher;Deckausrüstung;0.2948;0.7029;0.2314;868;1;162904
+zurrklampe.glb;Zurrklampe;Deckausrüstung;0.6300;0.2355;0.3800;744;1;146572
+radkeile.glb;Radkeile mit Leine;Deckausrüstung;0.4741;0.1440;0.7900;184;1;72608
+taurolle.glb;Taurolle;Deckausrüstung;1.1116;0.0509;0.7224;1848;1;292292
+crew-usn-einweiser.glb;Einweiser US Navy;Deckpersonal;1.1129;1.8015;0.5135;3032;1;448560
+crew-usn-knieend.glb;Deckhand US Navy, kniend;Deckpersonal;0.7608;1.5274;1.0800;3032;1;448560
+crew-ijn-einweiser.glb;Einweiser Kaga;Deckpersonal;1.1129;1.8015;0.5135;3092;1;456484
+crew-ijn-deckhand.glb;Deckhand Kaga;Deckpersonal;0.6860;1.7161;0.5339;3092;1;456484

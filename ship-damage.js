@@ -7,7 +7,7 @@
   function state(ship){
    if(states.has(ship))return states.get(ship);
    const g=ship.group;g.updateWorldMatrix(true,true);const inv=g.matrixWorld.clone().invert(),box=new THREE.Box3(),surfaces=[];
-   g.traverse(o=>{if(!o.isMesh||!o.geometry||o.userData.shipProxy)return;
+   g.traverse(o=>{if(!o.isMesh||!o.geometry||o.userData.shipProxy||o.userData.shipLoose)return;
     const geo=o.geometry.clone(),p=geo.attributes.position;if(p.normalized){const data=new Float32Array(p.count*3),div=p.array instanceof Int16Array?32767:65535;for(let i=0;i<p.count;i++){data[i*3]=p.getX(i)/div;data[i*3+1]=p.getY(i)/div;data[i*3+2]=p.getZ(i)/div;}geo.setAttribute('position',new THREE.BufferAttribute(data,3));}
     geo.computeBoundingBox();const m=new THREE.Mesh(geo,material);m.matrixWorld.multiplyMatrices(inv,o.matrixWorld);box.union(geo.boundingBox.clone().applyMatrix4(m.matrixWorld));surfaces.push(m);
    });

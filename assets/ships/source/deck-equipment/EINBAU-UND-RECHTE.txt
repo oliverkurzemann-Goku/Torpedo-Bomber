@@ -1,0 +1,43 @@
+DECK-AUSRÜSTUNG | ENTERPRISE & KAGA | BUILD 332
+
+20 eigenständige GLBs. Die vorhandenen Schiffsdateien bleiben unverändert.
+Fahrzeuge und Figuren sind starr: keine Animation, Kollisionskörper, Lichter,
+Skripte oder Spielmechanik. Ladungen sind rein optische Attrappen.
+
+EINBAU
+1. Benötigte GLB aus Modelle/ als eigenständiges Objekt laden. 1 Einheit = 1 m.
+   +Y oben, +Z vorne. Der Nullpunkt sitzt mittig unter dem Modell, auf Y = 0.
+   Drehung um Y für die gewünschte Ausrichtung. Position und Drehung relativ
+   zum Schiff angeben und die Objektgruppe an das Schiff hängen, damit sie
+   dessen Bewegung mitmacht. Nicht als Teil von Near oder Collision einbacken.
+2. Deckhöhe relativ zur Wasserlinie: Enterprise Y = 16,85 m; Kaga Y = 21,20 m.
+   Bei einem eigenen Deck-Parent dessen lokalen Nullpunkt berücksichtigen.
+   Den mittleren 22-m-Streifen (X = −11 bis +11 m) komplett freihalten.
+   Die ganze Modellbreite nach der Drehung prüfen, nicht nur den Nullpunkt.
+   Die Prop-Platzierung darf Aufzüge, Deckränder und Spielflächen nicht blockieren.
+3. Demo-Positionen stehen in platzierung-beispiele.csv (Semikolon, Dezimalpunkt,
+   Yaw in Grad um +Y, X positiv = Backbord). Sie sind optionale Startwerte,
+   kein Importskript. 25 Stichproben je gedrehter Hüllbox prüften die Auflage
+   gegen Near und Collision aus den veröffentlichten GLBs; alle 19 Hüllboxen
+   liegen außerhalb der Landebahn, ohne paarweise Überschneidung in X/Z.
+   Die Positionen ersetzen keinen Test mit Deinen Flugzeugen und bei Seegang.
+4. Jedes Modell hat ein Mesh, ein Material und eine eingebettete 256×256-Textur.
+   Kein Draco, Meshopt oder KTX2. Bei vielen Kopien desselben Objekts kannst Du
+   Geometrie und Material wiederverwenden oder Instanzen nutzen, sofern Dein
+   Spiel das unterstützt. Auf dem iPad und in Build 332 noch nicht getestet.
+
+ANSICHTEN UND MESSUNG
+Ansichten/ zeigt die exportierten GLBs, keine Vorabskizzen. Einzelbilder sind
+zur Erkennbarkeit separat gerahmt. Deckbilder verwenden die gelieferten
+Träger-GLBs und sind Einbauvorschläge. Die Trägerschiffe sind nicht im ZIP.
+Modelle und Maße in modellliste.csv (X Breite, Y Höhe, Z Tiefe/Länge).
+Alle Prop-GLBs: Khronos glTF Validator ohne Fehler, Warnungen oder Infos.
+
+HERKUNFT UND NUTZUNG
+Modelle, Farbvarianten und Textur in diesem Set wurden für dieses Projekt
+mit Instinct neu erstellt. Keine fremden Modelle oder Texturen übernommen.
+Formen und Kleidung sind spielgerechte, von den 1940ern inspirierte Designs,
+keine maßgetreuen Rekonstruktionen historischer Ausrüstung oder Uniformen.
+Die gelieferten Modelle, ihre Textur und Varianten dürfen im Spiel verwendet,
+bearbeitet und als Teil des Spiels auch kommerziell veröffentlicht werden.
+Die Vorschauen zeigen zur Einordnung die separat gelieferten Schiffe.

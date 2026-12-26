@@ -1,0 +1,20 @@
+﻿Traeger;Datei;X (m);Y (m);Z (m);Drehung Y (grad);X min;X max;Z min;Z max
+enterprise;schlepper-usn.glb;12;16.85;-21.5;0;11.2700;12.7300;-22.8303;-20.1697
+enterprise;karren-kurz-beladen.glb;12.05;16.85;-24.2;0;11.5545;12.5455;-25.1785;-23.2215
+enterprise;crew-usn-einweiser.glb;12.18;16.85;-18.7;-30;11.6800;12.6048;-19.1028;-18.2878
+enterprise;crew-usn-knieend.glb;12.15;16.85;-25.95;20;11.7541;12.6245;-26.4293;-25.4858
+enterprise;stahlfass-blaugrau.glb;12.5;16.85;-27.35;0;12.2048;12.7952;-27.6452;-27.0548
+enterprise;feuerloescher.glb;12.52;16.85;-27.92;0;12.3726;12.6674;-28.0357;-27.8043
+enterprise;holzkiste-klein.glb;12.3;16.85;-28.74;15;11.8725;12.7271;-29.2714;-28.2101
+enterprise;radkeile.glb;12.22;16.85;-19.73;0;11.9830;12.4570;-20.1250;-19.3350
+enterprise;taurolle.glb;12.2;16.85;-29.72;0;11.6442;12.7558;-30.0812;-29.3588
+kaga;schlepper-ijn.glb;13.1;21.2;36;6;12.2705;13.8712;34.6672;37.3760
+kaga;karren-lang-beladen.glb;13.45;21.2;32.75;10;12.7557;14.0615;31.2470;34.2156
+kaga;crew-ijn-einweiser.glb;13.3;21.2;37.98;-20;12.7647;13.7778;37.6178;38.3189
+kaga;crew-ijn-deckhand.glb;11.77;21.2;34.3;31;11.4288;12.1127;34.0356;34.6721
+kaga;stahlfass-rot.glb;14.45;21.2;29.35;0;14.1548;14.7452;29.0548;29.6452
+kaga;stahlfass-blaugrau.glb;14.43;21.2;28.52;0;14.1348;14.7252;28.2248;28.8152
+kaga;feuerloescher.glb;14.53;21.2;30.3;0;14.3826;14.6774;30.1843;30.4157
+kaga;holzkiste-gross.glb;13.25;21.2;28.44;22;12.5986;13.9009;27.7045;29.1741
+kaga;zurrklampe.glb;14.67;21.2;35.35;0;14.3550;14.9850;35.1600;35.5400
+kaga;radkeile.glb;14.16;21.2;37.92;0;13.9230;14.3970;37.5250;38.3150

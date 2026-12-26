@@ -2,7 +2,7 @@
 /* Build 333/334: the USS Enterprise and the Kaga (delivered by Instinct to MODELL-VORGABEN-TRAEGER.md) and carrier-ship.js.
  *   * the shipped Enterprise is what scripts/prepare-carrier-v2.cjs makes of the untouched delivery, byte for byte, the Kaga is the delivery itself;
  *     validator 0/0; triangles and textures inside the brief;
- *   * the deck is level (16.85 / 21.2 m) and the aircraft lane |X| < 11 is free, also with the deck equipment; the shafts are empty; the figures read the right way round;
+ *   * the deck is level (16.85 / 21.2 m) and the aircraft lane |X| < 11 is free; the shafts are empty; the figures read the right way round;
  *   * only the closed form is solid; near/far form, radar, elevators (20/60/120 FPS, always flush when an aircraft needs the deck) and gun muzzles. */
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict'),validator=require('gltf-validator');
 const root=path.resolve(__dirname,'../..');global.THREE=require('three');global.self=global;global.window=global;
@@ -10,7 +10,7 @@ class ImageStub{constructor(){this.listeners={};this.width=this.height=1;}addEve
 global.Image=ImageStub;global.document={createElementNS:()=>new ImageStub()};
 vm.runInThisContext(fs.readFileSync(path.join(root,'vendor/GLTFLoader-r128.js'),'utf8'));
 const CarrierShip=require('../../carrier-ship.js'),{prepare,readPng,SOURCE,TARGET,SIXES}=require('../../scripts/prepare-carrier-v2.cjs');
-const outfitting=require('../../carrier-outfitting.js').create(THREE);
+const outfitting=require('../../carrier-outfitting.js').create(THREE,{load:async file=>{const b=fs.readFileSync(path.join(root,file.split('?')[0]));return new Promise((y,n)=>new THREE.GLTFLoader().parse(b.buffer.slice(b.byteOffset,b.byteOffset+b.length),'',g=>y(g.scene),n));}});
 const image=bytes=>{const n=bytes.readUInt32LE(12),j=JSON.parse(bytes.subarray(20,20+n)),v=j.bufferViews[j.images.find(i=>i.name==='marks.png').bufferView];return readPng(bytes.subarray(28+n+v.byteOffset,28+n+v.byteOffset+v.byteLength));};
 const SHIPS={
  enterprise:{deck:16.85,outlets:2,radar:true,floor:10.2,steel:'Steel',low:8,high:40},
@@ -45,13 +45,13 @@ async function check(kind){
  const near=new THREE.Box3().setFromObject(part('Near')),far=new THREE.Box3().setFromObject(part('Far'));
  assert(Math.abs(near.max.z-near.min.z-(far.max.z-far.min.z))<1.5&&Math.abs(near.max.y-far.max.y)<4,'same outline far away');
 
- // Deck equipment and flags on the new ship
+ // Deck equipment and flags on the new ship (places and clearances: deck-park.cjs)
+ await outfitting.ready();
  outfitting.install(ship,model,kind);outfitting.update(ship,new THREE.Vector3(),.3,{x:1,z:-10,heading:Math.PI/2});
- const kit=ship.getObjectByName('carrier-deck-equipment');assert(kit&&ship.getObjectByName('carrier-service-cart').visible);kit.parent.traverse(o=>{if(o.isMesh)assert(o.userData.shipVisualOnly,o.name+' cannot change the deck');});
+ const kit=ship.getObjectByName('carrier-deck-equipment-0');assert(kit&&ship.getObjectByName('carrier-service-cart').visible);kit.parent.traverse(o=>{if(o.isMesh)assert(o.userData.shipVisualOnly,o.name+' cannot change the deck');});
  const flag=ship.getObjectByName('carrier-signal-flags').geometry.attributes.position,was=flag.array.slice();outfitting.update(ship,new THREE.Vector3(),.9);assert(flag.array.some((y,i)=>y!==was[i]),'the flags wave');
  // They hang from a yard: something of the ship is just above the halyard's top.
  const top=new THREE.Box3().setFromObject(ship.getObjectByName('carrier-flag-halyard'));{let d=9;for(const o of drawn){if(o.name.startsWith('carrier-'))continue;const p=o.geometry.attributes.position,w=new THREE.Vector3();for(let i=0;i<p.count;i++){w.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);d=Math.min(d,Math.hypot(w.x-top.max.x,w.y-top.max.y,w.z-(top.max.z+top.min.z)/2));}}assert(d<2,kind+' halyard hangs from the rigging: '+d);}
- const v=kit.geometry.attributes.position;for(let i=0;i<v.count;i++)if(v.getY(i)>D)assert(Math.abs(v.getX(i))>8.65,'equipment keeps the lane clear');
 
  // near / far with a band in between, so it does not flicker
  const eye=x=>new THREE.Vector3(x,40,0),form=()=>part('Far').visible?'far':'near';

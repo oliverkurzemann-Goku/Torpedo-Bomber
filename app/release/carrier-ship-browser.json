@@ -28,11 +28,16 @@
     16.85
    ]
   },
+  "parked": {
+   "near": 13,
+   "far": 3,
+   "equipment": 7
+  },
   "elevator": {
    "near": true,
    "far": false,
    "solidDrawn": false,
-   "radar": 1.859,
+   "radar": 1.875,
    "lifts": [
     9.98,
     12.36,
@@ -48,7 +53,7 @@
    "near": false,
    "far": true,
    "solidDrawn": false,
-   "radar": 4.209,
+   "radar": 4.225,
    "lifts": [
     16.85,
     16.85,
@@ -56,9 +61,9 @@
    ]
   },
   "target": {
-   "spread": 19,
+   "spread": 20,
    "low": 15.413999328150721,
-   "high": 16.640499300845196,
+   "high": 16.05819931380892,
    "scale": 1
   },
   "targetView": {
@@ -102,6 +107,11 @@
     21.2,
     21.2
    ]
+  },
+  "parked": {
+   "near": 17,
+   "far": 3,
+   "equipment": 6
   },
   "elevator": {
    "near": true,

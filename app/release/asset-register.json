@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 334,
+  "build": 335,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 179326668,
-    "fileCount": 428,
-    "modelCount": 71,
-    "manifestSha256": "952cf1b4e4f8387f77eca19778998bf718a5cc2c79104fc891b1fc17630f5055"
+    "bytes": 185763921,
+    "fileCount": 430,
+    "modelCount": 73,
+    "manifestSha256": "0545250cbeaabd7030fe9784d8ed46cd682aca807ba3fe148d77285a87ec7108"
   },
   "files": [
     {
       "path": "ASSET-CREDITS.md",
-      "bytes": 46506,
-      "sha256": "59e2f18c72d2889a40c8d828a0e9daff7d18a9bf5b85222ec2dd2c2ad914eeab",
+      "bytes": 47654,
+      "sha256": "3d5a5bc3db1e10085a996dff86d7f119b9be9eaadcf1967eed2896c41a7f4bcf",
       "kind": "code-or-notice"
     },
     {
@@ -497,6 +497,18 @@
       "kind": "model"
     },
     {
+      "path": "assets/ships/deck-aircraft.glb",
+      "bytes": 1202128,
+      "sha256": "2b5839781b4d58793356e4a150963b5e37b1eaecedaf88e77bc5216d714f612c",
+      "kind": "model"
+    },
+    {
+      "path": "assets/ships/deck-equipment.glb",
+      "bytes": 5228248,
+      "sha256": "18ad6ca148360cc6c624e22602c1bd6558e0917f96f3bae5f13b3647ff70ff4e",
+      "kind": "model"
+    },
+    {
       "path": "assets/ships/enterprise-cv6-v2.glb",
       "bytes": 4593800,
       "sha256": "9d6173e7d6907f1978251485b86e6b9de9e8465342ecb8ae17027ce246b69fa2",
@@ -750,8 +762,8 @@
     },
     {
       "path": "carrier-outfitting.js",
-      "bytes": 11023,
-      "sha256": "06d3fd8f03b2ee957651c9d04008315d3eb595be7dbe91fdcc18a36b18f997bd",
+      "bytes": 16132,
+      "sha256": "d423cb4a34ac43e312355e1b133d99519f14cee6e43afd49939a2ad27ab0b731",
       "kind": "code-or-notice"
     },
     {
@@ -798,8 +810,8 @@
     },
     {
       "path": "credits.html",
-      "bytes": 6794,
-      "sha256": "54a8faa4e57d099e7b792b1d13ee2d55495c313adc461953fc317bf3e6a180e5",
+      "bytes": 6887,
+      "sha256": "63fb6c62dc2f8e8ad6c970f0cf2fc0e055c1c3038bdb4ad03549449cd06e2cd4",
       "kind": "code-or-notice"
     },
     {
@@ -967,7 +979,7 @@
     {
       "path": "hangar.html",
       "bytes": 5134,
-      "sha256": "dd1cb4f4e3cd9b2174098cdee5820db9649ae9c6a4e1c515cafc9c49a87e2db5",
+      "sha256": "09459dd78ac49cfa63e397ca6a3ba48ba761efc5aee4f332d6c4bf7bc60c217b",
       "kind": "code-or-notice"
     },
     {
@@ -991,7 +1003,7 @@
     {
       "path": "index.html",
       "bytes": 8122,
-      "sha256": "67a931eae18bba96002eaf328771243b55bdeac2a274aa0065f979fb9e5f531f",
+      "sha256": "de556687180d9ba4236909977e7384633bcb9476df37e30ae1ff17c1552f2044",
       "kind": "code-or-notice"
     },
     {
@@ -1195,7 +1207,7 @@
     {
       "path": "remagen-mission.html",
       "bytes": 711699,
-      "sha256": "584be07208c4f7ae1b7de0ff4a4d49dcc07b4d2e23e8c325d88bb3b0552cfd8a",
+      "sha256": "ecb9341d137816ed319b91cd35682c42f61617640e5461551540c2f0bf9ceab5",
       "kind": "code-or-notice"
     },
     {
@@ -1236,8 +1248,8 @@
     },
     {
       "path": "ship-damage.js",
-      "bytes": 7423,
-      "sha256": "86db2f523605b6bcffb9f4f84dbe5005dcc1fc8794ec7ff8b382ecf677e1140d",
+      "bytes": 7445,
+      "sha256": "e7b2cfdf69d2b0207b03bb5eb062cd66049e4f69dfcf5bb050f3664b8f39fdbc",
       "kind": "code-or-notice"
     },
     {
@@ -2502,8 +2514,8 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 646284,
-      "sha256": "5b5952a0b696641bb027929877bdabe6b9cc2cb9a266fe04889de10ed648db22",
+      "bytes": 646789,
+      "sha256": "ef10b67ed3bd214eb7530f07138e7b6f6c598421d1d60c9c1efbba26170c7618",
       "kind": "code-or-notice"
     },
     {
@@ -4013,6 +4025,54 @@
       "bundleRedistributionGrant": null,
       "releaseApproved": false,
       "nextAction": "Own mesh and paint; review the recorded reference source and any applicable attribution/share-alike obligations; credits kept in ASSET-CREDITS.md."
+    },
+    {
+      "path": "assets/ships/deck-aircraft.glb",
+      "bytes": 1202128,
+      "sha256": "2b5839781b4d58793356e4a150963b5e37b1eaecedaf88e77bc5216d714f612c",
+      "title": "Parked aircraft for the carrier decks",
+      "uploader": "Derived from this game's models: A6M Zero Low Poly by Waroxed, Avenger V5 (after Grumman Tbm Avenger by helijah), F4U-1D Corsair (ChatGPT build) and B5N2 Kate (built by Instinct), both commissioned by the project owner Oliver Kurzemann",
+      "originalRightsholder": null,
+      "sourceUrl": "zero.glb, assets/aircraft/avenger-v5.glb, assets/aircraft/corsair-f4u1d-own.glb, assets/aircraft/b5n2-kate.glb",
+      "acquiredOn": null,
+      "declaredLicense": "CC BY 4.0 for the Zero and Avenger parts (attribution required); Corsair and Kate commissioned by project owner",
+      "licenseUrl": null,
+      "licenseEvidence": "Reproduced byte for byte by scripts/build-deck-aircraft.cjs.",
+      "sourceCheck": null,
+      "embeddedImageCount": 1,
+      "externalImages": [],
+      "originalFile": null,
+      "originalSha256": null,
+      "changes": "crew, interior and stores removed, wings folded, simplified, one shared atlas.",
+      "issue": "uploader-license-review-open",
+      "commercialPermissionDocument": null,
+      "bundleRedistributionGrant": null,
+      "releaseApproved": false,
+      "nextAction": "Retain license/attribution/change notices, validate mesh/texture provenance and app-store redistribution conditions."
+    },
+    {
+      "path": "assets/ships/deck-equipment.glb",
+      "bytes": 5228248,
+      "sha256": "18ad6ca148360cc6c624e22602c1bd6558e0917f96f3bae5f13b3647ff70ff4e",
+      "title": "Carrier deck equipment, 20 models — commissioned",
+      "uploader": "Built for the project owner Oliver Kurzemann by Instinct (package Deck-Ausruestung-Build-332, supplied 2026-12-26)",
+      "originalRightsholder": null,
+      "sourceUrl": "assets/ships/source/deck-equipment/EINBAU-UND-RECHTE.txt",
+      "acquiredOn": null,
+      "declaredLicense": "commissioned by project owner (Instinct build); the enclosed text allows use, editing and commercial publication as part of the game",
+      "licenseUrl": null,
+      "licenseEvidence": "SHA-256 of all 20 deliveries in asset.extras.sourceSha256 of the pack.",
+      "sourceCheck": null,
+      "embeddedImageCount": 1,
+      "externalImages": [],
+      "originalFile": null,
+      "originalSha256": null,
+      "changes": "scripts/prepare-deck-equipment.cjs: packed into one file, simplified forms added.",
+      "issue": "owner-commissioned-build",
+      "commercialPermissionDocument": null,
+      "bundleRedistributionGrant": null,
+      "releaseApproved": false,
+      "nextAction": "Commissioned for the owner (ChatGPT build); keep the owner statement and the original file; check that no third-party mesh or texture went into it."
     },
     {
       "path": "assets/ships/enterprise-cv6-v2.glb",

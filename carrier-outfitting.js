@@ -1,19 +1,60 @@
-/* Deck equipment, signal flags and one parked aircraft for the carriers. Model coordinates are metres, +Z bow.
- * Build 334: islands, platforms and hangars are part of the delivered ships (carrier-ship.js). */
+/* What stands on the carriers' decks: aircraft parked along both edges, tractors, carts and crew, signal flags. Model coordinates are metres, +Z bow, +X port.
+ * Build 335: the equipment is Instinct's (assets/ships/deck-equipment.glb), the aircraft are light folded versions of the game's own models
+ * (assets/ships/deck-aircraft.glb, scripts/build-deck-aircraft.cjs). All three wheels stand on the deck: folded types along the edge, nose to the bow, the
+ * Zeros slanted, nose inwards. The take-off lane stays free (|X| < 8 Enterprise, < 7.7 Kaga), the landing area aft holds no aircraft at all.
+ * Everything here is for the eye only (shipVisualOnly): the solid deck does not change. */
 (function(root){
   'use strict';
+  const FILES={equipment:'assets/ships/deck-equipment.glb?v=335',aircraft:'assets/ships/deck-aircraft.glb?v=335'};
+  const FULL=130,EQUIPMENT=700,FLAGS=1600;   // metres from the camera: full aircraft and equipment, simple equipment, flags
 
-  function create(THREE){
+  // Aircraft: [type, z of the main axle, heading, x] per side; heading in degrees from the bow towards the centre line. Without x the outermost wheel
+  // stands MARGIN inside the edge of the deck.
+  // Equipment: [name, x, z, degrees about Y] per work area. pole: where the flags hang under the yard, foot: height of the bridge roof below it.
+  const LAYOUT={
+    enterprise:{deck:16.85,edge:13.1,pole:[-11.55,36.85,15.78],foot:29.6,flags:[[0x9d3d36,0xe3d8b0],[0x405f77,0xc4a552],[0xc4a552,0x36495b]],
+      port:[['avenger',-7.5],['avenger',5.7],['avenger',25],['corsair',36],['corsair',46.6],['avenger',60.6],['corsair',75],['corsair',85.6],['corsair',96.2],['corsair',106.8],['corsair',117.4]],
+      starboard:[['avenger',47.4],['avenger',60.6],['avenger',73.8],['avenger',101.8],['avenger',115]],
+      areas:[
+        [['schlepper_usn',12,-93.2,0],['karren_kurz_beladen',12.05,-95.9,0],['crew_usn_einweiser',12.1,-90.6,-40],['stahlfass_rot',12.6,-97.9,0],['stahlfass_blaugrau',12.6,-98.6,40],['feuerloescher',12.05,-98.2,0],['holzkiste_gross',12.2,-102.2,8],['taurolle',12.2,-104,0]],
+        [['karren_lang_beladen',-12.1,-92,180],['karren_lang_leer',-12.1,-95.6,180],['torpedoattrappe',-12.6,-88.4,0],['torpedoattrappe',-12.1,-88.4,0],['holzkiste_klein',-12.3,-85.8,20],['crew_usn_knieend',-12,-98.4,180]],
+        [['schlepper_usn',12,-21.5,0],['karren_kurz_beladen',12.05,-24.2,0],['crew_usn_einweiser',12.18,-18.7,-30],['crew_usn_knieend',12.15,-25.95,20],['stahlfass_blaugrau',12.5,-27.35,0],['feuerloescher',12.52,-27.92,0],['holzkiste_klein',12.3,-28.74,15],['radkeile',12.22,-19.73,0],['taurolle',12.2,-29.72,0]],
+        [['schlepper_usn',-12,-30,180],['karren_kurz_leer',-12,-27.3,180],['bombenattrappe',-12.6,-33,0],['bombenattrappe',-12.1,-33,0],['bombenattrappe',-11.6,-33,0],['stahlfass_blaugrau',-12.5,-35.2,0],['stahlfass_blaugrau',-12.5,-35.9,70],['stahlfass_rot',-11.85,-35.5,0],['crew_usn_knieend',-12,-24.4,180]],
+        [['taurolle',-12.2,81,0],['holzkiste_gross',-12.2,82.5,10],['holzkiste_klein',-12.3,84,-12],['feuerloescher',-12.7,85,0],['karren_lang_beladen',-12.1,87.2,0],['crew_usn_einweiser',-12,90.2,60]]
+      ]},
+    kaga:{deck:21.2,edge:15.24,pole:[-11.95,32.6,47.1],foot:27.4,flags:[[0xc7c1a2,0xa43d34],[0x3d586b,0xd2bc72],[0x96362e,0xe0d4ac]],
+      port:[['zero',-20,70],['zero',-9.4,70],['zero',1.2,70],['kate',23.8,0,12],['zero',46,70],['zero',56.6,70],['kate',75.4,0,12],['zero',89,70],['zero',99.6,70],['zero',110.2,70]],
+      starboard:[['kate',-21.3,0,12],['zero',4.2,70],['zero',14.8,70],['zero',25.2,70],['kate',38.4,0,12],['kate',75,0,12],['kate',85.6,0,12],['zero',94,70],['zero',104.6,70],['zero',115.2,70]],
+      areas:[
+        [['schlepper_ijn',13.2,-95,6],['karren_lang_beladen',13.55,-98.25,10],['crew_ijn_einweiser',13.4,-92.9,-20],['stahlfass_rot',14.4,-90.4,0],['stahlfass_blaugrau',14.4,-89.7,30],['feuerloescher',14.4,-91.1,0],['holzkiste_gross',13.8,-104.8,20]],
+        [['schlepper_ijn',13.1,36,6],['karren_lang_beladen',13.45,32.75,10],['crew_ijn_einweiser',13.3,37.98,-20],['crew_ijn_deckhand',11.77,34.3,31],['stahlfass_rot',14.45,29.35,0],['stahlfass_blaugrau',14.43,28.52,0],['feuerloescher',14.53,30.3,0],['holzkiste_gross',13.25,28.44,22],['zurrklampe',14.67,35.35,0],['radkeile',14.16,37.92,0]],
+        [['schlepper_ijn',-13.3,-55.3,180],['karren_kurz_beladen',-13.3,-52.6,180],['karren_kurz_beladen',-13.3,-50.2,180],['bombenattrappe',-14.4,-47.6,0],['bombenattrappe',-13.9,-47.6,0],['bombenattrappe',-13.4,-47.6,0],['crew_ijn_deckhand',-12.1,-51.6,-90]],
+        [['karren_lang_leer',-13.3,-37.6,180],['torpedoattrappe',-13.1,-33.6,0],['torpedoattrappe',-13.65,-33.6,0],['holzkiste_klein',-14.2,-31,20],['taurolle',-13.4,-40.6,0]]
+      ]}
+  };
+  const MARGIN=.15;
+
+  /* Where every parked aircraft stands: x and z of the main axle, side (+1 port), turn about Y, all in ship coordinates. */
+  function parking(kind,measures){
+    const s=LAYOUT[kind],spots=[];
+    for(const [side,list] of [[1,s.port],[-1,s.starboard]])for(const [type,z,degrees=0,at] of list){
+      const m=measures[type],h=degrees*Math.PI/180,out=Math.max(m.track*Math.cos(h),-m.tail*Math.sin(h));
+      spots.push({type,side,z,turn:-side*h,x:side*(at??s.edge-MARGIN-out),...m});
+    }
+    return spots;
+  }
+
+  function create(THREE,{load}={}){
     const std=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.82,metalness:.12});
     const cloth=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.98,side:THREE.DoubleSide});
-    const box=new THREE.BoxGeometry(1,1,1);
-    const sphere=new THREE.SphereGeometry(1,12,8);
-    const cylinder=new THREE.CylinderGeometry(1,1,1,8);
+    const box=new THREE.BoxGeometry(1,1,1),cylinder=new THREE.CylinderGeometry(1,1,1,8);
     const parts=new WeakMap(),templates=new Map();
-    const point=new THREE.Vector3(),position=new THREE.Vector3(),scale=new THREE.Vector3();
+    const point=new THREE.Vector3(),position=new THREE.Vector3(),scale=new THREE.Vector3(),eye=new THREE.Vector3();
     const rotation=new THREE.Quaternion(),matrix=new THREE.Matrix4(),normalMatrix=new THREE.Matrix3();
     const euler=new THREE.Euler(),up=new THREE.Vector3(0,1,0),direction=new THREE.Vector3();
     const color=value=>new THREE.Color(value).convertSRGBToLinear();
+    const steel=0x505c61;
+    let kit=null,loading=null;
 
     function batch(){
       const positions=[],normals=[],colors=[];
@@ -49,87 +90,54 @@
       return {add,beam,finish};
     }
 
-    const rubber=0x262727,steel=0x505c61,edge=0x909998;
-    function cart(batch,x,y,z,paint,angle=0,load='tools'){
-      const cs=Math.cos(angle),sn=Math.sin(angle);
-      const transform=(px,py,pz)=>[x+cs*px+sn*pz,y+py,z-sn*px+cs*pz];
-      const b={add:(shape,tint,px,py,pz,sx,sy,sz,rx=0,ry=0,rz=0)=>batch.add(shape,tint,...transform(px,py,pz),sx,sy,sz,rx,ry+angle,rz),
-        beam:(tint,a,c,r)=>batch.beam(tint,transform(...a),transform(...c),r)};
-      b.add(box,steel,0,.37,0,.98,.16,1.55);
-      if(load==='tools'){
-        b.add(box,paint,0,.58,-.12,.88,.27,1.15,0,.12);
-        b.add(box,0x595141,.12,.76,-.25,.48,.13,.62);
-      }else if(load==='crates'){
-        b.add(box,0x836d49,-.16,.60,-.32,.51,.31,.58,0,.12);
-        b.add(box,0x6d7153,.12,.55,.33,.65,.23,.54,0,-.16);
-        for(const dz of [-.54,-.12])b.add(box,0xac9470,-.16,.76,dz,.47,.022,.047);
-      }
-      for(const dx of [-.52,.52])for(const dz of [-.53,.53]){
-        b.add(cylinder,rubber,dx,.22,dz,.22,.14,.22,0,0,Math.PI/2);
-        b.add(cylinder,edge,dx*1.12,.22,dz,.09,.04,.09,0,0,Math.PI/2);
-      }
-      b.beam(edge,[0,.40,.76],[0,.64,1.41],.043);
-      b.beam(edge,[-.23,.64,1.41],[.23,.64,1.41],.034);
+    /* Both files once, for every ship. Without them the decks stay as delivered. */
+    function ready(){
+      if(!loading)loading=load?Promise.all(Object.values(FILES).map(load)).then(use):Promise.reject(Error('no loader'));
+      return loading;
     }
-
-    function serviceStation(b,x,y,z,paint,index){
-      cart(b,x,y,z,paint,index%2?.32:-.24,index===2?'empty':index?'crates':'tools');
-      for(const dz of index===0?[-2.7,-3.5]:index===1?[2.5]:[]){
-        b.add(cylinder,paint,x+.17,y+.44,z+dz,.29,.88,.29);
-        for(const h of [.16,.73])b.add(cylinder,edge,x+.17,y+h,z+dz,.302,.065,.302);
-      }
-      if(index!==2)b.add(box,0x777257,x-.14,y+.23,z+3.65,.68,.46,.9,0,-.31);
+    function use([equipment,aircraft]){
+      const shapes=scene=>{const all={};scene.traverse(o=>{if(o.isMesh)all[o.name]={mesh:o,...o.userData};});return all;};
+      kit={equipment:shapes(equipment),aircraft:shapes(aircraft)};
+      kit.paint=Object.values(kit.equipment)[0].mesh.material;kit.skin=Object.values(kit.aircraft)[0].mesh.material;
+      kit.paint.vertexColors=true;
+      return kit;
     }
+    const units={Int8Array:127,Uint8Array:255,Uint16Array:65535};
+    const value=(a,i,c)=>(c===0?a.getX(i):c===1?a.getY(i):a.getZ(i))/(a.normalized?units[(a.data||a).array.constructor.name]:1);
 
-    function parkedAircraft(b,x,floor,z,{japan=false}={}){   // wings folded
-      const skin=japan?0xa8aaa0:0x566c81,under=japan?0xb8b7aa:0x939a99;
-      const halfSpan=2.9;
-      const wingY=floor+1.09,bodyY=floor+1.51,nose=japan?4.1:4.65;
-      b.add(sphere,skin,x,bodyY,z,.65,.66,4.7,.045);
-      b.add(cylinder,japan?0x232926:skin,x,bodyY+.22,z+nose-1,.65,1.45,.65,Math.PI/2);
-      b.add(cylinder,0x394043,x,bodyY+.22,z+nose-.24,.54,.08,.54,Math.PI/2);
-      b.add(sphere,under,x,bodyY-.28,z-1.7,.46,.24,2.60);
-      b.add(sphere,0x263d46,x,bodyY+.66,z-.08,.42,.48,japan?1.48:1.80);
-      for(const dz of [-.82,.28,1.01])b.add(cylinder,skin,x,bodyY+.68,z+dz,.43,.05,.44,Math.PI/2);
-      for(const side of [-1,1]){
-        const dx=side*(halfSpan*.48+.28);
-        b.add(sphere,skin,x+dx,wingY,z+.37,halfSpan*.51,.18,1.39,0,side*.07,side*.031);
-        b.add(sphere,skin,x+side*1.12,bodyY-.25,z-3.75,1.24,.09,.71,0,side*.15);
-        b.add(sphere,skin,x+side*(halfSpan-.10),wingY+.93,z-.31,.17,1.28,1.36,.13,0,side*.12);
-        b.beam(under,[x+side*1.02,bodyY-.04,z+.85],[x+side*(halfSpan-.25),wingY+.68,z+.30],.042);
-        const wheelX=x+side*(japan?1.61:1.74);
-        b.beam(under,[wheelX,wingY,z+.85],[wheelX,floor+.37,z+.95],.068);
-        b.add(cylinder,rubber,wheelX,floor+.36,z+.95,.36,.22,.36,0,0,Math.PI/2);
-        b.add(cylinder,under,wheelX+side*.122,floor+.36,z+.95,.15,.040,.15,0,0,Math.PI/2);
+    /* One work area as one mesh: every item turned into its place, colours and paint kept. */
+    function merge(items,suffix,floor){
+      const data={position:[],normal:[],uv:[],color:[]},index=[];
+      for(const [name,x,z,degrees] of items){
+        const geometry=(kit.equipment[name+suffix]||kit.equipment[name]).mesh.geometry,at=geometry.attributes,base=data.position.length/3,a=degrees*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+        for(let i=0;i<at.position.count;i++){
+          const px=value(at.position,i,0),pz=value(at.position,i,2),nx=value(at.normal,i,0),nz=value(at.normal,i,2);
+          data.position.push(x+c*px+s*pz,floor+value(at.position,i,1),z-s*px+c*pz);
+          data.normal.push(c*nx+s*nz,value(at.normal,i,1),c*nz-s*nx);
+          data.uv.push(value(at.uv,i,0),value(at.uv,i,1));
+          for(let k=0;k<3;k++)data.color.push(value(at.color,i,k));
+        }
+        for(let i=0;i<geometry.index.count;i++)index.push(base+geometry.index.getX(i));
       }
-      b.add(sphere,skin,x,bodyY+.42,z-3.92,.115,.92,.76,-.26);
-      b.add(cylinder,rubber,x,floor+.16,z-3.78,.16,.14,.16,0,0,Math.PI/2);
-      b.add(sphere,under,x,bodyY+.22,z+nose,.18,.18,.28);
-      for(let i=0;i<3;i++)b.add(box,rubber,x,bodyY+.22,z+nose-.08,.125,2.72,.054,0,0,i*Math.PI/3+.24);
+      const g=new THREE.BufferGeometry();
+      for(const k in data)g.setAttribute(k,new THREE.Float32BufferAttribute(data[k],k==='uv'?2:3));
+      g.setIndex(index);g.computeBoundingSphere();return g;
     }
-
-    // pole: where the flags hang under the yard, foot: height of the bridge roof below it
-    const specifications={
-      enterprise:{deck:16.85,pole:[-11.55,36.85,15.78],foot:29.6,gear:0x826a3e,park:[-10.95,54],
-        stations:[[11.74,-96],[11.82,-91],[-11.80,43],[-11.84,98]], flags:[[0x9d3d36,0xe3d8b0],[0x405f77,0xc4a552],[0xc4a552,0x36495b]]},
-      kaga:{deck:21.2,pole:[-11.95,32.6,47.1],foot:27.4,gear:0x646b54,park:[-12.18,64],
-        stations:[[-13.45,-65],[13.65,-28],[13.48,-24],[13.78,87]], flags:[[0xc7c1a2,0xa43d34],[0x3d586b,0xd2bc72],[0x96362e,0xe0d4ac]]}
-    };
 
     function build(kind){
-      const halyard=batch(),detail=batch(),moving=batch(),s=specifications[kind],d=s.deck;
-      s.stations.forEach(([x,z],i)=>serviceStation(detail,x,d,z,s.gear,i));
-      const [parkX,parkZ]=s.park;
-      // A folded-wing aircraft under maintenance at the deck edge. The launch lane is clear.
-      const narrow={add:(shape,paint,px,y,pz,sx,sy,sz,...r)=>detail.add(shape,paint,parkX+px*.56,y,pz,sx*.56,sy,sz,...r),
-        beam:(paint,a,b,r)=>detail.beam(paint,[parkX+a[0]*.56,a[1],a[2]],[parkX+b[0]*.56,b[1],b[2]],r)};
-      parkedAircraft(narrow,0,d,parkZ,{japan:kind==='kaga'});
-      for(const dz of [0,.88])detail.add(box,0x76654c,parkX+.87,d+.13,parkZ+dz,.31,.26,.28);
-      detail.add(box,0x655d45,parkX+.47,d+.18,parkZ+3.38,.53,.33,.64,0,-.3);
-      cart(moving,0,0,0,s.gear,0,'crates');
-      const [x,y,z]=s.pole;
-      halyard.beam(steel,[x,y,z-.58],[x,s.foot,z-.58],.025);
-      return {halyard:halyard.finish(),detail:detail.finish(),moving:moving.finish()};
+      const s=LAYOUT[kind],D=s.deck,spots=parking(kind,kit.aircraft);
+      const chocks=[];
+      for(const p of spots)for(const w of [-1,1])chocks.push(['radkeile',p.x+w*p.track*Math.cos(p.turn),p.z-w*p.track*Math.sin(p.turn),p.turn*180/Math.PI]);
+      const areas=s.areas.map(items=>({near:merge(items,'',D),far:merge(items,'_Far',D)}));
+      for(const side of [1,-1]){const own=chocks.filter(c=>c[1]*side>0);areas.push({near:merge(own,'',D),far:null});}
+      const aircraft=[...new Set(spots.map(p=>p.type))].map(type=>{
+        const places=spots.filter(p=>p.type===type).map(p=>({at:new THREE.Vector3(p.x,D+1.5,p.z),
+          matrix:new THREE.Matrix4().makeRotationY(p.turn).setPosition(p.x,D,p.z)}));
+        // instances are culled with the whole ship, not with the one aircraft at the origin
+        const forms=['','_Far'].map(suffix=>{const g=kit.aircraft[type+suffix].mesh.geometry.clone();g.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,D,40),100);return g;});
+        return {type,places,forms};
+      });
+      return {areas,aircraft,cart:merge([['karren_kurz_beladen',0,0,0]],'',0)};
     }
 
     function flags(spec){
@@ -164,43 +172,63 @@
       p.needsUpdate=true;flag.geometry.computeVertexNormals();
     }
 
+    function plain(mesh,shadow){
+      mesh.userData.shipVisualOnly=true;mesh.userData.shipLoose=true;   // neither solid nor a skin for damage marks
+      mesh.castShadow=shadow;mesh.receiveShadow=mesh.material!==cloth;return mesh;
+    }
     function install(ship,model,kind){
+      const spec=LAYOUT[kind];
       if(!templates.has(kind)){
-        const flag=flags(specifications[kind]);wave(flag,0);
-        templates.set(kind,{...build(kind),flag});
+        const flag=flags(spec),rope=batch(),[x,y,z]=spec.pole;wave(flag,0);
+        rope.beam(steel,[x,y,z-.58],[x,spec.foot,z-.58],.025);
+        templates.set(kind,{halyard:rope.finish(),flag});
       }
-      const geometry=templates.get(kind),group=new THREE.Group(),details=new THREE.Group();
-      group.name='carrier-outfitting';details.name='carrier-work-areas';
-      function add(parent,name,geometry,material,shadow=false){
-        const mesh=new THREE.Mesh(geometry,material);
-        mesh.name=name;mesh.userData.shipVisualOnly=true;
-        mesh.castShadow=shadow;mesh.receiveShadow=material===std;parent.add(mesh);
-        return mesh;
+      const template=templates.get(kind),group=new THREE.Group();group.name='carrier-outfitting';
+      for(const [name,geometry,material] of [['carrier-flag-halyard',template.halyard,std],['carrier-signal-flags',template.flag.geometry,cloth]]){
+        const mesh=plain(new THREE.Mesh(geometry,material),false);mesh.name=name;group.add(mesh);
       }
-      add(details,'carrier-flag-halyard',geometry.halyard,std);
-      add(details,'carrier-deck-equipment',geometry.detail,std,true);
-      const cartMesh=add(details,'carrier-service-cart',geometry.moving,std,true);cartMesh.visible=false;
-      add(details,'carrier-signal-flags',geometry.flag.geometry,cloth);
-      group.add(details);model.add(group);parts.set(ship,{details,flag:geometry.flag,cartMesh,deck:specifications[kind].deck});
+      model.add(group);parts.set(ship,{group,flag:template.flag,template,kind,deck:spec.deck,filled:false});
+      ready().catch(error=>{if(!root.outfittingWarned)console.warn('Deck equipment unavailable:',error.message);root.outfittingWarned=true;});
+    }
+    /* As soon as the two files are there. */
+    function fill(data){
+      data.filled=true;
+      const t=data.template;t.deck??=build(data.kind);
+      const add=(name,mesh,shadow=true)=>{mesh.name=name;data.group.add(plain(mesh,shadow));return mesh;};
+      data.areas=t.deck.areas.map((a,i)=>({centre:a.near.boundingSphere.center,near:add('carrier-deck-equipment-'+i,new THREE.Mesh(a.near,kit.paint)),far:a.far?add('carrier-deck-equipment-far-'+i,new THREE.Mesh(a.far,kit.paint),false):null}));
+      data.cart=add('carrier-service-cart',new THREE.Mesh(t.deck.cart,kit.paint));data.cart.visible=false;
+      data.aircraft=t.deck.aircraft.map(({type,places,forms})=>({places,state:'',forms:forms.map((g,i)=>add('carrier-parked-'+type+(i?'-far':''),new THREE.InstancedMesh(g,kit.skin,places.length)))}));
     }
 
     function update(ship,cameraPosition,time,crew){
       if(!ship?.visible)return;
       const data=parts.get(ship);
       if(!data)return;
-      data.details.visible=ship.position.distanceToSquared(cameraPosition)<1600*1600;
-      if(!data.details.visible)return;
-      data.cartMesh.visible=!!crew;
-      if(crew){
-        // Player carriers point along +world X. A cart's handle trails toward the crew.
-        data.cartMesh.position.set(-crew.z,data.deck,crew.x+Math.sin(crew.heading)*1.72);
-        data.cartMesh.rotation.y=crew.heading+Math.PI/2;
+      if(kit&&!data.filled)fill(data);
+      const distance=ship.position.distanceTo(cameraPosition);
+      const near=distance<FLAGS;for(const o of data.group.children)if(o.material===cloth||o.geometry===data.template.halyard)o.visible=near;
+      if(near)wave(data.flag,time);
+      if(!data.filled)return;
+      // The camera in ship coordinates (the ship may turn and roll).
+      data.group.updateWorldMatrix(true,false);eye.copy(cameraPosition).applyMatrix4(matrix.copy(data.group.matrixWorld).invert());
+      for(const a of data.areas){const d=eye.distanceTo(a.centre);a.near.visible=d<FULL;if(a.far)a.far.visible=d>=FULL&&d<EQUIPMENT;}
+      for(const set of data.aircraft){
+        let state='';for(const p of set.places)state+=eye.distanceToSquared(p.at)<FULL*FULL?'n':'f';
+        if(state!==set.state){
+          set.state=state;
+          set.forms.forEach((mesh,i)=>{let n=0;set.places.forEach((p,k)=>{if((state[k]==='f')===!!i)mesh.setMatrixAt(n++,p.matrix);});mesh.count=n;mesh.visible=n>0;mesh.instanceMatrix.needsUpdate=true;});
+        }
       }
-      wave(data.flag,time);
+      data.cart.visible=!!crew&&distance<EQUIPMENT;
+      if(data.cart.visible){
+        // Player carriers point along +world X. The deck hand walks behind the cart and holds its drawbar.
+        data.cart.position.set(-crew.z,data.deck,crew.x+Math.sin(crew.heading)*1.5);
+        data.cart.rotation.y=crew.heading+Math.PI/2;
+      }
     }
 
-    return {install,update};
+    return {install,update,ready,use};
   }
-  root.CarrierOutfitting={create};
+  root.CarrierOutfitting={create,parking,LAYOUT,FILES};
   if(typeof module==='object'&&module.exports)module.exports=root.CarrierOutfitting;
 })(typeof window==='undefined'?globalThis:window);

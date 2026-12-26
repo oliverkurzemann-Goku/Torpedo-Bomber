@@ -1,5 +1,19 @@
 ## Pacific aircraft details (Build 220)
 
+## Carrier decks: equipment and parked aircraft (Build 335)
+
+`assets/ships/deck-equipment.glb`: 20 models (tractors, carts, dummy bomb and torpedo, crates, drums, extinguisher, chocks, rope, static crew figures) built by
+Instinct for the project owner (package `Deck-Ausruestung-Build-332`, supplied 2026-12-26). The untouched files and their text are in
+`assets/ships/source/deck-equipment/`: made new for this project, no third-party models or textures, use, editing and commercial publication as part of the game allowed.
+`scripts/prepare-deck-equipment.cjs` packs them into one file and adds simplified forms.
+
+`assets/ships/deck-aircraft.glb`: light, crewless versions of four aircraft of this game, made by `scripts/build-deck-aircraft.cjs`:
+
+- Corsair from the game's own F4U-1D (commissioned, built with ChatGPT), wings folded, simplified;
+- Zero from "A6M Zero Low Poly" by Waroxed (CC BY 4.0), simplified, wheels added;
+- Avenger from the game's Avenger V5 (shaped after "Grumman Tbm Avenger" by helijah, CC BY 4.0), wings folded, simplified;
+- B5N2 Kate from the model built by Instinct for the project owner, wings folded, simplified.
+
 ## IJN Kaga, second model (Build 334)
 
 `assets/ships/kaga-v2.glb`: built by Instinct for the project owner (package `Kaga-Build-332`, supplied 2026-12-26), used unchanged. The enclosed text

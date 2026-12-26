@@ -1,6 +1,6 @@
 # Vorgaben für neue Flugzeugträger (USS Enterprise und Kaga)
 
-Stand: 26.12.2026, Build 334. **Beide Schiffe sind geliefert und im Spiel.** Block A eignet sich als Vorlage für weitere Träger.
+Stand: 26.12.2026, Build 335. **Beide Schiffe und die Deckausrüstung sind geliefert und im Spiel.** Block A eignet sich als Vorlage für weitere Träger.
 
 ## Was an den Trägern gestört hat (Stand Build 332)
 

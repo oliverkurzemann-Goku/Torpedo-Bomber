@@ -1,6 +1,6 @@
 # Squadron auf deinem iPad installieren
 
-Stand: 26.12.2026 · Spiel Build 334 · Mac vorhanden, keine bezahlte Apple-Mitgliedschaft.
+Stand: 26.12.2026 · Spiel Build 335 · Mac vorhanden, keine bezahlte Apple-Mitgliedschaft.
 
 ## Was du brauchst
 

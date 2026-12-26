@@ -1,5 +1,19 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**26.12.2026, Build 335: abgestellte Flugzeuge und Instincts Deckausrüstung auf beiden Trägern.**
+Nutzer: lud `Deck-Ausruestung-Build-332.zip` hoch (20 Modelle), dann „Kannst du auch mehr Flugzeuge aufs Deck stellen? Kein Träger war leer....", und zum ersten Entwurf: „Die Flieger sollten halt nicht in der Luft hängen......sie ragen ja fast komplett übers Deck hinaus".
+- **Verworfen:** Bug nach innen, Spornrad auf einem Ausleger über der Bordwand. **Regel jetzt:** Alle drei Räder stehen auf dem Deck, höchstens 1,44 m gefaltete Fläche ragt über die Kante (geprüft).
+- **Flugzeuge (`assets/ships/deck-aircraft.glb`, 1,2 MB, `scripts/build-deck-aircraft.cjs`):** vereinfachte Fassungen der Spielmodelle ohne Besatzung und Waffen. Enterprise 9 Avenger und 7 Corsair, gefaltet, längs an der Kante. Kaga 14 Zero (70° schräg) und 6 Kate (gefaltet). Dauntless und Val stehen nicht dort: Ihre Flächen klappen nicht oder zu wenig, sie passen nicht neben die Startbahn.
+- **Ausrüstung (`deck-equipment.glb`, `scripts/prepare-deck-equipment.cjs`):** Schlepper, Karren, Attrappen, Fässer, Kisten, Bremsklötze, Decksleute. Rechtetext erlaubt die kommerzielle Nutzung. Originale in `assets/ships/source/deck-equipment/`.
+- **`carrier-outfitting.js`:** Plätze in `LAYOUT` (`[Typ, z, Grad vom Bug nach innen, x]`). Je Typ und Form ein Draw, volle Form bis 130 m. Frei bleiben |X| < 8,0 m (Enterprise) und 7,7 m (Kaga). Hinten im Landebereich steht kein Flugzeug, Wege der Decksleute bleiben frei.
+- Alles ist nur Kulisse: keine Kollision, kein Ziel. Neu `shipLoose`: Schadensflecken (`ship-damage.js`) landen nicht auf abgestellten Flugzeugen.
+- Die Enterprise als Ziel hatte bisher ein leeres Deck, jetzt wird sie in `spawnShip` ausgerüstet.
+- **Gemessen (Ultra/High):** Pazifik höchstens 694 Draws / 1,69 Mio. Dreiecke, Texturen 260 → 281 MB (Budget 350), App-Paket 177,2 MiB.
+- **Tests:** neu `deck-park.cjs` (Pakete reproduzierbar, Räder auf festem Deck, nichts berührt Schiff, Nachbarn oder Decksleute). Angepasst `carrier-ship.cjs`, `carrier-ship-browser.cjs` (Bilder `test-visuals/build335-*.png`, nicht im Repo).
+- **Läufe:** Syntax, Gelände 39, 97 Okinawa-Unit-Tests grün. Browser grün: `carrier-ship`, `carrier-start`, `carrier-recovery`, `carrier-weather-gear`, `ship-contact`, `torpedo-attack`, `imperial` (fünf Teile), `pacific-ultra`, `pacific-ultra-land`, `pacific-shadows`, `pacific-theater`, `deck-night`, `takeoff-briefing`, `static-matrices`, `combat-sorties`, `mission-regressions`, `tengo`, `checkpoint`, `render-budget`, `sortie-preview`, `ditch-formation`, `crew-smoke`, `browser-smoke` (kannte die zwei neuen Dateien nicht, nachgezogen).
+- Kennungen 335 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, Tests, iPad-Anleitung, geänderte Module `?v=335`). Register neu.
+**Offen:** Nicht am iPad gesehen. Die Avenger des Spielers hat 8,26 m halbe Spannweite: Ihre Flügelspitze kann an den Avengern auf der Enterprise optisch streifen (ohne Schaden).
+
 **26.12.2026, Build 334: neue Kaga von Instinct im Pazifikspiel, gleicher Aufbau wie die Enterprise.**
 Nutzer: lud `Kaga-Build-332.zip` hoch (gebaut nach `MODELL-VORGABEN-TRAEGER.md`), ohne Text. Ausgelegt wie bei der Enterprise: prüfen, dann einbauen.
 - **Prüfung ohne Befund:** Deck eben auf 21,20 m, Bahn |X| < 11 frei, alle drei Schächte leer, Markierungen richtig herum, Validator 0/0, 25 272 Dreiecke (alte Kaga 110 232). `assets/ships/kaga-v2.glb` ist die Lieferung unverändert (SHA im Test), Texte in `assets/ships/source/kaga-v2/`. Rechtetext erlaubt die kommerzielle Nutzung.
@@ -2228,7 +2242,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 334 · Thunderbolt Squadron BUILD 334 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 335 · Thunderbolt Squadron BUILD 335 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

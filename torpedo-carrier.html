@@ -306,7 +306,7 @@
   padding:4px 10px;border-radius:8px;background:rgba(10,18,26,.66);color:#e8f0e0;font:600 11px/1.35 ui-monospace,Menlo,monospace;
   white-space:pre;text-align:center;pointer-events:none;z-index:30}
 </style>
-<link rel="stylesheet" href="menu-layout.css?v=334">
+<link rel="stylesheet" href="menu-layout.css?v=335">
 <style>
 #jetCrewControls{position:fixed;z-index:12;top:max(68px,calc(env(safe-area-inset-top) + 68px));left:50%;transform:translateX(-50%);gap:6px;display:flex;align-items:center}
 #jetCrewControls[hidden],#jetReticle[hidden]{display:none}
@@ -382,7 +382,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
   <div id="perfHud" hidden></div>
   <div id="ltn" style="position:fixed;inset:0;background:#e6ecff;opacity:0;pointer-events:none;z-index:40;"></div>
   <div id="radio"></div>
-  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">BUILD 334</div>
+  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">BUILD 335</div>
 
   <!-- Optical landing aid -->
   <div id="lso">
@@ -438,7 +438,7 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
 
 <!-- Menu -->
 <div class="overlay" id="menu" data-campaign="pacific">
-  <div class="menuTop"><a id="selBtn" href="index.html?v=334">&#9664; Change Game</a><span class="menuMeta">PACIFIC OPERATIONS<br>BUILD 334</span></div>
+  <div class="menuTop"><a id="selBtn" href="index.html?v=335">&#9664; Change Game</a><span class="menuMeta">PACIFIC OPERATIONS<br>BUILD 335</span></div>
   <div class="card menuCard">
     <aside class="menuOverview" aria-label="Campaign and pilot options">
     <div class="campaignArt" aria-hidden="true"></div>
@@ -468,13 +468,13 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
       <button type="button" id="resetPacificEffects" style="min-height:44px">Reset harbor / convoy campaign effects</button>
     <div class="credit">
       Aircraft: Avenger V5 built for this game with ChatGPT after &ldquo;Grumman Tbm Avenger&rdquo; by helijah, &ldquo;STB Dauntless&rdquo; by HappySunpore, &ldquo;A6M Zero Low Poly&rdquo; by Waroxed (sketchfab.com), CC&#8209;BY&#8209;4.0 ·
-      <a href="credits.html?v=334" style="color:inherit">All credits &amp; licences</a>
+      <a href="credits.html?v=335" style="color:inherit">All credits &amp; licences</a>
     </div>
     </div></details>
     </aside>
     <section class="missionPanel" aria-label="Mission selection">
       <div class="secLbl">Choose your sortie · Pacific operations</div>
-      <a class="hangarLink" href="hangar.html?theatre=pacific&amp;v=334">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
+      <a class="hangarLink" href="hangar.html?theatre=pacific&amp;v=335">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
 <div id="missionSel" role="group" aria-label="Pacific missions"></div>
       <div id="missionBlurb" class="missionBlurb" aria-live="polite"></div>
       <div class="menuConfig">
@@ -576,14 +576,14 @@ body.secretSpaceActive #fireBtn{border-color:#73d9fc;color:#d6f9ff}
 <script src="combat-fx.js?v=297"></script>
 <script src="aircraft-smoke.js?v=176"></script>
 <script src="aircraft-damage.js?v=325"></script>
-<script src="ship-damage.js?v=333"></script>
+<script src="ship-damage.js?v=335"></script>
 <script src="torpedo-attack.js?v=206"></script>
 <script src="ship-contact.js?v=own-fleet-4"></script>
 <script src="flight-support.js?v=316"></script>
 <script src="ordnance.js?v=329"></script><script>Ordnance.configure({srgb:true});</script>
 <script src="crew-visuals.js?v=179"></script>
 <script src="deck-activity.js?v=289"></script>
-<script src="carrier-outfitting.js?v=334"></script>
+<script src="carrier-outfitting.js?v=335"></script>
 <script src="carrier-ship.js?v=334"></script>
 <script src="ship-wakes.js?v=287"></script>
 <script src="pilot-bailout.js?v=329"></script>
@@ -667,6 +667,7 @@ PacificAssets.configure('assets/aircraft/avenger-v5.glb',pacificReflect, {textur
 for(const file of ['d3a2-val','b5n2-kate'])PacificAssets.configure('assets/aircraft/'+file+'.glb',pacificReflect,{textureLimit:2048});   // Build 326
 // Build 333: the carriers keep their full paint on the iPad too; planks and deck lines vanished at 512 px.
 for(const file of ['enterprise-cv6-v2','kaga-v2'])PacificAssets.configure('assets/ships/'+file+'.glb',root=>CarrierShip.finish(root),{textureLimit:2048});
+PacificAssets.configure('assets/ships/deck-aircraft.glb',()=>{},{textureLimit:2048});   // Build 335: one atlas for five parked types
 let MODEL_YAW = -Math.PI/2;
 let MODEL_SCALE = 1;
 let COCKPIT_EYE = [0, 0.70, -1.5];
@@ -1328,7 +1329,7 @@ function init(){
     el.onchange=()=>{try{localStorage.setItem('tc_weather',el.value);}catch(e){}};}}
   buildIslands();
   buildCarrier();
-  carrierOutfitting=CarrierOutfitting.create(THREE);
+  carrierOutfitting=CarrierOutfitting.create(THREE,{load:url=>new Promise((y,n)=>PacificAssets.loader().load(url,g=>y(g.scene),undefined,n))});
   shipWakes=ShipWakes.create(THREE,scene,{height:(x,z)=>seaHeightAt(x,z,seaUniforms.uTime.value)});
   deckActivity=DeckActivity.create(THREE,scene,{deckY:DECK_Y,heightAt:carrierDeckHeight,deckHalfWidth:carrierDeckHalfBeam(),srgbOutput:true});
   carrier.traverse(function(o){ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } });
@@ -2870,6 +2871,8 @@ function spawnShip(def){
     if(!template)throw Error('Ship not prepared: '+def.model);
     const g=new THREE.Group();g.add(template.clone(true));
     g.position.set(def.pos[0],0,def.pos[2]);g.rotation.order='YXZ';g.rotation.y=def.heading??0;
+    // Build 335: as a target she has aircraft on deck too. The delivered model sits inside NavalAssets' centring groups.
+    if(def.model==='enterprise'){let model=null;g.traverse(o=>{if(!model&&o.name==='Near')model=o.parent;});carrierOutfitting.install(g,model,'enterprise');}
     scene.add(g);
     ships.push({def,group:g,hp:def.hp,alive:true,flak:!!def.flak,
       radius:template.userData.naval.length*.55,flakTimer:Math.random()*2,sinkT:0,usedFallback:false});
@@ -7460,7 +7463,7 @@ function loadPlaneModel(){
       }
       window.__eyeDbg='EYE '+COCKPIT_EYE.map(v=>v.toFixed(2)).join('/');
       const btEl=document.getElementById('buildTag');
-      if(btEl) btEl.textContent='BUILD 334 · '+window.__eyeDbg;
+      if(btEl) btEl.textContent='BUILD 335 · '+window.__eyeDbg;
       let seat=null;
       model.traverse(function(o){
         if(!o.isMesh||!o.material) return;
@@ -9045,7 +9048,7 @@ function setupUIButtons(){
   if(dbgT2) dbgT2.onclick=()=>{
     dbgOn=!dbgOn; GameRuntime.storage.setItem('dbgOn',dbgOn?'1':'0');
     const db=document.getElementById('dbgBox'); if(db) db.textContent=dbgOn?'✓':'';
-    if(!dbgOn){ const bt=document.getElementById('buildTag'); if(bt) bt.textContent='BUILD 334'; }
+    if(!dbgOn){ const bt=document.getElementById('buildTag'); if(bt) bt.textContent='BUILD 335'; }
   };
   const lu=document.getElementById('lookUp'), ld=document.getElementById('lookDn');
   let _lookT=0;
@@ -9061,7 +9064,7 @@ function setupUIButtons(){
   if(pb) pb.addEventListener('pointerdown',e=>{ e.preventDefault(); togglePause(e.pointerId===991?'Paused — controller Menu button.':undefined); });
   const rb=document.getElementById('resumeBtn'); if(rb) rb.onclick=resumeGame;
   const mb=document.getElementById('menuBtn'); if(mb) mb.onclick=exitToMenu;
-  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenu(true);window.location.href='index.html?v=334';};
+  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenu(true);window.location.href='index.html?v=335';};
   document.getElementById('resultBtn').onclick=()=>{
     // the logbook borrows this screen from the menu — send the player straight back
     if(logbookOpen){ logbookOpen=false; showOverlay('menu'); return; }
@@ -9404,7 +9407,7 @@ function animate(){
     notice.style.cssText='position:fixed;inset:0;z-index:999998;background:rgba(15,20,15,.95);color:#e8ddbc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font:16px system-ui';
     const title=document.createElement('h2');title.textContent='Simulation interrupted';
     const detail=document.createElement('p');
-    detail.textContent='BUILD 334 · '+(MISSIONS[mission]?.sub||'Menu')+' · '+error.message;
+    detail.textContent='BUILD 335 · '+(MISSIONS[mission]?.sub||'Menu')+' · '+error.message;
     const reload=document.createElement('button');reload.textContent='Reload game';
     reload.style.cssText='padding:12px 24px;font:inherit';reload.onclick=()=>location.reload();
     notice.appendChild(title);notice.appendChild(detail);notice.appendChild(reload);document.body.appendChild(notice);

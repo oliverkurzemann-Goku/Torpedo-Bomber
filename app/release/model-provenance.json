@@ -169,6 +169,22 @@
       "source": "assets/ships/source/kaga-v2/Rechte-und-Quellen.txt",
       "evidence": "Used exactly as delivered (SHA-256 c6ae2e3495bc7d923407e0742b5a280ec28cb262913719d10d55db37b099a0d8, also in the enclosed messprotokoll.json).",
       "changes": "none"
+    },
+    "assets/ships/deck-equipment.glb": {
+      "title": "Carrier deck equipment, 20 models — commissioned",
+      "author": "Built for the project owner Oliver Kurzemann by Instinct (package Deck-Ausruestung-Build-332, supplied 2026-12-26)",
+      "license": "commissioned by project owner (Instinct build); the enclosed text allows use, editing and commercial publication as part of the game",
+      "source": "assets/ships/source/deck-equipment/EINBAU-UND-RECHTE.txt",
+      "evidence": "SHA-256 of all 20 deliveries in asset.extras.sourceSha256 of the pack.",
+      "changes": "scripts/prepare-deck-equipment.cjs: packed into one file, simplified forms added."
+    },
+    "assets/ships/deck-aircraft.glb": {
+      "title": "Parked aircraft for the carrier decks",
+      "author": "Derived from this game's models: A6M Zero Low Poly by Waroxed, Avenger V5 (after Grumman Tbm Avenger by helijah), F4U-1D Corsair (ChatGPT build) and B5N2 Kate (built by Instinct), both commissioned by the project owner Oliver Kurzemann",
+      "license": "CC BY 4.0 for the Zero and Avenger parts (attribution required); Corsair and Kate commissioned by project owner",
+      "source": "zero.glb, assets/aircraft/avenger-v5.glb, assets/aircraft/corsair-f4u1d-own.glb, assets/aircraft/b5n2-kate.glb",
+      "evidence": "Reproduced byte for byte by scripts/build-deck-aircraft.cjs.",
+      "changes": "crew, interior and stores removed, wings folded, simplified, one shared atlas."
     }
   }
 }
