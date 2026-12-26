@@ -1,5 +1,9 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**26.12.2026, Nachtrag Build 332 (nur Vorgaben, kein Spielcode):** Nutzer: „Was wären die Vorgaben um den Carrier neu zu bauen?“
+- Neu `MODELL-VORGABEN-TRAEGER.md`: kopierbare Aufträge für Enterprise und Kaga (Knoten `Near`/`Far`/`Collision`, Deck eben auf Y 16,85 bzw. 21,20, Startbahn |X| < 11 frei, keine Fangseile, Aufzüge und Radar als eigene Knoten).
+- **Dabei gefunden, nicht geändert:** `pacific-assets.js` verkleinert die Trägertexturen auf Touch-Geräten auf 512 px (keine Ausnahme wie bei den Flugzeugen). Im Bildvergleich verschwinden dadurch Deckmarkierungen und Planken. Abhilfe: `PacificAssets.configure('assets/ships/enterprise-cv6-1942.glb',…,{textureLimit:2048})`, ebenso Kaga.
+
 **26.12.2026, Build 332: Fahrzeuge, Requisiten, Pflanzen und Krater von Instinct in beiden Spielen; Ringmuster auf den Rheinfeldern behoben.**
 Nutzer: lud `Build330_Okinawa_Fahrzeuge.zip` (15 Modelle) und `Rhein-Fahrzeuge-und-Requisiten.zip` (16) hoch: „Noch mehr für dich zum Spielen...😁“, danach ohne Text `Rhein-Okinawa-Landschaft.zip` (20).
 - **Paket:** `scripts/prepare-instinct-props.cjs` macht daraus `assets/props/props-rhine.glb` (3,6 MB) und `props-okinawa.glb` (3,1 MB). Originale unverändert in `assets/props/source/` (nicht in der App). 49 von 51 Modellen sind im Spiel. Die zwei 3D-Kratereinsätze (`-einsatz`) fehlen bewusst, sie brauchen ein Loch im Gelände.
