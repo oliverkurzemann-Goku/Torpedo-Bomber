@@ -1,6 +1,6 @@
-/* Build 333: the delivered carrier models (enterprise-cv6-v2.glb and later ships built to MODELL-VORGABEN-TRAEGER.md).
+/* Build 333/334: the delivered carrier models (enterprise-cv6-v2.glb, kaga-v2.glb, built to MODELL-VORGABEN-TRAEGER.md).
  * One file holds Near (full form), Far (same outline, 4k triangles) and Collision (closed, never drawn), moving elevator
- * platforms, a radar aerial and empty anchors for guns, smoke and screws.
+ * platforms, a radar aerial (Enterprise) and empty anchors for guns, smoke and screws.
  *  - finish(root)  runs once on the decoded source (PacificAssets.configure): what is solid, what is drawn, smoke outlets.
  *  - update(ship)  once a frame per ship: near/far form, radar, elevators.
  *  - muzzle(ship)  a gun position that bears on a target. */
@@ -11,6 +11,7 @@
  const CYCLE=58,DOWN=17;              // seconds between two trips of one platform, seconds it waits below
  const RADAR=.5;                      // rad/s, about five turns a minute
  const DECK=[1.5,1.36,1.16];          // the stained planks came out almost black-blue under the game's tone curve: worn, greyer
+ const KAGA_FAR=.83;                  // her plain far hull was lighter than the weathered one: no jump at the change of form
  const near=new WeakMap();
  const named=(node,name)=>node.children.find(c=>c.name===name);
  function section(ship,name){let hit=null;ship.traverse(o=>{if(!hit&&o.name===name&&o.userData.carrierPart)hit=o;});return hit;}
@@ -25,6 +26,7 @@
     if(name!=='Near')o.userData.shipProxy=true;             // not a visible skin for damage marks (ship-damage.js)
     for(const m of [].concat(o.material)){
      if(/^(Flugdeck Holz|Fernform Flugdeck)$/.test(m.name)&&!m.userData.deckTone){m.userData.deckTone=true;m.color.setRGB(...DECK);}
+     if(m.name==='Far • naval grey'&&!m.userData.deckTone){m.userData.deckTone=true;m.color.multiplyScalar(KAGA_FAR);}
      // The markings lie 4 cm above the planks: too little for the depth buffer beyond a few hundred metres.
      if(m.transparent&&!m.polygonOffset){m.polygonOffset=true;m.polygonOffsetFactor=-2;m.polygonOffsetUnits=-6;m.depthWrite=false;}
     }
@@ -40,7 +42,7 @@
   data={full,far:section(ship,'Far'),radar:named(full,'Radar_1'),elevators:[],guns:[],hold:1};
   for(const o of full.children){
    if(/^Elevator_\d+$/.test(o.name))data.elevators.push({node:o,top:o.position.y,down:0,clock:data.elevators.length*21});
-   if(/^Gun_/.test(o.name))data.guns.push(o);
+   if(/^Gun_(?!200_)/.test(o.name))data.guns.push(o);   // the 200 mm casemate guns of the Kaga are no use against aircraft
   }
   // Whoever placed the ship switched shadows on for every mesh. Paint and nets must not throw one.
   ship.traverse(o=>{if(o.isMesh&&(o.userData.shipProxy||[].concat(o.material).some(m=>m.transparent||m.alphaTest>0)))o.castShadow=false;});

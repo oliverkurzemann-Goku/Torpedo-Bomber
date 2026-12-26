@@ -1,5 +1,18 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**26.12.2026, Build 334: neue Kaga von Instinct im Pazifikspiel, gleicher Aufbau wie die Enterprise.**
+Nutzer: lud `Kaga-Build-332.zip` hoch (gebaut nach `MODELL-VORGABEN-TRAEGER.md`), ohne Text. Ausgelegt wie bei der Enterprise: prüfen, dann einbauen.
+- **Prüfung ohne Befund:** Deck eben auf 21,20 m, Bahn |X| < 11 frei, alle drei Schächte leer, Markierungen richtig herum, Validator 0/0, 25 272 Dreiecke (alte Kaga 110 232). `assets/ships/kaga-v2.glb` ist die Lieferung unverändert (SHA im Test), Texte in `assets/ships/source/kaga-v2/`. Rechtetext erlaubt die kommerzielle Nutzung.
+- **`carrier-ship.js` gilt jetzt für beide Träger**, als eigenes Deck und als Ziel: Nah-/Fernform, Aufzüge, Schornstein, Feuer aus den Geschützständen. Die zehn 200-mm-Kasematten schießen nicht auf Flugzeuge (`Gun_200_`). `KAGA_FAR` .83 gleicht die Rumpfhelligkeit der Fernform an (gemessen, vorher rund 10 % zu hell).
+- **Kaga als Ziel** steht mittig und in Originalgröße. Bis Build 333 schob die Größenmessung sie wegen der Galerien seitlich und streckte sie um 0,6 %.
+- **Entfernt:** `carrier-finish.js` und in `carrier-outfitting.js` Inselanbauten, Hangarteile und Lampen (nur für die alten Modelle gebaut). Geblieben: Deckgerät, Flaggen, ein abgestelltes Flugzeug.
+- Die alte Kaga liegt in `assets/ships/source/` und ist nicht mehr in der App. App-Paket 171,0 MiB.
+- **Gemessen (Ultra/High):** Pazifik höchstens 672 Draws / 1,64 Mio. Dreiecke, Texturen 232 → 260 MB, wenn beide Träger geladen sind (Budget 350).
+- **Tests:** `carrier-ship.cjs` und `carrier-ship-browser.cjs` prüfen beide Schiffe (`CARRIER=enterprise|kaga`, Bilder `test-visuals/build334-*.png`, nicht im Repo). Angepasst: `historical-carriers` (nur noch Archiv), `ship-contact-browser` (Rauchrichtung), `browser-smoke`.
+- **Läufe:** Syntax, Gelände 39, alle Okinawa-Unit-Tests grün. Browser grün: `carrier-ship`, `carrier-start`, `carrier-recovery`, `carrier-weather-gear`, `ship-contact`, `torpedo-attack`, `imperial` (fünf Teile), `pacific-ultra`, `pacific-ultra-land`, `pacific-shadows`, `pacific-theater`, `deck-night`, `takeoff-briefing`, `static-matrices`, `combat-sorties`, `mission-regressions`, `tengo`, `checkpoint`, `render-budget`, `sortie-preview`, `browser-smoke`.
+- Kennungen 334 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, Tests, iPad-Anleitung, geänderte Module `?v=334`). Register neu.
+**Offen:** Nicht am iPad gesehen. Als eigenes Deck liegt die Kaga weiter 4,35 m tiefer im Wasser als gebaut (Deckhöhe im Spiel fest 16,85 m). Kleine Schatten auf dem Deck beider Träger wirken aus nächster Nähe körnig (weiche Schatten, nicht neu).
+
 **26.12.2026, Build 333: neue USS Enterprise von Instinct im Pazifikspiel, mit fahrenden Aufzügen, drehendem Radar und lesbarem Deck.**
 Nutzer: lud `Enterprise-CV6-v2.zip` hoch (gebaut nach `MODELL-VORGABEN-TRAEGER.md`), ohne Text. Ausgelegt wie die früheren Modellpakete: prüfen, dann einbauen.
 - **Prüfung:** Maße, Deckhöhe 16,85 m, freie Bahn |X| < 11, Knotennamen und Validator (0/0) wie bestellt. Nah 27 554, Fern 4 336 Dreiecke (alte Enterprise 111 612). Beiliegender Text erlaubt die kommerzielle Nutzung im Spiel, „soweit Rechte an unserem Beitrag bestehen“.
@@ -2215,7 +2228,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 333 · Thunderbolt Squadron BUILD 333 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 334 · Thunderbolt Squadron BUILD 334 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

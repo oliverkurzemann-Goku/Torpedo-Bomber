@@ -161,6 +161,14 @@
       "originalSha256": "f9e29a262622275392ce7a6e55d6ba8a1c10f63762aae8f16a3da8b59ba20e8f",
       "evidence": "The unmodified delivery with its text files is kept in assets/ships/source/enterprise-cv6-v2/.",
       "changes": "scripts/prepare-carrier-v2.cjs: painted deck figures turned the right way round, two bulkhead pieces removed from the shaft of elevator 1; everything else as supplied."
+    },
+    "assets/ships/kaga-v2.glb": {
+      "title": "IJN Kaga, June 1942 — commissioned model",
+      "author": "Built for the project owner Oliver Kurzemann by Instinct (package Kaga-Build-332, supplied 2026-12-26)",
+      "license": "commissioned by project owner (Instinct build); the enclosed text grants permanent, worldwide, royalty-free use, editing and commercial distribution with the game, as far as rights in the supplied new parts exist",
+      "source": "assets/ships/source/kaga-v2/Rechte-und-Quellen.txt",
+      "evidence": "Used exactly as delivered (SHA-256 c6ae2e3495bc7d923407e0742b5a280ec28cb262913719d10d55db37b099a0d8, also in the enclosed messprotokoll.json).",
+      "changes": "none"
     }
   }
 }

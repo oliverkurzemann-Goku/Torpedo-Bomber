@@ -1,11 +1,9 @@
 'use strict';
 
-// Build 333: the Enterprise checked here is the retired own build (assets/ships/source/); the ship in the game is tested in carrier-ship.cjs.
+// Build 334: both carriers checked here are the retired own builds (assets/ships/source/); the ships in the game are tested in carrier-ship.cjs.
 // Principal dimensions and handedness are checked from exported vertices.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const validator=require('gltf-validator');
-const THREE=require('three');
-const outfitting=require('../../carrier-outfitting.js').create(THREE);
 const root=path.resolve(__dirname,'../..');
 const expected={
   'enterprise-cv6-1942':{hull:246.74,waterline:234.70,beam:25.374,deck:[244.4496,26.2128],draft:7.911},
@@ -22,42 +20,10 @@ function bounds(points) {
 }
 function close(a,b,label) {assert(Math.abs(a-b)<.015,label+': '+a+' versus '+b);}
 
-function checkOutfitting(name,deckY){
-  const ship=new THREE.Group(),model=new THREE.Group();ship.add(model);
-  outfitting.install(ship,model,'kaga');
-  const structure=ship.getObjectByName('carrier-bridge-platforms');
-  const equipment=ship.getObjectByName('carrier-deck-equipment');
-  const work=ship.getObjectByName('carrier-work-areas');
-  const flag=ship.getObjectByName('carrier-signal-flags');
-  const fixtures=ship.getObjectByName('carrier-hangar-lanterns');
-  const cart=ship.getObjectByName('carrier-service-cart');
-  const hangar=ship.getObjectByName('carrier-hangar-equipment');
-  const meshes=[structure,equipment,flag,fixtures,cart,hangar];
-  assert(meshes.every(m=>m.userData.shipVisualOnly),name+' equipment cannot change deck collision');
-  const triangles=meshes.reduce((sum,m)=>sum+m.geometry.attributes.position.count/3,0);
-  assert(triangles<23000,name+' outfitting geometry budget: '+triangles);
-  const vertices=equipment.geometry.attributes.position;
-  for(let i=0;i<vertices.count;i++)if(vertices.getY(i)>deckY){
-    assert(Math.abs(vertices.getX(i))>8.65,name+' keeps the aircraft lane clear');
-  }
-  {
-    const ray=new THREE.Raycaster(new THREE.Vector3(5.1,16,-116),new THREE.Vector3(0,-1,0));
-    close(ray.intersectObject(structure)[0]?.point.y,14.31,'Kaga aircraft stand on the aft hangar floor');
-  }
-  const before=flag.geometry.attributes.position.array.slice();
-  outfitting.update(ship,new THREE.Vector3(),.3,true,{x:1,z:-10,heading:Math.PI/2});
-  assert(cart.visible&&cart.position.z>2.4,'cart moves next to the deck crew');
-  assert(work.visible&&!fixtures.visible,'night blackout keeps hangar fixtures dark');
-  assert(before.some((value,i)=>value!==flag.geometry.attributes.position.array[i]),'signal flags wave');
-  outfitting.update(ship,new THREE.Vector3(1620,0,0),1,false);
-  assert(!work.visible&&structure.visible,'distant ships retain the bridge and lose only small details');
-  return {triangles,drawCalls:meshes.length};
-}
-
 (async()=>{
   const reports=[];
   for(const [name,spec] of Object.entries(expected)){
-    const bytes=fs.readFileSync(path.join(root,name.startsWith('enterprise')?'assets/ships/source':'assets/ships',name+'.glb'));
+    const bytes=fs.readFileSync(path.join(root,'assets/ships/source',name+'.glb'));
     const jsonLength=bytes.readUInt32LE(12),json=JSON.parse(bytes.subarray(20,20+jsonLength));
     const bin=bytes.subarray(28+jsonLength);
     const checked=await validator.validateBytes(new Uint8Array(bytes));
@@ -85,7 +51,7 @@ function checkOutfitting(name,deckY){
       measured:{hullLength:hull.max[2]-hull.min[2],waterlineLength:waterline.max[2]-waterline.min[2],
         waterlineBeam:waterline.max[0]-waterline.min[0],draft:-hull.min[1],
         flightDeckLength:deck.max[2]-deck.min[2],flightDeckBeam:deck.max[0]-deck.min[0]},
-      island:'starboard, checked from all island vertices',glTF:{errors:0,warnings:0},outfitting:name.startsWith('kaga')?checkOutfitting(name,deck.min[1]):'retired'});
+      island:'starboard, checked from all island vertices',glTF:{errors:0,warnings:0}});
   }
   console.log(JSON.stringify(reports,null,2));
 })().catch(error=>{console.error(error);process.exitCode=1;});

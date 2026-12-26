@@ -61,7 +61,7 @@ float pacCloudLight(vec3 w){
   function finishFor(o,m){
    if(!m?.isMeshStandardMaterial)return '';
    if(/^(deckPaint|woodDeck|flightDeck)$/i.test(m.name))return 'deck';
-   if(m.name==='Flugdeck Holz')return 'planks';   // Build 333: painted planks of its own, only the wet sheen is added
+   if(/^(Flugdeck Holz|Timber • 8 m repeat)$/.test(m.name))return 'planks';   // Build 333/334: painted planks of its own, only the wet sheen is added
    if(/^(hullPaint|boot|redLead)$/i.test(m.name))return 'hull';
    if(/roofs|gables|coral gravel|tyre tracks|earth roads|farm tracks|coral garden walls|cultivated field rows|village houses/i.test(o.name))return 'island';
    return '';

@@ -1,6 +1,6 @@
-# Offline app asset register — Build 333
+# Offline app asset register — Build 334
 
-Checked 2026-10-23. 429 payload files, 71 model files, 172.5 MiB.
+Checked 2026-10-23. 428 payload files, 71 model files, 171.0 MiB.
 
 Generated from the actual dist-app payload by npm run app:assets. Hashes cover embedded textures too. This is an evidence inventory; no row is automatically approved for distribution. Acquisition dates remain unknown where not recorded.
 
@@ -70,7 +70,7 @@ Generated from the actual dist-app payload by npm run app:assets. Hashes cover e
 | assets/ships/fletcher.glb | [Torpedo-Bomber project](https://www.history.navy.mil/browse-by-topic/ships/modern-ships/uss-fletcher.html) | project-own (original mesh and paint) | own-build-reference-review-open | e561a87c0521accc8292ad7ec62fdb6028e8676b8ae51e914a3da7fb99fca00b |
 | assets/ships/hospital-ship-own.glb | [Torpedo-Bomber project](https://hikawamaru.nyk.com/en/history.html) | project-own (original mesh and paint) | own-build-reference-review-open | f708d2d1aceda0bc206249651fdf7566bc021cdacbbe73bb5643825ed0443a4b |
 | assets/ships/japanese-cargo.glb | [Torpedo-Bomber project](https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-86000/NH-86280.html) | project-own (original mesh and paint) | own-build-reference-review-open | 861cab22f44686e836bb152e7e693114b3aa74206d02207ff2cc13228eb24fb3 |
-| assets/ships/kaga-1942.glb | [Torpedo-Bomber project](https://www.navypedia.org/ships/japan/jap_cv_kaga.htm) | project-own (original mesh and paint) | own-build-reference-review-open | 5f2b2dede05cb97464113cb8c0f0b0b8fe09fa523bad83172f468e7b7cf58c2a |
+| assets/ships/kaga-v2.glb | [Built for the project owner Oliver Kurzemann by Instinct (package Kaga-Build-332, supplied 2026-12-26)](assets/ships/source/kaga-v2/Rechte-und-Quellen.txt) | commissioned by project owner (Instinct build); the enclosed text grants permanent, worldwide, royalty-free use, editing and commercial distribution with the game, as far as rights in the supplied new parts exist | owner-commissioned-build | c6ae2e3495bc7d923407e0742b5a280ec28cb262913719d10d55db37b099a0d8 |
 | assets/ships/ko-hyoteki.glb | [Torpedo-Bomber project](https://www.history.navy.mil/our-collections/photography/wars-and-events/world-war-ii/pearl-harbor-raid/japanese-forces-in-the-pearl-harbor-attack/japanese-midget-submarines-used-in-the-attack-on-pearl-harbor.html) | project-own (original mesh and paint) | own-build-reference-review-open | aef18a952530ba0b05173e6e8fd1d2df75b1eb1500ea9f32bb0191a90abe5639 |
 | assets/ships/landing-ship.glb | [Torpedo-Bomber project](https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nara-series/80-g/80-g-k-13000/80-G-K-13669.html) | project-own (original mesh and paint) | own-build-reference-review-open | 43d22e7e658ea04f60afb509b0537921c281a1984e4ee41bbeac7c925d6a2d12 |
 | assets/ships/liberty.glb | [Torpedo-Bomber project](https://www.nps.gov/places/ss-jeremiah-o-brien.htm) | project-own (original mesh and paint) | own-build-reference-review-open | 9d574210eb77226764edb48b452cf0fc6f28ccad0ad1d3571e7c13f859bafe06 |

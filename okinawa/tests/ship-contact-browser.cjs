@@ -49,8 +49,8 @@ const server=http.createServer((req,res)=>{
     if(puffs.length!==expected[name])throw Error('Wrong number of working funnels for '+name);
     for(const [i,puff] of puffs.entries()){
      if(puff.mesh.position.distanceTo(positions[i])>.01)throw Error('Unanchored exhaust for '+name);
-     // Kaga's downturned funnel points 25 degrees outboard (direction -0.42,-0.86,-0.05), so about 1.7 m/s of outboard drift.
-     if(name==='kaga'&&Math.hypot(puff.plume.vx,puff.plume.vz+3)<1.5)throw Error('Side exhaust should first flow outboard');
+     // Kaga's downturned funnel (model of Build 334) points 16 degrees outboard (direction -0.28,-0.96,0), so about 1.1 m/s of outboard drift.
+     if(name==='kaga'&&Math.hypot(puff.plume.vx,puff.plume.vz+3)<1)throw Error('Side exhaust should first flow outboard');
     }
     sampled[name]=puffs.length;
    }

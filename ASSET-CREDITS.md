@@ -1,5 +1,13 @@
 ## Pacific aircraft details (Build 220)
 
+## IJN Kaga, second model (Build 334)
+
+`assets/ships/kaga-v2.glb`: built by Instinct for the project owner (package `Kaga-Build-332`, supplied 2026-12-26), used unchanged. The enclosed text
+(`assets/ships/source/kaga-v2/`) grants permanent, worldwide, royalty-free, non-exclusive use, editing and distribution with the game, also
+commercially, "as far as rights in the supplied new parts exist"; no credit is required, and no photographs, scans, game or third-party models are
+embedded. It names CombinedFleet, Pacific Wrecks and the World War II Multimedia Database as references for shape only. It replaces the Kaga described under
+"Enterprise (CV-6) and Kaga (Build 240)".
+
 ## USS Enterprise CV-6, second model (Build 333)
 
 `assets/ships/enterprise-cv6-v2.glb`: built by Instinct for the project owner (package `Enterprise-CV6-v2`, supplied 2026-12-26). The enclosed text

@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 333,
+  "build": 334,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 180845203,
-    "fileCount": 429,
+    "bytes": 179326668,
+    "fileCount": 428,
     "modelCount": 71,
-    "manifestSha256": "52ccbf794deb9e815da37f7a54c7ea57111518c2d87527b241335dfabb410dde"
+    "manifestSha256": "952cf1b4e4f8387f77eca19778998bf718a5cc2c79104fc891b1fc17630f5055"
   },
   "files": [
     {
       "path": "ASSET-CREDITS.md",
-      "bytes": 45829,
-      "sha256": "664686553bfe4331206528c0249e19f7307328b34ce5e85357c9bafa88eb2b51",
+      "bytes": 46506,
+      "sha256": "59e2f18c72d2889a40c8d828a0e9daff7d18a9bf5b85222ec2dd2c2ad914eeab",
       "kind": "code-or-notice"
     },
     {
@@ -527,9 +527,9 @@
       "kind": "model"
     },
     {
-      "path": "assets/ships/kaga-1942.glb",
-      "bytes": 6532172,
-      "sha256": "5f2b2dede05cb97464113cb8c0f0b0b8fe09fa523bad83172f468e7b7cf58c2a",
+      "path": "assets/ships/kaga-v2.glb",
+      "bytes": 5020568,
+      "sha256": "c6ae2e3495bc7d923407e0742b5a280ec28cb262913719d10d55db37b099a0d8",
       "kind": "model"
     },
     {
@@ -749,15 +749,9 @@
       "kind": "code-or-notice"
     },
     {
-      "path": "carrier-finish.js",
-      "bytes": 3496,
-      "sha256": "b37ea1ef77315b58f7a34ca673e45b6c6fc9b46c811d74ee7821f1e73c630ca9",
-      "kind": "code-or-notice"
-    },
-    {
       "path": "carrier-outfitting.js",
-      "bytes": 14939,
-      "sha256": "4e7e753a17e98b733b8443d768d022b796e099f611d7bdbfe57b74745510b23d",
+      "bytes": 11023,
+      "sha256": "06d3fd8f03b2ee957651c9d04008315d3eb595be7dbe91fdcc18a36b18f997bd",
       "kind": "code-or-notice"
     },
     {
@@ -768,8 +762,8 @@
     },
     {
       "path": "carrier-ship.js",
-      "bytes": 5069,
-      "sha256": "ea5a315bad2c15574c7f26f8fb61d5e795582bad06692b1188bc90318b95938b",
+      "bytes": 5409,
+      "sha256": "ad7e54b4d35eff5380f7b6fe046ac4920898ebc11154fc6d3606ad735c63a730",
       "kind": "code-or-notice"
     },
     {
@@ -804,8 +798,8 @@
     },
     {
       "path": "credits.html",
-      "bytes": 6791,
-      "sha256": "d5b569f22c1c4c62580ef27440f6837bee0e473fbd345be82bd5a58c83328008",
+      "bytes": 6794,
+      "sha256": "54a8faa4e57d099e7b792b1d13ee2d55495c313adc461953fc317bf3e6a180e5",
       "kind": "code-or-notice"
     },
     {
@@ -973,7 +967,7 @@
     {
       "path": "hangar.html",
       "bytes": 5134,
-      "sha256": "065bf5ba4f818ee86b18874ff8c0d852f20ed6202bb90b3765330840aa7b142c",
+      "sha256": "dd1cb4f4e3cd9b2174098cdee5820db9649ae9c6a4e1c515cafc9c49a87e2db5",
       "kind": "code-or-notice"
     },
     {
@@ -997,7 +991,7 @@
     {
       "path": "index.html",
       "bytes": 8122,
-      "sha256": "0e973ae5995b1d92e2ac0529ac3256f61488a248a444eedf1f29091479dd7e8b",
+      "sha256": "67a931eae18bba96002eaf328771243b55bdeac2a274aa0065f979fb9e5f531f",
       "kind": "code-or-notice"
     },
     {
@@ -1152,8 +1146,8 @@
     },
     {
       "path": "pacific-ultra-land.js",
-      "bytes": 11585,
-      "sha256": "9a039a939636f6727ebaef7da06dbf785521ab43d4ac0b92bb725a32f0c8977a",
+      "bytes": 11619,
+      "sha256": "d331a14c56ac07d3e36d44bfe09bb2e2874db31b977aeb9fd31b03dd68353171",
       "kind": "code-or-notice"
     },
     {
@@ -1201,7 +1195,7 @@
     {
       "path": "remagen-mission.html",
       "bytes": 711699,
-      "sha256": "84f6222655da2bb98fff42eba035ab83e2b9fbce5f6872635dde235920bea04e",
+      "sha256": "584be07208c4f7ae1b7de0ff4a4d49dcc07b4d2e23e8c325d88bb3b0552cfd8a",
       "kind": "code-or-notice"
     },
     {
@@ -2508,8 +2502,8 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 646857,
-      "sha256": "d1254b7e63a054bb22a573b82ff2319a6f0873de7e6a4b4fff87ae560c1b5ac9",
+      "bytes": 646284,
+      "sha256": "5b5952a0b696641bb027929877bdabe6b9cc2cb9a266fe04889de10ed648db22",
       "kind": "code-or-notice"
     },
     {
@@ -4141,28 +4135,28 @@
       "nextAction": "Own mesh and paint; review the recorded reference source and any applicable attribution/share-alike obligations; credits kept in ASSET-CREDITS.md."
     },
     {
-      "path": "assets/ships/kaga-1942.glb",
-      "bytes": 6532172,
-      "sha256": "5f2b2dede05cb97464113cb8c0f0b0b8fe09fa523bad83172f468e7b7cf58c2a",
-      "title": "IJN Kaga, June 1942",
-      "uploader": "Torpedo-Bomber project",
+      "path": "assets/ships/kaga-v2.glb",
+      "bytes": 5020568,
+      "sha256": "c6ae2e3495bc7d923407e0742b5a280ec28cb262913719d10d55db37b099a0d8",
+      "title": "IJN Kaga, June 1942 — commissioned model",
+      "uploader": "Built for the project owner Oliver Kurzemann by Instinct (package Kaga-Build-332, supplied 2026-12-26)",
       "originalRightsholder": null,
-      "sourceUrl": "https://www.navypedia.org/ships/japan/jap_cv_kaga.htm",
+      "sourceUrl": "assets/ships/source/kaga-v2/Rechte-und-Quellen.txt",
       "acquiredOn": null,
-      "declaredLicense": "project-own (original mesh and paint)",
+      "declaredLicense": "commissioned by project owner (Instinct build); the enclosed text grants permanent, worldwide, royalty-free use, editing and commercial distribution with the game, as far as rights in the supplied new parts exist",
       "licenseUrl": null,
-      "licenseEvidence": "Exact runtime GLB asset.extras",
+      "licenseEvidence": "Used exactly as delivered (SHA-256 c6ae2e3495bc7d923407e0742b5a280ec28cb262913719d10d55db37b099a0d8, also in the enclosed messprotokoll.json).",
       "sourceCheck": null,
-      "embeddedImageCount": 1,
+      "embeddedImageCount": 6,
       "externalImages": [],
       "originalFile": null,
       "originalSha256": null,
-      "changes": "Original geometry and procedural weathered paint. Historical photography informs the design; no photograph is embedded.",
-      "issue": "own-build-reference-review-open",
+      "changes": "none",
+      "issue": "owner-commissioned-build",
       "commercialPermissionDocument": null,
       "bundleRedistributionGrant": null,
       "releaseApproved": false,
-      "nextAction": "Own mesh and paint; review the recorded reference source and any applicable attribution/share-alike obligations; credits kept in ASSET-CREDITS.md."
+      "nextAction": "Commissioned for the owner (ChatGPT build); keep the owner statement and the original file; check that no third-party mesh or texture went into it."
     },
     {
       "path": "assets/ships/ko-hyoteki.glb",

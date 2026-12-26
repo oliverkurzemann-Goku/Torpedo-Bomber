@@ -40,7 +40,7 @@ const SPECS = {
       'https://historynet.com/kaga-aircraft-carrier/',
       'https://nauticos.com/ijn-carrier-wreckage-identification-analysis-report/'
     ],
-    file:'kaga-1942.glb'
+    file:'kaga-1942.glb',folder:'source/'   // retired in Build 334: the game sails kaga-v2.glb
   }
 };
 

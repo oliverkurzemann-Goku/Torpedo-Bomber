@@ -1,0 +1,12 @@
+KAGA, JUNI 1942 · BUILD 332
+Datei: kaga-v2.glb
+Urheberangabe: Originales 3D-Modell, Texturen und Vorschaurenderings von Instinct, erstellt für Oliver Kurzemann (Dezember 2026).
+
+Nutzung: Soweit an den gelieferten neuen Bestandteilen Rechte bestehen, darf Oliver Kurzemann diese dauerhaft, weltweit und ohne Lizenzgebühr in seinem Spiel nutzen, bearbeiten und mit dem Spiel vertreiben, auch kommerziell. Die Nutzung ist nicht exklusiv. Ein Namenshinweis im Spiel ist nicht erforderlich. Das gilt für das gelieferte Originalmaterial, nicht für Rechte an den genannten Quellen, historischen Abzeichen oder Bildern Dritter.
+
+Grundlage: Olivers Maß- und Spielvorgaben (Build 332, Block A und C vom 26.12.2026) haben Vorrang vor abweichenden Quellenwerten. Die Anordnung im Detail, Markierungen und Wetterspuren sind für den Spielbetrieb interpretiert. Fahrstuhlabmessungen und -positionen sind Modellwerte, keine Werftdaten. Keine Fotos, Scans, Spiel- oder Fremdmodelle sind eingebettet; Gelände, Wasser und Licht in den Vorschauen gehören nicht zur GLB.
+
+Historische Referenzen für Grundform und Umbauzustand (keine übernommenen Bilder oder Assets):
+- CombinedFleet.com, KAGA Tabular Record of Movement: https://www.combinedfleet.com/kaga.htm
+- Pacific Wrecks, Foto/Archivbeschreibung zum nach unten geführten Schornstein nach dem Umbau: https://pacificwrecks.com/ship/ijn/kaga/kaga-post-refit-1935.html
+- World War II Multimedia Database, Kaga im Umbauzustand: https://www.worldwar2database.com/imperial-japanese-navy-aircraft-carrier-kaga/

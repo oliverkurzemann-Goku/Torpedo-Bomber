@@ -1,6 +1,6 @@
 # Vorgaben für neue Flugzeugträger (USS Enterprise und Kaga)
 
-Stand: 26.12.2026, Build 333. **Die Enterprise (Block B) ist geliefert und im Spiel.** Offen ist die Kaga: Block A plus Block C schicken, darunter den Nachtrag.
+Stand: 26.12.2026, Build 334. **Beide Schiffe sind geliefert und im Spiel.** Block A eignet sich als Vorlage für weitere Träger.
 
 ## Was an den Trägern gestört hat (Stand Build 332)
 
@@ -164,4 +164,4 @@ Modellbetrachter.
 3. Die heutigen Zusatzteile (`carrier-outfitting.js`) für das neue Schiff abschalten, sie sind auf das alte Modell gemessen.
 4. Starts und Landungen mit allen Trägerflugzeugen testen, auch bei Seegang.
 
-Die beweglichen Aufzüge und das Radar sind im Spiel neu und werden erst mit dem neuen Modell gebaut.
+Die beweglichen Aufzüge und das Radar bewegt `carrier-ship.js` für jeden Träger mit diesen Knotennamen.

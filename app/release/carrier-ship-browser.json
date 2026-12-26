@@ -1,74 +1,151 @@
 {
- "loaded": {
-  "sizes": {
-   "Stahlatlas map": 2048,
-   "Stahlatlas normalMap": 1024,
-   "Flugdeck Holz map": 1024,
-   "Deckmarkierungen map": 2048,
-   "Galerienetze map": 128
+ "enterprise": {
+  "loaded": {
+   "sizes": {
+    "Stahlatlas map": 2048,
+    "Stahlatlas normalMap": 1024,
+    "Flugdeck Holz map": 1024,
+    "Deckmarkierungen map": 2048,
+    "Galerienetze map": 128
+   },
+   "exhaust": 2,
+   "deck": [
+    16.87,
+    16.87,
+    16.87,
+    16.87,
+    16.87
+   ]
   },
-  "exhaust": 2,
-  "deck": [
-   16.87,
-   16.87,
-   16.87,
-   16.87,
-   16.87
-  ]
- },
- "approach": {
-  "near": true,
-  "far": false,
-  "solidDrawn": false,
-  "radar": 0.417,
-  "lifts": [
+  "approach": {
+   "near": true,
+   "far": false,
+   "solidDrawn": false,
+   "radar": 0.417,
+   "lifts": [
+    16.85,
+    16.85,
+    16.85
+   ]
+  },
+  "elevator": {
+   "near": true,
+   "far": false,
+   "solidDrawn": false,
+   "radar": 1.859,
+   "lifts": [
+    9.98,
+    12.36,
+    9.98
+   ]
+  },
+  "calledUp": [
    16.85,
    16.85,
    16.85
-  ]
+  ],
+  "far": {
+   "near": false,
+   "far": true,
+   "solidDrawn": false,
+   "radar": 4.209,
+   "lifts": [
+    16.85,
+    16.85,
+    16.85
+   ]
+  },
+  "target": {
+   "spread": 19,
+   "low": 15.413999328150721,
+   "high": 16.640499300845196,
+   "scale": 1
+  },
+  "targetView": {
+   "near": true,
+   "far": false,
+   "solidDrawn": false,
+   "radar": 0.083,
+   "lifts": [
+    16.85,
+    16.85,
+    16.85
+   ]
+  }
  },
- "elevator": {
-  "near": true,
-  "far": false,
-  "solidDrawn": false,
-  "radar": 1.859,
-  "lifts": [
-   9.98,
-   12.36,
-   9.98
-  ]
- },
- "calledUp": [
-  16.85,
-  16.85,
-  16.85
- ],
- "far": {
-  "near": false,
-  "far": true,
-  "solidDrawn": false,
-  "radar": 4.209,
-  "lifts": [
-   16.85,
-   16.85,
-   16.85
-  ]
- },
- "target": {
-  "spread": 16,
-  "low": 15.413999328150721,
-  "high": 16.640499300845196,
-  "scale": 1
- },
- "targetView": {
-  "near": true,
-  "far": false,
-  "solidDrawn": false,
-  "radar": 0.083,
-  "lifts": [
-   16.85,
-   16.85,
-   16.85
-  ]
+ "kaga": {
+  "loaded": {
+   "sizes": {
+    "Steel • washed, salt, rust and soot map": 2048,
+    "Steel • washed, salt, rust and soot normalMap": 1024,
+    "Timber • 8 m repeat map": 1024,
+    "Deck • painted identification and wear map": 2048,
+    "Safety nets • cutout map": 128,
+    "Far • deck steel, timber and markings map": 1024
+   },
+   "exhaust": 1,
+   "deck": [
+    16.87,
+    16.87,
+    16.87,
+    16.87,
+    16.87
+   ]
+  },
+  "approach": {
+   "near": true,
+   "far": false,
+   "solidDrawn": false,
+   "radar": null,
+   "lifts": [
+    21.2,
+    21.2,
+    21.2
+   ]
+  },
+  "elevator": {
+   "near": true,
+   "far": false,
+   "solidDrawn": false,
+   "radar": null,
+   "lifts": [
+    14.33,
+    16.71,
+    14.33
+   ]
+  },
+  "calledUp": [
+   21.2,
+   21.2,
+   21.2
+  ],
+  "far": {
+   "near": false,
+   "far": true,
+   "solidDrawn": false,
+   "radar": null,
+   "lifts": [
+    21.2,
+    21.2,
+    21.2
+   ]
+  },
+  "target": {
+   "spread": 9,
+   "low": 15.790000000000001,
+   "high": 17.81,
+   "scale": 1
+  },
+  "targetView": {
+   "near": true,
+   "far": false,
+   "solidDrawn": false,
+   "radar": null,
+   "lifts": [
+    21.2,
+    21.2,
+    21.2
+   ]
+  }
  }
 }

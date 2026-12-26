@@ -1,0 +1,11 @@
+KAGA · EINBAU IN BUILD 332
+
+Datei: kaga-v2.glb (glTF 2.0, 1 Einheit = 1 m, keine Draco-, Meshopt- oder KTX2-Erweiterungen). Y oben, Bug +Z, Steuerbord -X. Ursprung in der Projektion der Flugdeckmitte auf Y = 0. Near, Far und Collision ohne Skalierung oder Drehung.
+
+1. Zum Zeichnen entweder Near oder Far wählen. Collision unsichtbar als einzelne geschlossene Kollisionsform verwenden. Ein generischer GLB-Viewer zeigt alle drei Gruppen gleichzeitig, solange man sie nicht separat schaltet.
+2. Lauf- und Landefläche in Near und Collision auf Y = 21,20 m. Die mittleren 22 m von X = -11 bis +11 sind über die ganze Länge frei. Das Flugdeck bleibt im Kernabschnitt Z = -120 bis +120 eben und gleich breit; die Insel sitzt seitlich. Unter ihrer angeschlossenen Basis hat Collision keine interne Deckfläche, das ist keine Öffnung. Die Versatzebene für Markierungen liegt auf Y = 21,24 m. Es sind keine Fangseile modelliert.
+3. Elevator_1 bis Elevator_3 sitzen im Deck und sind im Ruhezustand bündig. Lokales Y verschiebt sichtbare Aufzugplattform und zugehörige Markierungsfläche gemeinsam. Dunkle Schächte sind modelliert. Zum Beispiel zeigt Vorschau elevator.jpg den dritten Aufzug um 6,88 m abgesenkt. Es gibt keine eingebauten Animationsclips. Die Kollisionsform bleibt geschlossen; für befahrbare bewegliche Aufzüge muss das Spiel die Kollisionslogik separat umsetzen.
+4. Leere Spiel-Anker unter Near: Exhaust_1, Prop_1 bis Prop_4, Gun_127_01 bis _08, Gun_25_01 bis _11, zusätzliche Gun_200_01 bis _10 für die optischen Heckkasematten. Letzterer Präfix ist eine Ergänzung für Kaga und nicht Teil der in Block A genannten zwei Präfixe. Es sind Spiel-Markierungen ohne Funktionen. Kein Radar-Knoten. Alte Zusatzausstattung in carrier-outfitting.js wie geplant deaktivieren und prüfen, welche Anker der Importer nutzt.
+5. Auf iPad die eingebetteten Originalgrößen zulassen und nach Möglichkeit anisotrope Filterung für Planken und Markierungen nutzen. Die Vorschauen zeigen den Export in Three.js mit Studiolicht und einer nicht enthaltenen Wasserfläche. Keine Tests in Build 332, auf iPad oder im Seegang; bitte Start, Landung und LOD-Wechsel im Spiel prüfen.
+
+Messwerte, Rastertests, Texturgrößen und Dateiprüfsumme stehen in messprotokoll.json; der Khronos-Validatorbericht liegt als validator.json bei.

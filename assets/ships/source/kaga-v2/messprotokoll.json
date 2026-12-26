@@ -1,0 +1,187 @@
+{
+  "Near": {
+    "triangles": 20660,
+    "materials": 4,
+    "meshes": 13,
+    "bounds_m": [
+      [
+        -20.2108,
+        -9.48,
+        -124.29
+      ],
+      [
+        17.5079,
+        35.94,
+        124.29
+      ]
+    ],
+    "clear_above_22m_strip": true,
+    "rear_above_deck_vertices": 0,
+    "strip_missing_m2": 0.0,
+    "full_width_Z_minus120_to_120_missing_m2": 0.0
+  },
+  "Far": {
+    "triangles": 3924,
+    "materials": 2,
+    "meshes": 2,
+    "bounds_m": [
+      [
+        -20.1511,
+        -9.48,
+        -124.29
+      ],
+      [
+        16.925,
+        35.94,
+        124.29
+      ]
+    ]
+  },
+  "Collision": {
+    "triangles": 688,
+    "materials": 1,
+    "meshes": 1,
+    "bounds_m": [
+      [
+        -20.1511,
+        -9.48,
+        -124.29
+      ],
+      [
+        16.51,
+        36.11,
+        124.29
+      ]
+    ],
+    "clear_above_22m_strip": true,
+    "rear_above_deck_vertices": 0,
+    "strip_missing_m2": 0.0,
+    "full_width_Z_minus120_to_120_missing_m2": 52.629871313,
+    "full_width_exception": "Only beneath the fused island base, outside the 22 m strip; no hole in its closed shell.",
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "positive_volume": true
+  },
+  "Deck": {
+    "size_m": [
+      248.58,
+      30.48
+    ],
+    "plane_Y": 21.2,
+    "markings_Y_unique": [
+      21.24
+    ]
+  },
+  "Hull": {
+    "length_m": 247.65,
+    "waterline_length_m": 240.3,
+    "waterline_width_m": 32.5,
+    "keel_Y_m": -9.48
+  },
+  "elevators": {
+    "Elevator_1": {
+      "deck_Y": 21.200001,
+      "size_x_z": [
+        13.0,
+        12.3
+      ],
+      "pivot": [
+        0,
+        21.2,
+        78.5
+      ]
+    },
+    "Elevator_2": {
+      "deck_Y": 21.200001,
+      "size_x_z": [
+        12.2,
+        13.4
+      ],
+      "pivot": [
+        0,
+        21.2,
+        -6.8
+      ]
+    },
+    "Elevator_3": {
+      "deck_Y": 21.200001,
+      "size_x_z": [
+        10.6,
+        11.7
+      ],
+      "pivot": [
+        0,
+        21.2,
+        -77.0
+      ]
+    }
+  },
+  "hooks": {
+    "Exhaust": 1,
+    "Prop": 4,
+    "Gun_127": 8,
+    "Gun_25": 11,
+    "Gun_200": 10,
+    "Radar": 0
+  },
+  "Exhaust_1": [
+    -18.6,
+    13.0,
+    20.0
+  ],
+  "textures": {
+    "Kaga steel weather atlas 2048 x 2048": [
+      2048,
+      2048
+    ],
+    "8 m repeat deck timber 1024 x 1024": [
+      1024,
+      1024
+    ],
+    "Deck paint and traffic wear 2048 x 512": [
+      2048,
+      512
+    ],
+    "Cutout safety mesh": [
+      128,
+      128
+    ],
+    "Seams and rivets NORMAL 1024 x 1024": [
+      1024,
+      1024
+    ],
+    "Far deck paint baked 1024 x 128": [
+      1024,
+      128
+    ]
+  },
+  "extensionsUsed": [],
+  "sha256": "c6ae2e3495bc7d923407e0742b5a280ec28cb262913719d10d55db37b099a0d8",
+  "file_bytes": 5020568,
+  "ray_checks": {
+    "Near": {
+      "count": 2387,
+      "misses": 0,
+      "min": 21.200000762939453,
+      "max": 21.200000999999997,
+      "blocking": 0,
+      "issues": []
+    },
+    "Collision": {
+      "count": 2387,
+      "misses": 0,
+      "min": 21.200000762939453,
+      "max": 21.200000762939453,
+      "blocking": 0,
+      "issues": []
+    },
+    "loweredElevatorCenter": 14.320000999999998
+  },
+  "validator_summary": {
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 0,
+    "numHints": 0
+  }
+}
