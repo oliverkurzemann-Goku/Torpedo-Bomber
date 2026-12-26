@@ -1,0 +1,647 @@
+[
+  {
+    "id": "oki_us_gelaendewagen",
+    "title": "US-Geländewagen",
+    "group": "US-Dienstfahrzeuge",
+    "description": "Offener Geländewagen mit umrahmter Frontscheibe und Ersatzrad.",
+    "atlas": "oki_atlas_fahrzeuge",
+    "lods": [
+      {
+        "lod": "Near",
+        "tri": 796,
+        "min_xyz": [
+          -0.841,
+          0.0,
+          -1.843
+        ],
+        "max_xyz": [
+          0.841,
+          1.577,
+          1.843
+        ],
+        "width_m": 1.68,
+        "depth_m": 3.69,
+        "height_above_origin_m": 1.58
+      },
+      {
+        "lod": "Far",
+        "tri": 108,
+        "min_xyz": [
+          -0.793,
+          0.0,
+          -1.688
+        ],
+        "max_xyz": [
+          0.793,
+          1.405,
+          1.762
+        ],
+        "width_m": 1.59,
+        "depth_m": 3.45,
+        "height_above_origin_m": 1.41
+      }
+    ]
+  },
+  {
+    "id": "oki_us_planenlaster",
+    "title": "US-Planenlaster",
+    "group": "US-Dienstfahrzeuge",
+    "description": "Breiter Dreiachser mit hoher Plane und abgesetzter Motorhaube.",
+    "atlas": "oki_atlas_fahrzeuge",
+    "lods": [
+      {
+        "lod": "Near",
+        "tri": 1268,
+        "min_xyz": [
+          -1.215,
+          0.0,
+          -3.375
+        ],
+        "max_xyz": [
+          1.215,
+          2.68,
+          3.375
+        ],
+        "width_m": 2.43,
+        "depth_m": 6.75,
+        "height_above_origin_m": 2.68
+      },
+      {
+        "lod": "Far",
+        "tri": 148,
+        "min_xyz": [
+          -1.105,
+          0.0,
+          -3.355
+        ],
+        "max_xyz": [
+          1.105,
+          2.68,
+          3.375
+        ],
+        "width_m": 2.21,
+        "depth_m": 6.73,
+        "height_above_origin_m": 2.68
+      }
+    ]
+  },
+  {
+    "id": "oki_jp_planenlaster",
+    "title": "Japanischer Planenlaster",
+    "group": "Japanische Dienstfahrzeuge",
+    "description": "Schmalere Kühlerfront und niedrigere Plane.",
+    "atlas": "oki_atlas_fahrzeuge",
+    "lods": [
+      {
+        "lod": "Near",
+        "tri": 1268,
+        "min_xyz": [
+          -1.215,
+          0.0,
+          -3.225
+        ],
+        "max_xyz": [
+          1.215,
+          2.46,
+          3.225
+        ],
+        "width_m": 2.43,
+        "depth_m": 6.45,
+        "height_above_origin_m": 2.46
+      },
+      {
+        "lod": "Far",
+        "tri": 148,
+        "min_xyz": [
+          -1.105,
+          0.0,
+          -3.205
+        ],
+        "max_xyz": [
+          1.105,
+          2.46,
+          3.225
+        ],
+        "width_m": 2.21,
+        "depth_m": 6.43,
+        "height_above_origin_m": 2.46
+      }
+    ]
+  },
+  {
+    "id": "oki_jp_kurierwagen",
+    "title": "Japanischer Kurierwagen",
+    "group": "Japanische Dienstfahrzeuge",
+    "description": "Niedriger Dienstwagen mit Stoffverdeck und einzeln ausgeformten Kotflügeln.",
+    "atlas": "oki_atlas_fahrzeuge",
+    "lods": [
+      {
+        "lod": "Near",
+        "tri": 912,
+        "min_xyz": [
+          -0.96,
+          0.0,
+          -2.038
+        ],
+        "max_xyz": [
+          0.96,
+          1.67,
+          2.038
+        ],
+        "width_m": 1.92,
+        "depth_m": 4.08,
+        "height_above_origin_m": 1.67
+      },
+      {
+        "lod": "Far",
+        "tri": 104,
+        "min_xyz": [
+          -0.87,
+          0.0,
+          -1.92
+        ],
+        "max_xyz": [
+          0.87,
+          1.64,
+          1.98
+        ],
+        "width_m": 1.74,
+        "depth_m": 3.9,
+        "height_above_origin_m": 1.64
+      }
+    ]
+  },
+  {
+    "id": "oki_karren",
+    "title": "Handkarren mit Säcken",
+    "group": "Fischerdorf & Land",
+    "description": "Schmaler Karren mit Speichenrädern, hölzernen Griffen und Jutesäcken.",
+    "atlas": "oki_atlas_fahrzeuge",
+    "lods": [
+      {
+        "lod": "Near",
+        "tri": 752,
+        "min_xyz": [
+          -0.736,
+          0.0,
+          -1.205
+        ],
+        "max_xyz": [
+          0.736,
+          1.241,
+          1.205
+        ],
+        "width_m": 1.47,
+        "depth_m": 2.41,
+        "height_above_origin_m": 1.24
+      },
+      {
+        "lod": "Far",
+        "tri": 80,
+        "min_xyz": [
+          -0.695,
+          0.0,
+          -1.132
+        ],
+        "max_xyz": [
+          0.695,
+          1.145,
+          1.144
+        ],
+        "width_m": 1.39,
+        "depth_m": 2.28,
+        "height_above_origin_m": 1.15
+      }
+    ]
+  },
+  {
+    "id": "oki_sabani",
+    "title": "Sabani-Fischerboot",
+    "group": "Fischerdorf & Land",
+    "description": "Schmales Holzboot mit erhöhtem Bug, Plankengängen und Ruder.",
+    "atlas": "oki_atlas_fahrzeuge",
+    "lods": [
+      {
+        "lod": "Near",
+        "tri": 352,
+        "min_xyz": [
+          -0.541,
+          0.0,
+          -3.229
+        ],
+        "max_xyz": [
+          0.541,
+          0.942,
+          3.229
+        ],
+        "width_m": 1.08,
+        "depth_m": 6.46,
+        "height_above_origin_m": 0.94
+      },
+      {
+        "lod": "Far",
+        "tri": 100,
+        "min_xyz": [
+          -0.455,
+          0.0,
+          -3.215
+        ],
+        "max_xyz": [
+          0.455,
+          0.91,
+          3.215
+        ],
+        "width_m": 0.91,
+        "depth_m": 6.43,
+        "height_above_origin_m": 0.91
+      }
+    ]
+  },
+  {
+    "id": "oki_steg",
+    "title": "Hölzerner Küstensteg",
+    "group": "Fischerdorf & Land",
+    "description": "Kurzer Steg mit leicht versetzten Bohlen, Pfählen und Querstreben.",
+    "atlas": "oki_atlas_fahrzeuge",
+    "lods": [
+      {
+        "lod": "Near",
+        "tri": 480,
+        "min_xyz": [
+          -1.099,
+          -0.38,
+          -2.477
+        ],
+        "max_xyz": [
+          1.099,
+          1.006,
+          2.477
+        ],
+        "width_m": 2.2,
+        "depth_m": 4.95,
+        "height_above_origin_m": 1.01
+      },
+      {
+        "lod": "Far",
+        "tri": 60,
+        "min_xyz": [
+          -1.041,
+          -0.38,
+          -2.438
+        ],
+        "max_xyz": [
+          1.049,
+          1.006,
+          2.262
+        ],
+        "width_m": 2.09,
+        "depth_m": 4.7,
+        "height_above_origin_m": 1.01
+      }
+    ]
+  },
+  {
+    "id": "oki_netzgestell",
+    "title": "Netz-Trockengestell",
+    "group": "Fischerdorf & Land",
+    "description": "Niedriges Holzgestell mit stilisiertem Netz und Schwimmern.",
+    "atlas": "oki_atlas_fahrzeuge",
+    "lods": [
+      {
+        "lod": "Near",
+        "tri": 320,
+        "min_xyz": [
+          -1.535,
+          0.0,
+          -0.508
+        ],
+        "max_xyz": [
+          1.535,
+          1.845,
+          0.508
+        ],
+        "width_m": 3.07,
+        "depth_m": 1.02,
+        "height_above_origin_m": 1.84
+      },
+      {
+        "lod": "Far",
+        "tri": 72,
+        "min_xyz": [
+          -1.535,
+          0.0,
+          -0.508
+        ],
+        "max_xyz": [
+          1.535,
+          1.845,
+          0.244
+        ],
+        "width_m": 3.07,
+        "depth_m": 0.75,
+        "height_above_origin_m": 1.84
+      }
+    ]
+  },
+  {
+    "id": "oki_tonkruge",
+    "title": "Tonkrüge",
+    "group": "Fischerdorf & Land",
+    "description": "Drei bauchige, unterschiedlich hohe Vorratskrüge mit Deckeln.",
+    "atlas": "oki_atlas_fahrzeuge",
+    "lods": [
+      {
+        "lod": "Near",
+        "tri": 612,
+        "min_xyz": [
+          -0.891,
+          0.0,
+          -0.633
+        ],
+        "max_xyz": [
+          0.891,
+          1.197,
+          0.633
+        ],
+        "width_m": 1.78,
+        "depth_m": 1.27,
+        "height_above_origin_m": 1.2
+      },
+      {
+        "lod": "Far",
+        "tri": 78,
+        "min_xyz": [
+          -0.825,
+          0.0,
+          -0.633
+        ],
+        "max_xyz": [
+          0.891,
+          1.06,
+          0.633
+        ],
+        "width_m": 1.72,
+        "depth_m": 1.27,
+        "height_above_origin_m": 1.06
+      }
+    ]
+  },
+  {
+    "id": "oki_zuckerrohr",
+    "title": "Bündel Zuckerrohr",
+    "group": "Fischerdorf & Land",
+    "description": "Drei verschnürte Bündel für Feldränder und Zuckermühle.",
+    "atlas": "oki_atlas_fahrzeuge",
+    "lods": [
+      {
+        "lod": "Near",
+        "tri": 636,
+        "min_xyz": [
+          -0.721,
+          0.0,
+          -1.36
+        ],
+        "max_xyz": [
+          0.721,
+          0.773,
+          1.36
+        ],
+        "width_m": 1.44,
+        "depth_m": 2.72,
+        "height_above_origin_m": 0.77
+      },
+      {
+        "lod": "Far",
+        "tri": 48,
+        "min_xyz": [
+          -0.657,
+          0.0,
+          -1.337
+        ],
+        "max_xyz": [
+          0.693,
+          0.691,
+          1.253
+        ],
+        "width_m": 1.35,
+        "depth_m": 2.59,
+        "height_above_origin_m": 0.69
+      }
+    ]
+  },
+  {
+    "id": "oki_kistenstapel",
+    "title": "Kisten auf Holzrost",
+    "group": "Fischerdorf & Land",
+    "description": "Versetzt gestapelte Holzkisten mit Sack.",
+    "atlas": "oki_atlas_fahrzeuge",
+    "lods": [
+      {
+        "lod": "Near",
+        "tri": 396,
+        "min_xyz": [
+          -0.965,
+          0.0,
+          -0.65
+        ],
+        "max_xyz": [
+          0.965,
+          1.202,
+          0.65
+        ],
+        "width_m": 1.93,
+        "depth_m": 1.3,
+        "height_above_origin_m": 1.2
+      },
+      {
+        "lod": "Far",
+        "tri": 48,
+        "min_xyz": [
+          -0.965,
+          0.0,
+          -0.64
+        ],
+        "max_xyz": [
+          0.965,
+          1.185,
+          0.64
+        ],
+        "width_m": 1.93,
+        "depth_m": 1.28,
+        "height_above_origin_m": 1.19
+      }
+    ]
+  },
+  {
+    "id": "oki_us_panzerkulisse",
+    "title": "US-Panzerkulisse",
+    "group": "Statische Militärkulissen",
+    "description": "Breite fiktive Kettenfahrzeug-Silhouette.",
+    "atlas": "oki_atlas_fahrzeuge",
+    "lods": [
+      {
+        "lod": "Near",
+        "tri": 584,
+        "min_xyz": [
+          -1.37,
+          0.0,
+          -2.398
+        ],
+        "max_xyz": [
+          1.37,
+          2.39,
+          2.398
+        ],
+        "width_m": 2.74,
+        "depth_m": 4.8,
+        "height_above_origin_m": 2.39
+      },
+      {
+        "lod": "Far",
+        "tri": 108,
+        "min_xyz": [
+          -1.315,
+          0.0,
+          -2.398
+        ],
+        "max_xyz": [
+          1.315,
+          2.28,
+          2.398
+        ],
+        "width_m": 2.63,
+        "depth_m": 4.8,
+        "height_above_origin_m": 2.28
+      }
+    ]
+  },
+  {
+    "id": "oki_jp_panzerkulisse",
+    "title": "Japanische Panzerkulisse",
+    "group": "Statische Militärkulissen",
+    "description": "Kompakte fiktive Kettenfahrzeug-Silhouette.",
+    "atlas": "oki_atlas_fahrzeuge",
+    "lods": [
+      {
+        "lod": "Near",
+        "tri": 560,
+        "min_xyz": [
+          -1.0,
+          0.0,
+          -1.723
+        ],
+        "max_xyz": [
+          1.0,
+          1.745,
+          1.723
+        ],
+        "width_m": 2.0,
+        "depth_m": 3.45,
+        "height_above_origin_m": 1.74
+      },
+      {
+        "lod": "Far",
+        "tri": 108,
+        "min_xyz": [
+          -0.96,
+          0.0,
+          -1.723
+        ],
+        "max_xyz": [
+          0.96,
+          1.65,
+          1.723
+        ],
+        "width_m": 1.92,
+        "depth_m": 3.45,
+        "height_above_origin_m": 1.65
+      }
+    ]
+  },
+  {
+    "id": "oki_us_flakkulisse",
+    "title": "US-Flakkulisse",
+    "group": "Statische Militärkulissen",
+    "description": "Stilisiertes festes Flugabwehrprofil mit zwei geschlossenen Silhouettenstäben.",
+    "atlas": "oki_atlas_fahrzeuge",
+    "lods": [
+      {
+        "lod": "Near",
+        "tri": 228,
+        "min_xyz": [
+          -1.459,
+          0.0,
+          -1.338
+        ],
+        "max_xyz": [
+          1.459,
+          1.983,
+          1.338
+        ],
+        "width_m": 2.92,
+        "depth_m": 2.68,
+        "height_above_origin_m": 1.98
+      },
+      {
+        "lod": "Far",
+        "tri": 104,
+        "min_xyz": [
+          -1.459,
+          0.0,
+          -1.269
+        ],
+        "max_xyz": [
+          1.459,
+          1.96,
+          1.291
+        ],
+        "width_m": 2.92,
+        "depth_m": 2.56,
+        "height_above_origin_m": 1.96
+      }
+    ]
+  },
+  {
+    "id": "oki_jp_flakkulisse",
+    "title": "Japanische Flakkulisse",
+    "group": "Statische Militärkulissen",
+    "description": "Stilisiertes festes Flugabwehrprofil mit einem geschlossenen Silhouettenstab.",
+    "atlas": "oki_atlas_fahrzeuge",
+    "lods": [
+      {
+        "lod": "Near",
+        "tri": 184,
+        "min_xyz": [
+          -1.087,
+          0.0,
+          -1.198
+        ],
+        "max_xyz": [
+          1.087,
+          2.014,
+          1.198
+        ],
+        "width_m": 2.17,
+        "depth_m": 2.4,
+        "height_above_origin_m": 2.01
+      },
+      {
+        "lod": "Far",
+        "tri": 72,
+        "min_xyz": [
+          -1.087,
+          0.0,
+          -1.108
+        ],
+        "max_xyz": [
+          1.087,
+          1.99,
+          1.186
+        ],
+        "width_m": 2.17,
+        "depth_m": 2.29,
+        "height_above_origin_m": 1.99
+      }
+    ]
+  }
+]

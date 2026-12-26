@@ -1,0 +1,890 @@
+[
+  {
+    "id": "rhein-hecke",
+    "region": "rhein",
+    "typ": "Gehölz",
+    "name": "Weißdornhecke",
+    "platzierung": "Bodenebene Y=0",
+    "verwendung": "Dicht und unregelmäßig, für Wege oder Feldgrenzen.",
+    "datei": "rhein/rhein-hecke.glb",
+    "near": 1020,
+    "far": 176,
+    "near_bounds": [
+      [
+        -1.5048,
+        -0.0661,
+        -0.9852
+      ],
+      [
+        1.6318,
+        1.82,
+        0.7777
+      ]
+    ],
+    "far_bounds": [
+      [
+        -1.4013,
+        -0.065,
+        -0.752
+      ],
+      [
+        1.4292,
+        1.82,
+        0.6434
+      ]
+    ]
+  },
+  {
+    "id": "rhein-besenginster",
+    "region": "rhein",
+    "typ": "Gehölz",
+    "name": "Besenginster",
+    "platzierung": "Bodenebene Y=0",
+    "verwendung": "Lockerer, niedriger Busch mit aufstrebenden Zweigen.",
+    "datei": "rhein/rhein-besenginster.glb",
+    "near": 1704,
+    "far": 308,
+    "near_bounds": [
+      [
+        -0.73,
+        -0.031,
+        -1.0103
+      ],
+      [
+        0.9194,
+        1.0342,
+        0.8565
+      ]
+    ],
+    "far_bounds": [
+      [
+        -0.7428,
+        -0.0311,
+        -0.6293
+      ],
+      [
+        0.6977,
+        0.7797,
+        0.7959
+      ]
+    ]
+  },
+  {
+    "id": "rhein-eiche",
+    "region": "rhein",
+    "typ": "Baum",
+    "name": "Breite Eiche",
+    "platzierung": "Bodenebene Y=0",
+    "verwendung": "Ausladende, mehrteilige Krone, kräftiger Stamm.",
+    "datei": "rhein/rhein-eiche.glb",
+    "near": 1922,
+    "far": 270,
+    "near_bounds": [
+      [
+        -4.3238,
+        -0.072,
+        -3.2244
+      ],
+      [
+        4.3732,
+        9.2406,
+        3.9144
+      ]
+    ],
+    "far_bounds": [
+      [
+        -4.1014,
+        -0.0721,
+        -2.4878
+      ],
+      [
+        4.1821,
+        9.12,
+        3.3249
+      ]
+    ]
+  },
+  {
+    "id": "rhein-pappel",
+    "region": "rhein",
+    "typ": "Baum",
+    "name": "Schmale Pappel",
+    "platzierung": "Bodenebene Y=0",
+    "verwendung": "Hohe, schmale Silhouette für Ufer und Wege.",
+    "datei": "rhein/rhein-pappel.glb",
+    "near": 1540,
+    "far": 304,
+    "near_bounds": [
+      [
+        -1.5279,
+        -0.0372,
+        -1.4731
+      ],
+      [
+        1.7579,
+        12.4287,
+        1.4604
+      ]
+    ],
+    "far_bounds": [
+      [
+        -1.3799,
+        -0.0369,
+        -1.0877
+      ],
+      [
+        1.3555,
+        12.01,
+        0.9677
+      ]
+    ]
+  },
+  {
+    "id": "rhein-bruchfichte",
+    "region": "rhein",
+    "typ": "Baumschaden",
+    "name": "Gebrochene Fichte",
+    "platzierung": "Bodenebene Y=0",
+    "verwendung": "Gezackte helle Bruchstelle und wenige Nadelreste.",
+    "datei": "rhein/rhein-bruchfichte.glb",
+    "near": 1212,
+    "far": 264,
+    "near_bounds": [
+      [
+        -1.1096,
+        -0.072,
+        -1.0145
+      ],
+      [
+        1.7569,
+        5.4953,
+        1.2274
+      ]
+    ],
+    "far_bounds": [
+      [
+        -0.8229,
+        -0.0704,
+        -0.5755
+      ],
+      [
+        1.4953,
+        5.3396,
+        1.0972
+      ]
+    ]
+  },
+  {
+    "id": "rhein-verkohlt",
+    "region": "rhein",
+    "typ": "Baumschaden",
+    "name": "Verkohlte Baumgruppe",
+    "platzierung": "Bodenebene Y=0",
+    "verwendung": "Drei dunkle, blattlose Stämme in verschiedenen Höhen.",
+    "datei": "rhein/rhein-verkohlt.glb",
+    "near": 1470,
+    "far": 264,
+    "near_bounds": [
+      [
+        -1.7345,
+        -0.0852,
+        -1.3448
+      ],
+      [
+        2.0832,
+        6.0377,
+        1.6383
+      ]
+    ],
+    "far_bounds": [
+      [
+        -1.3681,
+        -0.0853,
+        -1.28
+      ],
+      [
+        1.1163,
+        5.9369,
+        1.4142
+      ]
+    ]
+  },
+  {
+    "id": "rhein-eiche-liegend",
+    "region": "rhein",
+    "typ": "Baumschaden",
+    "name": "Entwurzelte Eiche",
+    "platzierung": "Bodenebene Y=0",
+    "verwendung": "Offener Wurzelteller, liegender Stamm und verzweigte Krone.",
+    "datei": "rhein/rhein-eiche-liegend.glb",
+    "near": 1636,
+    "far": 374,
+    "near_bounds": [
+      [
+        -2.1332,
+        -0.13,
+        -1.3505
+      ],
+      [
+        3.0897,
+        2.025,
+        9.206
+      ]
+    ],
+    "far_bounds": [
+      [
+        -2.1307,
+        -0.13,
+        -1.0591
+      ],
+      [
+        3.0874,
+        1.8171,
+        9.1986
+      ]
+    ]
+  },
+  {
+    "id": "okinawa-strandstrauch",
+    "region": "okinawa",
+    "typ": "Gehölz",
+    "name": "Strandstrauch",
+    "platzierung": "Bodenebene Y=0",
+    "verwendung": "Gedrungener, runder Busch für Küstenwege.",
+    "datei": "okinawa/okinawa-strandstrauch.glb",
+    "near": 1152,
+    "far": 176,
+    "near_bounds": [
+      [
+        -1.8244,
+        -0.0819,
+        -1.1046
+      ],
+      [
+        1.7958,
+        1.36,
+        1.0949
+      ]
+    ],
+    "far_bounds": [
+      [
+        -1.5981,
+        -0.0819,
+        -1.1231
+      ],
+      [
+        1.5994,
+        1.36,
+        0.9329
+      ]
+    ]
+  },
+  {
+    "id": "okinawa-gras",
+    "region": "okinawa",
+    "typ": "Gehölz",
+    "name": "Küstengras",
+    "platzierung": "Bodenebene Y=0",
+    "verwendung": "Niedriges Büschel mit langen, gebogenen Halmen.",
+    "datei": "okinawa/okinawa-gras.glb",
+    "near": 387,
+    "far": 24,
+    "near_bounds": [
+      [
+        -1.0672,
+        -0.0354,
+        -0.7133
+      ],
+      [
+        0.9536,
+        1.2924,
+        0.9167
+      ]
+    ],
+    "far_bounds": [
+      [
+        -0.9057,
+        -0.025,
+        -0.7472
+      ],
+      [
+        0.6526,
+        0.7633,
+        0.6147
+      ]
+    ]
+  },
+  {
+    "id": "okinawa-banyan",
+    "region": "okinawa",
+    "typ": "Baum",
+    "name": "Banyan",
+    "platzierung": "Bodenebene Y=0",
+    "verwendung": "Breites Blätterdach mit herabhängenden Luftwurzeln.",
+    "datei": "okinawa/okinawa-banyan.glb",
+    "near": 2426,
+    "far": 348,
+    "near_bounds": [
+      [
+        -4.7846,
+        -0.0746,
+        -2.7022
+      ],
+      [
+        5.0729,
+        6.85,
+        3.4932
+      ]
+    ],
+    "far_bounds": [
+      [
+        -4.3807,
+        -0.073,
+        -1.7437
+      ],
+      [
+        4.9712,
+        6.85,
+        3.0123
+      ]
+    ]
+  },
+  {
+    "id": "okinawa-windkiefer",
+    "region": "okinawa",
+    "typ": "Baum",
+    "name": "Windgeformte Kiefer",
+    "platzierung": "Bodenebene Y=0",
+    "verwendung": "Schräger Stamm, flache Nadelpolster auf der Leeseite.",
+    "datei": "okinawa/okinawa-windkiefer.glb",
+    "near": 1746,
+    "far": 280,
+    "near_bounds": [
+      [
+        -0.9341,
+        -0.3602,
+        -2.5808
+      ],
+      [
+        6.6052,
+        6.4911,
+        2.5093
+      ]
+    ],
+    "far_bounds": [
+      [
+        -0.4037,
+        -0.3208,
+        -1.7161
+      ],
+      [
+        5.8347,
+        6.42,
+        2.3122
+      ]
+    ]
+  },
+  {
+    "id": "okinawa-palme",
+    "region": "okinawa",
+    "typ": "Baum",
+    "name": "Küstenpalme",
+    "platzierung": "Bodenebene Y=0",
+    "verwendung": "Schlanker Stamm und deutlich getrennte Wedel.",
+    "datei": "okinawa/okinawa-palme.glb",
+    "near": 1242,
+    "far": 246,
+    "near_bounds": [
+      [
+        -1.2416,
+        -0.1179,
+        -2.7431
+      ],
+      [
+        3.2628,
+        7.3868,
+        1.9416
+      ]
+    ],
+    "far_bounds": [
+      [
+        -1.3314,
+        -0.1161,
+        -2.5166
+      ],
+      [
+        3.2584,
+        7.3512,
+        1.9298
+      ]
+    ]
+  },
+  {
+    "id": "okinawa-palme-abgebrochen",
+    "region": "okinawa",
+    "typ": "Baumschaden",
+    "name": "Abgebrochene Palme",
+    "platzierung": "Bodenebene Y=0",
+    "verwendung": "Gezackter Stumpf mit hängenden trockenen Wedeln.",
+    "datei": "okinawa/okinawa-palme-abgebrochen.glb",
+    "near": 938,
+    "far": 186,
+    "near_bounds": [
+      [
+        -0.7688,
+        -0.1327,
+        -1.6602
+      ],
+      [
+        1.7869,
+        5.8225,
+        0.9348
+      ]
+    ],
+    "far_bounds": [
+      [
+        -0.3701,
+        -0.1401,
+        -0.4448
+      ],
+      [
+        1.6817,
+        5.7718,
+        0.8557
+      ]
+    ]
+  },
+  {
+    "id": "okinawa-palme-liegend",
+    "region": "okinawa",
+    "typ": "Baumschaden",
+    "name": "Entwurzelte Palme",
+    "platzierung": "Bodenebene Y=0",
+    "verwendung": "Liegender Stamm, sichtbare Wurzeln und zerfallende Krone.",
+    "datei": "okinawa/okinawa-palme-liegend.glb",
+    "near": 1978,
+    "far": 340,
+    "near_bounds": [
+      [
+        -1.3622,
+        -0.023,
+        -1.1142
+      ],
+      [
+        2.1841,
+        1.5244,
+        8.3375
+      ]
+    ],
+    "far_bounds": [
+      [
+        -1.3237,
+        -0.0424,
+        -1.1541
+      ],
+      [
+        2.1848,
+        1.3165,
+        8.1667
+      ]
+    ]
+  },
+  {
+    "id": "gemeinsam-brandfleck-kompakt",
+    "region": "gemeinsam",
+    "typ": "Bodenauflage",
+    "name": "Kompakter Brandfleck",
+    "platzierung": "Flache Auflage, Y=+0,018 m",
+    "verwendung": "Dunkel und unregelmäßig mit weichem Übergang.",
+    "datei": "gemeinsam/gemeinsam-brandfleck-kompakt.glb",
+    "near": 72,
+    "far": 2,
+    "near_bounds": [
+      [
+        -3.7,
+        0.018,
+        -2.85
+      ],
+      [
+        3.7,
+        0.018,
+        2.85
+      ]
+    ],
+    "far_bounds": [
+      [
+        -3.7,
+        0.018,
+        -2.85
+      ],
+      [
+        3.7,
+        0.018,
+        2.85
+      ]
+    ]
+  },
+  {
+    "id": "gemeinsam-brandfleck-lang",
+    "region": "gemeinsam",
+    "typ": "Bodenauflage",
+    "name": "Länglicher Brandfleck",
+    "platzierung": "Flache Auflage, Y=+0,018 m",
+    "verwendung": "Länglicher, lichterer Brandfleck, in verschiedene Richtungen drehbar.",
+    "datei": "gemeinsam/gemeinsam-brandfleck-lang.glb",
+    "near": 72,
+    "far": 2,
+    "near_bounds": [
+      [
+        -5.2,
+        0.018,
+        -3.15
+      ],
+      [
+        5.2,
+        0.018,
+        3.15
+      ]
+    ],
+    "far_bounds": [
+      [
+        -5.2,
+        0.018,
+        -3.15
+      ],
+      [
+        5.2,
+        0.018,
+        3.15
+      ]
+    ]
+  },
+  {
+    "id": "gemeinsam-krater-klein-flach",
+    "region": "gemeinsam",
+    "typ": "Bodenauflage",
+    "name": "Kleiner Krater, flach",
+    "platzierung": "Flache Auflage, Y=+0,018 m",
+    "verwendung": "Schatten und Erdsaum in der Textur; keine echte Vertiefung.",
+    "datei": "gemeinsam/gemeinsam-krater-klein-flach.glb",
+    "near": 72,
+    "far": 2,
+    "near_bounds": [
+      [
+        -2.65,
+        0.018,
+        -2.125
+      ],
+      [
+        2.65,
+        0.018,
+        2.125
+      ]
+    ],
+    "far_bounds": [
+      [
+        -2.65,
+        0.018,
+        -2.125
+      ],
+      [
+        2.65,
+        0.018,
+        2.125
+      ]
+    ]
+  },
+  {
+    "id": "gemeinsam-krater-gross-flach",
+    "region": "gemeinsam",
+    "typ": "Bodenauflage",
+    "name": "Großer Krater, flach",
+    "platzierung": "Flache Auflage, Y=+0,018 m",
+    "verwendung": "Größere flache Alternative ohne Terrain-Ausschnitt.",
+    "datei": "gemeinsam/gemeinsam-krater-gross-flach.glb",
+    "near": 72,
+    "far": 2,
+    "near_bounds": [
+      [
+        -4.65,
+        0.018,
+        -4.0
+      ],
+      [
+        4.65,
+        0.018,
+        4.0
+      ]
+    ],
+    "far_bounds": [
+      [
+        -4.65,
+        0.018,
+        -4.0
+      ],
+      [
+        4.65,
+        0.018,
+        4.0
+      ]
+    ]
+  },
+  {
+    "id": "gemeinsam-krater-klein-einsatz",
+    "region": "gemeinsam",
+    "typ": "Geländeeinsatz",
+    "name": "Kleiner Krater, 3D",
+    "platzierung": "Rand an Y=0; Terrain vorher aussparen",
+    "verwendung": "Echte Geometrie unter Y=0. Aussparung im Terrain erforderlich.",
+    "datei": "gemeinsam/gemeinsam-krater-klein-einsatz.glb",
+    "near": 320,
+    "far": 116,
+    "near_bounds": [
+      [
+        -2.2973,
+        -0.6041,
+        -1.9486
+      ],
+      [
+        2.4655,
+        0.2095,
+        2.0208
+      ]
+    ],
+    "far_bounds": [
+      [
+        -2.2973,
+        -0.5571,
+        -1.9486
+      ],
+      [
+        2.4655,
+        0.2178,
+        2.0208
+      ]
+    ],
+    "cutout_xz": [
+      [
+        2.40661,
+        0.386123
+      ],
+      [
+        1.904464,
+        0.851407
+      ],
+      [
+        1.427937,
+        1.23163
+      ],
+      [
+        0.970859,
+        1.682973
+      ],
+      [
+        0.256108,
+        1.767928
+      ],
+      [
+        -0.517543,
+        2.020766
+      ],
+      [
+        -1.30713,
+        1.831658
+      ],
+      [
+        -1.678313,
+        1.218967
+      ],
+      [
+        -2.12588,
+        0.768259
+      ],
+      [
+        -2.015545,
+        0.182912
+      ],
+      [
+        -2.115952,
+        -0.339489
+      ],
+      [
+        -2.297273,
+        -1.027016
+      ],
+      [
+        -1.659344,
+        -1.431224
+      ],
+      [
+        -0.997814,
+        -1.7297
+      ],
+      [
+        -0.282278,
+        -1.948582
+      ],
+      [
+        0.406663,
+        -1.587831
+      ],
+      [
+        1.064557,
+        -1.491746
+      ],
+      [
+        1.832099,
+        -1.330663
+      ],
+      [
+        2.206585,
+        -0.797425
+      ],
+      [
+        2.465488,
+        -0.223744
+      ]
+    ]
+  },
+  {
+    "id": "gemeinsam-krater-gross-einsatz",
+    "region": "gemeinsam",
+    "typ": "Geländeeinsatz",
+    "name": "Großer Krater, 3D",
+    "platzierung": "Rand an Y=0; Terrain vorher aussparen",
+    "verwendung": "Anderer Umriss und breiterer Erdsaum. Aussparung erforderlich.",
+    "datei": "gemeinsam/gemeinsam-krater-gross-einsatz.glb",
+    "near": 514,
+    "far": 146,
+    "near_bounds": [
+      [
+        -3.9162,
+        -1.0877,
+        -3.681
+      ],
+      [
+        4.67,
+        0.4116,
+        4.0137
+      ]
+    ],
+    "far_bounds": [
+      [
+        -3.9162,
+        -1.0031,
+        -3.681
+      ],
+      [
+        4.67,
+        0.302,
+        4.0137
+      ]
+    ],
+    "cutout_xz": [
+      [
+        3.965852,
+        1.049416
+      ],
+      [
+        3.153758,
+        1.623234
+      ],
+      [
+        2.784348,
+        2.371922
+      ],
+      [
+        2.024796,
+        2.851777
+      ],
+      [
+        1.130964,
+        3.082115
+      ],
+      [
+        0.241952,
+        3.307681
+      ],
+      [
+        -0.849795,
+        4.013727
+      ],
+      [
+        -1.999449,
+        3.821472
+      ],
+      [
+        -2.756915,
+        3.023088
+      ],
+      [
+        -3.332769,
+        2.243123
+      ],
+      [
+        -3.645561,
+        1.411313
+      ],
+      [
+        -3.808834,
+        0.604074
+      ],
+      [
+        -3.706776,
+        -0.185195
+      ],
+      [
+        -3.916159,
+        -1.036266
+      ],
+      [
+        -3.870257,
+        -1.992015
+      ],
+      [
+        -3.302548,
+        -2.813365
+      ],
+      [
+        -2.289681,
+        -3.224848
+      ],
+      [
+        -1.338484,
+        -3.647651
+      ],
+      [
+        -0.269258,
+        -3.680973
+      ],
+      [
+        0.678472,
+        -3.204541
+      ],
+      [
+        1.445775,
+        -2.763254
+      ],
+      [
+        2.450117,
+        -2.686669
+      ],
+      [
+        3.214618,
+        -2.163602
+      ],
+      [
+        3.763322,
+        -1.456902
+      ],
+      [
+        4.499514,
+        -0.713615
+      ],
+      [
+        4.669961,
+        0.233317
+      ]
+    ]
+  }
+]

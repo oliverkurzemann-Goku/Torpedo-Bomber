@@ -1,0 +1,25 @@
+RHEIN | Fahrzeuge und Requisiten
+Remagen-Szenario · Ergänzung für Build 330
+
+INHALT
+16 neue, frei gestaltete Modelle. Die Formen sind an der Epoche orientiert, keine exakten Typnachbildungen.
+  4 unbewaffnete US- und deutsche Transport- und Versorgungsfahrzeuge
+  2 zivile Fahrzeuge: Limousine und Ackerschlepper
+  6 Ortsrequisiten: Winzerwagen, Weinfässer, Gepäckkarren, Lastkahn, Leitungsmast und Marktstand
+  4 feste Silhouetten: je ein Panzer- und ein Flak-Motiv für US und Deutsch
+
+IMPORT
+models/ enthält 16 einzelne GLBs (glTF 2.0, ohne Geometrie- oder Texturerweiterungen).
+Jede GLB hat genau zwei Knoten: Near und Far. Je Instanz genau einen anzeigen; im Rohimport sind beide sichtbar. Die Knoten haben keine separaten Transformationen. Es gibt keinen Wreck-Knoten.
+1 Einheit = 1 m. +Y oben, +Z vorne bei Fahrzeugen und beim Lastkahn. X/Z-Null ist die Mitte des Near-Umrisses; Near und Far teilen denselben Nullpunkt. Y=0 liegt am Boden, beim Lastkahn an der vorgesehenen Wasserlinie. Der Lastkahn reicht 0,53 m ins Wasser. Der Fuß des Leitungsmasts reicht 0,28 m ins Gelände.
+Straßenfahrzeuge haben kein Gebäudefundament. Platziere sie auf der Straßenoberfläche. Wagen, Karren und Mast als einzelne Objekte setzen. Wasserlinie, Gefälle und LOD-Wechsel im Spiel prüfen.
+Pro Datei ein mattes, undurchsichtiges Material. Derselbe eingebettete 2048×2048-JPEG-Atlas steckt bytegleich in allen 16 GLBs. Die separate JPG-Kopie ist optional. Der Fahrzeugatlas ist vom Gebäudeatlas getrennt: bitte nicht mit der Dach-/Wand-Umfärbung des Gebäudeimports behandeln.
+Die vier Panzer-/Flak-Kulissen sind feste Außenformen ohne Mechanik, Animation oder Spielverhalten. Alle übrigen Modelle sind ebenfalls nur Geometrie und Farbe, ohne Kollisionskörper. Das Paket ersetzt keine vorhandenen Assets und ändert keine Karte.
+
+LISTE UND PRÜFUNG
+modelle.csv enthält Breite (X) × Länge (Z) × Höhe über Y=0 sowie Dreieckszahlen für beide LODs. modelle.json enthält dieselben Daten. Far hat 24 bis 148 Dreiecke pro Modell.
+vorschau/ enthält Ansichten aus den exportierten GLBs; je Feld individuell skaliert. verification/ enthält die Khronos-Validator-Berichte sowie den Exportcheck für Abmessungen, Normalausrichtung und eingebetteten Atlas.
+Alle 16 GLBs: 0 Fehler und 0 Warnungen im Khronos glTF Validator. Alle 32 LODs in Three.js r188 geladen und gerendert. Nicht in Build 330 getestet.
+
+HERKUNFT UND NUTZUNG
+Geometrie und Texturen: neu für Oliver Kurzemanns Spiel erstellt. Keine Fremdmodelle, Bildtexturen, Markenlogos oder Originalabzeichen verwendet. Die bereitgestellten Modelle und Texturen dürfen bearbeitet und im privaten oder kommerziellen Spiel eingesetzt sowie mit dem Spiel weitergegeben werden.

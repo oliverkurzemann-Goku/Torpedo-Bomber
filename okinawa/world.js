@@ -415,6 +415,7 @@ class OkinawaWorld{
    this.airfieldActivity.update(0,0,0);
    this.airfieldReady=this.airfieldActivity.loadVehicleModels();
   }
+  if(this.propsPack)try{this.props=OkinawaProps.build(this,this.propsPack,{airfield:this.serviceArea?airfieldSite:null,density:Math.min(1,.5+(this.vegetationDensity||1))});}catch(e){console.warn('Props unavailable:',e);}
   onProgress(1,'Ready');return this;
  }
  // Build 277: trees in 2-km cells. r128 InstancedMesh draws every instance when
@@ -595,6 +596,7 @@ class OkinawaWorld{
    const pack=await HouseModels.load(THREE,'okinawa');
    this.houseModels=new HouseModels.Field(THREE,this.root,pack,{name:'Village houses',radius:380,cap:240});
   }catch(e){console.warn('Modelled houses unavailable:',e.message);}
+  if(typeof Props!=='undefined'&&typeof OkinawaProps!=='undefined')try{this.propsPack=await Props.load(THREE,'okinawa');}catch(e){console.warn('Props unavailable:',e.message);}   // Build 332
  }
  // Lowest and highest ground under a w x d metre footprint.
  groundRange(x,z,rot,w,d){
@@ -1015,7 +1017,7 @@ class OkinawaWorld{
  update(dt,x=0,z=0,y=0){
   this.time.value+=Math.min(dt,.1);this.detailTimer=(this.detailTimer||0)-dt;
   if(this.detailTimer<=0){
-   this.detailTimer=.35;this.updateVillageDetails(x,z);this.houseModels?.update(x,y,z,Math.min(1.25,this.treeRange||1));this.updateFortifications(x,z);this.updateTreeLOD(x,z,y);
+   this.detailTimer=.35;this.updateVillageDetails(x,z);this.houseModels?.update(x,y,z,Math.min(1.25,this.treeRange||1));this.props?.update(x,y,z,Math.min(1.2,this.treeRange||1));this.updateFortifications(x,z);this.updateTreeLOD(x,z,y);
    for(const mesh of this.kitchenGardens||[]){
     const s=mesh.geometry.boundingSphere;
     mesh.visible=this.ultraGardens&&Math.hypot(x-s.center.x,z-s.center.z,y*.8)-s.radius<1250;
@@ -1031,7 +1033,7 @@ class OkinawaWorld{
  setLight(warm){this.warm.value=warm?1:0;}
  dispose(){
   for(const c of this.treeLOD||[]){c.near.dispose();c.far?.dispose();}
-  this.coastalScenery?.dispose();this.airfieldActivity?.dispose();for(const e of this.fortifications){e.group.remove(e.model);}
+  this.props?.dispose();this.coastalScenery?.dispose();this.airfieldActivity?.dispose();for(const e of this.fortifications){e.group.remove(e.model);}
   const gs=new Set(),ms=new Set(),ts=new Set();[this.root,...this.detailTemplates].forEach(root=>root.traverse(o=>{if(o.geometry)gs.add(o.geometry);if(o.material){for(const m of [].concat(o.material)){ms.add(m);if(m.map)ts.add(m.map);}}}));gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());ts.add(this.coastTexture);ts.forEach(t=>t.dispose());if(this.root.parent)this.root.parent.remove(this.root);}
 }
 scope.OkinawaWorld=OkinawaWorld;

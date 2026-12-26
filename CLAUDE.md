@@ -1,5 +1,21 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**26.12.2026, Build 332: Fahrzeuge, Requisiten, Pflanzen und Krater von Instinct in beiden Spielen; Ringmuster auf den Rheinfeldern behoben.**
+Nutzer: lud `Build330_Okinawa_Fahrzeuge.zip` (15 Modelle) und `Rhein-Fahrzeuge-und-Requisiten.zip` (16) hoch: „Noch mehr für dich zum Spielen...😁“, danach ohne Text `Rhein-Okinawa-Landschaft.zip` (20).
+- **Paket:** `scripts/prepare-instinct-props.cjs` macht daraus `assets/props/props-rhine.glb` (3,6 MB) und `props-okinawa.glb` (3,1 MB). Originale unverändert in `assets/props/source/` (nicht in der App). 49 von 51 Modellen sind im Spiel. Die zwei 3D-Kratereinsätze (`-einsatz`) fehlen bewusst, sie brauchen ein Loch im Gelände.
+- **`props.js` (`Props.Field`, `Props.Marks`), beide Spiele:** Je Art höchstens zwei Draws (nah/fern), gezeichnet wird nur rund um den Betrachter, Höhe und Neigung folgen dem gerade sichtbaren Boden. `Marks` legt Krater und Brandflecken über das Gelände, je Art ein Draw, Anzahl begrenzt. Bombenkrater verschwinden mit dem Einsatz, die festen Spuren bleiben.
+- **Rhein (`terrain-system/RhineProps.js`, nur Regeln):** Marktstände, Weinfässer und Weinwagen, Traktoren, Autos, Gepäckkarren am Bahnhof, 13 Lastkähne auf dem Rhein, Pappelreihen, Eichen, Hecken, Ginster, Krater und verkohlte Bäume um Brücke und Werk, Fahrzeuge an beiden Flugplätzen. Telegrafenmasten und Hecken von `LivingWorld` sind jetzt Modelle, der Zivilverkehr hat acht Arten. Laub und Schnee folgen der Jahreszeit.
+- **Okinawa (`okinawa/props.js`):** Sabani-Boote, Netze und fünf Stege an den Bootsschuppen, Krüge, Karren, Zuckerrohr, Palmen, 21 Banyans auf den Dorfplätzen, Fahrzeuge, Panzer und Flak am Flugplatz, ein US-Landekopf in einer Bucht im Norden, Strandgras, Sträucher, windschiefe Kiefern.
+- **Keine Ziele:** Panzer und Flak der Pakete sind Kulisse. Im Rheinspiel stehen sie nur an den zwei Flugplätzen.
+- **Ringmuster auf Feldern (`RhineUltra.js`):** Am Feldrand mischen sich Richtung und Abstand der Ackerfurchen. Mal Weltkoordinate ergab das holzmaserartige Ringe. Furchen gibt es jetzt nur, wo beide Werte ruhig sind.
+- Fehlt eine Datei, stehen wie bisher die alten Formen (geprüft).
+- **Gemessen (Ultra/High):** Rhein höchstens 625 Draws / 1,41 Mio. Dreiecke, Okinawa 610 / 1,47 Mio.
+- **Tests:** neu `props.cjs` (Pakete reproduzierbar, jedes Modell platziert, einmal gezeichnet, auf dem Boden) und `props-browser.cjs` (`PROP_PART=1..5`, Bilder `test-visuals/build332-*.png`). `rocket-effects.cjs` kennt jetzt `okinawaWorld`.
+- **Freie Flächen:** Landewiesen des Storch und die Ziele eines Einsatzes werden von Requisiten geräumt (`Field.hide`/`show`, `updateRhineProps`, `stsClearTrees`).
+- **Läufe:** Syntax, Gelände 39, alle Okinawa-Unit-Tests grün. Browser grün (49): alle in Build 331 genannten, dazu `aircraft-brightness`, `avenger-v5`, `catalina-missions`, `classic-pages`, `custom-sortie`, `duel`, `fortifications`, `heavy-showers`, `imperial`, `menu-help`, `schraege`, `spitfire`, `storch`, `storch-flight`, `storm`, `takeoff-briefing`, `props`. Pazifik im Budgettest höchstens 691 Draws / 1,64 Mio. Dreiecke, Texturen Rhein 174 MB, Pazifik 186 MB.
+- Kennungen 332 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, Tests, iPad-Anleitung, geänderte Module `?v=332`). Register neu.
+**Offen:** Nicht am iPad gesehen. Die neuen Modelle haben keine Kollision (Banyans ausgenommen). Beim Landschaftspaket fehlt ein Satz zur kommerziellen Nutzung.
+
 **25.12.2026, Build 331: Alle 46 Gebäude von Instinct stehen in den Spielen, die Orte unterscheiden sich; die nie gezeichneten Ultra-Effekte (Fensterlicht, Mauerwerk, Wolkenschatten auf Gebäuden) sind repariert.**
 Nutzer: lud `Build330_Okinawa.zip` und `Build330_Rhein.zip` hoch (42 neue Gebäude). „Und dann auch gleich die Fehler reparieren, die dir bei den gebäudeschatten, Lichter in den Fenstern etc vorhin aufgefallen sind..“
 - **Paket:** `prepare-instinct-houses.cjs` packt jetzt bis zu drei Atlanten je Region (Rhein 26, Okinawa 20 Gebäude). Fünf Lieferungen hatten Dreiecke über Atlasfelder hinweg (`rhine_fabrik`, `rhine_bahnhof`, `rhine_kirche_b`, `rhine_ruine_a`, `rhine_ruine_b`); das Skript faltet sie ins Feld zurück, die Originale bleiben unverändert.
@@ -2178,7 +2194,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 331 · Thunderbolt Squadron BUILD 331 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 332 · Thunderbolt Squadron BUILD 332 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

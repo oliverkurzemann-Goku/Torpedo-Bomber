@@ -1,0 +1,21 @@
+﻿id;region;typ;name;platzierung;verwendung;datei;near;far
+rhein-hecke;rhein;Gehölz;Weißdornhecke;Bodenebene Y=0;Dicht und unregelmäßig, für Wege oder Feldgrenzen.;rhein/rhein-hecke.glb;1020;176
+rhein-besenginster;rhein;Gehölz;Besenginster;Bodenebene Y=0;Lockerer, niedriger Busch mit aufstrebenden Zweigen.;rhein/rhein-besenginster.glb;1704;308
+rhein-eiche;rhein;Baum;Breite Eiche;Bodenebene Y=0;Ausladende, mehrteilige Krone, kräftiger Stamm.;rhein/rhein-eiche.glb;1922;270
+rhein-pappel;rhein;Baum;Schmale Pappel;Bodenebene Y=0;Hohe, schmale Silhouette für Ufer und Wege.;rhein/rhein-pappel.glb;1540;304
+rhein-bruchfichte;rhein;Baumschaden;Gebrochene Fichte;Bodenebene Y=0;Gezackte helle Bruchstelle und wenige Nadelreste.;rhein/rhein-bruchfichte.glb;1212;264
+rhein-verkohlt;rhein;Baumschaden;Verkohlte Baumgruppe;Bodenebene Y=0;Drei dunkle, blattlose Stämme in verschiedenen Höhen.;rhein/rhein-verkohlt.glb;1470;264
+rhein-eiche-liegend;rhein;Baumschaden;Entwurzelte Eiche;Bodenebene Y=0;Offener Wurzelteller, liegender Stamm und verzweigte Krone.;rhein/rhein-eiche-liegend.glb;1636;374
+okinawa-strandstrauch;okinawa;Gehölz;Strandstrauch;Bodenebene Y=0;Gedrungener, runder Busch für Küstenwege.;okinawa/okinawa-strandstrauch.glb;1152;176
+okinawa-gras;okinawa;Gehölz;Küstengras;Bodenebene Y=0;Niedriges Büschel mit langen, gebogenen Halmen.;okinawa/okinawa-gras.glb;387;24
+okinawa-banyan;okinawa;Baum;Banyan;Bodenebene Y=0;Breites Blätterdach mit herabhängenden Luftwurzeln.;okinawa/okinawa-banyan.glb;2426;348
+okinawa-windkiefer;okinawa;Baum;Windgeformte Kiefer;Bodenebene Y=0;Schräger Stamm, flache Nadelpolster auf der Leeseite.;okinawa/okinawa-windkiefer.glb;1746;280
+okinawa-palme;okinawa;Baum;Küstenpalme;Bodenebene Y=0;Schlanker Stamm und deutlich getrennte Wedel.;okinawa/okinawa-palme.glb;1242;246
+okinawa-palme-abgebrochen;okinawa;Baumschaden;Abgebrochene Palme;Bodenebene Y=0;Gezackter Stumpf mit hängenden trockenen Wedeln.;okinawa/okinawa-palme-abgebrochen.glb;938;186
+okinawa-palme-liegend;okinawa;Baumschaden;Entwurzelte Palme;Bodenebene Y=0;Liegender Stamm, sichtbare Wurzeln und zerfallende Krone.;okinawa/okinawa-palme-liegend.glb;1978;340
+gemeinsam-brandfleck-kompakt;gemeinsam;Bodenauflage;Kompakter Brandfleck;Flache Auflage, Y=+0,018 m;Dunkel und unregelmäßig mit weichem Übergang.;gemeinsam/gemeinsam-brandfleck-kompakt.glb;72;2
+gemeinsam-brandfleck-lang;gemeinsam;Bodenauflage;Länglicher Brandfleck;Flache Auflage, Y=+0,018 m;Länglicher, lichterer Brandfleck, in verschiedene Richtungen drehbar.;gemeinsam/gemeinsam-brandfleck-lang.glb;72;2
+gemeinsam-krater-klein-flach;gemeinsam;Bodenauflage;Kleiner Krater, flach;Flache Auflage, Y=+0,018 m;"Schatten und Erdsaum in der Textur; keine echte Vertiefung.";gemeinsam/gemeinsam-krater-klein-flach.glb;72;2
+gemeinsam-krater-gross-flach;gemeinsam;Bodenauflage;Großer Krater, flach;Flache Auflage, Y=+0,018 m;Größere flache Alternative ohne Terrain-Ausschnitt.;gemeinsam/gemeinsam-krater-gross-flach.glb;72;2
+gemeinsam-krater-klein-einsatz;gemeinsam;Geländeeinsatz;Kleiner Krater, 3D;"Rand an Y=0; Terrain vorher aussparen";Echte Geometrie unter Y=0. Aussparung im Terrain erforderlich.;gemeinsam/gemeinsam-krater-klein-einsatz.glb;320;116
+gemeinsam-krater-gross-einsatz;gemeinsam;Geländeeinsatz;Großer Krater, 3D;"Rand an Y=0; Terrain vorher aussparen";Anderer Umriss und breiterer Erdsaum. Aussparung erforderlich.;gemeinsam/gemeinsam-krater-gross-einsatz.glb;514;146

@@ -1,0 +1,17 @@
+﻿datei;name;rolle;notiz;gruppe;breite_m;laenge_m;hoehe_ueber_null_m;unterkante_y_m;near_dreiecke;far_dreiecke;atlas
+rhein_us_gelaendewagen.glb;Geländewagen;US · Transport;Kurzer offener Wagen mit Ersatzrad und kantiger Haube.;transport;1.66;3.34;1.77;0.0;1444;120;rhein_fahrzeuge_atlas.jpg
+rhein_us_planenlaster.glb;Planenlaster;US · Transport;Olive Plane mit gewölbtem Dach und drei Achsen in Near.;transport;2.53;6.77;2.96;0.0;2224;144;rhein_fahrzeuge_atlas.jpg
+rhein_de_pritschenlaster.glb;Pritschenlaster;Deutsch · Transport;Lange Haube, graue Plane und Holzpritsche.;transport;2.49;6.14;2.71;0.0;1876;148;rhein_fahrzeuge_atlas.jpg
+rhein_de_sanitaetswagen.glb;Sanitätswagen;Deutsch · Versorgung;Heller Kofferaufbau mit Hecktüren, ohne Kennzeichen.;transport;2.23;5.53;2.48;0.0;1636;124;rhein_fahrzeuge_atlas.jpg
+rhein_zivil_limousine.glb;Limousine;Zivil · Kleinstadt;Gedämpftes Blau, geschwungene Kotflügel und Trittbretter.;zivil;1.88;4.71;1.75;0.0;1488;108;rhein_fahrzeuge_atlas.jpg
+rhein_zivil_traktor.glb;Ackerschlepper;Zivil · Höfe;Kleine Vorderräder und offene Silhouette mit hohen Hinterrädern.;zivil;2.06;3.38;2.26;0.0;1516;132;rhein_fahrzeuge_atlas.jpg
+rhein_requisite_weinwagen.glb;Winzerwagen;Kulturlandschaft;Holzwagen mit Deichsel und Speichenrädern.;szene;1.93;3.84;1.33;0.0;1152;148;rhein_fahrzeuge_atlas.jpg
+rhein_requisite_weinfaesser.glb;Weinfässer;Kulturlandschaft;Drei unterschiedlich große Fässer als eine Gruppe.;szene;1.68;1.53;0.97;0.0;888;78;rhein_fahrzeuge_atlas.jpg
+rhein_requisite_gepaeckkarren.glb;Gepäckkarren;Bahnhof;Handkarren mit Kisten und einem Leinensack.;szene;1.07;2.41;0.94;0.0;936;144;rhein_fahrzeuge_atlas.jpg
+rhein_requisite_lastkahn.glb;Lastkahn;Fluss;Langer Rumpf mit Lukendeckeln und hellem Steuerhaus.;szene;5.28;17.04;3.1;-0.53;1052;96;rhein_fahrzeuge_atlas.jpg
+rhein_requisite_leitungsmast.glb;Leitungsmast;Ortsrand;Holzmast mit Querarmen und Isolatoren, ohne Drähte.;szene;2.52;0.38;6.93;-0.28;408;24;rhein_fahrzeuge_atlas.jpg
+rhein_requisite_marktstand.glb;Marktstand;Kleinstadt;Rot gestreifte Plane und Kisten mit Marktware.;szene;3.04;2.04;2.57;0.0;2248;84;rhein_fahrzeuge_atlas.jpg
+rhein_us_panzer_kulisse.glb;Panzersilhouette;US · Statische Kulisse;Frei gestalteter rundlicher Aufbau, rein visuelle Silhouette.;kulisse;3.06;5.58;2.69;-0.0;1700;116;rhein_fahrzeuge_atlas.jpg
+rhein_de_panzer_kulisse.glb;Panzersilhouette;Deutsch · Statische Kulisse;Frei gestalteter kantiger Aufbau, rein visuelle Silhouette.;kulisse;3.28;6.0;2.69;-0.0;1804;108;rhein_fahrzeuge_atlas.jpg
+rhein_us_flak_kulisse.glb;Flak-Silhouette;US · Statische Kulisse;Frei gestaltete schwarze Kontur auf niedrigem Holzsockel.;kulisse;2.6;2.54;2.77;0.0;228;80;rhein_fahrzeuge_atlas.jpg
+rhein_de_flak_kulisse.glb;Flak-Silhouette;Deutsch · Statische Kulisse;Frei gestaltete Kontur mit flächiger Front auf Steinsockel.;kulisse;2.6;2.54;2.77;0.0;196;80;rhein_fahrzeuge_atlas.jpg

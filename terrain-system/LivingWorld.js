@@ -8,6 +8,7 @@
 // ============================================================
 
 class LivingWorld {
+  static AMBIENT={civil:['limousine','civilCar','pritsche','limousine','civilCarCream','sanitaet'],wagon:['horse','traktor','horse']};
   static get BUILD(){ return 22; }
   // Build 246: German column compositions (vehicle template keys). Column 0 is the road recce target of the Rhine game.
   static get GERMAN_CONVOYS(){ return [
@@ -28,7 +29,7 @@ class LivingWorld {
     this.details=new THREE.Group();this.details.name='livingWorldRuralDetails';this.group.add(this.details);
     this.entities=[];this.routes={road:[],rail:[],water:[],ambient:[]};this.smokeSources=[];
     this._smokeClock=0;this._mission='';
-    this._groundGroups=[];this._groundClock=0;this._groundSig=null;this._wires=null;
+    this._groundGroups=[];this._groundClock=0;this._groundSig=null;this._wires=null;this._wireArms={at:[-2.35,0,2.35],y:11.28};
     this._makeMaterials();
     this._buildRoutes();
     this._buildTraffic();
@@ -311,13 +312,15 @@ class LivingWorld {
       const base=e.kind==='dockTruck'?'blitz':e.kind==='truck'?e.meta.vehicleModel:(e.kind==='ferry'?'merchant':
         (e.kind==='train'?'train':(e.kind==='flakcar'?'flakwagen':(e.kind==='civil'?'civilCar':(e.kind==='wagon'?'horse':null)))));
       const alternate=index%2===0&&({tiger:'tigerGrey',civilCar:'civilCarCream'})[base];
-      const source=alternate&&templates?.has(alternate)?alternate:base;
+      // Build 332: ambient traffic of eight kinds (the rows of Instinct's vehicles join the older models)
+      const row=e.meta.ambient&&LivingWorld.AMBIENT[e.kind],pick=row&&row[Math.floor(index/3)%row.length];
+      const source=pick&&templates?.has(pick)?pick:alternate&&templates?.has(alternate)?alternate:base;
       const template=source&&templates?.get(source);
       if(!template||e.visual.userData.sourceModel===source)continue;
       let visual;
       if(source==='horse'){
-        const cart=e.visual;visual=new THREE.Group();visual.name='living-horse-cart-model';
-        e.model.remove(cart);visual.add(cart);
+        const cart=templates.has('weinwagen')&&index%2?templates.get('weinwagen').clone(true):e.visual;visual=new THREE.Group();visual.name='living-horse-cart-model';
+        e.model.remove(e.visual);visual.add(cart);
         const horse=THREE.SkeletonUtils.clone(template);horse.name='living-horse';horse.position.z=3.05;visual.add(horse);
         const clips=template.animations||[],walk=clips.find(c=>c.name==='Walk')||clips.find(c=>/Walk$/.test(c.name));
         if(walk){e.mixer=new THREE.AnimationMixer(horse);e.mixer.clipAction(walk).play();}
@@ -582,9 +585,9 @@ class LivingWorld {
     const wirePoints=[],byRoute=new Map();for(const o of poles){if(!byRoute.has(o.routeId))byRoute.set(o.routeId,[]);byRoute.get(o.routeId).push(o);}
     for(const list of byRoute.values())for(let i=1;i<list.length;i++){
       const a=list[i-1],b=list[i];if(Math.hypot(a.x-b.x,a.z-b.z)>155)continue;
-      for(const offset of [-2.35,0,2.35]){
-        const ax=a.x+Math.cos(a.rot)*offset*a.scale,az=a.z-Math.sin(a.rot)*offset*a.scale,ay=a.y+11.28*a.scale;
-        const bx=b.x+Math.cos(b.rot)*offset*b.scale,bz=b.z-Math.sin(b.rot)*offset*b.scale,by=b.y+11.28*b.scale;
+      for(const offset of this._wireArms.at){
+        const h=this._wireArms.y,ax=a.x+Math.cos(a.rot)*offset*a.scale,az=a.z-Math.sin(a.rot)*offset*a.scale,ay=a.y+h*a.scale;
+        const bx=b.x+Math.cos(b.rot)*offset*b.scale,bz=b.z-Math.sin(b.rot)*offset*b.scale,by=b.y+h*b.scale;
         const mx=(ax+bx)/2,mz=(az+bz)/2,my=(ay+by)/2-1.05;
         wirePoints.push(ax,ay,az,mx,my,mz,mx,my,mz,bx,by,bz);
       }
@@ -617,6 +620,21 @@ class LivingWorld {
     this._instances('cattleBodies',new THREE.DodecahedronGeometry(1,0),this.mat.cow,cows,(o,p,q,s)=>{p.set(o.x,o.y+1.25,o.z);q.setFromAxisAngle(up,o.rot);s.set(1.5*o.scale,.75*o.scale,.68*o.scale);});
     this._instances('cattleHeads',new THREE.BoxGeometry(1,1,1),this.mat.dark,cows,(o,p,q,s)=>{p.set(o.x+Math.sin(o.rot)*1.35,o.y+1.35,o.z+Math.cos(o.rot)*1.35);q.setFromAxisAngle(up,o.rot);s.set(.62*o.scale,.58*o.scale,.62*o.scale);});
     this.detailCounts={fields:fields.length,hedges:hedges.length,poles:poles.length,orchards:orchards.length,hay:hay.length,cows:cows.length,buckets:this.details.children.length};
+  }
+  // Build 332: modelled poles, hedges and orchard trees (props.js) take the place of the simple instanced shapes, on the same
+  // spots. The old shapes stay in the scene, hidden, so that a missing pack changes nothing.
+  useProps(field){
+    const list=name=>{const g=this._groundGroups.find(g=>g.mesh.name===name);return g?(g.mesh.visible=false,g.items):[];};
+    const S=1.62;   // the delivered pole is 6.9 m high; a trunk line along a road stands 11 m
+    const poles=list('telegraphPoles');for(const o of poles)field.add('requisite_leitungsmast',{x:o.x,z:o.z,rot:o.rot,s:S*o.scale});
+    list('telegraphCrossbars');list('telegraphInsulators');
+    for(const o of list('ruralHedges'))for(const k of [-1,0,1])field.add('hecke',{x:o.x+Math.sin(o.rot)*k*2.7,z:o.z+Math.cos(o.rot)*k*2.7,rot:o.rot+1.57+(k?0:3.14),s:1.15*o.scale+.25,y:-.05});
+    for(const o of list('orchardTrunks'))field.add('eiche',{x:o.x,z:o.z,rot:o.rot,s:.62*o.scale,y:-.03});list('orchardCrowns');
+    if(this._wires){
+      this._wireArms={at:[-.92*S,-.4*S,.4*S,.92*S],y:6.7*S};const mesh=this._wires.mesh;mesh.geometry.dispose();
+      mesh.geometry=new THREE.BufferGeometry();mesh.geometry.setAttribute('position',new THREE.Float32BufferAttribute(this._wireSegments(this._wires.poles),3));
+    }
+    return poles.length;
   }
   _buildVillageDetails(){
     const yards=[],fields=(this.landmarks.airfields||[this.landmarks.field,this.landmarks.germanField]).filter(Boolean);

@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 331,
+  "build": 332,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 176165262,
-    "fileCount": 423,
-    "modelCount": 69,
-    "manifestSha256": "7e31f9da1052593a8fdca41776214e3ec85838a29d33e36a3bf69336296385b9"
+    "bytes": 182922017,
+    "fileCount": 428,
+    "modelCount": 71,
+    "manifestSha256": "b2782434a66f1e4690d5ac6e88d4114e90d8e02855457fd2f8c13c8f7212df9f"
   },
   "files": [
     {
       "path": "ASSET-CREDITS.md",
-      "bytes": 44364,
-      "sha256": "e45b10b32d8c00a376bf0a511be2d35d2a9c1771ec193e723b89215239d6138e",
+      "bytes": 45101,
+      "sha256": "56b190592933b4a8c4bf30e66330420c7fbe6a4509a2591f34e16773ab107f28",
       "kind": "code-or-notice"
     },
     {
@@ -455,6 +455,18 @@
       "kind": "image"
     },
     {
+      "path": "assets/props/props-okinawa.glb",
+      "bytes": 3107232,
+      "sha256": "9c4bd77ab1cbdaf11d52024a22323d88da382c3151f1bc24224cd99fd06c94c2",
+      "kind": "model"
+    },
+    {
+      "path": "assets/props/props-rhine.glb",
+      "bytes": 3605156,
+      "sha256": "ba49011a56b3b19df54a1e935b6971749951653e9d35bb8bb42c43f1e3b6d9a4",
+      "kind": "model"
+    },
+    {
       "path": "assets/remagen/horse/quaternius_horse.glb",
       "bytes": 1108124,
       "sha256": "fae7a7ec91e0d6a33554efb896fac9c4e8c632644183bcb8cc962f673d3ce609",
@@ -786,8 +798,8 @@
     },
     {
       "path": "credits.html",
-      "bytes": 6645,
-      "sha256": "09ad84f56f0c359dc19bdaa2c7466661347f90ab8d1f5ed10da7e36f2cd6ae3e",
+      "bytes": 6745,
+      "sha256": "b34f8bd5ba07ca1f5867db22e3695ff9b5cf821ba8cee2dff6c9362b7d244d87",
       "kind": "code-or-notice"
     },
     {
@@ -955,7 +967,7 @@
     {
       "path": "hangar.html",
       "bytes": 5134,
-      "sha256": "be9c5446ecc0d38c6cbb66a5135ee332ad415039bddbd6df7a4161349a1cf941",
+      "sha256": "4614775bccec43dbc38e05adb0bd5c68724c3a8754d7a5e4b1f6051305e860ae",
       "kind": "code-or-notice"
     },
     {
@@ -979,7 +991,7 @@
     {
       "path": "index.html",
       "bytes": 8122,
-      "sha256": "2af73f4b064e6c565957567880878bbf6d047f08bae4e30a4849f83b06d02ace",
+      "sha256": "6d090e39f96765725a7faebd86f01b23d77cf23d6d0b863ae3497680a5fd63b3",
       "kind": "code-or-notice"
     },
     {
@@ -1062,8 +1074,14 @@
     },
     {
       "path": "okinawa/island-detail.js",
-      "bytes": 21277,
-      "sha256": "3b3d565866f9171ab3c7de2c54a2f1b4b67909695dd80dc58cdb09d4c7c0ab38",
+      "bytes": 21541,
+      "sha256": "aa541d9756c77cff62fcdc0ad650d64208b73cd4cb2e9cadcad0096599d70f1c",
+      "kind": "code-or-notice"
+    },
+    {
+      "path": "okinawa/props.js",
+      "bytes": 10843,
+      "sha256": "fc8ce7b653b11aeb74225038775f51a17884234e0082f88d6f82f76f14be4c6e",
       "kind": "code-or-notice"
     },
     {
@@ -1086,8 +1104,8 @@
     },
     {
       "path": "okinawa/world.js",
-      "bytes": 75878,
-      "sha256": "37dc4e7b98cfc610c4646f68e6ab55b97a2dbf6c288a30e5ab3785adfe20278c",
+      "bytes": 76371,
+      "sha256": "9e636fcf6ba71051ec47d1f85d8a6f858922b5718d5ea71d4e270aa9c50ab851",
       "kind": "code-or-notice"
     },
     {
@@ -1157,6 +1175,12 @@
       "kind": "code-or-notice"
     },
     {
+      "path": "props.js",
+      "bytes": 13174,
+      "sha256": "b87b54bc43425f0b8f8564f98bdad0c2362736afb1c939eacc4faa226539b0d6",
+      "kind": "code-or-notice"
+    },
+    {
       "path": "radio-intercept.js",
       "bytes": 2383,
       "sha256": "d0885392f144925be7531256904cb598d2a771ea2ee4a973038f6f7b7a17ed5c",
@@ -1170,8 +1194,8 @@
     },
     {
       "path": "remagen-mission.html",
-      "bytes": 708248,
-      "sha256": "26348418b3d2d877a3320362eabd0b7db336461e82d19903fad400dd8a80ee51",
+      "bytes": 711699,
+      "sha256": "8ed5147e155fed87957a663183135ba6ac9ff69a9933ace034f91279ef69ff91",
       "kind": "code-or-notice"
     },
     {
@@ -1350,8 +1374,8 @@
     },
     {
       "path": "terrain-system/LivingWorld.js",
-      "bytes": 39566,
-      "sha256": "e90ac1c5861dc32aa584b0069dc5607287ffb2c39edc3a0183769cf93334f389",
+      "bytes": 41385,
+      "sha256": "a10eadff86eab6f958edc402f6364df3aded03cf5e13f6eb40003b03e40573af",
       "kind": "code-or-notice"
     },
     {
@@ -1373,6 +1397,12 @@
       "kind": "code-or-notice"
     },
     {
+      "path": "terrain-system/RhineProps.js",
+      "bytes": 12647,
+      "sha256": "a37d9ade29004a0fe69ad6987e0be5831726493aa2a8e3f46a39c2069a68b5e3",
+      "kind": "code-or-notice"
+    },
+    {
       "path": "terrain-system/RhineRiverLife.js",
       "bytes": 14872,
       "sha256": "193450e177f409ec0f245927e7f7a714e23ed932864ff6ab701ef3851d56735b",
@@ -1386,8 +1416,8 @@
     },
     {
       "path": "terrain-system/RhineUltra.js",
-      "bytes": 44906,
-      "sha256": "0f978fb905588a9733532f204184afabcd1b1a22209b869072810e52a2c2d966",
+      "bytes": 45232,
+      "sha256": "a5fc79296b200b211f7614fe4b0e612b5b76003dcfe9e3c2b3d5d71daab4199d",
       "kind": "code-or-notice"
     },
     {
@@ -2472,8 +2502,8 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 645133,
-      "sha256": "bd770da05c0c4a01c89b691bb0b40297ad8280bfcbc2c209b781ddef0c313729",
+      "bytes": 645646,
+      "sha256": "f94bbdd65e919c26defa7bd6a698bb288560a7abf209374248006a6c0f1125ad",
       "kind": "code-or-notice"
     },
     {
@@ -3815,6 +3845,54 @@
       "bundleRedistributionGrant": null,
       "releaseApproved": false,
       "nextAction": "Own mesh and paint; review the recorded reference source and any applicable attribution/share-alike obligations; credits kept in ASSET-CREDITS.md."
+    },
+    {
+      "path": "assets/props/props-okinawa.glb",
+      "bytes": 3107232,
+      "sha256": "9c4bd77ab1cbdaf11d52024a22323d88da382c3151f1bc24224cd99fd06c94c2",
+      "title": "Vehicles, props, plants and ground marks Okinawa — commissioned models",
+      "uploader": "Built for the project owner Oliver Kurzemann by Instinct (packages Build330_Okinawa_Fahrzeuge and Rhein-Okinawa-Landschaft, supplied 2026-12-25/26)",
+      "originalRightsholder": null,
+      "sourceUrl": "assets/props/source/okinawa/oki_sabani.glb",
+      "acquiredOn": null,
+      "declaredLicense": "commissioned by project owner (Instinct build); the vehicle packages state that models and textures were made new for this game and may be edited, used commercially in the game and shipped with it; the landscape package carries no usage note",
+      "licenseUrl": null,
+      "licenseEvidence": "The unmodified supplied files with their text files are kept in assets/props/source/ (rhine, okinawa, landscape).",
+      "sourceCheck": null,
+      "embeddedImageCount": 6,
+      "externalImages": [],
+      "originalFile": "assets/props/source/okinawa/oki_sabani.glb",
+      "originalSha256": "4dc1902a1f8a56f3f41b8edc7f8bc14ea0677d121205cf242df295e0b0b5114f",
+      "changes": "scripts/prepare-instinct-props.cjs: one file per region with each atlas once; nodes renamed <name>_Near/_Far, ground marks Mark_<name>; identical vertices of the plants merged; surfaces, texture coordinates and pictures as supplied. Season tint and snow are added by the game at run time.",
+      "issue": "owner-commissioned-build",
+      "commercialPermissionDocument": null,
+      "bundleRedistributionGrant": null,
+      "releaseApproved": false,
+      "nextAction": "Commissioned for the owner (ChatGPT build); keep the owner statement and the original file; check that no third-party mesh or texture went into it."
+    },
+    {
+      "path": "assets/props/props-rhine.glb",
+      "bytes": 3605156,
+      "sha256": "ba49011a56b3b19df54a1e935b6971749951653e9d35bb8bb42c43f1e3b6d9a4",
+      "title": "Vehicles, props, plants and ground marks Rhine — commissioned models",
+      "uploader": "Built for the project owner Oliver Kurzemann by Instinct (packages Rhein-Fahrzeuge-und-Requisiten and Rhein-Okinawa-Landschaft, supplied 2026-12-25/26)",
+      "originalRightsholder": null,
+      "sourceUrl": "assets/props/source/rhine/rhein_zivil_traktor.glb",
+      "acquiredOn": null,
+      "declaredLicense": "commissioned by project owner (Instinct build); the vehicle packages state that models and textures were made new for this game and may be edited, used commercially in the game and shipped with it; the landscape package carries no usage note",
+      "licenseUrl": null,
+      "licenseEvidence": "The unmodified supplied files with their text files are kept in assets/props/source/ (rhine, okinawa, landscape).",
+      "sourceCheck": null,
+      "embeddedImageCount": 6,
+      "externalImages": [],
+      "originalFile": "assets/props/source/rhine/rhein_zivil_traktor.glb",
+      "originalSha256": "343fc6d8304310f877c4e856bde034179a7715463260c398b0d131f60a46216c",
+      "changes": "scripts/prepare-instinct-props.cjs: one file per region with each atlas once; nodes renamed <name>_Near/_Far, ground marks Mark_<name>; identical vertices of the plants merged; surfaces, texture coordinates and pictures as supplied. Season tint and snow are added by the game at run time.",
+      "issue": "owner-commissioned-build",
+      "commercialPermissionDocument": null,
+      "bundleRedistributionGrant": null,
+      "releaseApproved": false,
+      "nextAction": "Commissioned for the owner (ChatGPT build); keep the owner statement and the original file; check that no third-party mesh or texture went into it."
     },
     {
       "path": "assets/remagen/horse/quaternius_horse.glb",

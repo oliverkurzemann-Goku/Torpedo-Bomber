@@ -40,7 +40,7 @@ const {GameRuntime,Ordnance,CombatFX}=global;
  const rel=html.slice(html.indexOf('function releaseCorsairRocket('),html.indexOf('function releaseBomb(')),upd=html.slice(html.indexOf('function updateBombs('),html.indexOf('const torpPrev='));
  const scene=new THREE.Scene(),calls={trail:[],launch:[],explosions:[],booms:[]},P={alive:true,rockets:8,rocketCooldown:0,pos:new THREE.Vector3(0,400,0),pitch:-.35,heading:.2,roll:0,spd:95};
  let ground=0;
- const ctx=vm.createContext({THREE,Ordnance,GameRuntime,P,scene,Math,bombs:[],sortieBombFired:0,sortieBombHit:0,renderer:{},
+ const ctx=vm.createContext({THREE,Ordnance,GameRuntime,P,scene,Math,bombs:[],sortieBombFired:0,sortieBombHit:0,okinawaWorld:null,OKINAWA_OFFSET_X:0,renderer:{},
   CorsairRig:{position:()=>new THREE.Vector3(2,400,0),stores(){}},playerSBD:{},corsairConfig:()=>({bombScale:1}),updateHUD(){},sfxWhoosh(){},flash(){},
   noseDir:()=>new THREE.Vector3(Math.cos(P.pitch)*Math.cos(P.heading),Math.sin(P.pitch),Math.cos(P.pitch)*Math.sin(P.heading)),
   combatFX:{trail:p=>calls.trail.push(p.clone()),launch:(p,d)=>calls.launch.push({p:p.clone(),d:d.clone()})},

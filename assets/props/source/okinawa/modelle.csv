@@ -1,0 +1,16 @@
+datei,name,gruppe,breite_x_m,tiefe_z_m,hoehe_y_ab_ursprung_m,unterkante_y_m,near_dreiecke,far_dreiecke,atlas
+oki_us_gelaendewagen.glb,US-Geländewagen,US-Dienstfahrzeuge,1.68,3.69,1.58,0.0,796,108,oki_atlas_fahrzeuge
+oki_us_planenlaster.glb,US-Planenlaster,US-Dienstfahrzeuge,2.43,6.75,2.68,0.0,1268,148,oki_atlas_fahrzeuge
+oki_jp_planenlaster.glb,Japanischer Planenlaster,Japanische Dienstfahrzeuge,2.43,6.45,2.46,0.0,1268,148,oki_atlas_fahrzeuge
+oki_jp_kurierwagen.glb,Japanischer Kurierwagen,Japanische Dienstfahrzeuge,1.92,4.08,1.67,0.0,912,104,oki_atlas_fahrzeuge
+oki_karren.glb,Handkarren mit Säcken,Fischerdorf & Land,1.47,2.41,1.24,0.0,752,80,oki_atlas_fahrzeuge
+oki_sabani.glb,Sabani-Fischerboot,Fischerdorf & Land,1.08,6.46,0.94,0.0,352,100,oki_atlas_fahrzeuge
+oki_steg.glb,Hölzerner Küstensteg,Fischerdorf & Land,2.2,4.95,1.01,-0.38,480,60,oki_atlas_fahrzeuge
+oki_netzgestell.glb,Netz-Trockengestell,Fischerdorf & Land,3.07,1.02,1.84,0.0,320,72,oki_atlas_fahrzeuge
+oki_tonkruge.glb,Tonkrüge,Fischerdorf & Land,1.78,1.27,1.2,0.0,612,78,oki_atlas_fahrzeuge
+oki_zuckerrohr.glb,Bündel Zuckerrohr,Fischerdorf & Land,1.44,2.72,0.77,0.0,636,48,oki_atlas_fahrzeuge
+oki_kistenstapel.glb,Kisten auf Holzrost,Fischerdorf & Land,1.93,1.3,1.2,0.0,396,48,oki_atlas_fahrzeuge
+oki_us_panzerkulisse.glb,US-Panzerkulisse,Statische Militärkulissen,2.74,4.8,2.39,0.0,584,108,oki_atlas_fahrzeuge
+oki_jp_panzerkulisse.glb,Japanische Panzerkulisse,Statische Militärkulissen,2.0,3.45,1.74,0.0,560,108,oki_atlas_fahrzeuge
+oki_us_flakkulisse.glb,US-Flakkulisse,Statische Militärkulissen,2.92,2.68,1.98,0.0,228,104,oki_atlas_fahrzeuge
+oki_jp_flakkulisse.glb,Japanische Flakkulisse,Statische Militärkulissen,2.17,2.4,2.01,0.0,184,72,oki_atlas_fahrzeuge

@@ -1,5 +1,13 @@
 ## Pacific aircraft details (Build 220)
 
+## Vehicles, props, plants and craters (Build 332)
+
+`assets/props/props-rhine.glb` and `props-okinawa.glb` are packed by `scripts/prepare-instinct-props.cjs` from three packages the
+project owner supplied on 2026-12-25/26 (`assets/props/source/`, unmodified, not in the app): 16 vehicles and props for the Rhine, 15 for
+Okinawa, and 20 landscape models, of which 18 are used (the two crater inserts need a hole in the terrain). Instinct built them for the
+project. The texts of the two vehicle packages state that models and textures were made new, and allow editing, commercial use
+in the game and shipping with it; the landscape package carries no usage note. Surfaces and pictures are unchanged; the game adds season tints and snow.
+
 ## Village houses for the Rhine and Okinawa (Builds 330 and 331)
 
 `assets/buildings/houses-rhine.glb` and `houses-okinawa.glb` are packed by `scripts/prepare-instinct-houses.cjs` from the 46

@@ -1,0 +1,611 @@
+{
+ "rhine": {
+  "counts": {
+   "wagons": 187,
+   "poplars": 3810,
+   "tractors": 196,
+   "oaks": 879,
+   "hedges": 5680,
+   "handcarts": 61,
+   "barrels": 140,
+   "cars": 51,
+   "ambulances": 3,
+   "works": 4,
+   "stalls": 95,
+   "gorse": 762,
+   "barges": 13,
+   "krater_gross_flach": 19,
+   "krater_klein_flach": 21,
+   "shattered": 14,
+   "brandfleck_lang": 8,
+   "works craters": 12,
+   "airfield": 24
+  },
+  "marks": {
+   "brandfleck_kompakt": 3,
+   "brandfleck_lang": 8,
+   "krater_gross_flach": 28,
+   "krater_klein_flach": 21
+  },
+  "count": 13436,
+  "kinds": {
+   "requisite_leitungsmast": 180,
+   "hecke": 6940,
+   "eiche": 956,
+   "requisite_weinwagen": 187,
+   "pappel": 3810,
+   "zivil_traktor": 196,
+   "requisite_gepaeckkarren": 61,
+   "requisite_weinfaesser": 140,
+   "zivil_limousine": 52,
+   "de_sanitaetswagen": 5,
+   "de_pritschenlaster": 7,
+   "requisite_marktstand": 95,
+   "besenginster": 762,
+   "requisite_lastkahn": 13,
+   "eiche_liegend": 4,
+   "verkohlt": 4,
+   "bruchfichte": 6,
+   "us_gelaendewagen": 3,
+   "us_planenlaster": 4,
+   "us_panzer_kulisse": 3,
+   "us_flak_kulisse": 3,
+   "de_panzer_kulisse": 2,
+   "de_flak_kulisse": 3
+  },
+  "bad": {},
+  "steep": 0,
+  "views": {
+   "market": {
+    "at": [
+     9564,
+     6788
+    ],
+    "draws": 122,
+    "triangles": 561932,
+    "textures": 58,
+    "errors": [],
+    "drawn": {
+     "near": 22,
+     "far": 71,
+     "off": 0,
+     "worst": 0.00009779953956012832
+    },
+    "field": 9
+   },
+   "barrels": {
+    "at": [
+     16445,
+     1796
+    ],
+    "draws": 147,
+    "triangles": 640099,
+    "textures": 64,
+    "errors": [],
+    "drawn": {
+     "near": 49,
+     "far": 184,
+     "off": 0,
+     "worst": 0.00926931220291749
+    },
+    "field": 13
+   },
+   "farm": {
+    "at": [
+     3573,
+     2921
+    ],
+    "draws": 85,
+    "triangles": 362264,
+    "textures": 68,
+    "errors": [],
+    "drawn": {
+     "near": 2,
+     "far": 356,
+     "off": 0,
+     "worst": 0.02955714583390545
+    },
+    "field": 7
+   },
+   "station": {
+    "at": [
+     11032,
+     1619
+    ],
+    "draws": 269,
+    "triangles": 885780,
+    "textures": 69,
+    "errors": [],
+    "drawn": {
+     "near": 21,
+     "far": 347,
+     "off": 0,
+     "worst": 0.00013558351997744467
+    },
+    "field": 11
+   },
+   "barge": {
+    "at": [
+     12682,
+     16717
+    ],
+    "draws": 498,
+    "triangles": 1194434,
+    "textures": 90,
+    "errors": [],
+    "drawn": {
+     "near": 1,
+     "far": 22,
+     "off": 0,
+     "worst": 0.00012684233483639673
+    },
+    "field": 6
+   },
+   "airfield": {
+    "at": [
+     6120,
+     15632
+    ],
+    "draws": 505,
+    "triangles": 1374201,
+    "textures": 112,
+    "errors": [],
+    "drawn": {
+     "near": 9,
+     "far": 148,
+     "off": 0,
+     "worst": 0.00045544433592681344
+    },
+    "field": 13
+   },
+   "german": {
+    "at": [
+     23720,
+     25543
+    ],
+    "draws": 305,
+    "triangles": 999850,
+    "textures": 118,
+    "errors": [],
+    "drawn": {
+     "near": 7,
+     "far": 82,
+     "off": 0,
+     "worst": 0.00006819528340429315
+    },
+    "field": 10
+   },
+   "bridge": {
+    "at": [
+     13747,
+     15540
+    ],
+    "draws": 585,
+    "triangles": 1391289,
+    "textures": 122,
+    "errors": [],
+    "drawn": {
+     "near": 16,
+     "far": 64,
+     "off": 0,
+     "worst": 0.00022458714248330125
+    },
+    "field": 13
+   },
+   "avenue": {
+    "at": [
+     2300,
+     2526
+    ],
+    "draws": 123,
+    "triangles": 410276,
+    "textures": 122,
+    "errors": [],
+    "drawn": {
+     "near": 9,
+     "far": 335,
+     "off": 0,
+     "worst": 0.02955714583390545
+    },
+    "field": 10
+   },
+   "poles": {
+    "at": [
+     12190,
+     20083
+    ],
+    "draws": 625,
+    "triangles": 1363006,
+    "textures": 130,
+    "errors": [],
+    "drawn": {
+     "near": 3,
+     "far": 134,
+     "off": 0,
+     "worst": 0.00008348256352519456
+    },
+    "field": 7
+   }
+  }
+ },
+ "okinawa": {
+  "counts": {
+   "boats ashore": 31,
+   "nets": 16,
+   "jetties": 5,
+   "jars": 465,
+   "carts": 53,
+   "cane": 52,
+   "yard palms": 226,
+   "banyans": 21,
+   "airfield": 13,
+   "scars": 34,
+   "shattered": 14,
+   "beachhead": 15,
+   "beach": [
+    -5032,
+    -4921
+   ],
+   "shrubs": 707,
+   "grass": 960,
+   "pines": 370,
+   "palms": 59
+  },
+  "marks": {
+   "brandfleck_kompakt": 2,
+   "brandfleck_lang": 1,
+   "krater_gross_flach": 23,
+   "krater_klein_flach": 20
+  },
+  "count": 3037,
+  "kinds": {
+   "sabani": 46,
+   "netzgestell": 16,
+   "steg": 20,
+   "tonkruge": 465,
+   "karren": 53,
+   "zuckerrohr": 52,
+   "palme": 285,
+   "banyan": 21,
+   "jp_planenlaster": 3,
+   "jp_kurierwagen": 2,
+   "kistenstapel": 8,
+   "jp_panzerkulisse": 2,
+   "jp_flakkulisse": 3,
+   "palme_liegend": 5,
+   "palme_abgebrochen": 9,
+   "us_panzerkulisse": 3,
+   "us_planenlaster": 3,
+   "us_gelaendewagen": 2,
+   "us_flakkulisse": 2,
+   "strandstrauch": 707,
+   "gras": 960,
+   "windkiefer": 370
+  },
+  "bad": {},
+  "steep": 0,
+  "views": {
+   "jetty": {
+    "at": [
+     -3804,
+     343
+    ],
+    "draws": 428,
+    "triangles": 1008622,
+    "textures": 42,
+    "errors": [],
+    "drawn": {
+     "near": 10,
+     "far": 82,
+     "off": 0,
+     "worst": 0.01597602743625104
+    },
+    "field": 14
+   },
+   "boats": {
+    "at": [
+     -4843,
+     -2393
+    ],
+    "draws": 495,
+    "triangles": 905702,
+    "textures": 42,
+    "errors": [],
+    "drawn": {
+     "near": 17,
+     "far": 142,
+     "off": 0,
+     "worst": 0.09093428471309806
+    },
+    "field": 17
+   },
+   "yard": {
+    "at": [
+     -4155,
+     -3110
+    ],
+    "draws": 303,
+    "triangles": 839414,
+    "textures": 42,
+    "errors": [],
+    "drawn": {
+     "near": 3,
+     "far": 108,
+     "off": 0,
+     "worst": 0.09093428471309806
+    },
+    "field": 12
+   },
+   "mill": {
+    "at": [
+     -2623,
+     -1891
+    ],
+    "draws": 426,
+    "triangles": 1323360,
+    "textures": 43,
+    "errors": [],
+    "drawn": {
+     "near": 13,
+     "far": 90,
+     "off": 0,
+     "worst": 0.017615264664996744
+    },
+    "field": 17
+   },
+   "airfield": {
+    "at": [
+     -3205,
+     -1224
+    ],
+    "draws": 617,
+    "triangles": 1456259,
+    "textures": 45,
+    "errors": [],
+    "drawn": {
+     "near": 7,
+     "far": 84,
+     "off": 0,
+     "worst": 0.017615264664996744
+    },
+    "field": 18
+   },
+   "beachhead": {
+    "at": [
+     -5012,
+     -4897
+    ],
+    "draws": 151,
+    "triangles": 490416,
+    "textures": 45,
+    "errors": [],
+    "drawn": {
+     "near": 26,
+     "far": 79,
+     "off": 0,
+     "worst": 0.006214626318683081
+    },
+    "field": 12
+   },
+   "shore": {
+    "at": [
+     -4678,
+     -6038
+    ],
+    "draws": 125,
+    "triangles": 389338,
+    "textures": 45,
+    "errors": [],
+    "drawn": {
+     "near": 22,
+     "far": 56,
+     "off": 0,
+     "worst": 0.00013283064287827884
+    },
+    "field": 7
+   },
+   "pines": {
+    "at": [
+     -4975,
+     -1947
+    ],
+    "draws": 282,
+    "triangles": 686960,
+    "textures": 45,
+    "errors": [],
+    "drawn": {
+     "near": 13,
+     "far": 101,
+     "off": 0,
+     "worst": 0.09093428471309806
+    },
+    "field": 13
+   },
+   "palms": {
+    "at": [
+     -4151,
+     -3107
+    ],
+    "draws": 312,
+    "triangles": 840152,
+    "textures": 46,
+    "errors": [],
+    "drawn": {
+     "near": 3,
+     "far": 109,
+     "off": 0,
+     "worst": 0.09093428471309806
+    },
+    "field": 13
+   },
+   "banyan": {
+    "at": [
+     -3128,
+     241
+    ],
+    "draws": 506,
+    "triangles": 1471669,
+    "textures": 46,
+    "errors": [],
+    "drawn": {
+     "near": 21,
+     "far": 80,
+     "off": 0,
+     "worst": 0.01597602743625104
+    },
+    "field": 15
+   }
+  }
+ },
+ "rhineYear": {
+  "autumn": {
+   "draws": 152,
+   "triangles": 416424,
+   "textures": 51,
+   "errors": [],
+   "leaf": [
+    1,
+    0.56,
+    0.17,
+    0.85
+   ],
+   "snow": 0
+  },
+  "winter": {
+   "draws": 155,
+   "triangles": 416430,
+   "textures": 52,
+   "errors": [],
+   "leaf": [
+    0.55,
+    0.47,
+    0.4,
+    0.9
+   ],
+   "snow": 1
+  },
+  "spring": {
+   "draws": 155,
+   "triangles": 416430,
+   "textures": 52,
+   "errors": [],
+   "leaf": [
+    0.62,
+    0.92,
+    0.3,
+    0.8
+   ],
+   "snow": 0
+  },
+  "summer": {
+   "draws": 155,
+   "triangles": 416430,
+   "textures": 52,
+   "errors": [],
+   "leaf": [
+    0.44,
+    0.7,
+    0.25,
+    0.85
+   ],
+   "snow": 0
+  },
+  "craters": {
+   "before": 60,
+   "mid": 69,
+   "draws": 413,
+   "triangles": 970183,
+   "textures": 88,
+   "errors": [],
+   "after": 60
+  },
+  "traffic": {
+   "panzer4": 2,
+   "halftrack": 2,
+   "blitzTanker": 2,
+   "blitz": 4,
+   "jagdpanther": 1,
+   "tigerGrey": 1,
+   "tiger": 1,
+   "train": 1,
+   "flakwagen": 1,
+   "merchant": 2,
+   "sanitaet": 2,
+   "horse": 11,
+   "limousine": 3,
+   "traktor": 5,
+   "civilCar": 1,
+   "pritsche": 1,
+   "civilCarCream": 1
+  },
+  "clear": {
+   "rescue": {
+    "lz": 0,
+    "targets": 0,
+    "inTargets": 0,
+    "hidden": 0
+   },
+   "courier": {
+    "lz": 0,
+    "targets": 0,
+    "inTargets": 0,
+    "hidden": 0
+   },
+   "depot": {
+    "lz": null,
+    "targets": 13,
+    "inTargets": 0,
+    "hidden": 0
+   },
+   "buzz": {
+    "lz": null,
+    "targets": 1,
+    "inTargets": 0,
+    "hidden": 0
+   },
+   "hunt": {
+    "lz": null,
+    "targets": 6,
+    "inTargets": 0,
+    "hidden": 0
+   }
+  },
+  "hook": [
+   "target",
+   "",
+   "meadow"
+  ]
+ },
+ "rhineMissing": {
+  "props": false,
+  "craters": 1,
+  "draws": 451,
+  "triangles": 1004648,
+  "textures": 56,
+  "errors": []
+ },
+ "okinawaMissing": {
+  "props": false,
+  "names": [
+   [
+    "Village palm trunks",
+    true,
+    226
+   ],
+   [
+    "Village palm fronds",
+    true,
+    226
+   ],
+   [
+    "Village water jars",
+    true,
+    254
+   ]
+  ],
+  "draws": 340,
+  "triangles": 1075392,
+  "textures": 35,
+  "errors": []
+ }
+}

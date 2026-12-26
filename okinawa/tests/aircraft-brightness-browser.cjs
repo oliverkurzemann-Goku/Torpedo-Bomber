@@ -13,7 +13,7 @@ const server=http.createServer((q,r)=>{const f=path.resolve(root,'.'+decodeURICo
  try{
   const page=await browser.newPage({viewport:{width:960,height:600}}),errors=[];page.setDefaultTimeout(600000);page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>{window.requestAnimationFrame=()=>0;try{localStorage.setItem('graphicsQuality','low');}catch{}});
-  await page.goto('http://127.0.0.1:'+server.address().port+'/remagen-mission.html?v=331&surprises=off');await page.waitForFunction(()=>state===ST.MENU&&realWorldReady,null,{polling:200});
+  await page.goto('http://127.0.0.1:'+server.address().port+'/remagen-mission.html?v=332&surprises=off');await page.waitForFunction(()=>state===ST.MENU&&realWorldReady,null,{polling:200});
   await page.evaluate(()=>{window.sortie=id=>{const i=MISSIONS.findIndex(m=>m.id===id);selectedMission=i;briefPlan=chooseEuropePlan(i);briefPlan.weather='clear';startMission(i);finishLaunchIntro(false);show('menu',false);show('brief',false);
      document.querySelectorAll('body>*').forEach(e=>{if(!e.querySelector('canvas')&&e.tagName!=='CANVAS')e.style.visibility='hidden';});planeGroup.visible=false;};
    window.measure=async(kind,d)=>{await ensureModel(kind);const x=10000,z=16000,y=groundY(x,z)+400;if(window.__a)scene.remove(__a);const a=window.__a=buildAircraft(kind);a.position.set(x,y,z);scene.add(a);

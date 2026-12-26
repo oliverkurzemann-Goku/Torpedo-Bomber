@@ -131,6 +131,26 @@
       "originalSha256": "3f92a14b34932de4688c706f8ae960e288dca513370d72c982ee5f913fffd9a2",
       "evidence": "The unmodified supplied GLB files and their text files are kept in assets/buildings/source/instinct-houses/ (second delivery: folder build331). The URHEBER_UND_NUTZUNG texts state that models and atlases were made new for these packages, that no external pictures, models or textures went in, and name web pages as building-type references only.",
       "changes": "scripts/prepare-instinct-houses.cjs: the houses of one region in one file with their three atlases once each, nodes renamed <house>_Near/_Far/_Wreck. Everything else byte for byte as supplied; tints, snow and lit windows are added by the game at run time."
+    },
+    "assets/props/props-rhine.glb": {
+      "title": "Vehicles, props, plants and ground marks Rhine — commissioned models",
+      "author": "Built for the project owner Oliver Kurzemann by Instinct (packages Rhein-Fahrzeuge-und-Requisiten and Rhein-Okinawa-Landschaft, supplied 2026-12-25/26)",
+      "license": "commissioned by project owner (Instinct build); the vehicle packages state that models and textures were made new for this game and may be edited, used commercially in the game and shipped with it; the landscape package carries no usage note",
+      "source": "assets/props/source/rhine/rhein_zivil_traktor.glb",
+      "originalFile": "assets/props/source/rhine/rhein_zivil_traktor.glb",
+      "originalSha256": "343fc6d8304310f877c4e856bde034179a7715463260c398b0d131f60a46216c",
+      "evidence": "The unmodified supplied files with their text files are kept in assets/props/source/ (rhine, okinawa, landscape).",
+      "changes": "scripts/prepare-instinct-props.cjs: one file per region with each atlas once; nodes renamed <name>_Near/_Far, ground marks Mark_<name>; identical vertices of the plants merged; surfaces, texture coordinates and pictures as supplied. Season tint and snow are added by the game at run time."
+    },
+    "assets/props/props-okinawa.glb": {
+      "title": "Vehicles, props, plants and ground marks Okinawa — commissioned models",
+      "author": "Built for the project owner Oliver Kurzemann by Instinct (packages Build330_Okinawa_Fahrzeuge and Rhein-Okinawa-Landschaft, supplied 2026-12-25/26)",
+      "license": "commissioned by project owner (Instinct build); the vehicle packages state that models and textures were made new for this game and may be edited, used commercially in the game and shipped with it; the landscape package carries no usage note",
+      "source": "assets/props/source/okinawa/oki_sabani.glb",
+      "originalFile": "assets/props/source/okinawa/oki_sabani.glb",
+      "originalSha256": "4dc1902a1f8a56f3f41b8edc7f8bc14ea0677d121205cf242df295e0b0b5114f",
+      "evidence": "The unmodified supplied files with their text files are kept in assets/props/source/ (rhine, okinawa, landscape).",
+      "changes": "scripts/prepare-instinct-props.cjs: one file per region with each atlas once; nodes renamed <name>_Near/_Far, ground marks Mark_<name>; identical vertices of the plants merged; surfaces, texture coordinates and pictures as supplied. Season tint and snow are added by the game at run time."
     }
   }
 }

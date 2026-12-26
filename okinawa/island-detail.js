@@ -337,9 +337,10 @@ function build(world,airfield){
   return mesh(b);
  }
  const models=Object.fromEntries(['truck','cycle','skiff'].map(type=>[type,model(type)]));
- for(const e of traffic){e.mesh=models[e.type].clone();e.mesh.visible=false;group.add(e.mesh);}
+ const pack=world.propsPack,own=kind=>root.Props.mesh(THREE,pack,kind);let trucks=0;   // Build 332: modelled trucks, staff cars and boats
+ for(const e of traffic){e.mesh=pack&&e.type==='truck'?own(trucks++%4===3?'jp_kurierwagen':'jp_planenlaster'):models[e.type].clone();e.mesh.visible=false;group.add(e.mesh);}
  for(const e of boats){
-  e.mesh=models.skiff.clone();e.mesh.visible=false;group.add(e.mesh);
+  e.mesh=pack?own('sabani'):models.skiff.clone();e.mesh.visible=false;group.add(e.mesh);
   const wake=new THREE.BufferGeometry();wake.setAttribute('position',new THREE.Float32BufferAttribute([-1.17,.01,-9,-.16,.04,-2.5,-.65,.01,-9,.65,.01,-9,.16,.04,-2.5,1.17,.01,-9],3));
   e.wake=new THREE.Mesh(wake,new THREE.MeshBasicMaterial({color:0xb7ddd0,transparent:true,opacity:.45,depthWrite:false,side:THREE.DoubleSide}));e.mesh.add(e.wake);
  }
@@ -393,7 +394,7 @@ function build(world,airfield){
  }
  // The dynamic visuals share templates, and all retained resources are attached to the world.
  for(const shape of [box,roof,rock,post,truckWheel,ring])shape.dispose();
- for(const [type,m] of Object.entries(models))if(type==='skiff'?!boats.length:!traffic.some(e=>e.type===type))m.geometry.dispose();
+ for(const [type,m] of Object.entries(models))if(type==='skiff'?!boats.length||pack:!traffic.some(e=>e.type===type)||pack&&type==='truck')m.geometry.dispose();
  if(!traffic.length&&!boats.length&&!sceneryMeshes.length)paint.dispose();
  weatherMat.dispose();
  update(0,-4400,-750,100);

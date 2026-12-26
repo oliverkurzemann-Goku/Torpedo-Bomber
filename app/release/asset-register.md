@@ -1,6 +1,6 @@
-# Offline app asset register — Build 331
+# Offline app asset register — Build 332
 
-Checked 2026-10-23. 423 payload files, 69 model files, 168.0 MiB.
+Checked 2026-10-23. 428 payload files, 71 model files, 174.4 MiB.
 
 Generated from the actual dist-app payload by npm run app:assets. Hashes cover embedded textures too. This is an evidence inventory; no row is automatically approved for distribution. Acquisition dates remain unknown where not recorded.
 
@@ -58,6 +58,8 @@ Generated from the actual dist-app payload by npm run app:assets. Hashes cover e
 | assets/ground-vehicles/sherman-m4a1.glb | [Torpedo Carrier project](GROUND-MODELS.md) | project-own | own-build-reference-review-open | 98e7d4b0dccdbdffceb1ef2d5c0632c13dbceae808e0148d4522005ecc4f6176 |
 | assets/ground-vehicles/tiger-i-field-grey.glb | [Torpedo Carrier project](GROUND-MODELS.md) | project-own | own-build-reference-review-open | 9fbd5232fdfe24006135697512087eefbedefb43e3bc082c5042b5143efee104 |
 | assets/ground-vehicles/tiger-i.glb | [Torpedo Carrier project](GROUND-MODELS.md) | project-own | own-build-reference-review-open | 3a227ad8da7b4861dabae8eddd0545a28bdefa16039f3e0274617e6dec7c1dc2 |
+| assets/props/props-okinawa.glb | [Built for the project owner Oliver Kurzemann by Instinct (packages Build330_Okinawa_Fahrzeuge and Rhein-Okinawa-Landschaft, supplied 2026-12-25/26)](assets/props/source/okinawa/oki_sabani.glb) | commissioned by project owner (Instinct build); the vehicle packages state that models and textures were made new for this game and may be edited, used commercially in the game and shipped with it; the landscape package carries no usage note | owner-commissioned-build | 9c4bd77ab1cbdaf11d52024a22323d88da382c3151f1bc24224cd99fd06c94c2 |
+| assets/props/props-rhine.glb | [Built for the project owner Oliver Kurzemann by Instinct (packages Rhein-Fahrzeuge-und-Requisiten and Rhein-Okinawa-Landschaft, supplied 2026-12-25/26)](assets/props/source/rhine/rhein_zivil_traktor.glb) | commissioned by project owner (Instinct build); the vehicle packages state that models and textures were made new for this game and may be edited, used commercially in the game and shipped with it; the landscape package carries no usage note | owner-commissioned-build | ba49011a56b3b19df54a1e935b6971749951653e9d35bb8bb42c43f1e3b6d9a4 |
 | assets/remagen/horse/quaternius_horse.glb | [Quaternius (https://quaternius.com/)](https://poly.pizza/m/qvTrSG9pZF) | CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/) | cc0-source-recorded | fae7a7ec91e0d6a33554efb896fac9c4e8c632644183bcb8cc962f673d3ce609 |
 | assets/remagen/sites/depot-kit-own.glb | [Torpedo-Bomber project](https://lekatrading.com/at/product/fasser/200-liter-stahlfass-mit-deckel-schwarz-vs007/) | project-own (original mesh and paint) | own-build-reference-review-open | e1404e173b88b8a51f216c5dc7f082bcb5e11c90a8703c692c2040a633191ba3 |
 | assets/remagen/sites/fi103-ramp-own.glb | [Torpedo-Bomber project](https://commons.wikimedia.org/wiki/File:V1_launch_ramp_IWM_duxford.JPG) | project-own (original mesh and paint) | own-build-reference-review-open | 77f08ee13cc6571d3d49836682b560f1388b2bac9d724344b35d15d0b6ad8c1c |

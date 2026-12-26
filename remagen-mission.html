@@ -292,7 +292,7 @@
 .nhMark svg{display:block;width:20px;height:20px;margin:0 auto;fill:rgba(255,122,82,.5);stroke:#ff7a52;stroke-width:1.5;stroke-linejoin:round;opacity:.85;filter:drop-shadow(0 0 2px #000);}
 .nhMark[hidden]{display:none;}
 </style>
-<link rel="stylesheet" href="menu-layout.css?v=331">
+<link rel="stylesheet" href="menu-layout.css?v=332">
 <link rel="stylesheet" href="duel.css?v=267">
 </head>
 <body>
@@ -315,7 +315,7 @@
   <div style="width:100%;height:4px;background:repeating-linear-gradient(45deg,#ffd400,#ffd400 8px,#111 8px,#111 16px);"></div>
   <span id="testVersionBannerText" style="background:#111;color:#ffd400;font-family:monospace;font-weight:800;font-size:11px;letter-spacing:.5px;padding:3px 10px;border:1px solid #ffd400;border-top:none;border-radius:0 0 6px 6px;"></span>
 </div>
-<script>document.getElementById('testVersionBannerText').textContent='TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 331';</script>
+<script>document.getElementById('testVersionBannerText').textContent='TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 332';</script>
 <!-- ===== END TEMP TEST-ONLY VERSION BANNER ===== -->
 <div id="app"></div>
 <style>
@@ -357,7 +357,7 @@
   <div id="gunsight"></div>
   <div id="radio"></div>
   <div id="rhinePerfHud" hidden></div>
-  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">THUNDERBOLT BUILD 331 · REAL RHINE</div>
+  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">THUNDERBOLT BUILD 332 · REAL RHINE</div>
 
   <div id="apr">
     <div id="aprCall"></div>
@@ -412,7 +412,7 @@
 </div>
 
 <div class="overlay hidden" id="menu" data-campaign="europe">
-  <div class="menuTop"><a id="selBtn" href="index.html?v=331">&#9664; Change Game</a><span class="menuMeta">RHINE OPERATIONS<br>BUILD 331</span></div>
+  <div class="menuTop"><a id="selBtn" href="index.html?v=332">&#9664; Change Game</a><span class="menuMeta">RHINE OPERATIONS<br>BUILD 332</span></div>
   <div class="card menuCard">
     <aside class="menuOverview" aria-label="Campaign and pilot options">
     <div class="campaignArt" aria-hidden="true"></div>
@@ -443,13 +443,13 @@
       rivers, forests and buildings, not an invented valley.<br>
       Combat sorties, bonus missions and training with the P-47D, P-38L, Spitfire, Bf 109, Fw 190, Me 262, Me 163, Ju 87, Ar 234, Storch and Catalina.
       <br>Bomber: B-17 by helijah (sketchfab.com), CC BY 4.0 ·
-      <a href="credits.html?v=331" style="color:inherit">All credits &amp; licences</a>
+      <a href="credits.html?v=332" style="color:inherit">All credits &amp; licences</a>
     </div>
     </div></details>
     </aside>
     <section class="missionPanel" aria-label="Mission selection">
       <div class="secLbl">Choose your sortie · missions, bonus sorties &amp; training</div>
-      <a class="hangarLink" href="hangar.html?theatre=europe&amp;v=331">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
+      <a class="hangarLink" href="hangar.html?theatre=europe&amp;v=332">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
 <div id="missionSel" role="group" aria-label="European missions"></div>
       <div id="missionBlurb" class="missionBlurb" aria-live="polite"></div>
       <div class="menuConfig">
@@ -591,6 +591,8 @@
 <script src="terrain-system/TerrainManager.js?v=301"></script>
 <script src="house-models.js?v=331"></script>
 <script src="terrain-system/RhineHouses.js?v=331"></script>
+<script src="props.js?v=332"></script>
+<script src="terrain-system/RhineProps.js?v=332"></script>
 <script src="terrain-system/OSMManager.js?v=331"></script>
 <script src="terrain-system/PeriodBuildings.js?v=268"></script>
 <script src="terrain-system/HistoricalObjectManager.js?v=331"></script>
@@ -603,8 +605,8 @@
 <script src="terrain-system/RhineVillage.js?v=275"></script>
 <script src="terrain-system/RhineScenery.js?v=275"></script>
 <script src="terrain-system/RhineRiverLife.js?v=278"></script>
-<script src="terrain-system/RhineUltra.js?v=331"></script>
-<script src="terrain-system/LivingWorld.js?v=331"></script>
+<script src="terrain-system/RhineUltra.js?v=332"></script>
+<script src="terrain-system/LivingWorld.js?v=332"></script>
 <script src="campaign.js?v=1"></script>
 <script src="game-runtime.js?v=316"></script>
 <script src="gamepad-input.js?v=316"></script>
@@ -1086,7 +1088,7 @@ async function loadRealWorld(){
 
   if(OSMManager.BUILD!==23||HistoricalObjectManager.BUILD!==21||LivingWorld.BUILD!==22||WorldVehicles.BUILD!==24) throw new Error('Terrain version mismatch. Reload Remagen.');
   document.getElementById('testVersionBannerText').textContent=
-    'TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 331 · MODULE 23';
+    'TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 332 · MODULE 23';
   heightProvider=new DEMHeightProvider(RTILE,'terrain-system/real/data/dem/');
   terrain=new TerrainManager(scene,RTILE,heightProvider);
   osmMgr=new OSMManager(scene,RTILE,terrain,'terrain-system/real/data/osm/');
@@ -1119,6 +1121,7 @@ async function loadRealWorld(){
 
   // Build 330: the modelled houses. Optional: without the file every building keeps its previous form.
   // The shells of burnt-out houses stand in the bridge district only.
+  if(typeof Props!=='undefined')try{propsPack=await Props.load(THREE,'rhine',{srgb:false});}catch(e){console.warn('Props unavailable:',e.message);}   // Build 332
   if(typeof HouseModels!=='undefined')try{osmMgr.useHouses(await HouseModels.load(THREE,'rhine',{srgb:false}),{ruined:[{x:13805,z:15770,r:1100}],clear:[{x:13201,z:20490,r:42}]});}
   catch(e){console.warn('Modelled houses unavailable:',e.message);}
 
@@ -3445,7 +3448,7 @@ function clearWorld(){
   for(const d of debris) GameRuntime.release(d.mesh); debris=[];
   for(const e of explosions) GameRuntime.release(e.mesh); explosions=[];
   for(const s of smokes){ s.mesh.visible=false; smokePool.push(s.mesh); } smokes=[];
-  for(const c of craters) GameRuntime.release(c); craters=[];
+  for(const c of craters) GameRuntime.release(c); craters=[];rhineMarks?.clear();
 }
 // attach HP/hit-detection to whichever real objects this sortie needs
 function populate(){
@@ -3633,7 +3636,40 @@ function updateDebris(dt){
     if(d.life<=0){ GameRuntime.release(d.mesh); debris.splice(i,1); }
   }
 }
+// ============================================================
+//  PROPS (Build 332): Instinct's vehicles, requisites, plants and ground marks. Without the pack the map stays as it was.
+// ============================================================
+let rhineProps=null,rhineMarks=null,propsPack=null,propsSig=null;
+function buildRhineProps(){
+  if(!propsPack||!livingWorld)return;
+  const bd=realBridge?.userData.data,river=livingWorld.routes.water[0];
+  rhineProps=new Props.Field(THREE,scene,propsPack,{near:170,far:1100,ground:groundY,cap:64,farCap:240,name:'RhineProps'});
+  rhineMarks=new Props.Marks(THREE,scene,propsPack,{ground:groundY,cap:150});
+  livingWorld.useProps(rhineProps);
+  rhineProps.counts=RhineProps.build({field:rhineProps,marks:rhineMarks,osm:osmMgr,terrain,fields:[[ALLIED_AF_X,ALLIED_AF_Z],[GERMAN_AF_X,GERMAN_AF_Z]],
+    river,water:(x,z)=>livingWorld._pointOnWater(x,z),bridge:bd?{x:realBridge.userData.x,z:realBridge.userData.z}:null,
+    factory:realFactory?[realFactory.userData.x,realFactory.userData.z]:null});
+  rhineProps.prepare();
+}
+function updateRhineProps(){
+  if(!rhineProps)return;
+  const c=camera.position,sig=livingWorld._terrainSignature(),moved=sig!==propsSig;propsSig=sig;   // the ground changes its detail around the aircraft
+  if(moved)rhineMarks.refresh(c.x,c.z,2600);
+  // no hedge or poplar in a target of this sortie; all back when the targets change
+  if(rhineProps.targetList!==targets||rhineProps.targetCount!==targets.length){
+    rhineProps.targetList=targets;rhineProps.targetCount=targets.length;rhineProps.show('target');
+    for(const t of targets){const p=t.group?.position;if(!p||/^(bridge|factory|train|ferry|flakcar)$/.test(t.kind))continue;rhineProps.hide(p.x,p.z,{r:t.kind==='ramp'?30:siteRecs.includes(t)?16:8,why:'target',except:/leitungsmast|lastkahn/});}
+  }
+  rhineProps.update(c.x,c.y,c.z,Math.min(1.2,graphicsSettings().treeRange),moved);
+}
+// the pack's vehicles as templates for the moving traffic
+function propVehicleTemplates(templates){
+  if(!propsPack)return;
+  for(const [name,kind] of [['limousine','zivil_limousine'],['traktor','zivil_traktor'],['pritsche','de_pritschenlaster'],['sanitaet','de_sanitaetswagen'],['weinwagen','requisite_weinwagen']]){
+    if(templates.has(name))continue;const g=new THREE.Group();g.name='prop-'+name;g.add(Props.mesh(THREE,propsPack,kind));templates.set(name,g);}
+}
 function spawnCrater(x,z){
+  if(rhineMarks){rhineMarks.add(Math.random()<.7?'krater_gross_flach':'brandfleck_kompakt',{x,z,rot:Math.random()*6.28,s:1.3+Math.random()*.6});return;}
   if(craters.length>44){ GameRuntime.release(craters.shift()); }
   const g=new THREE.CircleGeometry(7+Math.random()*4,12); g.rotateX(-Math.PI/2);
   const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x241f19,transparent:true,opacity:0.85}));
@@ -6873,6 +6909,7 @@ const stsWho=k=>k==='dumbo'?'AIRMAN':k==='courier'?'OFFICER':k==='moon'?'AGENT':
 const stsY=(x,z)=>sts&&sts.kind==='dumbo'?waterY(x,z):groundY(x,z);   // the dinghy rides on the draped river surface
 // trees are instanced: take the ones inside the meadow out (scale 0), like clearTreesNearAirfield does for the strips
 function stsClearTrees(x,z,halfL,halfW,disc=0){
+  if(typeof rhineProps!=='undefined')rhineProps?.hide(x,z,{r:disc,halfX:halfL,halfZ:halfW,why:'meadow'});
   if(!osmMgr||!osmMgr.tiles)return 0;
   const m=new THREE.Matrix4(),v=new THREE.Vector3(),zero=new THREE.Matrix4().makeScale(0,0,0);let n=0;
   for(const t of osmMgr.tiles.values()){
@@ -8574,6 +8611,8 @@ function seasonPick(m){
 }
 function seasonBase(mat){return mat.userData.seasonBase??={color:mat.color.getHex(),map:mat.map||null,opacity:mat.opacity};}
 const SEASON_KEYS=[...new Set(Object.values(Season.MATERIAL).flatMap(Object.keys))];
+// leaves of the modelled plants: colour and share (the delivered green is brighter than this map's woods)
+const PROP_LEAF={summer:[.44,.70,.25,.85],autumn:[1.0,.56,.17,.85],winter:[.55,.47,.40,.9],spring:[.62,.92,.30,.8]};
 function applySeason(next){
   season=Season.SEASONS.includes(next)?next:'summer';
   const ground=Season.GROUND[season];
@@ -8589,6 +8628,7 @@ function applySeason(next){
   if(osmMgr?.houses)osmMgr.houses.pack.snow.value=ground.snow;   // Build 330: snow on the modelled roofs
   // hedges and orchard leaves of the rural details
   for(const key of ['hedge','leaf']){const mat=livingWorld?.mat?.[key];if(!mat)continue;const base=seasonBase(mat);mat.color.setHex(Season.foliage(season,base.color));}
+  if(propsPack){propsPack.snow.value=ground.snow;const l=PROP_LEAF[season];propsPack.leaf.value.set(...l);}   // Build 332
   groundTracks?.style(Season.TRACKS[season]);
   if(graphicsFx)applyGraphics();   // no green grass tufts on snow
 }
@@ -10100,9 +10140,11 @@ function init(){
       field:[ALLIED_AF_X,ALLIED_AF_Z],
       airfields:[[ALLIED_AF_X,ALLIED_AF_Z],[GERMAN_AF_X,GERMAN_AF_Z]]
     });
+    try{buildRhineProps();}catch(e){console.warn('Props unavailable:',e);rhineProps=null;rhineMarks=null;}
     configureRhineScenery(rhineSceneryMode);
     show('loading',false); show('menu',true);if(navigation){navigation.reset();navigation.button.style.display='none';} state=ST.MENU;
     worldVehicles=new WorldVehicles(scene,terrain,osmMgr);
+    propVehicleTemplates(worldVehicles.templates);
     worldVehicles.onTemplate=(kind,template)=>{
       if(kind==='merchant')riverShipContact.prepare(template);
       if(livingWorld)livingWorld.installVehicleModels(worldVehicles.templates);
@@ -10152,7 +10194,7 @@ function init(){
   // menu wiring
   document.getElementById('startBtn').onclick=()=>showBrief(selectedMission);
   duelInit();
-  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenuFromPause(true);window.location.href='index.html?v=331';};
+  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenuFromPause(true);window.location.href='index.html?v=332';};
   document.getElementById('logBtn').onclick=()=>{ show('menu',false); showLogbook(); };
   document.getElementById('skipLaunchPreview').onclick=()=>finishLaunchIntro();
   document.getElementById('brBack').onclick=()=>{ show('brief',false); show('menu',true);if(navigation){navigation.reset();navigation.button.style.display='none';} state=ST.MENU; };
@@ -10272,7 +10314,7 @@ function animate(){
     rhineUltra?.update(raw,focusX,focusZ,sceneryAltitude,state===ST.FLIGHT?spawnSmoke:null);
     contentVisT-=raw; if(contentVisT<=0){ contentVisT=0.5; updateContentVisibility(focusX,focusZ); }
     treeLodT-=raw; if(treeLodT<=0&&osmMgr.updateTreeLOD){ treeLodT=0.2; osmMgr.updateTreeLOD(camera.position.x,camera.position.z,camera.position.y,graphicsSettings().treeRange);
-      osmMgr.houses?.update(camera.position.x,camera.position.y,camera.position.z,Math.min(1.25,graphicsSettings().treeRange)); }
+      osmMgr.houses?.update(camera.position.x,camera.position.y,camera.position.z,Math.min(1.25,graphicsSettings().treeRange));updateRhineProps(); }
     // Build 277 (phase 4): young trees near the aircraft in Ultra High, one cell per frame.
     osmMgr.updateNearForest?.(focusX,focusZ,rhineUltra?graphicsSettings().nearTrees:0);
     programWarmer?.tick(raw);

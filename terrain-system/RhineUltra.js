@@ -574,6 +574,9 @@ class RhineUltra {
       float footprint=length(fwidth(rhineGround));
       float rowContrast=.115*(1.0-smoothstep(1.5,7.0,footprint));
       rowContrast*=1.0-smoothstep(.008,.067,fwidth(landMask.r));
+      // Build 332: near a field's edge bearing and spacing blend, and times the map coordinate that bent the rows into wood-grain rings. Rows only where both stand still.
+      float rowDrift=(fwidth(bearing)+fwidth(cropMix)*.44)*length(rhineGround);
+      rowContrast*=1.0-smoothstep(.12,.55,rowDrift/max(footprint,.0001));
       float swaths=sin(phase)*rowContrast+(sin(phase*.21)-.4)*rowContrast*.30;
       vec3 pasture=mix(vec3(.79,.88,.81),vec3(1.01,1.01,.91),broad.r);
       vec3 crop=mix(vec3(1.10,.94,.77),vec3(.83,.99,.81),smoothstep(.02,.65,cropMix));

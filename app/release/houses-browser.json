@@ -49,11 +49,11 @@
       "radius": 430
     },
     "picture": {
-      "draws": 299,
-      "triangles": 733544,
+      "draws": 281,
+      "triangles": 695772,
       "errors": [],
-      "lum": 107.93588438827251,
-      "lit": 201879
+      "lum": 107.91267998240518,
+      "lit": 201836
     },
     "moved": {
       "homes": 40723,
@@ -139,15 +139,15 @@
     },
     "winter": {
       "snow": 1,
-      "draws": 299,
-      "triangles": 733544,
+      "draws": 283,
+      "triangles": 695776,
       "errors": [],
-      "lum": 196.41030319948663,
-      "lit": 10811
+      "lum": 195.77028111938358,
+      "lit": 10520
     },
     "night": {
       "snow": 0,
-      "lit": 578,
+      "lit": 662,
       "dark": 0,
       "errors": []
     },
@@ -174,10 +174,10 @@
   "rhineWithout": {
     "houses": false,
     "walls": 90035,
-    "draws": 298,
-    "triangles": 580282,
+    "draws": 312,
+    "triangles": 542574,
     "errors": [],
-    "lum": 103.39901485542462,
+    "lum": 103.39772727273227,
     "lit": 169572
   },
   "okinawa": {
@@ -293,8 +293,8 @@
       "radius": 380
     },
     "picture": {
-      "draws": 339,
-      "triangles": 1075390,
+      "draws": 407,
+      "triangles": 1006590,
       "errors": []
     }
   },
@@ -302,8 +302,8 @@
     "models": false,
     "houses": 692,
     "modelled": 0,
-    "draws": 412,
-    "triangles": 1098362,
+    "draws": 446,
+    "triangles": 1033696,
     "errors": []
   },
   "harbour": {
@@ -318,8 +318,8 @@
     ],
     "shown": true,
     "alive": false,
-    "draws": 274,
-    "triangles": 439564,
+    "draws": 269,
+    "triangles": 396616,
     "errors": []
   }
 }
