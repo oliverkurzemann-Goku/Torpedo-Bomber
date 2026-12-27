@@ -26,7 +26,8 @@
   // Keep people and their complete routes outside the aircraft's Z=0 lane.
   // The crew keeps to the deck edge strips; a narrow real deck (options.deckHalfWidth) pulls them in, the old 35 m decks keep 12 m.
   const lane=Math.min(12,(options.deckHalfWidth??16)-2.6);
-  const stations=[[-81,-lane,'carry'],[-35,-lane,'walk'],[14,-lane,'repair'],[66,-lane,'repair'],[-66,lane,'walk'],[-9,lane,'carry'],[options.service==='ijn'?65:36,lane-1.7,'repair'],[-70,-(lane-2),'signal']];
+  // Build 336: nobody stands where a wing tip passes (the signalman stood 8.5 m out), and the starboard row ahead of the Enterprise's island is parked full.
+  const stations=[[-81,-lane,'carry'],[-35,-lane,'walk'],[14,-lane,'repair'],[66,-lane,'repair'],[-66,lane,'walk'],[-9,lane,'carry'],[options.service==='ijn'?65:-20.5,lane-1.7,'repair'],[-70,-lane,'signal']];
   stations.forEach(([x,z,job],i)=>crew.push({x,z,job,type:i===7?1:0,index:i===7?0:i,phase:i*.83,speed:.68+(i%3)*.04,feet:[{},{}]}));
   function place(mesh,i,x,y,z,rx,ry,rz,sx=1){pos.set(x,y,z);euler.set(rx,ry,rz);q.setFromEuler(euler);scale.set(sx,1,1);matrix.compose(pos,q,scale);mesh.setMatrixAt(i,matrix);}
   function height(x,z){return options.heightAt?options.heightAt(group.position.x+x,z):options.deckY??14;}

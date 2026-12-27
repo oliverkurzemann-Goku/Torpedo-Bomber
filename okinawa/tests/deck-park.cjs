@@ -77,7 +77,7 @@ async function deck(kind,file,scenes){
  for(const [n,p] of [['beside',eye(0,D+3,70)],['astern',eye(0,D+20,-230)],['far',eye(900,200,0)]]){kit.update(ship,p,1);const [a,b]=count();seen[n]=[a,b];assert.equal(a+b,spots.length,'each aircraft once');}
  assert(seen.beside[0]>=14&&seen.astern[0]===0&&seen.far[0]===0,JSON.stringify(seen));
  let triangles=0;kit.update(ship,eye(0,D+3,70),1);ship.traverse(o=>{if(!o.isMesh||!o.name.startsWith('carrier-'))return;assert(o.userData.shipVisualOnly&&o.userData.shipLoose&&!o.userData.shipProxy,o.name+' is for the eye only');if(o.visible)triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:1);});
- assert(triangles<290000,'triangles beside the aircraft '+triangles);
+ assert(triangles<330000,'triangles beside the aircraft '+triangles);
  const kinds={};for(const s of spots)kinds[s.type]=(kinds[s.type]||0)+1;return {ship:kind,parked:kinds,items:S.areas.flat().length,overEdge:Math.max(...over),triangles,seen};
 }
 (async()=>{const scenes=await packs();for(const [kind,file] of [['enterprise','enterprise-cv6-v2.glb'],['kaga','kaga-v2.glb']])console.log(JSON.stringify(await deck(kind,file,scenes)));})().catch(e=>{console.error(e);process.exitCode=1;});

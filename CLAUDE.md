@@ -1,5 +1,17 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**27.12.2026, Build 336: Beim Start streift kein Flügel mehr die abgestellten Flugzeuge.**
+Nutzer: „Beim start von der enterprise streift man mit den flügelspitzen die abgestellten flugzeuge. Bei kaga passt es“
+- **Gemessen im echten Spiel (ganzer Startlauf, schwankendes Deck):** Die Avenger (halbe Spannweite 8,26 m) überlappte die geparkten Avenger um 0,57 m. Auf der Kaga war es für die Zero gut, die Kate (7,76 m) überlappte dort um 0,56 m.
+- **Regel (`carrier-outfitting.js` `HALF`/`WIDE`/`SHIFT`):** Für Avenger, Val und Kate stehen nur die Flugzeuge an Steuerbord, und der Start liegt 1,6 m links der Mittellinie (`launch()`). Alle anderen starten mittig zwischen beiden Reihen.
+- **Enterprise neu aufgestellt:** Steuerbord durchgehend 8 Corsair vor der Insel, Backbord wie bisher 4 Avenger und 7 Corsair. Zusammen 19 statt 16. Ein Arbeitsbereich kam dafür nach achtern an Backbord.
+- **`deck-activity.js`:** Der Einweiser stand 8,5 m neben der Mittellinie, jetzt am Deckrand. Auf der Enterprise steht ein Decksmann hinter statt vor der Insel.
+- **Kleinster Abstand zu geparkten Flugzeugen nachher:** Avenger 1,58 m, die übrigen fünf Typen je nach Schwanken des Decks 1,25 bis 2,4 m.
+- **Tests:** neu `deck-clearance-browser.cjs` (alle sechs Typen, Umriss des Flugzeugs gegen alles auf dem Deck, `CLEAR_TYPES`; ohne die Änderung rot). Angepasst `deck-park.cjs`, `carrier-ship-browser.cjs`.
+- **Läufe:** Syntax, Gelände 39, 97 Okinawa-Unit-Tests grün. Browser grün: `deck-clearance`, `carrier-ship`, `carrier-start` (alle Typen), `carrier-recovery`, `carrier-weather-gear`, `ship-contact`, `deck-night`, `combat-sorties`, `render-budget` (Pazifik höchstens 671 Draws / 1,68 Mio. Dreiecke), `torpedo-attack`, `imperial` (fünf Teile), `checkpoint`, `crew-smoke`, `custom-sortie`, `mission-regressions`, `takeoff-briefing`, `pacific-theater`, `tengo`, `sortie-preview`, `ditch-formation`, `static-matrices`, `browser-smoke`.
+- Kennungen 336 (Seiten, Board, Hangar, Credits, Xcode, `build-app.mjs`, Tests, iPad-Anleitung, `carrier-outfitting.js`/`deck-activity.js?v=336`). Register neu.
+**Offen:** Nicht am iPad gesehen. Rollt die Avenger nach einem Durchstarten auf der Mittellinie übers ganze Deck, bleiben zu den Corsair nur rund 0,3 m (gerechnet).
+
 **26.12.2026, Build 335: abgestellte Flugzeuge und Instincts Deckausrüstung auf beiden Trägern.**
 Nutzer: lud `Deck-Ausruestung-Build-332.zip` hoch (20 Modelle), dann „Kannst du auch mehr Flugzeuge aufs Deck stellen? Kein Träger war leer....", und zum ersten Entwurf: „Die Flieger sollten halt nicht in der Luft hängen......sie ragen ja fast komplett übers Deck hinaus".
 - **Verworfen:** Bug nach innen, Spornrad auf einem Ausleger über der Bordwand. **Regel jetzt:** Alle drei Räder stehen auf dem Deck, höchstens 1,44 m gefaltete Fläche ragt über die Kante (geprüft).
@@ -2242,7 +2254,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 335 · Thunderbolt Squadron BUILD 335 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 336 · Thunderbolt Squadron BUILD 336 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

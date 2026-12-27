@@ -10,7 +10,7 @@
 > smoke outlet, no radar, 19 anti-aircraft muzzles (the ten 200 mm casemate guns do not fire at aircraft). As the player's own deck she still rides 4.35 m
 > deeper than built, because the flight deck of the game is fixed at 16.85 m; as a target she floats at her real draught. The old one is in `assets/ships/source/`.
 >
-> **Build 335:** both decks are in use: 16 parked aircraft on the Enterprise (Avenger, Corsair), 20 on the Kaga (Zero, Kate) (`assets/ships/deck-aircraft.glb`, made from the game's own models by
+> **Build 335:** both decks are in use: 19 parked aircraft on the Enterprise (Avenger, Corsair; since Build 336 only the 8 to starboard when an Avenger takes off, see `deck-clearance-browser.cjs`), 20 on the Kaga (Zero, Kate; 10 for Val and Kate) (`assets/ships/deck-aircraft.glb`, made from the game's own models by
 > `scripts/build-deck-aircraft.cjs`) and Instinct's tractors, carts, drums, crates and crew figures (`deck-equipment.glb`). All wheels stand on the
 > deck: folded types along the edge, nose to the bow, the Zeros slanted; ahead of the wires, as own deck and as target. Places: `LAYOUT` in `carrier-outfitting.js`; everything is for the
 > eye only, the solid deck is unchanged. Test: `okinawa/tests/deck-park.cjs` (nothing touches the ship, its neighbour or a deck hand).

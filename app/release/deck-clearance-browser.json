@@ -1,0 +1,139 @@
+{
+ "avenger": {
+  "line": 1.6,
+  "drift": 0,
+  "parked": 8,
+  "seen": {
+   "carrier-parked-corsair": 8
+  },
+  "half": [
+   -7.21,
+   9.32
+  ],
+  "span": 8.27,
+  "table": 8.26,
+  "airborne": true,
+  "gaps": {
+   "carrier-parked-corsair": 1.58,
+   "deckCrew-body": 3.38,
+   "deckCrew-arms": 3.57,
+   "Steel": 4.01,
+   "carrier-deck-equipment-4": 4.06
+  }
+ },
+ "sbd": {
+  "line": 0,
+  "drift": 0,
+  "parked": 19,
+  "seen": {
+   "carrier-parked-avenger": 4,
+   "carrier-parked-corsair": 15
+  },
+  "half": [
+   -6.23,
+   6.67
+  ],
+  "span": 6.45,
+  "table": 6.33,
+  "airborne": true,
+  "gaps": {
+   "carrier-parked-avenger": 1.44,
+   "carrier-parked-corsair": 1.9,
+   "deckCrew-body": 2.26,
+   "deckCrew-arms": 3.1,
+   "Steel": 4.95
+  }
+ },
+ "corsair": {
+  "line": 0,
+  "drift": 0,
+  "parked": 19,
+  "seen": {
+   "carrier-parked-avenger": 4,
+   "carrier-parked-corsair": 15
+  },
+  "half": [
+   -6,
+   6.57
+  ],
+  "span": 6.28,
+  "table": 6.25,
+  "airborne": true,
+  "gaps": {
+   "carrier-parked-avenger": 1.53,
+   "carrier-parked-corsair": 1.97,
+   "deckCrew-body": 2.28,
+   "deckCrew-arms": 2.56,
+   "deckCrew-upper": 5.15
+  }
+ },
+ "zero": {
+  "line": 0,
+  "drift": 0,
+  "parked": 20,
+  "seen": {
+   "carrier-parked-zero": 14,
+   "carrier-parked-kate": 6
+  },
+  "half": [
+   -5.56,
+   5.47
+  ],
+  "span": 5.52,
+  "table": 5.5,
+  "airborne": true,
+  "gaps": {
+   "carrier-parked-zero": 2.43,
+   "carrier-parked-kate": 2.82,
+   "deckCrew-arms": 4.26,
+   "deckCrew-body": 4.53,
+   "Near_Steel": 5.95
+  }
+ },
+ "val": {
+  "line": 1.6,
+  "drift": 0,
+  "parked": 10,
+  "seen": {
+   "carrier-parked-zero": 6,
+   "carrier-parked-kate": 4
+  },
+  "half": [
+   -5.74,
+   8.65
+  ],
+  "span": 7.2,
+  "table": 7.2,
+  "airborne": true,
+  "gaps": {
+   "carrier-parked-zero": 2.24,
+   "carrier-parked-kate": 2.37,
+   "deckCrew-arms": 2.39,
+   "carrier-deck-equipment-1": 2.84,
+   "deckCrew-body": 2.98
+  }
+ },
+ "kate": {
+  "line": 1.6,
+  "drift": 0,
+  "parked": 10,
+  "seen": {
+   "carrier-parked-zero": 6,
+   "carrier-parked-kate": 4
+  },
+  "half": [
+   -6.74,
+   8.82
+  ],
+  "span": 7.78,
+  "table": 7.76,
+  "airborne": true,
+  "gaps": {
+   "carrier-parked-zero": 1.25,
+   "carrier-parked-kate": 1.34,
+   "deckCrew-arms": 2.53,
+   "deckCrew-body": 2.7,
+   "carrier-deck-equipment-1": 2.87
+  }
+ }
+}
