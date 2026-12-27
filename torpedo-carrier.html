@@ -3012,6 +3012,10 @@ function fitCarrierAircraft(dt=0){
   if(P.gear<.5||(state!==ST.LAUNCH&&state!==ST.SERVICE)||P.pos.x-carrierX>=BOW_X-2)return;
   const model=isZero()?playerZero:isSBD()?playerSBD:planeGroup;
   if(!model||(!isZero()&&!isSBD()&&!planeModelLoaded))return;
+  if(state===ST.LAUNCH&&Number.isFinite(P.deckLine)){   // Build 336: a rolling deck carries the aircraft sideways with it, it used to slide away up to 1 m
+    const hull=isIJN()?ijnCarrierModel:carrierModel;
+    if(hull){hull.updateMatrixWorld();P.pos.z=planeGroup.position.z=new THREE.Vector3(P.deckLine,isIJN()?IJN_DECK_Y_MODEL:CARRIER_DECK_Y_MODEL,P.pos.x-carrierX).applyMatrix4(hull.matrixWorld).z;}
+  }
   const speed=P.spd+CARRIER_SPD-CarrierRecovery.wind(windHead,windGust).x;
   const fit=state===ST.LAUNCH?AircraftGround.departureFit(model,'carrier',P.pos.x,P.pos.z,-Math.PI/2-P.heading,
     carrierDeckHeight,speed/(CarrierRecovery.envelope(P,STALL_SPD,APP_SPD).stall*1.22),P.takeoffRotation,-1):
@@ -3052,7 +3056,8 @@ function launch(){
   P.onDeck=false;P.deckRun=null;P.deckQuaternion=null;P.landingSample=null;
   launchTimer=0;
   // Build 336: wide types roll a little to port of the centre line, clear of the aircraft parked to starboard.
-  P.pos.set(carrierX+STERN_X+26, DECK_Y+3.0, CarrierOutfitting.wide(pacificKind())?-CarrierOutfitting.SHIFT:0);
+  P.deckLine=CarrierOutfitting.wide(pacificKind())?CarrierOutfitting.SHIFT:0;
+  P.pos.set(carrierX+STERN_X+26, DECK_Y+3.0, -P.deckLine);
   P.spd=0; P.groundPower=0; P.throttle=0; setThrottleUI(0);
   P.heading=0; P.pitch=0; P.roll=0; P.pitchVel=0; P.rollVel=0; P.nLoad=1;
   P.core=null;P.coreStall=0;P.coreDrop=0;P.pitchRef=null;

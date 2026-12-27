@@ -1,139 +1,139 @@
 {
  "avenger": {
   "line": 1.6,
-  "drift": 0,
+  "drift": 0.03655082314976155,
   "parked": 8,
   "seen": {
    "carrier-parked-corsair": 8
   },
   "half": [
-   -7.21,
-   9.32
+   -6.72,
+   9.82
   ],
   "span": 8.27,
   "table": 8.26,
   "airborne": true,
   "gaps": {
-   "carrier-parked-corsair": 1.58,
-   "deckCrew-body": 3.38,
-   "deckCrew-arms": 3.57,
-   "Steel": 4.01,
-   "carrier-deck-equipment-4": 4.06
+   "carrier-parked-corsair": 2.08,
+   "deckCrew-body": 2.89,
+   "deckCrew-arms": 3.08,
+   "carrier-deck-equipment-4": 3.56,
+   "carrier-deck-equipment-2": 3.97
   }
  },
  "sbd": {
   "line": 0,
-  "drift": 0,
+  "drift": 0.051218618264305044,
   "parked": 19,
   "seen": {
    "carrier-parked-avenger": 4,
    "carrier-parked-corsair": 15
   },
   "half": [
-   -6.23,
-   6.67
+   -6.28,
+   6.39
   ],
-  "span": 6.45,
+  "span": 6.33,
   "table": 6.33,
   "airborne": true,
   "gaps": {
-   "carrier-parked-avenger": 1.44,
-   "carrier-parked-corsair": 1.9,
-   "deckCrew-body": 2.26,
-   "deckCrew-arms": 3.1,
-   "Steel": 4.95
+   "carrier-parked-avenger": 1.72,
+   "deckCrew-body": 1.81,
+   "carrier-parked-corsair": 2.16,
+   "deckCrew-arms": 2.65,
+   "Steel": 4.9
   }
  },
  "corsair": {
   "line": 0,
-  "drift": 0,
+  "drift": 0.008533036283862774,
   "parked": 19,
   "seen": {
    "carrier-parked-avenger": 4,
    "carrier-parked-corsair": 15
   },
   "half": [
-   -6,
-   6.57
+   -6.26,
+   6.24
   ],
-  "span": 6.28,
+  "span": 6.25,
   "table": 6.25,
   "airborne": true,
   "gaps": {
-   "carrier-parked-avenger": 1.53,
-   "carrier-parked-corsair": 1.97,
-   "deckCrew-body": 2.28,
-   "deckCrew-arms": 2.56,
-   "deckCrew-upper": 5.15
+   "carrier-parked-avenger": 1.85,
+   "carrier-parked-corsair": 2.28,
+   "deckCrew-body": 2.36,
+   "deckCrew-arms": 2.58,
+   "Steel": 4.92
   }
  },
  "zero": {
   "line": 0,
-  "drift": 0,
+  "drift": 0.014187244509320102,
   "parked": 20,
   "seen": {
    "carrier-parked-zero": 14,
    "carrier-parked-kate": 6
   },
   "half": [
-   -5.56,
-   5.47
+   -5.52,
+   5.49
   ],
-  "span": 5.52,
+  "span": 5.5,
   "table": 5.5,
   "airborne": true,
   "gaps": {
-   "carrier-parked-zero": 2.43,
-   "carrier-parked-kate": 2.82,
-   "deckCrew-arms": 4.26,
-   "deckCrew-body": 4.53,
-   "Near_Steel": 5.95
+   "carrier-parked-zero": 2.48,
+   "carrier-parked-kate": 2.86,
+   "deckCrew-arms": 4.46,
+   "deckCrew-body": 4.74,
+   "carrier-deck-equipment-1": 5.97
   }
  },
  "val": {
   "line": 1.6,
-  "drift": 0,
+  "drift": 0.022085749656721942,
   "parked": 10,
   "seen": {
    "carrier-parked-zero": 6,
    "carrier-parked-kate": 4
   },
   "half": [
-   -5.74,
-   8.65
+   -5.61,
+   8.77
   ],
-  "span": 7.2,
+  "span": 7.19,
   "table": 7.2,
   "airborne": true,
   "gaps": {
-   "carrier-parked-zero": 2.24,
-   "carrier-parked-kate": 2.37,
-   "deckCrew-arms": 2.39,
-   "carrier-deck-equipment-1": 2.84,
-   "deckCrew-body": 2.98
+   "deckCrew-arms": 2.08,
+   "carrier-parked-zero": 2.38,
+   "carrier-parked-kate": 2.51,
+   "deckCrew-body": 2.67,
+   "carrier-deck-equipment-1": 2.73
   }
  },
  "kate": {
   "line": 1.6,
-  "drift": 0,
+  "drift": 0.09550935409648842,
   "parked": 10,
   "seen": {
    "carrier-parked-zero": 6,
    "carrier-parked-kate": 4
   },
   "half": [
-   -6.74,
-   8.82
+   -6.12,
+   9.46
   ],
-  "span": 7.78,
+  "span": 7.79,
   "table": 7.76,
   "airborne": true,
   "gaps": {
-   "carrier-parked-zero": 1.25,
-   "carrier-parked-kate": 1.34,
-   "deckCrew-arms": 2.53,
-   "deckCrew-body": 2.7,
-   "carrier-deck-equipment-1": 2.87
+   "carrier-parked-zero": 1.87,
+   "carrier-parked-kate": 1.96,
+   "carrier-deck-equipment-1": 2.24,
+   "deckCrew-arms": 2.95,
+   "deckCrew-body": 3.12
   }
  }
 }

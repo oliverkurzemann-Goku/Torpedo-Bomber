@@ -32,7 +32,7 @@ const server=http.createServer((q,r)=>{const f=path.resolve(root,'.'+decodeURICo
    await page.evaluate(()=>carrierOutfitting.ready());await page.waitForFunction(()=>{updatePlaneMesh(0);return carrierAircraftReady()&&state===ST.LAUNCH;},null,{polling:200});
    const r=await page.evaluate(()=>{
     clock.getDelta=()=>.05;const draw=GameRuntime.render;finishCarrierIntro();animateFrame();
-    const ship=isIJN()?ijnCarrierModel:carrierModel,model=isDefend()?playerZero:isSBD()?playerSBD:planeGroup,start=P.pos.x-carrierX,world=P.pos.z,line=-world;
+    const ship=isIJN()?ijnCarrierModel:carrierModel,model=isDefend()?playerZero:isSBD()?playerSBD:planeGroup,start=P.pos.x-carrierX,world=P.pos.z,line=P.deckLine??-world,lateral=()=>ship.worldToLocal(P.pos.clone()).x;
     // Outline of the aircraft in 10 cm steps of height: the outermost point on each side, over the deck run.
     const mine=new Map(),bin=y=>Math.floor(y*10),outline=()=>points(planeGroup,p=>{const b=bin(p.y),e=mine.get(b)||[0,0];e[0]=Math.min(e[0],p.x);e[1]=Math.max(e[1],p.x);mine.set(b,e);},o=>o.name==='shadowBlob');
     outline();
@@ -44,7 +44,7 @@ const server=http.createServer((q,r)=>{const f=path.resolve(root,'.'+decodeURICo
     collect(ship);const seen={};ship.traverse(o=>{if(o.isInstancedMesh&&o.visible&&/parked/.test(o.name)){parked+=o.count;seen[o.name]=(seen[o.name]||0)+o.count;}});
     for(let i=0;i<8;i++){deckActivity.update(5,{visible:true,launching:true});collect(deckActivity.group);}
     P.throttle=1;setThrottleUI(1);GameRuntime.render=()=>true;let drift=0;
-    try{for(let i=0;i<600&&state===ST.LAUNCH;i++){animateFrame();if(state===ST.LAUNCH){drift=Math.max(drift,Math.abs(P.pos.z-world));if(i%60===59&&P.pos.x-carrierX<BOW_X-10)outline();}}}finally{GameRuntime.render=draw;}
+    try{for(let i=0;i<600&&state===ST.LAUNCH;i++){animateFrame();if(state===ST.LAUNCH){drift=Math.max(drift,Math.abs(lateral()-line));if(i%20===19&&P.pos.x-carrierX<BOW_X-10)outline();}}}finally{GameRuntime.render=draw;}
     // Gap at the same height, 20 cm up and down
     const gaps={};for(const [n,cells] of Object.entries(names))for(const [k,d] of cells){const b=k>>1,side=k&1;for(let j=b-2;j<=b+2;j++){const m=mine.get(j);if(!m)continue;const g=side?d-m[1]:d+m[0];if(gaps[n]===undefined||g<gaps[n])gaps[n]=+g.toFixed(2);}}
     let half=[0,0];for(const m of mine.values()){half[0]=Math.min(half[0],m[0]);half[1]=Math.max(half[1],m[1]);}
@@ -52,9 +52,9 @@ const server=http.createServer((q,r)=>{const f=path.resolve(root,'.'+decodeURICo
    });
    report[type]=r;console.log(type,JSON.stringify(r));
    if(!process.env.CLEAR_OLD){
-    assert(r.airborne&&r.drift<.01,type+' runs straight down the deck and flies');assert(Math.abs(r.span-r.table)<.25,type+' half span as in the table (the deck rolls a little under her)');
+    assert(r.airborne&&r.drift<.12,type+' runs straight down the deck and flies');assert(Math.abs(r.span-r.table)<.25,type+' half span as in the table (the deck rolls a little under her)');
     assert(r.parked>=8,type+': aircraft on deck');assert(Object.keys(r.gaps).length>=3,'things were measured');
-    for(const [n,g] of Object.entries(r.gaps))assert(g>(/parked/.test(n)?.9:.3),type+' clears '+n+' by '+g);
+    for(const [n,g] of Object.entries(r.gaps))assert(g>(/parked/.test(n)?1.5:.3),type+' clears '+n+' by '+g);
    }
    await page.evaluate(()=>exitToMenu());
   }

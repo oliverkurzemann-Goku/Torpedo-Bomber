@@ -4,10 +4,10 @@
   "build": 336,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 185765039,
+    "bytes": 185765473,
     "fileCount": 430,
     "modelCount": 73,
-    "manifestSha256": "134222d87e75ff1a4b5583d6b4837ecd29cdb36807670afb0f32f71ea07ddc45"
+    "manifestSha256": "d031d31a9a13fc014547684587dc254c5098c303179d99562a861cde955e15ab"
   },
   "files": [
     {
@@ -2514,8 +2514,8 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 646978,
-      "sha256": "d2913cf1392eefa76fdba666016fe3e73e49f580a7356f163bf592edff318815",
+      "bytes": 647412,
+      "sha256": "c22101eb1c245596bdf0a170ad42260715d39e4a7bda0a8ec836de1b7e45e89b",
       "kind": "code-or-notice"
     },
     {
