@@ -1,0 +1,22 @@
+{
+  "name": "Torpedo Squadron",
+  "short_name": "Torpedo",
+  "start_url": "../",
+  "scope": "../",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#101510",
+  "theme_color": "#101510",
+  "icons": [
+    {
+      "src": "../assets/app-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "../ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}

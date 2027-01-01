@@ -8,6 +8,7 @@
     "test:syntax": "node scripts/check-syntax.js",
     "test:terrain": "node scripts/run-terrain-tests.js",
     "test:okinawa": "node scripts/run-okinawa-tests.js",
+    "build:pwa": "node scripts/build-pwa.mjs",
     "build:app": "node scripts/build-app.mjs",
     "app:sync": "npm run build:app && cap sync ios",
     "app:open": "cap open ios",

@@ -5,39 +5,22 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {build} from 'esbuild';
+import {appPages, collectAppFiles} from './app-files.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const outputName=process.argv.find(a=>a.startsWith('--output='))?.slice(9)||'dist-app';
 if(!/^dist-app(?:-test-\d+)?$/.test(outputName))throw Error('Unsafe output name');
 const output=path.join(root,outputName);
-const entries=['index.html','torpedo-carrier.html','remagen-mission.html','hangar.html','space-coop.html','credits.html'];
-const directories=['assets','audio','vendor','okinawa','terrain-system'];
-const extensions=new Set(['.js','.css','.glb','.fbx','.bin','.json','.png','.jpg','.jpeg','.webp','.svg','.txt','.wav','.md']);
-const excluded=new Set(['tests','node_modules','__pycache__','real-tools','tools','source']);
-const rootModels=[
- 'zero.glb'];   // every other aircraft is in assets/aircraft
-const files=[];
-async function collect(relative){
- // Build 213 retires the rejected TBF/B-17 drone loops from the runtime payload.
- if(/^audio\/engines\/(r2600|r1820)-(idle|power)\.wav$/.test(relative))return;
- const absolute=path.join(root,relative),stat=await fs.stat(absolute);
- if(stat.isDirectory()){
-  for(const name of (await fs.readdir(absolute)).sort())if(!excluded.has(name))await collect(path.posix.join(relative,name));
- }else if(extensions.has(path.extname(relative).toLowerCase()))files.push(relative);
-}
-for(const file of (await fs.readdir(root)).sort())if(/\.(js|css)$/.test(file))files.push(file);
-files.push(...rootModels);
-for(const directory of directories)await collect(directory);
-files.push(...entries,'ASSET-CREDITS.md','GROUND-MODELS.md');
+const files=await collectAppFiles(root);
 // Remove only a validated, disposable build output, never a checkout root.
 if(path.dirname(output)!==root||path.basename(output)!==outputName)throw Error('Unsafe output directory');
 await fs.rm(output,{recursive:true,force:true});await fs.mkdir(output,{recursive:true});
 const manifest=[];
-for(const relative of [...new Set(files)].sort()){
+for(const relative of files){
  let content=await fs.readFile(path.join(root,relative));
- if(entries.includes(relative)){
+ if(appPages.includes(relative)){
   const html=content.toString();
   if(/<script[^>]+src=["']https?:/i.test(html))throw Error('Remote script in '+relative);
-  content=Buffer.from(html.replace(/<nav class="workshop"[\s\S]*?<\/nav>/,'').replace('</head>','<script src="app-native.js"></script>\n</head>'));
+  content=Buffer.from(html.replace(/<!-- web app -->[\s\S]*?<!-- \/web app -->\n?/g,'').replace(/<nav class="workshop"[\s\S]*?<\/nav>/,'').replace('</head>','<script src="app-native.js"></script>\n</head>'));
  }
  const destination=path.join(output,relative);await fs.mkdir(path.dirname(destination),{recursive:true});
  await fs.writeFile(destination,content);

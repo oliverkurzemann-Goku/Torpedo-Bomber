@@ -151,6 +151,19 @@ python3 -m http.server 8000
 (`file://` won't work for `remagen-mission.html` — it fetches real terrain data with
 `fetch()`, which Chromium/Safari block under `file://`.)
 
+## Offline play on iPad
+
+Open the [Operations Board](https://oliverkurzemann-goku.github.io/Torpedo-Bomber/) in
+Safari and use Share → Add to Home Screen → Open as Web App. Open the new icon while
+online, choose **Download for offline play**, and keep it open until **Offline ready**
+appears. Both single-player campaigns and the custom mission hangar then work offline.
+Online multiplayer still requires a connection. The Operations Board offers an update
+when a new offline download is available.
+
+Run `npm run build:pwa` after changing web game files or assets and commit the regenerated
+`pwa/offline-assets.json` with the changes. It uses the same runtime file list as the
+Capacitor package, with the original web pages and the web app files.
+
 ## Testing
 
 ```bash
