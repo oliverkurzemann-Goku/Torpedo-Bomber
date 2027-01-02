@@ -1,6 +1,6 @@
-# Offline app asset register — Build 338
+# Offline app asset register — Build 339
 
-Checked 2026-10-23. 432 payload files, 73 model files, 175.9 MiB.
+Checked 2026-10-23. 435 payload files, 74 model files, 176.0 MiB.
 
 Generated from the actual dist-app payload by npm run app:assets. Hashes cover embedded textures too. This is an evidence inventory; no row is automatically approved for distribution. Acquisition dates remain unknown where not recorded.
 
@@ -9,6 +9,7 @@ Generated from the actual dist-app payload by npm run app:assets. Hashes cover e
 | assets/aircraft/ar234b2-own.glb | [Torpedo-Bomber project](https://www.si.edu/object/nasm_A19600312000) | project-own (original mesh and paint) | own-build-reference-review-open | 036416e761f59888d48e95c4c78461d4ca9170d99e4d06e513830b4d5ccc54fb |
 | assets/aircraft/avenger-v5.glb | [Built for the project owner Oliver Kurzemann with ChatGPT (2026-12-11); shape reference: "Grumman Tbm Avenger" by helijah](https://sketchfab.com/3d-models/grumman-tbm-avenger-4db814ed356a498cabe4badafd06ff6c) | commissioned by project owner (ChatGPT build); shape reference CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution to helijah on the credits page | owner-commissioned-build | b31503159268f3066335c2bd9be7684cdfd62b89139b221ec496ba68a8b09c0c |
 | assets/aircraft/b17-helijah.glb | [helijah](https://sketchfab.com/3d-models/boeing-b-17-flying-fortress-927f07f6ddcf470ab0387ce5829024d5) | CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/) | uploader-license-review-open | bcdf03e6bed86bd8b246a24cf1b8f86a259debe426dbbdd42986d8c278b778db |
+| assets/aircraft/b17-stream.bin | [Derived from Boeing B-17 Flying Fortress by helijah (Emmanuel Baranger)](https://sketchfab.com/3d-models/boeing-b-17-flying-fortress-927f07f6ddcf470ab0387ce5829024d5) | CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) | uploader-license-review-open | 3eae339e41c0d856aa6f1b65d69669d8038a580c7972dc9fbfec91f7fe0f8a66 |
 | assets/aircraft/b5n2-kate.glb | [Built for the project owner Oliver Kurzemann by Instinct (package B5N2-Kate-Rig, supplied 2026-12-24)](assets/aircraft/source/instinct-1944/B5N2_Kate.glb) | commissioned by project owner (Instinct build); no licence file or third-party notice in the package | owner-commissioned-build | 2351e33e590a868449aee5658491e313fad69d084afb4d0e663756e9ebec45df |
 | assets/aircraft/bf109f2-own.glb | [Torpedo-Bomber project (code-built, scripts/build-own-bf109.cjs)](scripts/build-own-bf109.cjs) | project-own; geometry measured on a CC BY-SA 2.0 three-view (B. Huber), finish measured on a CC BY-SA 2.5 profile (H. Ringlstetter) | own-build-reference-review-open | 70d7142b5389bb60b2e47adf8905a7b81c72a6caddab9d5c75fae2bf7977fda5 |
 | assets/aircraft/bf110g4-own.glb | [Torpedo-Bomber project](https://www.awm.gov.au/visit/exhibitions/striking/planes/german/bf110) | project-own (original mesh and paint) | own-build-reference-review-open | 0f1edf91ded8a11b8a95925285cd5f3967b12a71ebb3448813217b4337202396 |

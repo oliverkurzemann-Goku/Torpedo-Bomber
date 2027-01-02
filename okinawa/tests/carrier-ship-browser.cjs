@@ -23,7 +23,7 @@ const SHIPS={
    const page=await browser.newPage({viewport:{width:1194,height:660},hasTouch:true,deviceScaleFactor:1}),errors=[],report={};const S=SHIPS[kind];page.setDefaultTimeout(600000);
    page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&/THREE|shader|WebGL/i.test(m.text()))errors.push(m.text().slice(0,300));});
    await page.addInitScript(()=>{window.requestAnimationFrame=()=>0;localStorage.setItem('tc_pacific_scenery','ultra');localStorage.setItem('graphicsQuality','high');});
-   await page.goto('http://127.0.0.1:'+server.address().port+'/torpedo-carrier.html?v=338&surprises=off');await page.waitForFunction(()=>state===ST.MENU,null,{polling:200});
+   await page.goto('http://127.0.0.1:'+server.address().port+'/torpedo-carrier.html?v=339&surprises=off');await page.waitForFunction(()=>state===ST.MENU,null,{polling:200});
    await page.evaluate(S=>{window.ownShip=()=>S.hull==='carrierModel'?carrierModel:ijnCarrierModel;window.targetShip=()=>ships.find(new Function('s','return '+S.is));},S);
    const begin=find=>page.evaluate(async f=>{const i=MISSIONS.findIndex(new Function('m','return '+f));renderer.setPixelRatio(1);await prepareOkinawa();await preparePacificModels(MISSIONS[i]);await carrierOutfitting.ready();startMission(i);finishCarrierIntro();hideOverlays();state=ST.FLIGHT;
     for(const e of document.querySelectorAll('body > *'))if(!e.contains(renderer.domElement))e.style.visibility='hidden';frameIntervalForGraphics=1/30;},find);

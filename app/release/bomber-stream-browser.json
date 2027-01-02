@@ -1,0 +1,107 @@
+{
+ "vet-help": {
+  "index": 41,
+  "air": true,
+  "friends": 6,
+  "text": "FORTRESSES 6/6   KEEP YOUR EYES OPEN",
+  "beside": 629,
+  "t": 108,
+  "lost": [],
+  "waves": [
+   16,
+   54,
+   92
+  ],
+  "alive": 6,
+  "hp": [
+   100,
+   100,
+   100,
+   100,
+   100,
+   78
+  ],
+  "near": 19,
+  "gunners": 0,
+  "done": true,
+  "rtb": true,
+  "failed": false,
+  "kills": {
+   "flak": 0,
+   "bridge": 0,
+   "factory": 0,
+   "truck": 0,
+   "train": 0,
+   "ferry": 0,
+   "air": 7,
+   "bomber": 0,
+   "escort": 1
+  },
+  "score": 6350,
+  "low": 5180.5851950762035,
+  "after": {
+   "over": true,
+   "title": "FLIGHT OFFICER RED MCALLISTER &MIDDOT; LANDED AT BEAUFORT &MIDDOT; 🥇 GOLD\nMISSION ACCOMPLISHED\nThe stream is through. 6 of 6 Fortresses of your squadron went h"
+  }
+ },
+ "vet": {
+  "index": 41,
+  "air": true,
+  "friends": 6,
+  "text": "FORTRESSES 6/6   KEEP YOUR EYES OPEN",
+  "beside": 629,
+  "t": 274,
+  "lost": [
+   226,
+   272,
+   274
+  ],
+  "waves": [
+   16,
+   86,
+   156
+  ],
+  "alive": 3,
+  "hp": [
+   -10,
+   78,
+   -10,
+   100,
+   100,
+   -10
+  ],
+  "near": 15,
+  "gunners": 3,
+  "done": true,
+  "rtb": true,
+  "failed": true,
+  "kills": {
+   "flak": 0,
+   "bridge": 0,
+   "factory": 0,
+   "truck": 0,
+   "train": 0,
+   "ferry": 0,
+   "air": 0,
+   "bomber": 0
+  },
+  "score": 450,
+  "low": 5180.580956825155,
+  "after": {
+   "over": true,
+   "title": "FLIGHT OFFICER RAY KOWALSKI &MIDDOT; LANDED AT BEAUFORT &MIDDOT; 🥈 SILVER\nRECOVERED — OBJECTIVE INCOMPLETE\nYou are home, but the job is not finished. 3 of 6 Fo"
+  }
+ },
+ "sky": {
+  "haze": false,
+  "clear": true,
+  "moved": 71.99980805348463,
+  "off": 0.9871317262623052,
+  "spread": 923.9844370380475,
+  "meshes": 2,
+  "trailOff": 3.933432613116909,
+  "pixels": 1753,
+  "cleared": true,
+  "night": false
+ }
+}

@@ -238,6 +238,8 @@ formations. Original exterior geometry, UVs and paint retained. This adaptation
 is offered under the same CC BY 4.0 terms. Source/output hashes are recorded in
 b17-helijah-provenance.json. No photograph embedded. This is an adaptation of the
 supplied model, not a claim of newly authored geometry or CAD accuracy.
+Build 339: `assets/aircraft/b17-stream.bin` holds two simplified forms of this model for the distant
+bomber stream (`scripts/build-b17-stream.cjs`), offered under the same CC BY 4.0 terms.
 The former sabrezor/Arma CC BY-NC model b17.glb left the repository in Build 324.
 
 

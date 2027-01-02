@@ -185,6 +185,14 @@
       "source": "zero.glb, assets/aircraft/avenger-v5.glb, assets/aircraft/corsair-f4u1d-own.glb, assets/aircraft/b5n2-kate.glb",
       "evidence": "Reproduced byte for byte by scripts/build-deck-aircraft.cjs.",
       "changes": "crew, interior and stores removed, wings folded, simplified, one shared atlas."
+    },
+    "assets/aircraft/b17-stream.bin": {
+      "title": "B-17 for distant formations",
+      "author": "Derived from Boeing B-17 Flying Fortress by helijah (Emmanuel Baranger)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/boeing-b-17-flying-fortress-927f07f6ddcf470ab0387ce5829024d5",
+      "evidence": "Reproduced byte for byte by scripts/build-b17-stream.cjs from assets/aircraft/b17-helijah.glb.",
+      "changes": "two simplified forms (963 and 414 triangles), one colour per vertex, no textures, no moving parts."
     }
   }
 }

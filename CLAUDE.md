@@ -1,5 +1,18 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**02.01.2027, Build 339: Bomberstrom mit Kondensstreifen am Rhein, neuer Einsatz „Bonus Little Friends" (Begleitschutz).**
+Nutzer: „Arbeite alle deine Punkte nach und nach ab" (Punkt 3 der Liste aus Build 337).
+- **`bomber-stream.js` (`BomberStream`):** bis 54 B-17 in zwei Draws (nah 963, fern 414 Dreiecke, `assets/aircraft/b17-stream.bin`, `scripts/build-b17-stream.cjs`, aus helijahs B-17, CC BY 4.0) und alle Kondensstreifen in einem dritten. Der Verband fliegt einen sehr weiten Kreis um die Kartenmitte. Die Streifen werden im Shader aus der Bahn berechnet, nichts wird aufgezeichnet.
+- **Als Kulisse:** Bei klarem oder lückigem Wetter ziehen am Tag 36 Fortresses in 6 600 m über das Rheintal (`StreamSorties.HIGH`/`ambient`). Nur Optik: keine Treffer, keine Kollision.
+- **Neuer Einsatz (Index 41, hinten angehängt, P-47, `bomber-sorties.js`, `m.little`):** Start in der Luft neben der Führungsstaffel (sechs echte B-17, 5 200 m). Drei Wellen Bf 109/Fw 190, zuletzt mit Me 262. Mindestens vier von sechs müssen durchkommen, danach Landung in Beaufort. Die Jäger greifen die Bomber an; wer getroffen wird, geht öfter auf den Spieler los. Die Bordschützen wehren sich, abgeschossene Besatzungen springen ab. Nicht im Checkpoint.
+- **Einhängepunkte:** `enemyTargetState` fragt zuerst `streamTarget`, `updateTracers` fragt `streamTracer`.
+- **Gemessen (Veteran, Spieler greift nicht ein):** erster Bomber nach rund 100 s verloren, zwei bis drei bis zum Ende. Werte in `StreamSorties.ESCORT` sind Spielentscheidungen.
+- **Register:** `.bin` unter `assets/aircraft/` zählt jetzt als Modell (`audit-app-assets.mjs`).
+- **Tests:** neu `bomber-stream.cjs` (Abstände im Verband, Kreis, Regeln), `bomber-stream-browser.cjs` (`STREAM_PART=1..2`). Angepasst auf 42 Einsätze: `campaign`, `sites-`/`squad-browser`, `sortie-upgrades`, `custom-sortie`.
+- **Läufe:** Syntax, Gelände, 100 Okinawa-Unit-Tests grün. Browser grün: `bomber-stream`, `escort`, `dogfight`, `squad`, `sites`, `takeoff-briefing`, `menu-help`, `checkpoint`, `spitfire`, `mission-regressions`, `europe-start`, `custom-sortie`, `static-matrices`, `schraege`, `hunt`, `browser-smoke`.
+- Kennungen 339, Register und Offline-Liste neu.
+**Offen:** Nicht am iPad gesehen oder geflogen. In 5 000 m sieht man am Horizont den Kartenrand im Dunst.
+
 **02.01.2027, Build 338: Echte Quellwolken bei schönem Wetter, beide Spiele.**
 Nutzer: „Arbeite alle deine Punkte nach und nach ab" (Punkt 2 der Liste aus Build 337).
 - **Neu `cumulus.js`:** Drei Wolkenkörper werden einmal als Volumen berechnet (flache dunkle Unterseite, Blumenkohl-Kuppen, Eigenschatten) und aus 12 Richtungen und 3 Höhen in einen Atlas gezeichnet. Im Flug ist jede Wolke eine Fläche, die zwischen den zwei nächsten Richtungen überblendet. Der ganze Himmel ist **ein** Draw (vorher bis 200 Sprites).
@@ -2283,7 +2296,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 338 · Thunderbolt Squadron BUILD 338 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 339 · Thunderbolt Squadron BUILD 339 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

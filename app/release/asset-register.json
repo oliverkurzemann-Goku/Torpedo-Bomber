@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 338,
+  "build": 339,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 184466784,
-    "fileCount": 432,
-    "modelCount": 73,
-    "manifestSha256": "59bbc447104cd0c83135221825f01e3f394e0ca35549944b821599bbc8bdd774"
+    "bytes": 184509322,
+    "fileCount": 435,
+    "modelCount": 74,
+    "manifestSha256": "e3a674803b391a680a124ded1c0a9d6fee6c57b5b86c2a321d60a432333d9fef"
   },
   "files": [
     {
       "path": "ASSET-CREDITS.md",
-      "bytes": 47654,
-      "sha256": "3d5a5bc3db1e10085a996dff86d7f119b9be9eaadcf1967eed2896c41a7f4bcf",
+      "bytes": 47843,
+      "sha256": "3b20cd56efd61aa6417c17f7b9ba53947dec0059f04c1dd8b6ecc70d399db488",
       "kind": "code-or-notice"
     },
     {
@@ -116,6 +116,12 @@
       "path": "assets/aircraft/b17-helijah.glb",
       "bytes": 5977464,
       "sha256": "bcdf03e6bed86bd8b246a24cf1b8f86a259debe426dbbdd42986d8c278b778db",
+      "kind": "model"
+    },
+    {
+      "path": "assets/aircraft/b17-stream.bin",
+      "bytes": 17656,
+      "sha256": "3eae339e41c0d856aa6f1b65d69669d8038a580c7972dc9fbfec91f7fe0f8a66",
       "kind": "model"
     },
     {
@@ -755,6 +761,18 @@
       "kind": "code-or-notice"
     },
     {
+      "path": "bomber-sorties.js",
+      "bytes": 12248,
+      "sha256": "994a734d83f5038335f7c6ba544e56fd11ae86b86f355a2851d48b7a90a5d821",
+      "kind": "code-or-notice"
+    },
+    {
+      "path": "bomber-stream.js",
+      "bytes": 9399,
+      "sha256": "515e51f6d22c5c23e100e5e6973042c6918ed16c8cf466d957b14cb1ef9bfade",
+      "kind": "code-or-notice"
+    },
+    {
       "path": "campaign.js",
       "bytes": 731,
       "sha256": "36a9a811cc1687a5515a637689111315bf027af20a692b0161e2ac522c094aad",
@@ -786,8 +804,8 @@
     },
     {
       "path": "checkpoint-rhine.js",
-      "bytes": 6928,
-      "sha256": "32ca005adb20cc0db52ca5363d9b8e9453e0d3e21d58d112dce608053e37ee33",
+      "bytes": 6952,
+      "sha256": "2770f4201ac027357e999499b1d1ca67cf1b1d37db7b8975b82c1014213783ac",
       "kind": "code-or-notice"
     },
     {
@@ -811,7 +829,7 @@
     {
       "path": "credits.html",
       "bytes": 6887,
-      "sha256": "9ec6344460f04792d92ae1423a631fd5892a39507891d41c3c98f25ecee7357b",
+      "sha256": "ca19937038adca052c149c3ec56c63f9d827b0357ab54d7a8cfd46310b4e2684",
       "kind": "code-or-notice"
     },
     {
@@ -985,7 +1003,7 @@
     {
       "path": "hangar.html",
       "bytes": 5134,
-      "sha256": "9fd177ab47f1e30e84e9b634c3a29dffe3cb83ad2873d98a7d103fc081dfa4cd",
+      "sha256": "e8984bc5040dcba41ce20b25fc403f6ae423b9600625124f86ca4f61ed767128",
       "kind": "code-or-notice"
     },
     {
@@ -1009,7 +1027,7 @@
     {
       "path": "index.html",
       "bytes": 8763,
-      "sha256": "9382136a5adcb2acf4923fbfcb257b380b29efbf641cac2318723f5d65bae664",
+      "sha256": "84b56c59af355cd7847517be1919cea785038cdd78c29813a49a974744523ab3",
       "kind": "code-or-notice"
     },
     {
@@ -1128,8 +1146,8 @@
     },
     {
       "path": "operation-plans.js",
-      "bytes": 14271,
-      "sha256": "0a7f5a775cff4902eba60f67354fac0f5b30e51d530c12913ef7ef0572abf321",
+      "bytes": 14576,
+      "sha256": "d1bbcd055866f16a88c84f6fdf81c71a8d009e4aaea62e262fea83bace7d01c7",
       "kind": "code-or-notice"
     },
     {
@@ -1212,8 +1230,8 @@
     },
     {
       "path": "remagen-mission.html",
-      "bytes": 714682,
-      "sha256": "665d2122875857444aaa6be703a66905ff579a201bd7b60c3af91a4ce1e9aa90",
+      "bytes": 717379,
+      "sha256": "e82940dd34b6c9b13fd0a03ada1872a5f1e9f986f30e1c43794dac5198abc16e",
       "kind": "code-or-notice"
     },
     {
@@ -1296,8 +1314,8 @@
     },
     {
       "path": "sortie-systems.js",
-      "bytes": 13458,
-      "sha256": "b092a0c340485f4c2f7b2f38e6d1d90cd64c65d298e862f91182ef223dcb2a9f",
+      "bytes": 13478,
+      "sha256": "850c482b83948239df3b4bc1ccb51dba570a1348388e375f35edc1c006b4a01f",
       "kind": "code-or-notice"
     },
     {
@@ -2527,7 +2545,7 @@
     {
       "path": "torpedo-carrier.html",
       "bytes": 649423,
-      "sha256": "1564fee4c2f2984d37742680ef1229f9b31fde7ac4019bc26d6611eecee51666",
+      "sha256": "5a6a4ccddc92002f190e5281cf00d7a14a5215238a6687c09cc55f1515bd65c6",
       "kind": "code-or-notice"
     },
     {
@@ -2682,6 +2700,36 @@
       "originalFile": null,
       "originalSha256": null,
       "changes": "Whole original components articulated; cooling fins and cockpit instruments simplified; original textures retained.",
+      "issue": "uploader-license-review-open",
+      "commercialPermissionDocument": null,
+      "bundleRedistributionGrant": null,
+      "releaseApproved": false,
+      "nextAction": "Retain license/attribution/change notices, validate mesh/texture provenance and app-store redistribution conditions."
+    },
+    {
+      "path": "assets/aircraft/b17-stream.bin",
+      "bytes": 17656,
+      "sha256": "3eae339e41c0d856aa6f1b65d69669d8038a580c7972dc9fbfec91f7fe0f8a66",
+      "title": "B-17 for distant formations",
+      "uploader": "Derived from Boeing B-17 Flying Fortress by helijah (Emmanuel Baranger)",
+      "originalRightsholder": null,
+      "sourceUrl": "https://sketchfab.com/3d-models/boeing-b-17-flying-fortress-927f07f6ddcf470ab0387ce5829024d5",
+      "acquiredOn": null,
+      "declaredLicense": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "licenseEvidence": "Reproduced byte for byte by scripts/build-b17-stream.cjs from assets/aircraft/b17-helijah.glb.",
+      "sourceCheck": {
+        "status": "verified-public-api",
+        "checkedOn": "2026-10-22",
+        "apiUrl": "https://api.sketchfab.com/v3/models/927f07f6ddcf470ab0387ce5829024d5",
+        "licenseMatch": true,
+        "descriptionSignals": []
+      },
+      "embeddedImageCount": null,
+      "externalImages": [],
+      "originalFile": null,
+      "originalSha256": null,
+      "changes": "two simplified forms (963 and 414 triangles), one colour per vertex, no textures, no moving parts.",
       "issue": "uploader-license-review-open",
       "commercialPermissionDocument": null,
       "bundleRedistributionGrant": null,

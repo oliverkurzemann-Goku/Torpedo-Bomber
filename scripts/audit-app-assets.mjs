@@ -23,7 +23,7 @@ for(const entry of manifest.files){
  const bytes=await fs.readFile(path.join(payload,entry.path));
  if(bytes.length!==entry.bytes||digest(bytes)!==entry.sha256)throw Error('Payload has changed: '+entry.path);
  const extension=path.extname(entry.path).toLowerCase();
- const kind=['.glb','.fbx'].includes(extension)?'model':/\.(png|jpe?g|webp|svg)$/.test(extension)?'image':extension==='.bin'||/\/data\/|^okinawa\/data\.js$/.test(entry.path)?'geographic-data':entry.path.startsWith('vendor/')?'vendor':'code-or-notice';
+ const kind=['.glb','.fbx'].includes(extension)||/^assets\/aircraft\/.*\.bin$/.test(entry.path)?'model':/\.(png|jpe?g|webp|svg)$/.test(extension)?'image':extension==='.bin'||/\/data\/|^okinawa\/data\.js$/.test(entry.path)?'geographic-data':entry.path.startsWith('vendor/')?'vendor':'code-or-notice';
  files.push({...entry,kind});
  if(kind!=='model')continue;
  const json=extension==='.glb'?glbJSON(bytes,entry.path):null;

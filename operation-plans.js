@@ -49,6 +49,8 @@ g.FlightPlans={
   // Build 326: the Spitfire sorties (indices 39-40)
   {weather:['clear','haze'],notes:'Fictional Diver patrol: V-1s cross from east to west at about 375 mph, one every half minute or so. Wait above their lane, dive, fire from beyond 500 ft or tip them over with the wing. New ones keep coming until four are down.',events:[]},
   {weather:['broken','clear'],notes:'Beer Run: two kegs, 15 °C when you take over. The air loses 6.5 °C per 3,300 ft. Below 10.5 °C on landing counts as cold; more than 2.3 g, hits and a hard touchdown build up foam.',events:[]},
+  // Build 339: the bomber escort (index 41)
+  {weather:['broken','clear'],notes:'Fictional escort: you start at 18,000 ft beside the lead squadron. Three waves, each from a different quarter; the radio gives the clock position seen from the bombers. Four of six Fortresses must get through.',events:[]},
  ],
  pacific:[{}, {},
   {weather:['broken','haze'],deadline:480,notes:'Confirm the contact in the blue search area, then intercept the moving merchant.',recon:{x:600,z:2450,radius:850,min:60,max:650,seconds:5}},

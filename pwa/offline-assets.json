@@ -1,6 +1,6 @@
 {
-  "release": "0a2eaadb178b637d3a4c",
-  "bytes": 185114532,
+  "release": "575b78c0284ccbac4bfe",
+  "bytes": 185156881,
   "files": [
     [
       "aircraft-articulation.js",
@@ -57,6 +57,10 @@
     [
       "assets/aircraft/b17-helijah.glb",
       "vN8D5r7Ya9iyRqJM8bj4aiWd6+Qm273UKYbYwni3eNs="
+    ],
+    [
+      "assets/aircraft/b17-stream.bin",
+      "Pq4znkHA2Faqbxtl1pZp2AOKWAx5ctyfv+yR9/4PimY="
     ],
     [
       "assets/aircraft/b5n2-kate.glb",
@@ -479,6 +483,14 @@
       "r6ApaHM8VOK59FR+eelhc58Q7zsgksP12lttNGMc6+U="
     ],
     [
+      "bomber-sorties.js",
+      "mUpzTYP1A4M198a6VE5W/RGuhrhvNVooUdSLepCl2CE="
+    ],
+    [
+      "bomber-stream.js",
+      "UV5R9tIsXCPhAOXmlzBCxpGO0WyM9GbZV7FMse+b+t4="
+    ],
+    [
       "campaign.js",
       "NqmoEcwWh6VRWmN2iRETFb8CevIKaSsBYeKsUiwJSq0="
     ],
@@ -500,7 +512,7 @@
     ],
     [
       "checkpoint-rhine.js",
-      "MsoAWtsgzA21LKU2PZuOlFPg0+IdWNES3OYIBT437jM="
+      "J3D0IBrAJzV+mZSZsdHKZ88bHTfbe4l1uCwQFCE3g6w="
     ],
     [
       "cockpit-crew.js",
@@ -516,7 +528,7 @@
     ],
     [
       "credits.html",
-      "JAuxJSYm1LUJ/6RQXKNm6WC04NtcipEqf8kaVAj6M+Q="
+      "xU5Yp2ZwfSRLCOeRBJLIJpJ6c3t/eTBmJ11/Mti0LJM="
     ],
     [
       "crew-figures.js",
@@ -632,7 +644,7 @@
     ],
     [
       "hangar.html",
-      "/O9wz1wjbfquoBOPDWq8DocX9seeMXnmOXNjeFl8tLs="
+      "o1H5evI9XJsSGjj+0nsK4x6zSvCHwT1nV+IMClKjGRU="
     ],
     [
       "hangar.js",
@@ -648,7 +660,7 @@
     ],
     [
       "index.html",
-      "JxbMbhxqy5Bey5r4WZFMXRR7VME1JjxrBXekpF7aguo="
+      "AOb6jQcPFgbTYflqUNYE/vF0ZB2mEenZ5rFrWJEHy3o="
     ],
     [
       "ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",
@@ -728,7 +740,7 @@
     ],
     [
       "operation-plans.js",
-      "Cn9ad1z/SQLrpg9nNU+sD1sw5R1TDBKRPvfvBXKr8yE="
+      "0bvNBVhm8WqIyE9v34HHGo0Ankqupi4mL+qDus59Acc="
     ],
     [
       "ordnance.js",
@@ -792,7 +804,7 @@
     ],
     [
       "remagen-mission.html",
-      "mJB+sy03sTB2eW3lTHZQ0W1C6lMgeEvtFJrhXlefWuM="
+      "UFUrmVrRTy/0jaF6yu3qPYU7FOdKlwGqEPSdo0onAXU="
     ],
     [
       "runway-lights.js",
@@ -848,7 +860,7 @@
     ],
     [
       "sortie-systems.js",
-      "sJKgw0BIX0wvey845tHZDNZMZdKY6GL5EYLvIj3LKp8="
+      "hQxIK4OUgjnfO0vBzLUdulcKE0g4jjdfNe3BwAa0oB8="
     ],
     [
       "space-coop-flight.js",
@@ -1668,7 +1680,7 @@
     ],
     [
       "torpedo-carrier.html",
-      "BGWtgcNUhc657dLvdQgBRfqEfkKmp9KqbF6N2gDUWdQ="
+      "qaKekxM0AqUrs9wRQ+JE443vRc1NLuLnDzZEq3dMf1M="
     ],
     [
       "vendor/CAPACITOR-LICENSE.txt",
