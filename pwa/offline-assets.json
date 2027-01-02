@@ -1,6 +1,6 @@
 {
-  "release": "575b78c0284ccbac4bfe",
-  "bytes": 185156881,
+  "release": "5fe3ffc9bc914b921421",
+  "bytes": 185179568,
   "files": [
     [
       "aircraft-articulation.js",
@@ -484,7 +484,7 @@
     ],
     [
       "bomber-sorties.js",
-      "mUpzTYP1A4M198a6VE5W/RGuhrhvNVooUdSLepCl2CE="
+      "VtDIWoB2jb+WjRjW/OFxQK16wo+rEDCCjyP0nBNUhOU="
     ],
     [
       "bomber-stream.js",
@@ -528,7 +528,7 @@
     ],
     [
       "credits.html",
-      "xU5Yp2ZwfSRLCOeRBJLIJpJ6c3t/eTBmJ11/Mti0LJM="
+      "xPpyLpv6sop1CneD6AeCMnGS05FHehQa8/+VK2ybMik="
     ],
     [
       "crew-figures.js",
@@ -639,12 +639,16 @@
       "TpMQ1Ck57DkEcRkVsi6SlP7gp1bPznVLAkDt8AcsgZE="
     ],
     [
+      "gunner-sortie.js",
+      "tvxh8Phg1bvy4bIS6q/0ChapXvJIKS3AM2vWOnD6XwE="
+    ],
+    [
       "hangar.css",
       "8/LqhzUHCXkURQIkpxs3JXbF97gj9JqUAN55LYsx1b4="
     ],
     [
       "hangar.html",
-      "o1H5evI9XJsSGjj+0nsK4x6zSvCHwT1nV+IMClKjGRU="
+      "r3QpComQw7O1e50nhRTFGUDdDNBcat3fh3XhuFH6z4A="
     ],
     [
       "hangar.js",
@@ -660,7 +664,7 @@
     ],
     [
       "index.html",
-      "AOb6jQcPFgbTYflqUNYE/vF0ZB2mEenZ5rFrWJEHy3o="
+      "MaWSXArPzVICsvCeBD+e+Hl7ADgeILyuGiJrOXo/Szs="
     ],
     [
       "ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",
@@ -740,7 +744,7 @@
     ],
     [
       "operation-plans.js",
-      "0bvNBVhm8WqIyE9v34HHGo0Ankqupi4mL+qDus59Acc="
+      "xiZpeqNX5yT1TroPOGTbkFhsQpkIpGWundfqBf4RzZE="
     ],
     [
       "ordnance.js",
@@ -804,7 +808,7 @@
     ],
     [
       "remagen-mission.html",
-      "UFUrmVrRTy/0jaF6yu3qPYU7FOdKlwGqEPSdo0onAXU="
+      "K9Maned/SwlfNwQKAG3uOI/Db8LuCZ4DkllAa0xiPkQ="
     ],
     [
       "runway-lights.js",
@@ -956,7 +960,7 @@
     ],
     [
       "terrain-system/RhineUltra.js",
-      "BFaCpn929xMo1EK/JVZ+3mI9MryGYb1+ad3Rk4y/E5A="
+      "oqmZMgwtNCnB+XKoLuUM79GrVR+RawdvBbqG7NXEzws="
     ],
     [
       "terrain-system/RhineVillage.js",
@@ -1680,7 +1684,7 @@
     ],
     [
       "torpedo-carrier.html",
-      "qaKekxM0AqUrs9wRQ+JE443vRc1NLuLnDzZEq3dMf1M="
+      "l2Mise8U9pw+6VUZSVMMFGHpxDVbWfB7C1iTzxK2TcE="
     ],
     [
       "vendor/CAPACITOR-LICENSE.txt",

@@ -1,5 +1,19 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**02.01.2027, Build 340: Bordschütze in einer B-17 („Bonus Air Gunner"), tieferes Blau in großer Höhe.**
+Nutzer: „b17 Bordschütze klingt sehr gut. Bitte umsetzen...."
+- **Einsatz (Index 42, hinten angehängt, `m.gunner`, `gunner-sortie.js`):** Der Spieler sitzt in Fortress 4 der Führungsstaffel (Bomberstrom aus Build 339, 5 200 m). Sechs Stände zum Umschalten: TAIL, LEFT, RIGHT, TOP, BALL, NOSE (Knöpfe unten, Tasten 1–6, Controller: Steuerkreuz seitlich oder LB).
+- **Zielen:** Stick dreht die Waffen im Schwenkbereich des Stands, in Zielnähe langsamer. Der kleine Ring zeigt den Vorhalt (nicht auf Ace). Lange Feuerstöße klemmen die Waffen für 2,6 s (Balken unter dem Visier).
+- **Ablauf:** zwei Jägerwellen, Flak und Bombenwurf, zwei weitere Wellen (zuletzt Me 262), dann Küste in Sicht und Ergebnis. Keine Landung. Die Besatzung ruft Uhrzeit und Höhe, die Knöpfe der passenden Stände leuchten.
+- **Fällt die Fortress,** springt der Spieler ab (`gunnerDown`, der lange freie Fall wird übersprungen).
+- **Technik:** `P` bleibt formal eine P-47 (`m.plane`/`m.badge` für die Anzeige), `updateFlight` läuft nicht, `gunnerTick`/`gunnerCamera` übernehmen. Kamera-Nahebene dabei 1 m, danach wieder 2,5 m. Zwei 12,7-mm-Waffen als eigenes kleines Modell vor der Kamera.
+- **Himmel (`RhineUltra.js`):** ab 1 800 m wird das Dunstband am Horizont schmaler und das Blau tiefer.
+- **Gemessen (Veteran):** Ein Testschütze mit 1,7° Fehler bringt sie mit 57 % Struktur und 5 Abschüssen heim. Ohne Schützen geht sie nach rund 5 Minuten verloren oder kommt schwer beschädigt an (Zufall). Schüsse auf den Vorhaltering treffen (44 von 44 auf 420 m).
+- **Tests:** neu `gunner.cjs`, `gunner-browser.cjs` (`GUN_PART=1..2`). Angepasst auf 43 Einsätze: `campaign`, `sites-`/`squad-browser`.
+- **Läufe:** Syntax, Gelände, alle Okinawa-Unit-Tests grün. Browser grün: `gunner`, `bomber-stream`, `takeoff-briefing`, `menu-help`, `squad`, `sites`, `graphics-light`, `mission-regressions`, `gpu-relief`, `crew-smoke`, `checkpoint`, `europe-start`, `browser-smoke`.
+- Kennungen 340, Register und Offline-Liste neu.
+**Offen:** Nicht am iPad gesehen oder gespielt. Lebenspunkte, Wellen und Schwenktempo in `GunnerRules` sind Schätzungen zum Nachstellen.
+
 **02.01.2027, Build 339: Bomberstrom mit Kondensstreifen am Rhein, neuer Einsatz „Bonus Little Friends" (Begleitschutz).**
 Nutzer: „Arbeite alle deine Punkte nach und nach ab" (Punkt 3 der Liste aus Build 337).
 - **`bomber-stream.js` (`BomberStream`):** bis 54 B-17 in zwei Draws (nah 963, fern 414 Dreiecke, `assets/aircraft/b17-stream.bin`, `scripts/build-b17-stream.cjs`, aus helijahs B-17, CC BY 4.0) und alle Kondensstreifen in einem dritten. Der Verband fliegt einen sehr weiten Kreis um die Kartenmitte. Die Streifen werden im Shader aus der Bahn berechnet, nichts wird aufgezeichnet.
@@ -2296,7 +2310,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 339 · Thunderbolt Squadron BUILD 339 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 340 · Thunderbolt Squadron BUILD 340 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

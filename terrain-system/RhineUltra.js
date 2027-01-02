@@ -31,7 +31,8 @@ const RHINE_ULTRA_ATMOSPHERE = /* glsl */`
   vec3 rhineSky(vec3 direction, vec3 origin) {
     float above = max(0.0,direction.y);
     float sunward = max(0.0,dot(direction,ultraSun));
-    vec3 sky = mix(ultraHorizon,ultraZenith,smoothstep(.015,.76,sqrt(above)*.86));
+    float height = smoothstep(1800.0,5600.0,origin.y);   // Build 340: above the haze the band at the horizon is thin and the blue deeper
+    vec3 sky = mix(ultraHorizon*(1.0-.10*height),ultraZenith*(1.0-.30*height),smoothstep(.015,.76,sqrt(above)*(.86+.95*height)));
     sky += vec3(.20,.13,.055) * pow(sunward,12.0) * ultraDaylight;
     float across = (ultraDeck-origin.y) / max(.075,above);
     vec2 uv = rhineCloudUv(origin.xz + direction.xz * across);

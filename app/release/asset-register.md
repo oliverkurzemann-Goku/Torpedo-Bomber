@@ -1,6 +1,6 @@
-# Offline app asset register — Build 339
+# Offline app asset register — Build 340
 
-Checked 2026-10-23. 435 payload files, 74 model files, 176.0 MiB.
+Checked 2026-10-23. 436 payload files, 74 model files, 176.0 MiB.
 
 Generated from the actual dist-app payload by npm run app:assets. Hashes cover embedded textures too. This is an evidence inventory; no row is automatically approved for distribution. Acquisition dates remain unknown where not recorded.
 

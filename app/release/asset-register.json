@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 339,
+  "build": 340,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 184509322,
-    "fileCount": 435,
+    "bytes": 184532009,
+    "fileCount": 436,
     "modelCount": 74,
-    "manifestSha256": "e3a674803b391a680a124ded1c0a9d6fee6c57b5b86c2a321d60a432333d9fef"
+    "manifestSha256": "2befea9cf4253ad7c41e7c6de180beba806c8e0aa7b280a6d21960666be776f1"
   },
   "files": [
     {
@@ -762,8 +762,8 @@
     },
     {
       "path": "bomber-sorties.js",
-      "bytes": 12248,
-      "sha256": "994a734d83f5038335f7c6ba544e56fd11ae86b86f355a2851d48b7a90a5d821",
+      "bytes": 12915,
+      "sha256": "56d0c85a80768dbf968d18d6fce17140ad7ac28fab1030828f23f49c135484e5",
       "kind": "code-or-notice"
     },
     {
@@ -829,7 +829,7 @@
     {
       "path": "credits.html",
       "bytes": 6887,
-      "sha256": "ca19937038adca052c149c3ec56c63f9d827b0357ab54d7a8cfd46310b4e2684",
+      "sha256": "001ce846bd03ffe6c272f20470a5902a74e305f73df30a6e3cb286d0843464bb",
       "kind": "code-or-notice"
     },
     {
@@ -995,6 +995,12 @@
       "kind": "code-or-notice"
     },
     {
+      "path": "gunner-sortie.js",
+      "bytes": 17675,
+      "sha256": "b6fc61f0f860d5bbf2e1b212eaaff40a16a95ef248292dc0336bd63a70fa5f01",
+      "kind": "code-or-notice"
+    },
+    {
       "path": "hangar.css",
       "bytes": 6595,
       "sha256": "f3f2ea873507097914450224a71b372576c5f7b823f49a9400de792d8b31d5be",
@@ -1003,7 +1009,7 @@
     {
       "path": "hangar.html",
       "bytes": 5134,
-      "sha256": "e8984bc5040dcba41ce20b25fc403f6ae423b9600625124f86ca4f61ed767128",
+      "sha256": "fa59d9cc9e94e9a961400ee9ea4e615a39930dfe828ce0096236e19770803e85",
       "kind": "code-or-notice"
     },
     {
@@ -1027,7 +1033,7 @@
     {
       "path": "index.html",
       "bytes": 8763,
-      "sha256": "84b56c59af355cd7847517be1919cea785038cdd78c29813a49a974744523ab3",
+      "sha256": "aa7db38b9dc3a4ed8f4393e372d241f1a10b7d699b4d6fe764d87f7ce5bfffd7",
       "kind": "code-or-notice"
     },
     {
@@ -1146,8 +1152,8 @@
     },
     {
       "path": "operation-plans.js",
-      "bytes": 14576,
-      "sha256": "d1bbcd055866f16a88c84f6fdf81c71a8d009e4aaea62e262fea83bace7d01c7",
+      "bytes": 14848,
+      "sha256": "c626697aa357e724f54eba0f3864db90586c429908a465ae9dd7ea05fe11cd91",
       "kind": "code-or-notice"
     },
     {
@@ -1230,8 +1236,8 @@
     },
     {
       "path": "remagen-mission.html",
-      "bytes": 717379,
-      "sha256": "e82940dd34b6c9b13fd0a03ada1872a5f1e9f986f30e1c43794dac5198abc16e",
+      "bytes": 721267,
+      "sha256": "a94b536689949e1e1c5a0e6e10801875d2667aeae470bbde253170bbd0705641",
       "kind": "code-or-notice"
     },
     {
@@ -1458,8 +1464,8 @@
     },
     {
       "path": "terrain-system/RhineUltra.js",
-      "bytes": 46061,
-      "sha256": "045682a67f76f71328d442bf25567ede623d32bc8661bd7e69ddd1938cbf1390",
+      "bytes": 46246,
+      "sha256": "a2a999320c2d3429c1f972a82ee50cefd1ab551f916b076f05ba86ecd5c4cf0b",
       "kind": "code-or-notice"
     },
     {
@@ -2545,7 +2551,7 @@
     {
       "path": "torpedo-carrier.html",
       "bytes": 649423,
-      "sha256": "5a6a4ccddc92002f190e5281cf00d7a14a5215238a6687c09cc55f1515bd65c6",
+      "sha256": "3e8730fe144512deddce9bdae24b980f73ed05ce2fd0dd7b92a9a913b72d0763",
       "kind": "code-or-notice"
     },
     {

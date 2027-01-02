@@ -23,6 +23,7 @@ const STREAM_URL='assets/aircraft/b17-stream.bin?v=339';
 let streamPack=null,streamRun=null;   // streamRun: {stream, friends, escort?}
 function loadStream(){return typeof BomberStream==='undefined'?Promise.resolve(null):BomberStream.load(STREAM_URL).then(p=>streamPack=p).catch(e=>{console.warn('Bomber stream:',e);return null;});}
 function clearStream(){
+  if(typeof gunnerEnd==='function')gunnerEnd();   // Build 340
   if(!streamRun)return;
   for(const b of streamRun.friends)if(b.alive)GameRuntime.release(b.group);
   streamRun.stream?.dispose();streamRun=null;
@@ -34,11 +35,12 @@ function streamLight(){
 function startStream(m){
   clearStream();if(!streamPack)return;
   const S=StreamSorties;
-  if(m.little){
+  if(m.little||m.gunner){
     const E=S.ESCORT,at=S.onCircle(S.before(AF_X,AF_Z,E.radius,9000),E.radius);
     streamRun={stream:BomberStream.create(THREE,scene,{pack:streamPack,count:E.count,skip:[...Array(E.real).keys()],x:at.x,y:E.y,z:at.z,heading:at.heading,speed:E.speed,radius:E.radius}),friends:[],
-      escort:{t:0,wave:0,next:E.first,calls:0,done:false,gunners:0}};
+      escort:m.gunner?null:{t:0,wave:0,next:E.first,calls:0,done:false,gunners:0}};
     for(let i=0;i<E.real;i++)streamRun.friends.push(streamFriend(i,E.hp));
+    for(const b of streamRun.friends)streamPlace(b,0);if(m.gunner)gunnerStart();   // Build 340
   }else if(S.ambient(m,weather)){
     const H=S.HIGH,at=S.onCircle(S.before(AF_X,AF_Z,H.radius,7500),H.radius);
     streamRun={stream:BomberStream.create(THREE,scene,{pack:streamPack,count:H.count,x:at.x,y:H.y,z:at.z,heading:at.heading,speed:H.speed,radius:H.radius}),friends:[]};
@@ -70,6 +72,7 @@ function streamTarget(e,dt){
   else if(e.focusT<=0||e.tgt&&e.tgt!=='player'&&!e.tgt.alive||!e.tgt){
     e.focusT=9+Math.random()*6;const dp=e.pos.distanceTo(P.pos);
     if(!streamRun.gunner&&dp<700&&Math.random()<.35)e.tgt='player';
+    else if(streamRun.gunner&&Math.random()<.5)e.tgt=streamRun.gunner.b;
     else{let best=alive[0],bd=Infinity;for(const b of alive){const d=b.pos.distanceTo(e.pos)+Math.random()*900;if(d<bd){bd=d;best=b;}}e.tgt=best;}
   }
   if(e.tgt==='player')return {pos:P.pos,vel:noseDir().multiplyScalar(P.spd),spd:P.spd,alive:P.alive,isPlayer:true,ref:null};
@@ -78,7 +81,7 @@ function streamTarget(e,dt){
 // a hostile round on its way from a to b: true if it struck a Fortress (called by updateTracers)
 function streamTracer(ax,ay,az,p){
   if(!streamRun?.friends.length)return false;
-  for(const b of streamRun.friends)if(b.alive&&segDist(ax,ay,az,p.x,p.y,p.z,b.pos)<13){streamHit(b,StreamSorties.ESCORT.hit[D().id]||6,p);return true;}
+  for(const b of streamRun.friends)if(b.alive&&segDist(ax,ay,az,p.x,p.y,p.z,b.pos)<13){streamHit(b,(streamRun.gunner?GunnerRules.PLAN:StreamSorties.ESCORT).hit[D().id]||6,p);if(streamRun.gunner?.b===b&&state===ST.FLIGHT){shake(.5);P.dmgT=.3;const v=document.getElementById('dmgVig');if(v)v.style.opacity='.55';}return true;}
   return false;
 }
 function streamHit(b,amount,at){
@@ -88,7 +91,8 @@ function streamHit(b,amount,at){
   const now=b.hp/b.maxhp;if(before>=.55&&now<.55)radioSay('FORTRESS '+b.no+' — ENGINE ON FIRE, FEATHERING. KEEP THEM OFF US');
 }
 function streamDown(b){
-  if(!b.alive)return;b.alive=false;b.phase='down';streamRun.stream.lose(b.i);
+  if(!b.alive)return;if(streamRun.gunner?.b===b&&!streamRun.gunner.done)return;   // the player's own: gunnerDown() decides
+  b.alive=false;b.phase='down';streamRun.stream.lose(b.i);
   enemyBailouts?.spawn(b,'b17','usaaf');
   if(aircraftDamage)aircraftDamage.wreck(b.group,b,(x,y,z)=>{spawnExplosion(x,y,z,3);spawnDebris(x,y,z,28);sfxBoom(1);});
   else{spawnExplosion(b.pos.x,b.pos.y,b.pos.z,3.2);GameRuntime.release(b.group);}
@@ -98,9 +102,10 @@ function streamDown(b){
 function streamGuns(b,dt){
   b.cool-=dt;let foe=null,bd=820;for(const e of streamFighters()){const d=e.pos.distanceTo(b.pos);if(d<bd){bd=d;foe=e;}}
   if(typeof B17Rig!=='undefined'&&b.group.userData.nativeB17){B17Rig.controls(b.group,b.roll,0);if(foe)B17Rig.track(b.group,foe.pos,dt);}
-  if(!foe||b.cool>0||streamRun.gunner&&streamRun.gunner.b===b)return;b.cool=.35+Math.random()*.5;
+  if(!foe||b.cool>0||b.hp<=0)return;b.cool=.35+Math.random()*.5;
   const local=b.group.worldToLocal(foe.pos.clone());let best=null,bs=.05;
-  for(const s of b.gunStations){const v=s.arc.dot(local.clone().sub(s.pos).normalize());if(v>bs){bs=v;best=s;}}if(!best)return;
+  const mine=streamRun.gunner?.b===b?streamRun.gunner.part(GunnerRules.STATIONS[streamRun.gunner.station].id):null;
+  for(const s of b.gunStations){if(s.kind===mine)continue;const v=s.arc.dot(local.clone().sub(s.pos).normalize());if(v>bs){bs=v;best=s;}}if(!best)return;
   const from=(typeof B17Rig!=='undefined'&&B17Rig.muzzle(b.group,best,b.shotN))||b.group.localToWorld(best.pos.clone()),to=foe.pos.clone().addScaledVector(foe.vel,bd/760);
   for(let k=0;k<2;k++){const e=bd*.022,dir=to.clone().add(new THREE.Vector3((Math.random()-.5)*e,(Math.random()-.5)*e,(Math.random()-.5)*e)).sub(from).normalize();
     const m=CombatFX.round('mg',b.shotN++);m.position.copy(from).addScaledVector(dir,2+k*7);m.lookAt(m.position.clone().add(dir));scene.add(m);bullets.push({mesh:m,dir,speed:760,life:1.3,dmg:0,visual:true});}
@@ -114,8 +119,8 @@ function updateStream(dt){
   if(streamRun.escort&&state===ST.FLIGHT&&P.alive&&!launchIntro)updateEscort(dt);
 }
 // ---- Bonus Little Friends ----
-function streamWave(kinds,far=4200){
-  const s=streamRun.stream,lead=s.pose(0),side=Math.random()<.5?1:-1,a=lead.heading+side*(.25+Math.random()*.9),first=enemyAir.length;
+function streamWave(kinds,far=4200,bearing=null){
+  const s=streamRun.stream,lead=s.pose(0),side=Math.random()<.5?1:-1,a=lead.heading+(bearing??side*(.25+Math.random()*.9)),first=enemyAir.length;
   for(const k of kinds)spawnEnemyAir(1,k);
   enemyAir.slice(first).forEach((e,i)=>{
     const lat=a+Math.PI/2;e.pos.set(lead.x+Math.sin(a)*(far+i*90)+Math.sin(lat)*i*120,lead.y+420+i*70,lead.z+Math.cos(a)*(far+i*90)+Math.cos(lat)*i*120);

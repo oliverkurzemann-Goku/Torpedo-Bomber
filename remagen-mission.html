@@ -190,6 +190,22 @@
     z-index:11;pointer-events:none;display:none;
     border:2px solid rgba(255,140,70,.7);border-radius:50%;}
   #gunsight.show{display:block;}
+  /* Build 340: the gunner's view */
+  #gunnerBar,#gunnerSight,#gunnerLead{display:none;position:fixed;}
+  body.gunner #gunnerBar{display:flex;gap:6px;left:50%;transform:translateX(-50%);bottom:max(20px,env(safe-area-inset-bottom));z-index:14;}
+  #gunnerBar button{min-width:62px;height:48px;padding:0 8px;border-radius:6px;border:1px solid rgba(202,191,156,.45);background:rgba(24,28,22,.72);color:#cabf9c;font:600 12px monospace;letter-spacing:1px;touch-action:none;}
+  #gunnerBar button.hot{border-color:#ff8a5a;color:#ffb08c;box-shadow:0 0 10px rgba(255,110,60,.45);}
+  #gunnerBar button.on{background:#cabf9c;color:#1c2019;}
+  #gunnerBar button.on.hot{background:#ffb08c;}
+  body.gunner #gunnerSight{display:block;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border:1.5px solid rgba(255,150,80,.75);border-radius:50%;pointer-events:none;z-index:9;}
+  #gunnerSight i{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#ffb060;}
+  #gunnerSight b{position:absolute;left:0;bottom:-12px;height:3px;width:calc(74px*var(--heat,0));background:#ff7a3c;}
+  #gunnerSight.jam{border-color:#ff4a3a;border-style:dashed;}
+  body.gunner #gunnerLead:not([hidden]){display:block;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border:2px solid #ffe08a;border-radius:50%;pointer-events:none;z-index:9;}
+  #gunnerLead.good{border-color:#9dff9a;background:rgba(150,255,140,.25);}
+  body.gunner #hSpd{color:inherit!important;}
+  body.gunner #throttle,body.gunner #dropBtn,body.gunner .ctlBtn,body.gunner #bailBtn,body.gunner .lookBtn,body.gunner #steerBtn,body.gunner #tankBtn,body.gunner #gunsight,body.gunner #systemsStatus,body.gunner #opsStatus{display:none!important;}
+  @media (max-width:900px){#gunnerBar button{min-width:50px;font-size:11px;padding:0 4px;}}
   #gunsight:before,#gunsight:after{content:'';position:absolute;background:rgba(255,140,70,.7);}
   #gunsight:before{left:50%;top:-10px;width:1px;height:10px;}
   #gunsight:after{left:-10px;top:50%;width:10px;height:1px;}
@@ -292,7 +308,7 @@
 .nhMark svg{display:block;width:20px;height:20px;margin:0 auto;fill:rgba(255,122,82,.5);stroke:#ff7a52;stroke-width:1.5;stroke-linejoin:round;opacity:.85;filter:drop-shadow(0 0 2px #000);}
 .nhMark[hidden]{display:none;}
 </style>
-<link rel="stylesheet" href="menu-layout.css?v=339">
+<link rel="stylesheet" href="menu-layout.css?v=340">
 <link rel="stylesheet" href="duel.css?v=267">
 </head>
 <body>
@@ -315,7 +331,7 @@
   <div style="width:100%;height:4px;background:repeating-linear-gradient(45deg,#ffd400,#ffd400 8px,#111 8px,#111 16px);"></div>
   <span id="testVersionBannerText" style="background:#111;color:#ffd400;font-family:monospace;font-weight:800;font-size:11px;letter-spacing:.5px;padding:3px 10px;border:1px solid #ffd400;border-top:none;border-radius:0 0 6px 6px;"></span>
 </div>
-<script>document.getElementById('testVersionBannerText').textContent='TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 339';</script>
+<script>document.getElementById('testVersionBannerText').textContent='TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 340';</script>
 <!-- ===== END TEMP TEST-ONLY VERSION BANNER ===== -->
 <div id="app"></div>
 <style>
@@ -357,7 +373,7 @@
   <div id="gunsight"></div>
   <div id="radio"></div>
   <div id="rhinePerfHud" hidden></div>
-  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">THUNDERBOLT BUILD 339 · REAL RHINE</div>
+  <div id="buildTag" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:monospace;font-size:9px;letter-spacing:2px;color:rgba(202,191,156,.4);">THUNDERBOLT BUILD 340 · REAL RHINE</div>
 
   <div id="apr">
     <div id="aprCall"></div>
@@ -412,7 +428,7 @@
 </div>
 
 <div class="overlay hidden" id="menu" data-campaign="europe">
-  <div class="menuTop"><a id="selBtn" href="index.html?v=339">&#9664; Change Game</a><span class="menuMeta">RHINE OPERATIONS<br>BUILD 339</span></div>
+  <div class="menuTop"><a id="selBtn" href="index.html?v=340">&#9664; Change Game</a><span class="menuMeta">RHINE OPERATIONS<br>BUILD 340</span></div>
   <div class="card menuCard">
     <aside class="menuOverview" aria-label="Campaign and pilot options">
     <div class="campaignArt" aria-hidden="true"></div>
@@ -443,13 +459,13 @@
       rivers, forests and buildings, not an invented valley.<br>
       Combat sorties, bonus missions and training with the P-47D, P-38L, Spitfire, Bf 109, Fw 190, Me 262, Me 163, Ju 87, Ar 234, Storch and Catalina.
       <br>Bomber: B-17 by helijah (sketchfab.com), CC BY 4.0 ·
-      <a href="credits.html?v=339" style="color:inherit">All credits &amp; licences</a>
+      <a href="credits.html?v=340" style="color:inherit">All credits &amp; licences</a>
     </div>
     </div></details>
     </aside>
     <section class="missionPanel" aria-label="Mission selection">
       <div class="secLbl">Choose your sortie · missions, bonus sorties &amp; training</div>
-      <a class="hangarLink" href="hangar.html?theatre=europe&amp;v=339">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
+      <a class="hangarLink" href="hangar.html?theatre=europe&amp;v=340">CUSTOM MISSION · CHOOSE AIRCRAFT &amp; LOADOUT →</a>
 <div id="missionSel" role="group" aria-label="European missions"></div>
       <div id="missionBlurb" class="missionBlurb" aria-live="polite"></div>
       <div class="menuConfig">
@@ -588,8 +604,8 @@
      not rewrite them. -->
 <script src="terrain-system/HeightProvider.js?v=remagen-21"></script>
 <script src="terrain-system/TerrainTile.js?v=198"></script>
-<script src="terrain-system/RhineFields.js?v=339"></script>
-<script src="terrain-system/TerrainManager.js?v=339"></script>
+<script src="terrain-system/RhineFields.js?v=340"></script>
+<script src="terrain-system/TerrainManager.js?v=340"></script>
 <script src="house-models.js?v=331"></script>
 <script src="terrain-system/RhineHouses.js?v=331"></script>
 <script src="props.js?v=332"></script>
@@ -606,14 +622,14 @@
 <script src="terrain-system/RhineVillage.js?v=275"></script>
 <script src="terrain-system/RhineScenery.js?v=275"></script>
 <script src="terrain-system/RhineRiverLife.js?v=278"></script>
-<script src="terrain-system/RhineUltra.js?v=339"></script>
+<script src="terrain-system/RhineUltra.js?v=340"></script>
 <script src="terrain-system/LivingWorld.js?v=332"></script>
 <script src="campaign.js?v=1"></script>
 <script src="game-runtime.js?v=316"></script>
 <script src="gamepad-input.js?v=316"></script>
 <script src="graphics-quality.js?v=298"></script>
 <script src="graphics-light.js?v=292"></script>
-<script src="graphics-post.js?v=339"></script>
+<script src="graphics-post.js?v=340"></script>
 <script src="graphics-extras.js?v=291"></script>
 <script src="sortie-checkpoint.js?v=329"></script>
 <script src="ju87-native.js?v=218"></script>
@@ -648,8 +664,8 @@
 <script src="audio/weapon-sound.js?v=144"></script>
 <script src="audio/throttle-response.js?v=218"></script><script src="audio/jet-engine.js?v=218"></script>
 <script src="audio/flight-atmosphere.js?v=175"></script>
-<script src="cumulus.js?v=339"></script>
-<script src="sortie-systems.js?v=339"></script>
+<script src="cumulus.js?v=340"></script>
+<script src="sortie-systems.js?v=340"></script>
 <script src="me262-performance.js?v=238"></script>
 <script src="flight-envelope.js?v=329"></script>
 <script src="flight-dynamics.js?v=329"></script>
@@ -669,9 +685,10 @@
 <script src="sortie-fuel.js?v=326"></script>
 <script src="lightning-sorties.js?v=325"></script>
 <script src="spitfire-sorties.js?v=326"></script>
-<script src="bomber-stream.js?v=339"></script>
-<script src="bomber-sorties.js?v=339"></script>
-<script src="operation-plans.js?v=339"></script>
+<script src="bomber-stream.js?v=340"></script>
+<script src="bomber-sorties.js?v=340"></script>
+<script src="gunner-sortie.js?v=340"></script>
+<script src="operation-plans.js?v=340"></script>
 <script src="custom-sortie.js?v=326"></script>
 <script>
 // ============================================================
@@ -1092,7 +1109,7 @@ async function loadRealWorld(){
 
   if(OSMManager.BUILD!==23||HistoricalObjectManager.BUILD!==21||LivingWorld.BUILD!==22||WorldVehicles.BUILD!==24) throw new Error('Terrain version mismatch. Reload Remagen.');
   document.getElementById('testVersionBannerText').textContent=
-    'TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 339 · MODULE 23';
+    'TEST BUILD — THUNDERBOLT · REAL RHINE — BUILD 340 · MODULE 23';
   heightProvider=new DEMHeightProvider(RTILE,'terrain-system/real/data/dem/');
   terrain=new TerrainManager(scene,RTILE,heightProvider);
   osmMgr=new OSMManager(scene,RTILE,terrain,'terrain-system/real/data/osm/');
@@ -3421,6 +3438,9 @@ const MISSIONS=[
   // Build 339: escort the lead squadron of a bomber stream (index 41): see bomber-sorties.js
   {id:'little',title:'Bonus Little Friends',sub:'Escort the Stream',ac:'p47',bonus:true,weather:'broken',kills:{escort:1},little:true,doneText:'The stream is through. ',
     text:'Fictional escort. Thirty-six Fortresses drag their contrails across the Rhine at 17,000 ft, and the six of the lead squadron are yours to look after. You start in the air beside them. <b>TASK:</b> three waves of fighters come for the bombers, the last one with jets. Get at least four of the six Fortresses through, then go home. Stay close: a fighter you hit will often turn on you, and that is one less on the bombers. Their gunners help, so do not fly into their fire cone behind a German.'},
+  // Build 340: the player mans the guns of a Fortress (index 42): see gunner-sortie.js
+  {id:'gunner',title:'Bonus Air Gunner',sub:'Six Guns in a Fortress',ac:'p47',plane:'B-17G Flying Fortress',badge:'B-17G',bonus:true,weather:'broken',kills:{tour:1},gunner:true,
+    text:'Fictional mission in a B-17. Somebody else flies, you shoot. Six stations: <b>TAIL, LEFT, RIGHT, TOP, BALL, NOSE</b>. The buttons light up when a fighter is in the field of those guns, and the crew call the clock position. <b>AIM</b> with the stick, fire with <b>GUNS</b>, and put the sight on the small ring: it marks the lead. Long bursts jam the guns. After two waves comes the flak and the bomb run, then the long way home with jets on your tail. Bring your Fortress back; if she goes down, you jump.'},
 ];
 function M(){ return MISSIONS[mission]; }
 function isFree(){ return !!M().free; }
@@ -3499,6 +3519,7 @@ function objectiveText(){
   if(typeof duelSession!=='undefined'&&duelSession&&duelSession.match)return duelScoreText();
   const m=M();
   if((m.diver||m.kegs)&&typeof spitObjectiveText==='function'){const text=spitObjectiveText(m);if(text)return text;}
+  if(m.gunner&&typeof gunnerObjectiveText==='function'){const text=gunnerObjectiveText();if(text)return text;}   // Build 340
   if(m.little&&typeof escortObjectiveText==='function'){const text=escortObjectiveText();if(text)return text;}   // Build 339
   if(europeOps&&europeOps.failed)return m.little?'SQUADRON LOST — RETURN TO BASE':'WINDOW MISSED — RETURN TO BASE';
   if(europeOps&&!europeOps.reconDone)return 'RECON — BLUE CIRCLE ON THE MAP';
@@ -7380,7 +7401,7 @@ function crash(title,msg){
 let bailout=null,bailRescue=null,bailPlaneCrashed=false,bailDone=false,bailChuteCalled=false;
 function steeringParachute(){return !!bailout&&!bailDone&&state===ST.DEAD;}
 function beginBailout(){
-  if(state!==ST.FLIGHT||!P.alive)return;
+  if(state!==ST.FLIGHT||!P.alive||typeof gunnerOn==='function'&&gunnerOn())return;
   if(typeof duelSession!=='undefined'&&duelSession&&duelSession.match)return;   // no parachutes in a duel
   const agl=P.pos.y-groundY(P.pos.x,P.pos.z);
   if(P.onGround||agl<85){flash('TOO LOW TO BAIL OUT',1400);return;}
@@ -8234,6 +8255,7 @@ function startMission(i){
   warmPrograms();   // Build 293: every start path (ground, air, duel, Rat Flight)
   if(m.duel&&duelLaunchAir())return;
   if(m.rats&&typeof stsLaunchAir==='function'&&stsLaunchAir())return;   // Build 249: the Rat Flight starts in the air, deep behind the line
+  if(m.gunner&&typeof gunnerLaunch==='function'&&gunnerLaunch())return;   // Build 340
   if(m.little&&typeof escortLaunchAir==='function'&&escortLaunchAir())return;   // Build 339: beside the bombers
   if(m.kegs&&typeof kegsLaunchAir==='function'&&kegsLaunchAir())return;   // Build 326: the Beer Run starts in the air
   if(!m.custom||!CustomSortie.launchState(m.custom,'europe',{P,finishIntro:()=>finishLaunchIntro(false),
@@ -8541,6 +8563,7 @@ function updateLaunchIntro(dt){
 
 function updateCamera(dt){
   if(launchIntro){finishLaunchIntro(false);}
+  if(typeof gunnerOn==='function'&&gunnerOn()){gunnerCamera(dt);return;}   // Build 340
   const nose=noseDir();
   if(killCam){
     const t=killCam.target;
@@ -9584,11 +9607,11 @@ function showBrief(i){
   document.getElementById('brTitle').textContent=m.title;
   document.getElementById('brStamp').textContent=(m.ac==='bf109'||m.ac==='fw190'||m.ac==='ju87'||m.ac==='me262'||m.ac==='me163'||m.ac==='fi156')?'Luftwaffe':m.ac==='ar234'?'Luftwaffe':m.kegs?'Mess only':'Secret';
   document.getElementById('brText').innerHTML=m.text
-    +'<br><br><b>AIRCRAFT</b> '+AC[m.ac||'p47'].name+(briefPlan.squad&&briefPlan.squad.length?'<br><b>FLIGHT</b> You + '+Squad.describe(briefPlan.squad):'')
-    +'<br><b>HANDLING</b> '+FlightDynamics.profile(m.ac||'p47').character
-    +'<br><b>ARMAMENT</b> '+(m.photo?'None: five cameras in the nose':'Guns')+(m.kegs?' · two beer kegs under the wings':'')+(loadout.bombs?' · '+loadout.bombs+' bombs':'')
+    +'<br><br><b>AIRCRAFT</b> '+(m.plane||AC[m.ac||'p47'].name)+(briefPlan.squad&&briefPlan.squad.length?'<br><b>FLIGHT</b> You + '+Squad.describe(briefPlan.squad):'')
+    +(m.gunner?'':'<br><b>HANDLING</b> '+FlightDynamics.profile(m.ac||'p47').character)
+    +'<br><b>ARMAMENT</b> '+(m.gunner?'Twelve .50 calibre machine guns, two under your hands':m.photo?'None: five cameras in the nose':'Guns')+(m.kegs?' · two beer kegs under the wings':'')+(loadout.bombs?' · '+loadout.bombs+' bombs':'')
     +(loadout.rockets?' · '+loadout.rockets+' rockets':'')
-    +(m.little?'<br><b>START</b> In the air, beside the lead squadron':'')
+    +(m.little?'<br><b>START</b> In the air, beside the lead squadron':m.gunner?'<br><b>START</b> In the air, in the tail':'')
     +(m.bombers?'<br><b>ESCORT</b> Fighters fly with the bombers. They break away when you come near the box, when a bomber is hit, or when you come close to them.':'')
     +((m.ac==='me262'||m.ac==='me163')?'<br><b>INTERCEPTION</b> Climb above the clouds; the flight limit is 8,000 m. Contacts patrol inland, not along the map edge.':'')
     +(SortieFuel.carries(m.ac,loadout.bombs)&&!m.free&&!m.circuits&&!m.kegs&&(!m.custom||CustomSortie.stores(m.custom).tank>0)?'<br><b>FUEL</b> Internal '+(briefPlan.config.fuel??100)+'% + '+SortieFuel.external(m.ac)+' external. External fuel is used first. Drop Tank / T sheds remaining fuel and drag before combat.':'')
@@ -9631,7 +9654,7 @@ function esc237(v){return String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;
 function updateMissionBlurb(i){
   const el=document.getElementById('missionBlurb'),m=MISSIONS[i];if(!el||!m)return;
   const flight=m.squad&&m.squad.n?' · flight: you + '+m.squad.n+(m.squad.n>1?' wingmen':' wingman'):(m.free||m.circuits||m.custom?'':' · solo');
-  el.innerHTML='<div class="mbText"><b>'+esc237(m.title+' · '+m.sub)+'</b>'+'<span class="mbAc" style="background:'+acHex(m.ac)+'">'+esc237(ACSHORT[m.ac]||m.ac||'')+'</span>'+' '+esc237(missionBlurbText(m)+flight)+'</div>';
+  el.innerHTML='<div class="mbText"><b>'+esc237(m.title+' · '+m.sub)+'</b>'+'<span class="mbAc" style="background:'+acHex(m.ac)+'">'+esc237(m.badge||ACSHORT[m.ac]||m.ac||'')+'</span>'+' '+esc237(missionBlurbText(m)+flight)+'</div>';
 }
 function buildMenu(){
   const sel=document.getElementById('missionSel');
@@ -9640,7 +9663,7 @@ function buildMenu(){
       const c=document.createElement('button'); c.type='button';c.className='chip'+(i===selectedMission?' sel':'');
       c.setAttribute('aria-pressed',String(i===selectedMission));
       const tag=m.custom?'CUSTOM':m.free?'FF':(m.circuits?'C':m.bonus?'B':String(i-1));
-      const acLabel=ACSHORT[m.ac]||m.ac||'';
+      const acLabel=m.badge||ACSHORT[m.ac]||m.ac||'';
       c.innerHTML='<div class="cn">'+tag+'</div><div class="cs">'+m.sub+'</div>'
         +'<div class="ca" style="background:'+acHex(m.ac)+'">'+acLabel+'</div>';
       c.onclick=()=>{ selectedMission=i;
@@ -9742,8 +9765,8 @@ function setupGamepad(){
     stick:(roll,pitch)=>{inputRoll=roll;inputPitch=pitch;},
     throttle:d=>setThrottleUI(P.throttle+d),
     fire:on=>{firing=on;},
-    lookSide:s=>{lookYawTgt=s*LOOK_SIDE;},
-    target:()=>{const c=ensureNavigation().cycle(1);flash('TARGET: '+(c?c.label:'AUTO — MISSION'),1400);},
+    lookSide:s=>{if(typeof gunnerOn==='function'&&gunnerOn()){if(s&&!gunnerRun.padSide)gunnerStation(gunnerRun.station+(s>0?-1:1));gunnerRun.padSide=!!s;return;}lookYawTgt=s*LOOK_SIDE;},
+    target:()=>{if(typeof gunnerOn==='function'&&gunnerOn()){gunnerStation(gunnerRun.station+1);return;}const c=ensureNavigation().cycle(1);flash('TARGET: '+(c?c.label:'AUTO — MISSION'),1400);},
     warn:t=>flash(t,1800),
     onStall:(on,l)=>flash(on?(l==='safari'?'CONTROLLER NOT RESPONDING — FRONT BUTTONS FREEZE IT IN SAFARI · TAP THE SCREEN':'CONTROLLER NOT RESPONDING? TAP THE SCREEN'):'CONTROLLER BACK',on?6000:1200),
     onConnect:(n,l)=>flash(l==='safari'?'CONTROLLER CONNECTED (SAFARI LAYOUT) — A GUNS · B BOMB · NO FRONT BUTTONS':'CONTROLLER CONNECTED — RIGHT STICK THROTTLE · RT GUNS · RB BOMB',2400),
@@ -9854,6 +9877,7 @@ function bindInput(){
     if(state!==ST.FLIGHT)return;
     keys[e.key]=true;
     if(e.key.startsWith('Arrow')){e.preventDefault();applyKeyboardFlight();}
+    if(typeof gunnerOn==='function'&&gunnerOn()){if(/^[1-6]$/.test(e.key))gunnerStation(+e.key-1);if(e.key===' '||e.key==='f'||e.key==='F'){e.preventDefault();firing=true;}return;}   // Build 340
     if(e.key===' '){ e.preventDefault(); dropBomb(); }
     if(e.key==='f'||e.key==='F') firing=true;
     if((e.key==='g'||e.key==='G')&&!FIXED_GEAR.includes(P.ac)) P.gearTgt=P.gearTgt>0.5?0:1;
@@ -10243,7 +10267,7 @@ function init(){
   // menu wiring
   document.getElementById('startBtn').onclick=()=>showBrief(selectedMission);
   duelInit();
-  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenuFromPause(true);window.location.href='index.html?v=339';};
+  document.getElementById('pauseMainMenu').onclick=async()=>{globalThis.sortieCheckpoint?.save();await globalThis.sortieCheckpoint?.flush();exitToMenuFromPause(true);window.location.href='index.html?v=340';};
   document.getElementById('logBtn').onclick=()=>{ show('menu',false); showLogbook(); };
   document.getElementById('skipLaunchPreview').onclick=()=>finishLaunchIntro();
   document.getElementById('brBack').onclick=()=>{ show('brief',false); show('menu',true);if(navigation){navigation.reset();navigation.button.style.display='none';} state=ST.MENU; };
@@ -10384,7 +10408,8 @@ function animate(){
   }
   flightQuality.sample(frameInterval,state===ST.FLIGHT&&P.alive);flightQuality.weather(clouds,rainMesh);
   if(state===ST.FLIGHT||state===ST.DEAD){
-    if(state===ST.FLIGHT&&P.alive){
+    if(state===ST.FLIGHT&&P.alive&&typeof gunnerOn==='function'&&gunnerOn()){gunnerTick(dt);if(gunnerRun&&gunnerRun.b.hp<=0)gunnerDown();updateSortieAtmosphere(raw);}   // Build 340: somebody else flies
+    else if(state===ST.FLIGHT&&P.alive){
       SortieFeatures.Damage.tick(P,dt);
       updateFlight(dt);
       groundDust?.trail(P,raw,{wetness:FlightOps.wx(weather).rain,light:flareSupport?.night?.24:1});
@@ -10446,7 +10471,7 @@ function animate(){
   const aim=state===ST.FLIGHT&&P.alive&&!P.onGround?GameRuntime.gunAim(camera,P.pos,
     new THREE.Quaternion().setFromEuler(new THREE.Euler(-P.pitch,P.heading,-P.roll,'YXZ')),
     gunMuzzles(),noseDir(),P.spd,JET_KINDS.includes(P.ac)?540:760):null;
-  GameRuntime.showGunAim(sight,acDef().noGuns?null:aim,raw);   // Build 253: no forward gun (Storch, Catalina): no red sight
+  GameRuntime.showGunAim(sight,acDef().noGuns||typeof gunnerRun!=='undefined'&&gunnerRun?null:aim,raw);   // Build 253: no forward gun (Storch, Catalina): no red sight
   updateBombSight(raw);
   // Menu/briefing transitions also fade the engine; pause uses the master gain above.
   updateAudio(raw);
@@ -10456,7 +10481,7 @@ function animate(){
   CombatFX.updateRounds(tracers,camera,renderer);
   GameRuntime.frames.mark('effects');
   runwayLights?.update(camera);enemyLights?.update(camera);
-  if(graphicsFx)graphicsFx.update(raw,camera,graphicsFocus(),{aircraft:graphicsCasters(),altitude:P.pos.y,jet:JET_KINDS.includes(P.ac)&&state===ST.FLIGHT&&P.alive});
+  if(graphicsFx)graphicsFx.update(raw,camera,graphicsFocus(),{aircraft:graphicsCasters(),altitude:typeof gunnerRun!=='undefined'&&gunnerRun?0:P.pos.y,jet:JET_KINDS.includes(P.ac)&&state===ST.FLIGHT&&P.alive});
   const rendered=renderGraphics();GameRuntime.frames.end();
   graphicsSampling=true;
   try{if(state===ST.FLIGHT&&graphicsQuality.sample(frameInterval,P.alive&&!launchIntro,(GameRuntime.frames.lastCpu||0)/1000))flash('GRAPHICS: '+graphicsQuality.label().toUpperCase(),900);}
