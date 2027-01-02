@@ -1,5 +1,19 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**02.01.2027, Build 338: Echte Quellwolken bei schönem Wetter, beide Spiele.**
+Nutzer: „Arbeite alle deine Punkte nach und nach ab" (Punkt 2 der Liste aus Build 337).
+- **Neu `cumulus.js`:** Drei Wolkenkörper werden einmal als Volumen berechnet (flache dunkle Unterseite, Blumenkohl-Kuppen, Eigenschatten) und aus 12 Richtungen und 3 Höhen in einen Atlas gezeichnet. Im Flug ist jede Wolke eine Fläche, die zwischen den zwei nächsten Richtungen überblendet. Der ganze Himmel ist **ein** Draw (vorher bis 200 Sprites).
+- Der Atlas enthält Lichtmengen, keine Farben. Tageszeit und Wetter ändern nur Uniforms. Neu gebacken wird nur bei anderem Sonnenstand, in Häppchen (`bake`, 4 Bilder je Frame im Flug).
+- **Wolkenfeld:** 150 Plätze auf 25 km (vorher 40 auf 10 km), Menge und Größe je Wetter in `Cumulus.SKY`. Türme in Schauern und Gewitter bleiben die aus `maritime-weather.js`; deren kleine Cumulus entfallen, wenn die neuen da sind (`small:false`).
+- **Dämmerung:** besonnte Seite orange, Schatten malvenfarben (`lightCumulus`).
+- Ohne WebGL 2 bleiben die alten weichen Sprites. Testbrowser backen einen kleinen Atlas (`cumulusOptions`, voll mit `window.__cumulusFull=true`).
+- **Kein Flackern:** Eine Wolke blendet aus, bevor die Kamera in ihr steht (Regel aus Build 281, gemessen: größter Schritt 3,6 % auf 2 % des Radius).
+- Die Plätze (`Cumulus.pool`) hängen nicht in der Szene, von ihnen wird nichts gezeichnet.
+- **Tests:** neu `cumulus.cjs`, `cumulus-browser.cjs` (ein Draw, Shader, Renderer unverändert, Durchflug ohne Sprung; `CUM_SHOTS=dir` schreibt Bilder).
+- **Läufe:** Syntax, alle Okinawa-Unit-Tests grün. Browser grün: `cumulus`, `heavy-showers`, `storm`, `pacific-weather`, `carrier-weather-gear`, `weather-choice`, `schraege`, `handling-quality`, `season-tracks`, `pacific-ultra`, `pacific-ultra-land`, `graphics-light`, `three-instancing`, `static-matrices`, `water-ditching`, `europe-start`, `carrier-start`, `rhine-village`, `render-budget`, `browser-smoke`.
+- Kennungen 338, Register und Offline-Liste neu.
+**Offen:** Nicht am iPad gesehen. Der Atlas kostet dort rund 13 MB, das Backen verteilt sich auf die ersten Sekunden.
+
 **02.01.2027, Build 337: Landschaft – keine schnurgeraden Waldkanten mehr, Feldmosaik mit Hecken, gedämpftes Grün.**
 Nutzer: Auftrag zum Vergleich mit project-warbird.com, dann „Arbeite alle deine Punkte nach und nach ab. Das durchschlagen am Boden oder b17 Bordschütze klingt sehr gut." (Punkte: Landschaft 337, Wolken 338, Bomberstrom 339, B-17-Bordschütze 340, Durchschlagen am Boden 341, Kampagne mit Folgen 342, Film nach dem Einsatz 343, räumlicher Ton 344. Aus dem Vergleichsspiel werden nur Ideen übernommen, kein Code, keine Modelle, Bilder oder Texte.)
 - **Gerade Waldkanten, Ursache:** Die Kartendaten sind je 4-km-Kachel geschnitten. Ein Wald, der eine Kachel ganz bedeckte, fehlte dort (Build 4), der Nachbar hörte deshalb genau auf der Kachelgrenze auf. Gemessen: Rhein 123 km solcher Kanten, Okinawa 26 km. `scripts/blend-map-borders.py` gibt ihnen einen unregelmäßigen Verlauf (nie in Felder, Wasser oder Flugplätze). Danach 6,4 bzw. 0,8 km, der Rest endet an echten Feldern. Der neue Verlauf ist erfunden, der echte ist nicht bekannt.
@@ -2269,7 +2283,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 337 · Thunderbolt Squadron BUILD 337 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 338 · Thunderbolt Squadron BUILD 338 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des

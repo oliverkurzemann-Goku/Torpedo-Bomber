@@ -19,6 +19,7 @@ const weather={
 const wx=n=>weather[n]||weather.clear;
 function clouds(pool,name){
  const w=wx(name);
+ if(pool.cumulus){global.Cumulus.lay(pool,name,w);return;}   // Build 338: modelled cumulus, the pool only says where
  pool.forEach((cl,i)=>{
   cl.visible=i<w.clouds;
   cl.position.y=w.base+((i*.61803398875)%1)*w.depth;

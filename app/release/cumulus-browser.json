@@ -1,0 +1,42 @@
+{
+ "pacific": {
+  "pool": 150,
+  "size": [
+   864,
+   459
+  ],
+  "untouched": true,
+  "draws": 1,
+  "cover": {
+   "broken": 24.05,
+   "clear": 3.05
+  },
+  "shown": {
+   "broken": 117,
+   "clear": 32
+  },
+  "inside": 0,
+  "far": 1,
+  "step": 0.036
+ },
+ "rhine": {
+  "pool": 150,
+  "size": [
+   864,
+   459
+  ],
+  "untouched": true,
+  "draws": 1,
+  "cover": {
+   "broken": 15.94,
+   "clear": 1.61
+  },
+  "shown": {
+   "broken": 118,
+   "clear": 33
+  },
+  "inside": 0,
+  "far": 1,
+  "step": 0.036
+ }
+}

@@ -141,7 +141,7 @@
   const tex=new THREE.DataTexture(px,W,W,THREE.RGBAFormat);tex.minFilter=tex.magFilter=THREE.LinearFilter;tex.generateMipmaps=false;tex.needsUpdate=true;
   return tex;
  }
- function create(THREE,scene,texture){
+ function create(THREE,scene,texture,{small=true}={}){   // small:false - the fair-weather cumulus come from cumulus.js (Build 338)
   const group=new THREE.Group();group.name='maritimeWeather';scene.add(group);
   const capacity=960,cloudGeo=new THREE.PlaneGeometry(1,1);   // Build 304: ~45 billows a tower; room for the old and the new sky while a front passes
   const billows=makeBillows(THREE);
@@ -204,7 +204,7 @@
    const fronts=opts.keepFronts?cells.filter(c=>c.front&&!c.leaving):[],secs=opts.fade||0,prev=name;
    const old=secs>0?cells.filter(c=>!(c.front&&opts.keepFronts)).concat(banks.map(b=>({...b,bank:true}))).filter(c=>(c.fade??1)>.02):[];
    name=next;exposure=damageTimer=0;cameraReady=false;if(!secs)time=0;
-   const fresh=cellsFor(name,home,targets).concat(smallFor(name,home));
+   const fresh=cellsFor(name,home,targets).concat(small?smallFor(name,home):[]);
    // Build 302: sea fog only in calm grey weather - in a squall, a storm or a typhoon the flat fog banks hid the high sea
    const newBanks=['fog','lowcloud','rain'].includes(name)?[{x:home+3100,z:-1900,radius:1700},{x:home+5800,z:2400,radius:1900}]:[];
    if(secs>0){

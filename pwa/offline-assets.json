@@ -1,6 +1,6 @@
 {
-  "release": "954a2257cdd3bd2c9708",
-  "bytes": 185095843,
+  "release": "0a2eaadb178b637d3a4c",
+  "bytes": 185114532,
   "files": [
     [
       "aircraft-articulation.js",
@@ -516,7 +516,7 @@
     ],
     [
       "credits.html",
-      "gdTBBcZzoUwlKCYhQaYSkMpkj51WmzPrCxvgT9fBM9c="
+      "JAuxJSYm1LUJ/6RQXKNm6WC04NtcipEqf8kaVAj6M+Q="
     ],
     [
       "crew-figures.js",
@@ -525,6 +525,10 @@
     [
       "crew-visuals.js",
       "dqHWAeQfpIW/CphHJKtzYW4Be175m2iiWNJfc3UrRQ8="
+    ],
+    [
+      "cumulus.js",
+      "l//0HngPiGV9q0bs6ODRynk5acqv1/RjT9hOUhcnleQ="
     ],
     [
       "custom-sortie.js",
@@ -628,7 +632,7 @@
     ],
     [
       "hangar.html",
-      "/CZz874H0MiqamRouEZ3dWhsnulz04rwsgm2KcGMx4Q="
+      "/O9wz1wjbfquoBOPDWq8DocX9seeMXnmOXNjeFl8tLs="
     ],
     [
       "hangar.js",
@@ -644,7 +648,7 @@
     ],
     [
       "index.html",
-      "ja/dQrzUsu1m0GNbu3grexL4FwwiZIikCA881H7waKk="
+      "JxbMbhxqy5Bey5r4WZFMXRR7VME1JjxrBXekpF7aguo="
     ],
     [
       "ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",
@@ -660,7 +664,7 @@
     ],
     [
       "maritime-weather.js",
-      "sBUKTJ0JfbQ3Ynsx0z7SWBuAsQYO19qrlT/Rw7jaLSo="
+      "AAokLSoj73EmNAvFoutKNp3kTYCiL7b6NMgzep380Ho="
     ],
     [
       "me163-native.js",
@@ -788,7 +792,7 @@
     ],
     [
       "remagen-mission.html",
-      "flJdI2EaeK1fUs1GI/xqgljJ45wmkQAOoBouDmyQtCs="
+      "mJB+sy03sTB2eW3lTHZQ0W1C6lMgeEvtFJrhXlefWuM="
     ],
     [
       "runway-lights.js",
@@ -844,7 +848,7 @@
     ],
     [
       "sortie-systems.js",
-      "9wqOjR3paE6UxkBJkeo3YgzKV+ecOLlXDVavFET9Y7w="
+      "sJKgw0BIX0wvey845tHZDNZMZdKY6GL5EYLvIj3LKp8="
     ],
     [
       "space-coop-flight.js",
@@ -1664,7 +1668,7 @@
     ],
     [
       "torpedo-carrier.html",
-      "DzskoJQcW1psE3LdsJHeud94csa3VN/r5a3Jtf8uc8M="
+      "BGWtgcNUhc657dLvdQgBRfqEfkKmp9KqbF6N2gDUWdQ="
     ],
     [
       "vendor/CAPACITOR-LICENSE.txt",

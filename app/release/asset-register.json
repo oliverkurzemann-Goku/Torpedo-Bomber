@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 337,
+  "build": 338,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 184448095,
-    "fileCount": 431,
+    "bytes": 184466784,
+    "fileCount": 432,
     "modelCount": 73,
-    "manifestSha256": "f7e9534b811392c6c21616090cccd36e8b1638ea6bf98877e681dc46cfa8f741"
+    "manifestSha256": "59bbc447104cd0c83135221825f01e3f394e0ca35549944b821599bbc8bdd774"
   },
   "files": [
     {
@@ -811,7 +811,7 @@
     {
       "path": "credits.html",
       "bytes": 6887,
-      "sha256": "59b9ed6541c4baccf39b5d035252732bec1a4e3852d2f7f3d43f0b0eb9d66e33",
+      "sha256": "9ec6344460f04792d92ae1423a631fd5892a39507891d41c3c98f25ecee7357b",
       "kind": "code-or-notice"
     },
     {
@@ -824,6 +824,12 @@
       "path": "crew-visuals.js",
       "bytes": 6308,
       "sha256": "76a1d601e41fa485bf0a984724ab73616e017b5ef99b68a258d25f73752b450f",
+      "kind": "code-or-notice"
+    },
+    {
+      "path": "cumulus.js",
+      "bytes": 15114,
+      "sha256": "97fff41e780f88657dab46ece8e0d1ca793969caafd7f4634fd84e52172795e4",
       "kind": "code-or-notice"
     },
     {
@@ -979,7 +985,7 @@
     {
       "path": "hangar.html",
       "bytes": 5134,
-      "sha256": "683ae2a1f40dae366a1a535f533022843152690cd1b6d3d7e4c7acfcc74a2a95",
+      "sha256": "9fd177ab47f1e30e84e9b634c3a29dffe3cb83ad2873d98a7d103fc081dfa4cd",
       "kind": "code-or-notice"
     },
     {
@@ -1003,7 +1009,7 @@
     {
       "path": "index.html",
       "bytes": 8763,
-      "sha256": "25f653cc57b9f707963fdd0caa5d70e1f4c3811c91fca38ff93bba8bea65548f",
+      "sha256": "9382136a5adcb2acf4923fbfcb257b380b29efbf641cac2318723f5d65bae664",
       "kind": "code-or-notice"
     },
     {
@@ -1020,8 +1026,8 @@
     },
     {
       "path": "maritime-weather.js",
-      "bytes": 26164,
-      "sha256": "b0150a4c9d097db437627b31d33ed2581b80b1060ed7daab953fd1c3b8da2d2a",
+      "bytes": 26266,
+      "sha256": "000a242d2a23ef7126340bc5a2eb4a369de44d80a22fb6fa34c8337a9dfcd07a",
       "kind": "code-or-notice"
     },
     {
@@ -1206,8 +1212,8 @@
     },
     {
       "path": "remagen-mission.html",
-      "bytes": 713336,
-      "sha256": "409d97536f8e76f5dade37857795d8c35726590322e43bf3aab034122708dba4",
+      "bytes": 714682,
+      "sha256": "665d2122875857444aaa6be703a66905ff579a201bd7b60c3af91a4ce1e9aa90",
       "kind": "code-or-notice"
     },
     {
@@ -1290,8 +1296,8 @@
     },
     {
       "path": "sortie-systems.js",
-      "bytes": 13340,
-      "sha256": "f70a8e8d1de9684e94c6404991ea37620cca57e79c38b9570d56af1444fd63bc",
+      "bytes": 13458,
+      "sha256": "b092a0c340485f4c2f7b2f38e6d1d90cd64c65d298e862f91182ef223dcb2a9f",
       "kind": "code-or-notice"
     },
     {
@@ -2520,8 +2526,8 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 647414,
-      "sha256": "71ecd6f97969bbcbe167bedf16616ba0611de62a063b06b55a00a5666f30bba6",
+      "bytes": 649423,
+      "sha256": "1564fee4c2f2984d37742680ef1229f9b31fde7ac4019bc26d6611eecee51666",
       "kind": "code-or-notice"
     },
     {
