@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "reviewedOn": "2026-10-23",
-  "build": 336,
+  "build": 337,
   "status": "OPEN — source declarations checked; no external rights authorization obtained",
   "payload": {
-    "bytes": 185765473,
-    "fileCount": 430,
+    "bytes": 184448095,
+    "fileCount": 431,
     "modelCount": 73,
-    "manifestSha256": "d031d31a9a13fc014547684587dc254c5098c303179d99562a861cde955e15ab"
+    "manifestSha256": "f7e9534b811392c6c21616090cccd36e8b1638ea6bf98877e681dc46cfa8f741"
   },
   "files": [
     {
@@ -811,7 +811,7 @@
     {
       "path": "credits.html",
       "bytes": 6887,
-      "sha256": "ab3a6c95781c66bc85a9274956be62f54be24228adf0dd458be0fed30ba262c1",
+      "sha256": "59b9ed6541c4baccf39b5d035252732bec1a4e3852d2f7f3d43f0b0eb9d66e33",
       "kind": "code-or-notice"
     },
     {
@@ -942,8 +942,8 @@
     },
     {
       "path": "graphics-post.js",
-      "bytes": 23696,
-      "sha256": "dd83b0ca248653c778a7b4b88a016c8065830d742657134dde3f4b4709c2dd09",
+      "bytes": 23972,
+      "sha256": "f1432f8588307801b28bc7d36b0e129009bce9e3eee6d480e587ff67554967f3",
       "kind": "code-or-notice"
     },
     {
@@ -979,7 +979,7 @@
     {
       "path": "hangar.html",
       "bytes": 5134,
-      "sha256": "5b3689f10873f7fe790df8107a8862c48c4c4d6313dc84d76eed0e99c2c1c87f",
+      "sha256": "683ae2a1f40dae366a1a535f533022843152690cd1b6d3d7e4c7acfcc74a2a95",
       "kind": "code-or-notice"
     },
     {
@@ -1002,8 +1002,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 8122,
-      "sha256": "a60c4bf7ca0972d4f8c437d35dbcb31fe0a97f10418403cdb1bb0ba8e568428a",
+      "bytes": 8763,
+      "sha256": "25f653cc57b9f707963fdd0caa5d70e1f4c3811c91fca38ff93bba8bea65548f",
       "kind": "code-or-notice"
     },
     {
@@ -1080,8 +1080,8 @@
     },
     {
       "path": "okinawa/data.js",
-      "bytes": 650863,
-      "sha256": "579d3cfc40686f3a99abf5abe8b4a00718f201851f305ca9d9ebb8c9f5bc1f64",
+      "bytes": 696480,
+      "sha256": "b3e5330ef3638c0f71b7b94251bf52796b86aa4225c5b852bbd5187bfb62853c",
       "kind": "geographic-data"
     },
     {
@@ -1116,8 +1116,8 @@
     },
     {
       "path": "okinawa/world.js",
-      "bytes": 76371,
-      "sha256": "9e636fcf6ba71051ec47d1f85d8a6f858922b5718d5ea71d4e270aa9c50ab851",
+      "bytes": 76438,
+      "sha256": "dd86e6b56647b48f92639cb09f34725c3a309db56e1408a3548ecef6f0e9c309",
       "kind": "code-or-notice"
     },
     {
@@ -1206,8 +1206,8 @@
     },
     {
       "path": "remagen-mission.html",
-      "bytes": 711699,
-      "sha256": "16dd6be94aa64349f6fa34d8ea95ef748f3526e6faeb257c474d182e09799534",
+      "bytes": 713336,
+      "sha256": "409d97536f8e76f5dade37857795d8c35726590322e43bf3aab034122708dba4",
       "kind": "code-or-notice"
     },
     {
@@ -1403,6 +1403,12 @@
       "kind": "code-or-notice"
     },
     {
+      "path": "terrain-system/RhineFields.js",
+      "bytes": 9228,
+      "sha256": "85a36c664a53afaf2800c3114a64683cd667b8cfabadcf98eeb1080527f94b1e",
+      "kind": "code-or-notice"
+    },
+    {
       "path": "terrain-system/RhineHouses.js",
       "bytes": 7354,
       "sha256": "681210a3e9b7a488283aff313b3b4a99aede8459f156762ded582cf8feef095e",
@@ -1428,8 +1434,8 @@
     },
     {
       "path": "terrain-system/RhineUltra.js",
-      "bytes": 45232,
-      "sha256": "a5fc79296b200b211f7614fe4b0e612b5b76003dcfe9e3c2b3d5d71daab4199d",
+      "bytes": 46061,
+      "sha256": "045682a67f76f71328d442bf25567ede623d32bc8661bd7e69ddd1938cbf1390",
       "kind": "code-or-notice"
     },
     {
@@ -1440,8 +1446,8 @@
     },
     {
       "path": "terrain-system/TerrainManager.js",
-      "bytes": 29645,
-      "sha256": "8ec0ebb7b47d81c7df3df050dfb792db0c862ba6e9c6f082a2adaa5a40508af5",
+      "bytes": 29871,
+      "sha256": "0cbeeb752cc928032d19e883677bdb3ca02d420157b6625a5bfdcc3f1b47b1d1",
       "kind": "code-or-notice"
     },
     {
@@ -2160,338 +2166,338 @@
     },
     {
       "path": "terrain-system/real/data/osm/0_0.json",
-      "bytes": 211676,
-      "sha256": "b4e4ea429f2b2eaa915cb0d724cdae4f8c9128098a47fe223dae1104445d6a51",
+      "bytes": 200302,
+      "sha256": "cda103014a45a2e3d4a3706e364fbec0fc996f74215008029812fa5ae6d41f3f",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/0_1.json",
-      "bytes": 311900,
-      "sha256": "34a369a5d3c24c2df0d5b33b7788adbab44ca0db86532af43795dd3f13e68c1c",
+      "bytes": 295762,
+      "sha256": "a093b33c6ce112ec650fc5e1f055645cf7c8e53d0bc4954322310e68e0036953",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/0_2.json",
-      "bytes": 410561,
-      "sha256": "d0bd4d2a6012a02477470e204ab929ff30e5c2cf6ad48580cda8c93b06c8775f",
+      "bytes": 385859,
+      "sha256": "c9ff690089603a5395aff29dfb1a86847b8735eae1652e45e1eb47f3225b6b08",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/0_3.json",
-      "bytes": 306198,
-      "sha256": "98b0ddff7f196ffb69039ae580be8235afb8d314672fa68fbdea04b62f02a79f",
+      "bytes": 288598,
+      "sha256": "899da8c4469985f9c6980eeaf8956cc72d1dfe3f6a8a18dbb5a6a59f0ca5c182",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/0_4.json",
-      "bytes": 355805,
-      "sha256": "8885805a2dcfe3dfb12308c36bddcccb3134c15b0f070db07cc28cfec564fbc4",
+      "bytes": 321957,
+      "sha256": "ca21986c088688e2900b0717a6b5344e9edd6aa93b6c7ca19d25e2a317b4cf49",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/0_5.json",
-      "bytes": 233917,
-      "sha256": "bd731c880504de9087b29e7e2274641fc925f339bea6dcfd90eba046b97ee55a",
+      "bytes": 222560,
+      "sha256": "2c80b25e420c5b7eb461c451e150834cc683b71f425a42aacde674926ee4de82",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/0_6.json",
-      "bytes": 168143,
-      "sha256": "8cadaafd0b355eebb3a8e52b01f190d5d5e567ebc6186c7765510d674dce6180",
+      "bytes": 157336,
+      "sha256": "3d2c2dce7f17f5355c33796aae090526eece8b74543ed60032b47417a1616a29",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/0_7.json",
-      "bytes": 480370,
-      "sha256": "98107917cfe084037d63f132a1386b23299019a670fa4b238daabb6d5a34101d",
+      "bytes": 457428,
+      "sha256": "0192d9086a7485a4afae9e21ac403b53519f62d7daf2b23b613e5c2faad57430",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/1_0.json",
-      "bytes": 239421,
-      "sha256": "3f033ae2ce78f7f1c7ca71fbab803cdd8437f1f25ea595c3861c1a2877abbd7a",
+      "bytes": 226175,
+      "sha256": "41cebd36047173b2d107cc55d4a2604c2b3963da9a8d2522fb3c512d9270a126",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/1_1.json",
-      "bytes": 355881,
-      "sha256": "68484ad2f7d0525a56e1dc841c666ba8b5802b0e830a85f5c173983d283737e1",
+      "bytes": 337858,
+      "sha256": "8aa5b8eba87ef95e6fd7845f7c479466a7a4eb6e08e9789cd60b53fdc94c23cc",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/1_2.json",
-      "bytes": 402657,
-      "sha256": "6ad203afb07740560bc84dac1f40c6bfed709f4e764ce22adb710a9a58e884c4",
+      "bytes": 376061,
+      "sha256": "a09426bac7f7482491b00f0ac9b728854b6f48b630392017d1453e53146318e5",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/1_3.json",
-      "bytes": 598509,
-      "sha256": "7562e0e9acac6b35948000148ea98da0a4669ae8e815ee315635b79aec0a29ee",
+      "bytes": 564556,
+      "sha256": "2a116543c82d528f74151e5ae9900d33f4fe9c997b4ea9e27e98bb2157bec064",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/1_4.json",
-      "bytes": 448013,
-      "sha256": "7bb56241d3d328db8172227230ae1643cf9dddd0476b235eadd740b56964bcab",
+      "bytes": 416077,
+      "sha256": "a9bb6bc08c4ac29d4a01d810328babfff250f4ddaa45667ff36f5591a8d6862a",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/1_5.json",
-      "bytes": 457098,
-      "sha256": "70be2dd60927bde03cf3aade826ce19ffcb8cf3e918cf3da3fadffa27b7b3666",
+      "bytes": 420319,
+      "sha256": "fcd7116aec0d8bc8b3e7ba8aee93624da07423f2587a075bcb5bd0fcdd9a2631",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/1_6.json",
-      "bytes": 215168,
-      "sha256": "889155ac90270e1fcb6770882f2e0dd5ddc593522ff8437c4e98ca1fa5ae4d57",
+      "bytes": 213335,
+      "sha256": "20ff1e7c5f2fc90770f72d9d8124369a1a1b0afde04729579e528b6b7b9b69fe",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/1_7.json",
-      "bytes": 830937,
-      "sha256": "9bb117dacdc33f230e0ace1143fb3cf5155453677f135a872257d2a2dcb09769",
+      "bytes": 782988,
+      "sha256": "59feb15f1d561c70398df35565326cca94962b80e95dbfba42f7c8ef03468609",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/2_0.json",
-      "bytes": 393483,
-      "sha256": "5e0cb73e643563888377b288d9eb002fdfaf5eb44dd08bc3aa90fec0cc138f12",
+      "bytes": 343747,
+      "sha256": "017b893ff582832c823a5f85c21d30dbf772af2ffea6ff08d60d378e3940acaa",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/2_1.json",
-      "bytes": 363938,
-      "sha256": "86d26b4f1b9cfff68ae34e14af38ea8e0b5fb56ad30f5271136c32a99df78690",
+      "bytes": 339703,
+      "sha256": "c39d8e69ff3902101bf3bc172473f064ee6ec9526b4ce6fdc5b0228bab61a9b5",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/2_2.json",
-      "bytes": 358508,
-      "sha256": "bd86e2067c38c46fddaa1b77a50a9ffbfd4cb6f524a7a1498adf6a7a72788c5b",
+      "bytes": 330331,
+      "sha256": "f50fcdfe73990877e662de492460ccea19e7d8a7055fcd7286cc1cfe8e5060cd",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/2_3.json",
-      "bytes": 470410,
-      "sha256": "897f2c01abd85d645842fd43492c3217b1e60fa60e96ac3a743e323dcab7b02b",
+      "bytes": 450655,
+      "sha256": "f63a3a6e3bb1ec0932728494666ecf5f296c5fce56a47d4330052738b841e6a7",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/2_4.json",
-      "bytes": 360536,
-      "sha256": "112857066cdcaaf856021f7fcfad29beec6bc97c4f244a0fd2f8eff66be1c254",
+      "bytes": 332235,
+      "sha256": "96eeeafd02f994f92df366154fd659a3fa8cf25043dade1250df1364c552bd2a",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/2_5.json",
-      "bytes": 532444,
-      "sha256": "cdb294dd6d43d2f8eea4ec531b4b53feff5604eab0f1ad7cfe3fcffa07a8bf3d",
+      "bytes": 502460,
+      "sha256": "21be4e8a87649f70aea0aba7cdaabaf71372e0b8c35f871924994bd040c25797",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/2_6.json",
-      "bytes": 722002,
-      "sha256": "5eb944396ef5464594766fc16cdf3e1803204972d45de6e3b8eebcd6208326b0",
+      "bytes": 684855,
+      "sha256": "2c943f6fe76e9d5dd186e7fc920fff88732cbe08b59645aed9614b7f0836189d",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/2_7.json",
-      "bytes": 529103,
-      "sha256": "8d7e9a0383da2afb0664923a5bf90ef357ad8f1892525d185ed5d3da91f3c573",
+      "bytes": 493653,
+      "sha256": "bcbe2196cc4eb68d133874a99a3067ab59c99e472988a2b85f0b904236da6baa",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/3_0.json",
-      "bytes": 407077,
-      "sha256": "23be5f433045c14a83fde8be86be720e1221fb7b44aa938874b2e3f7bd267baa",
+      "bytes": 386472,
+      "sha256": "8d84d52ea510694bd83a3fdc36d4ba3a2d2c7a310d8c2ee14dd24ca30b045671",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/3_1.json",
-      "bytes": 423930,
-      "sha256": "6f5848a92b31da335009fc67b961ce674147d68b36a8a5d33bbc3b1e9f2565e3",
+      "bytes": 386033,
+      "sha256": "d9b9598d7ea3eb2e3f41b9dd5e4abb05381d2ec333c157f643a734fdc25e2063",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/3_2.json",
-      "bytes": 419640,
-      "sha256": "70e4ef3fb3e04d31ccd0c7f7c76d46ef73955856576fdda841699c5403be04fc",
+      "bytes": 396542,
+      "sha256": "2fa8fb09c716b67fca9694965e3e2e210cfc3fc4475307965c1297c3bacb2625",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/3_3.json",
-      "bytes": 590761,
-      "sha256": "5bc19082cb247dbf281136c3c19648d9105bc7ab8555378a19177bb79cb1bf5a",
+      "bytes": 550768,
+      "sha256": "eabeb4fc004a782af070362470c6b3b82f67c5d2ed876a6158aba1c2be1885e6",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/3_4.json",
-      "bytes": 536660,
-      "sha256": "31d30c56248928410efab2302f43b8ea1c9a1c1e0628d28b8e51c560c2266bab",
+      "bytes": 497279,
+      "sha256": "bd9f5accc1c1b70a4bfdbba8c3b02d17703b3ea6651c7673e7b04d368f463979",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/3_5.json",
-      "bytes": 536513,
-      "sha256": "4fcea297efc7b35e3622cfd421059d50f4ec4c9dc2f817270d9ffdeb28f6c342",
+      "bytes": 501652,
+      "sha256": "3a13922ce8603d70c56c5cea9160c7c3f7e810d63d5dc66bf53ee100b72bb5a3",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/3_6.json",
-      "bytes": 377615,
-      "sha256": "c106a32ba4b162d5b7e309ff8c168b1fbaa320309e27c93c5445122499c1613b",
+      "bytes": 362226,
+      "sha256": "a1a3738d4faac1e11c5689b5fcacdb90adcfcd924ebfac944297ed78a0a67f36",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/3_7.json",
-      "bytes": 451633,
-      "sha256": "538f4ffc74f7293af7bbfc29ee03d191166fb49dd02f2bfc5dbda75374d6b1c2",
+      "bytes": 432785,
+      "sha256": "0d55b30f85e6dc97791cda75e3b0774d557c29820d8c667c23c96d9fb279d809",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/4_0.json",
-      "bytes": 346415,
-      "sha256": "35741c91f29225f4587673001e203d0bf17d5ecc7df867b5970ee650f3e255ad",
+      "bytes": 324776,
+      "sha256": "65b6dd3bc7d700a922dfe23c77d18fa9cfabc2a85b6c16e1183898ab9e2fc339",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/4_1.json",
-      "bytes": 457946,
-      "sha256": "c1ef982eb322d95ecc0ee79087415b3848d73c12801a98ee6670784ee8246aba",
+      "bytes": 432689,
+      "sha256": "25416ae485632cc015192f5a29660a1b336a44b3f1847fefb4bbf29862b1be39",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/4_2.json",
-      "bytes": 437576,
-      "sha256": "8cb3f94a5a2f6fd12586ba4975151016e58cff307cf64ee15e8c0a94a599850e",
+      "bytes": 409319,
+      "sha256": "6cae0b679492324156ec280f8be38ee136e3d2a93258e2c7e314a79451b8a72d",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/4_3.json",
-      "bytes": 488065,
-      "sha256": "1dfc23c2f6e0923047396d749ab2f87cbb5f39f07add381489dc3fe86e767255",
+      "bytes": 462922,
+      "sha256": "9b8e14edacf0077913b1a56214631ede3c5fd9d72999f7a7e682d077c07834e2",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/4_4.json",
-      "bytes": 306909,
-      "sha256": "8b9b297617da5afe5418cdf8682c9c7c654b98fb1ffa678ac44cdbe1c0629c56",
+      "bytes": 291598,
+      "sha256": "19624d98cfc23d53f47e669d07ed1f7ae72bf64de4d56095789a52227fdf113c",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/4_5.json",
-      "bytes": 248844,
-      "sha256": "9d205f0c51cfa9b8c52576394e8c431f9d235cfc1ed9eaf001edcc28641fa361",
+      "bytes": 234665,
+      "sha256": "7a0787bd3866b548e7d1b1d049da986c4455e79144fd3ac1eb3d4d9cee8c1034",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/4_6.json",
-      "bytes": 494976,
-      "sha256": "0713ac1600813da800a7569137145c84b9cece7d8be352f308ca8c0a7e88567c",
+      "bytes": 462996,
+      "sha256": "afbe56d45e0fc126bc964b1a70332d76be35fcfbd5c1a398cceec4a0fd0667e4",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/4_7.json",
-      "bytes": 442497,
-      "sha256": "4a08665581ee075ef9bb2470229d97a430f79875eb0328716066b9c717d192e4",
+      "bytes": 416512,
+      "sha256": "2846dc3a3084d8a588ffa497c23875e5a323a9cfd706f91bfbf4d7a37046d70c",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/5_0.json",
-      "bytes": 260321,
-      "sha256": "3f1368f3c3b4443daec27a4d3be98bf3413e1b05f2a63f74ce9a227e7dd9575b",
+      "bytes": 245100,
+      "sha256": "60e2a118d8d2892f422795a2a44254196b90bc162df4c27aa1cf4b61c9224636",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/5_1.json",
-      "bytes": 371810,
-      "sha256": "d80aa786765886b9396380f4747306c4a610277b16b4c8fe09109ac0070e6b1d",
+      "bytes": 357034,
+      "sha256": "4d016dfa21547849c995e2f38ca6c48cf40eb0ad70794a89013a6a4449a65f3a",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/5_2.json",
-      "bytes": 256694,
-      "sha256": "52c268a84f3d064af8b845f24197c83c2922be7c822eaf99f4935b47266c9f03",
+      "bytes": 246600,
+      "sha256": "b94496788a7e2dbe0698216b63ad625c90ee6ad9aef8a3706f1ccd41c03cf14c",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/5_3.json",
-      "bytes": 280796,
-      "sha256": "1c9009f98d6766c1b046a39ae88799642e257c89389090a1ed2ee5e87edd038a",
+      "bytes": 266759,
+      "sha256": "2ed4aaeac7e7aac64c36212ed37188e4caec37b6f7f309717e6fbde75f40b14d",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/5_4.json",
-      "bytes": 499754,
-      "sha256": "48a2c4c5a0e64f3edd8835c567f5fe27623296c98d179fd518b63029361ef198",
+      "bytes": 464003,
+      "sha256": "f1096d78239f25c31aad9fcc5fc94d300ea2db578e0104c04eb9847773285b3f",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/5_5.json",
-      "bytes": 475944,
-      "sha256": "b3118911c1e7e908cf8fbe3a54574769805b0bff812891025d7917e9a2b734f6",
+      "bytes": 446911,
+      "sha256": "1b99a0a8d1de0cb0409790a0a70b2929708cfb1608e63ad52b6bf5d879793aeb",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/5_6.json",
-      "bytes": 361404,
-      "sha256": "bfa0c8c33a6394ed8c53124490872e18a9d269719040149756823bc207b3be1b",
+      "bytes": 332718,
+      "sha256": "9089f667e8621a0e10ffc0241039ad48e52fb9837085109c1ecdbdd4d600c17f",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/5_7.json",
-      "bytes": 337321,
-      "sha256": "130bb3c9e335f8b2b2a5c7483fdbbc322e1eca9b5a2faa08c0199ef178084d42",
+      "bytes": 316790,
+      "sha256": "0c55457161ec8c3a577c17c25e4273e63fa273fbd164d969808814d3d3952975",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/6_0.json",
-      "bytes": 234742,
-      "sha256": "eecf3619148910459b4dfad9543e33f62e82cb03794f6bb00b029a2ef66ea5c3",
+      "bytes": 220673,
+      "sha256": "95a9dc61d960a280152da3688a646092261b73e89e28311858996cdb787b4eb0",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/6_1.json",
-      "bytes": 118689,
-      "sha256": "1ab497a1dd1e7ccc5aed4b7a946022e07f796e444cf3a060bfef29c69ce488b4",
+      "bytes": 112441,
+      "sha256": "e22c25a44659a8506df93a072f8a7b2450ee9d92955694f8f389ab90a0d30c84",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/6_2.json",
-      "bytes": 361191,
-      "sha256": "ac8cb64d2a3dc35b9855b3bf7391b57827fd3d370312f28e117332fe43215f18",
+      "bytes": 343134,
+      "sha256": "0a669a8a008faa56a0bfdb0d55a5338500a151ac904f8522ba171b53a8f1da7b",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/6_3.json",
-      "bytes": 389204,
-      "sha256": "a067f058f842c02e37e9f7cc089e099dc1ce605430d9ffc98bc71b3f7e2a8643",
+      "bytes": 366688,
+      "sha256": "30e5b491cd56af645081b6988850b14df307dcde77e32c25cda47bdf7c453c09",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/6_4.json",
-      "bytes": 495927,
-      "sha256": "bb6e367ed2acae9ca46c2f1a84f20259e6bbbd7a4fd3cfcbe947f32992222b41",
+      "bytes": 468327,
+      "sha256": "4571874a260a69640f614da51f5030106773cddec7cb60f0fa86bd7ee1db5ef9",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/6_5.json",
-      "bytes": 473160,
-      "sha256": "fd5863988c99f0fc5a406e00438777dddd17b061fb301ff5870a488ef410ac82",
+      "bytes": 443927,
+      "sha256": "0201dd66cecf69774a59e21d19c5a657acd86761db7ac1b3788afc345b3c15ee",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/6_6.json",
-      "bytes": 498519,
-      "sha256": "e7200b3dd5717f259aa27adb347925b3d150226e1fd9551aaf0289f570130cd5",
+      "bytes": 466547,
+      "sha256": "f2ce3d039b34aabbae81004abfa9cf9d9428284ebfad7620ea6b3b53d0ee96d2",
       "kind": "geographic-data"
     },
     {
       "path": "terrain-system/real/data/osm/6_7.json",
-      "bytes": 403832,
-      "sha256": "f2c2b44deb34a86b9753b24e548eed41e309c3e0feae3e4389a9e561d85a9bdf",
+      "bytes": 375102,
+      "sha256": "2ab5655eff9b445a28ba56ae0a528e046f38923181cd5745e0e6ead3bb92a448",
       "kind": "geographic-data"
     },
     {
@@ -2514,8 +2520,8 @@
     },
     {
       "path": "torpedo-carrier.html",
-      "bytes": 647412,
-      "sha256": "c22101eb1c245596bdf0a170ad42260715d39e4a7bda0a8ec836de1b7e45e89b",
+      "bytes": 647414,
+      "sha256": "71ecd6f97969bbcbe167bedf16616ba0611de62a063b06b55a00a5666f30bba6",
       "kind": "code-or-notice"
     },
     {
@@ -2586,8 +2592,8 @@
     },
     {
       "path": "app-native.js",
-      "bytes": 27031,
-      "sha256": "a52b43eb6c9accbde530c1e3832548614838e605c05ed4869a6b9b9734ddaa24",
+      "bytes": 27375,
+      "sha256": "27e5199ea188ecaa03bd9c8e16ab7caae1f7a21c3163ae3e7fddce0544b9e9c8",
       "kind": "code-or-notice"
     }
   ],

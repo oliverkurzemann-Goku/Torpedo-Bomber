@@ -55,6 +55,13 @@ function rhineMaskDraw(ctx,job){
   ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';
   ctx.fillStyle='#000';ctx.fillRect(0,0,n,n);
   ctx.scale(n/size,n/size);
+  // Build 337: the open country between the mapped fields: bent parcels, then their hedges as dark green lines.
+  if(job.parcels){
+    const path=(pts)=>{ctx.beginPath();for(let i=0;i<pts.length;i+=2)ctx[i?'lineTo':'moveTo'](pts[i],pts[i+1]);};
+    for(const p of job.parcels.fills){path(p.ring);ctx.closePath();ctx.fillStyle='rgb('+p.r+',0,'+p.b+')';ctx.fill();}
+    ctx.strokeStyle='#0000e6';ctx.lineWidth=7.5;ctx.lineJoin='round';
+    for(const line of job.parcels.lines){path(line);ctx.stroke();}
+  }
   for(const field of job.fields){
     const ring=field.ring,woods=field.woods;
     let bearing=0,longest=0;
@@ -492,7 +499,8 @@ class RhineUltra {
         roads.push(flat);
       }
     }
-    return {n,size,tx,tz,sun:[sun.x,sun.y,sun.z],fields,trees:new Float32Array(trees),walls:new Float32Array(walls),roads};
+    return {n,size,tx,tz,sun:[sun.x,sun.y,sun.z],fields,trees:new Float32Array(trees),walls:new Float32Array(walls),roads,
+      parcels:typeof RhineFields!=='undefined'?RhineFields.maskJob(tx,tz,size):null};
   }
 
   maskTexture(pixels,n) {
@@ -579,6 +587,9 @@ class RhineUltra {
       rowContrast*=1.0-smoothstep(.12,.55,rowDrift/max(footprint,.0001));
       float swaths=sin(phase)*rowContrast+(sin(phase*.21)-.4)*rowContrast*.30;
       vec3 pasture=mix(vec3(.79,.88,.81),vec3(1.01,1.01,.91),broad.r);
+      // Build 337: every meadow parcel its own tone (blue of the mask where no rows run)
+      float parcelTone=clamp(landMask.b*2.3,0.0,1.0);
+      pasture*=mix(vec3(1.0),mix(vec3(.84,.89,.80),vec3(1.10,1.05,.94),parcelTone),nearLand);
       vec3 crop=mix(vec3(1.10,.94,.77),vec3(.83,.99,.81),smoothstep(.02,.65,cropMix));
       crop=mix(crop,vec3(.78,.89,.83),smoothstep(.68,1.0,cropMix))*(1.0+swaths);
       crop*=mix(.83,1.11,broad.r);

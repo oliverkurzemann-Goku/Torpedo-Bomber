@@ -418,7 +418,8 @@ function makeTerrainSurfaceAtlas(){
   tex.generateMipmaps=true;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.anisotropy=4;return tex;
 }
 function makeTerrainLandcover(tx,tz,tileSize,data,softEdge=true){
-  const n=128,canvas=document.createElement('canvas');canvas.width=canvas.height=n;
+  // Build 337: twice the resolution (15.6 m a texel) when the patchwork of fields is there to show.
+  const fieldwork=typeof RhineFields!=='undefined',n=fieldwork?256:128,canvas=document.createElement('canvas');canvas.width=canvas.height=n;
   const ctx=canvas.getContext('2d'),base=ctx.createImageData(n,n);
   const makePattern=(forest=false)=>{
     const c=document.createElement('canvas');c.width=c.height=n;const p=c.getContext('2d'),img=p.createImageData(n,n);
@@ -449,6 +450,7 @@ function makeTerrainLandcover(tx,tz,tileSize,data,softEdge=true){
     farmKinds.data[i]=Math.round(([1,3,2,6,1][pick]+1)/9*255);farmKinds.data[i+3]=255;
   }
   ctx.putImageData(base,0,0);kinds.putImageData(kindImg,0,0);farmKindCtx.putImageData(farmKinds,0,0);
+  if(fieldwork)RhineFields.paint(ctx,kinds,tx,tz,tileSize,n);
   const trace=(c,ring)=>{c.beginPath();c.moveTo(ring[0][0]/tileSize*n,ring[0][1]/tileSize*n);
     for(let i=1;i<ring.length;i++)c.lineTo(ring[i][0]/tileSize*n,ring[i][1]/tileSize*n);c.closePath();};
   let underWood=null,underKinds=null;
@@ -485,7 +487,7 @@ function makeTerrainLandcover(tx,tz,tileSize,data,softEdge=true){
   }
   const pixel=tileSize/n;
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-    const i=y*n+x,at=i*4;if(distance[i]===0||distance[i]>5)continue;
+    const i=y*n+x,at=i*4;if(distance[i]===0||distance[i]>5*n/128)continue;
     const wx=(tx+(x+.5)/n)*tileSize,wz=(tz+(y+.5)/n)*tileSize;
     const inset=Math.max(4,13+8*Math.sin(wx*.019+1.8*Math.sin(wz*.006))+7*Math.sin(wz*.027+Math.cos(wx*.011)));
     const blend=Math.max(0,Math.min(1,((distance[i]-.5)*pixel-inset)/(pixel*.65)+.5));

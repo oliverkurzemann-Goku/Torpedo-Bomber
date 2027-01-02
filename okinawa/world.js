@@ -957,7 +957,7 @@ class OkinawaWorld{
    const template=FortificationAssets.get(kind);if(!template)continue;
    const dimensions=template.userData.fortification,candidates=[];
    for(let x=-7000;x<7000;x+=120)for(let z=-7000;z<7000;z+=120){
-    if(Math.hypot(x-ax,z-az)>1600||this.nearHouse(x,z)||this.biome(x,z)[2]>.2)continue;
+    if(Math.hypot(x-ax,z-az)>1600||[[0,0],[-15,-15],[15,-15],[-15,15],[15,15]].some(([dx,dz])=>this.nearHouse(x+dx,z+dz))||this.biome(x,z)[2]>.2)continue;
     // Keep the mission's aircraft dispersal and AA footprint clear as well.
     if(x>-3250&&x<-2550&&z>-1250&&z<-750)continue;
     const coast=this.shoreDistance(x,z);if(coast<85||coast>600)continue;

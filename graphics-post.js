@@ -76,7 +76,7 @@
         float k=1./(1.+abs(t.y-c.y)*8./max(c.y,.0005));s+=t.x*k;w+=k;}
       gl_FragColor=vec4(s/w,c.y,0.,1.);}`;
   const FINAL=`uniform sampler2D scene,glowA,glowB,mask,adapt,occlusion;uniform float glow,grade,exposure,time,hazeCount,useMask,aoStrength;
-    uniform float autoOn,key,minGain,maxGain,contrast,saturation,vignette,grain,sharpen;uniform vec2 texel;
+    uniform float autoOn,key,minGain,maxGain,contrast,saturation,greens,vignette,grain,sharpen;uniform vec2 texel;
     uniform vec4 haze[2];uniform vec2 aspect;varying vec2 vUv;
     vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
     void main(){
@@ -111,6 +111,8 @@
         c=mix(c,c*c*(3.-2.*c),contrast);
         float l=dot(c,vec3(.299,.587,.114));
         c=mix(vec3(l),c,saturation);
+        // Build 337: summer greens came out neon (green tint times green texture); pull only the surplus green back towards olive.
+        float leaf=max(0.,c.g-max(c.r,c.b))*greens;c+=leaf*vec3(.34,-.52,.26);
         c*=mix(vec3(.97,.99,1.03),vec3(1.03,1.,.96),smoothstep(.15,.85,l));
         vec2 v=(vUv-.5)*vec2(aspect.x/max(aspect.x,1.),1.);
         c*=1.-vignette*smoothstep(.25,.85,dot(v,v)*2.2);
@@ -158,7 +160,7 @@
       glow:{value:0},grade:{value:0},exposure:{value:1},time:{value:0},hazeCount:{value:0},mask:{value:maskTarget.texture},useMask:{value:0},
       haze:{value:[new THREE.Vector4(),new THREE.Vector4()]},aspect:{value:new THREE.Vector2(1,1)},
       adapt:{value:null},autoOn:{value:0},key:{value:.18},minGain:{value:.8},maxGain:{value:1.35},
-      contrast:{value:0},saturation:{value:1.06},vignette:{value:0},grain:{value:0},sharpen:{value:0},texel:{value:new THREE.Vector2()},
+      contrast:{value:0},saturation:{value:1.06},greens:{value:0},vignette:{value:0},grain:{value:0},sharpen:{value:0},texel:{value:new THREE.Vector2()},
       occlusion:{value:null},aoStrength:{value:0}});
     const aoMat=mat(AO,{depth:{value:aoOk?sceneTarget.depthTexture:null},texel:{value:new THREE.Vector2()},tanHalf:{value:new THREE.Vector2()},
       near:{value:1},far:{value:1000},radius:{value:3},scale:{value:1}});
@@ -196,7 +198,7 @@
       enabled:false,glow:.6,grade:!!options.grade,exposure:options.exposure||.72,threshold:.92,
       // Build 287 look (only with grade): auto exposure, S-curve, vignette, grain, sharpening. Values are
       // game decisions; key is the log-average display luminance that keeps the gain at 1.
-      look:Object.assign({auto:true,key:.18,minGain:.8,maxGain:1.35,adaptTau:1.2,contrast:.14,saturation:1.0,vignette:.22,grain:.014,sharpen:.22},options.look||{}),
+      look:Object.assign({auto:true,key:.18,minGain:.8,maxGain:1.35,adaptTau:1.2,contrast:.14,saturation:1.0,greens:.72,vignette:.22,grain:.014,sharpen:.22},options.look||{}),
       get autoExposure(){return floatOk;},
       // Forget the adapted brightness (new mission, teleport): the next frame adapts at once.
       resetAdaptation(){adaptFresh=true;},
@@ -257,7 +259,7 @@
         }
         lastTime=time;
         u.autoOn.value=autoOn?1:0;u.key.value=look.key;u.minGain.value=look.minGain;u.maxGain.value=look.maxGain;
-        u.contrast.value=look.contrast;u.saturation.value=look.saturation;u.vignette.value=look.vignette;
+        u.contrast.value=look.contrast;u.saturation.value=look.saturation;u.greens.value=look.greens||0;u.vignette.value=look.vignette;
         u.grain.value=look.grain;u.sharpen.value=look.sharpen;u.texel.value.set(1/width,1/height);
         u.glow.value=bloom?api.glow:0;u.grade.value=api.grade?1:0;u.exposure.value=api.exposure;u.time.value=time;
         u.hazeCount.value=Math.min(2,api.haze.length);u.useMask.value=masked?1:0;

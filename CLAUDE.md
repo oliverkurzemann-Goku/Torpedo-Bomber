@@ -1,5 +1,19 @@
 # Torpedo-Bomber — Übergabe an Claude Code
 
+**02.01.2027, Build 337: Landschaft – keine schnurgeraden Waldkanten mehr, Feldmosaik mit Hecken, gedämpftes Grün.**
+Nutzer: Auftrag zum Vergleich mit project-warbird.com, dann „Arbeite alle deine Punkte nach und nach ab. Das durchschlagen am Boden oder b17 Bordschütze klingt sehr gut." (Punkte: Landschaft 337, Wolken 338, Bomberstrom 339, B-17-Bordschütze 340, Durchschlagen am Boden 341, Kampagne mit Folgen 342, Film nach dem Einsatz 343, räumlicher Ton 344. Aus dem Vergleichsspiel werden nur Ideen übernommen, kein Code, keine Modelle, Bilder oder Texte.)
+- **Gerade Waldkanten, Ursache:** Die Kartendaten sind je 4-km-Kachel geschnitten. Ein Wald, der eine Kachel ganz bedeckte, fehlte dort (Build 4), der Nachbar hörte deshalb genau auf der Kachelgrenze auf. Gemessen: Rhein 123 km solcher Kanten, Okinawa 26 km. `scripts/blend-map-borders.py` gibt ihnen einen unregelmäßigen Verlauf (nie in Felder, Wasser oder Flugplätze). Danach 6,4 bzw. 0,8 km, der Rest endet an echten Feldern. Der neue Verlauf ist erfunden, der echte ist nicht bekannt.
+- **Achtung:** Das Skript schreibt `real/data/osm/*.json` und `okinawa/data.js` einmalig um und verweigert einen zweiten Lauf (`woodBorders`). Nach einem Neuabruf der Daten wieder laufen lassen.
+- **Felder (`terrain-system/RhineFields.js`):** Die großen Ackerflächen sind in Parzellen mit eigener Frucht und Richtung geteilt, mit Hecken dazwischen. Gemalt im Boden (Standard und Ultra), aus der Nähe echte 3D-Hecken (`Hedges`, zwei Draws). Landewiesen des Storch bleiben frei (`hedgeGap`).
+- **Farben:** Das Grün war neonhell. Neuer Regler `greens` (.72) in `graphics-post.js` zieht überschüssiges Grün zu Oliv (nur Rhein Ultra). Bodenkarte 256 statt 128 px je Kachel.
+- **Gemessen (Ultra/High):** Rheinblicke höchstens 568 Draws / 1,44 Mio. Dreiecke.
+- **Werkzeug:** `scripts/bump-build.cjs NEUE_NUMMER` setzt alle Kennungen (Seiten, Tests, Xcode, `build-app.mjs`, iPad-Anleitung, `?v=` der geänderten Module).
+- **Offline-Version (andere Sitzung, 01.01.2027):** Das Spiel ist als Web-App installierbar (`sw.js`, `pwa/`). **Bei jedem Build nach `npm run app:assets` auch `npm run build:pwa` laufen lassen**, sonst passt die Offline-Dateiliste nicht.
+- **Tests:** neu `rhine-fields.cjs` (gerade Kanten, Parzellen, Hecken). Okinawa: Bunker halten jetzt 15 m Abstand zu Häusern (`okinawa/world.js`), eine Dorfmauer war durch die geänderten Wälder zu nah gerückt.
+- **Läufe:** Syntax, Gelände, alle Okinawa-Unit-Tests grün. Browser grün: `woodland-edge`, `season-tracks`, `static-matrices`, `europe-start`, `rhine-village`, `props` (1–3), `houses` (1–2), `gpu-relief`, `graphics-light`, `pacific-ultra-land`, `pacific-shadows`, `render-budget`, `fortifications`, `storch-flight`, `field-landing`, `mission-regressions`, `feedback`, `hunt`, `browser-smoke`.
+- Kennungen 337, Register und Offline-Liste neu.
+**Offen:** Nicht am iPad gesehen. Auf Okinawa sind die Felder unverändert.
+
 **27.12.2026, Build 336: Beim Start streift kein Flügel mehr die abgestellten Flugzeuge.**
 Nutzer: „Beim start von der enterprise streift man mit den flügelspitzen die abgestellten flugzeuge. Bei kaga passt es“
 - **Gemessen im echten Spiel (ganzer Startlauf, schwankendes Deck):** Die Avenger (halbe Spannweite 8,26 m) überlappte die geparkten Avenger um 0,57 m. Auf der Kaga war es für die Zero gut, die Kate (7,76 m) überlappte dort um 0,56 m.
@@ -2255,7 +2269,7 @@ langer Vorgeschichte voller Sackgassen — die meisten davon selbst gebaut, in e
 Git-Zugriff, wo jede „Lösung" ungetestet ausgeliefert wurde. Der Abschnitt „Gelernte Lektionen"
 ist keine Höflichkeitsfloskel, sondern verhindert, dass du dieselben Fehler wiederholst.
 
-Stand bei Übergabe: **Torpedo Squadron BUILD 336 · Thunderbolt Squadron BUILD 336 · Remagen-Kern 23 / Fahrzeuge 24**
+Stand bei Übergabe: **Torpedo Squadron BUILD 337 · Thunderbolt Squadron BUILD 337 · Remagen-Kern 23 / Fahrzeuge 24**
 
 **Build 198 (22.10.2026): P-47-Fotolackierung, Einsatzspuren und natives Fahrwerk; Terrain-Fix aus Build 197 erhalten.**
 `assets/aircraft/p47-weathered.glb` ist ein ausdrücklich gekennzeichnetes Derivat des
